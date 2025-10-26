@@ -1,0 +1,10 @@
+<svg width="200" height="60" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+  <rect width="200" height="60" fill="none"/>
+  <g fill="#9AA0A6">
+    <rect x="0" y="0" width="24" height="24" fill="#F25022"/>
+    <rect x="26" y="0" width="24" height="24" fill="#7FBA00"/>
+    <rect x="0" y="26" width="24" height="24" fill="#00A4EF"/>
+    <rect x="26" y="26" width="24" height="24" fill="#FFB900"/>
+    <text x="60" y="38" font-family="system-ui, Arial, sans-serif" font-size="20" fill="#9AA0A6">Microsoft</text>
+  </g>
+</svg>

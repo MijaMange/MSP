@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <g stroke="#2A2A2A" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Noder -->
+    <circle cx="256" cy="256" r="12" fill="#2A2A2A"/>
+    <circle cx="256" cy="96" r="12" fill="#2A2A2A"/>
+    <circle cx="150" cy="150" r="12" fill="#2A2A2A"/>
+    <circle cx="362" cy="150" r="12" fill="#2A2A2A"/>
+    <circle cx="110" cy="260" r="12" fill="#2A2A2A"/>
+    <circle cx="402" cy="260" r="12" fill="#2A2A2A"/>
+    <circle cx="256" cy="420" r="12" fill="#2A2A2A"/>
+    <circle cx="150" cy="362" r="12" fill="#2A2A2A"/>
+    <circle cx="362" cy="362" r="12" fill="#2A2A2A"/>
+
+    <!-- Förbindelser -->
+    <path d="
+      M256 96 L150 150 L110 260 L150 362 L256 420
+      L362 362 L402 260 L362 150 L256 96 Z
+      M150 150 L362 150
+      M150 362 L362 362
+      M110 260 L402 260
+      M150 150 L256 256 L362 150
+      M150 362 L256 256 L362 362
+    " />
+  </g>
+</svg>

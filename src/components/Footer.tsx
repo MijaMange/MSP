@@ -1,0 +1,183 @@
+import { Link } from "react-router-dom";
+import { Mail, Phone, MapPin, Linkedin, Twitter } from "lucide-react";
+import { config } from "@/config";
+
+type FooterProps = {
+  companyInfo?: {
+    description?: string;
+  };
+  quickLinks?: { label: string; href: string }[];
+  legalLinks?: { label: string; href: string }[];
+  contact?: {
+    phone?: string;
+    email?: string;
+    address?: string;
+  };
+  social?: {
+    linkedin?: string;
+    twitter?: string;
+  };
+  text?: string;
+};
+
+export const Footer = ({
+  companyInfo,
+  quickLinks,
+  legalLinks,
+  contact,
+  social,
+  text,
+}: FooterProps) => {
+  const tenant = config.tenantName;
+  const logo = config.logoUrl;
+
+  const desc =
+    companyInfo?.description ??
+    "Enterprise-grade IT and cybersecurity solutions for modern businesses.";
+
+  const quick =
+    quickLinks ??
+    [
+      { label: "Home", href: "/" },
+      { label: "Services", href: "/services" },
+      { label: "Contact", href: "/contact" },
+    ];
+
+  const legal =
+    legalLinks ??
+    [
+      { label: "Privacy Policy", href: "/privacy" },
+      { label: "Terms of Service", href: "/terms" },
+    ];
+
+  const contactInfo = {
+    phone: contact?.phone ?? config.phone,
+    email: contact?.email ?? config.email,
+    address: contact?.address ?? config.address,
+  };
+
+  const socialLinks = {
+    linkedin: social?.linkedin ?? config.social.linkedin,
+    twitter: social?.twitter ?? config.social.twitter,
+  };
+
+  const copyright =
+    text ?? `© ${new Date().getFullYear()} ${tenant}. All rights reserved.`;
+
+  return (
+    <footer className="border-t border-border/40 bg-muted/30">
+      <div className="container py-12">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+          {/* Company Info */}
+          <div>
+            <div className="mb-4 flex items-center gap-2">
+              <img src={logo} alt={`${tenant} logo`} className="h-8 w-8" />
+              <span className="text-lg font-bold">{tenant}</span>
+            </div>
+            <p className="text-sm text-muted-foreground">{desc}</p>
+          </div>
+
+          {/* Quick Links */}
+          <div>
+            <h3 className="mb-4 font-semibold">Quick Links</h3>
+            <ul className="space-y-2 text-sm">
+              {quick.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    to={link.href}
+                    className="text-muted-foreground hover:text-primary"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Legal */}
+          <div>
+            <h3 className="mb-4 font-semibold">Legal</h3>
+            <ul className="space-y-2 text-sm">
+              {legal.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    to={link.href}
+                    className="text-muted-foreground hover:text-primary"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div>
+            <h3 className="mb-4 font-semibold">Contact</h3>
+            <ul className="space-y-3 text-sm">
+              {contactInfo.phone && (
+                <li className="flex items-start gap-2">
+                  <Phone size={16} className="mt-0.5 text-primary" />
+                  <a
+                    href={`tel:${contactInfo.phone}`}
+                    className="text-muted-foreground hover:text-primary"
+                  >
+                    {contactInfo.phone}
+                  </a>
+                </li>
+              )}
+              {contactInfo.email && (
+                <li className="flex items-start gap-2">
+                  <Mail size={16} className="mt-0.5 text-primary" />
+                  <a
+                    href={`mailto:${contactInfo.email}`}
+                    className="text-muted-foreground hover:text-primary"
+                  >
+                    {contactInfo.email}
+                  </a>
+                </li>
+              )}
+              {contactInfo.address && (
+                <li className="flex items-start gap-2">
+                  <MapPin size={16} className="mt-0.5 text-primary" />
+                  <span className="text-muted-foreground">
+                    {contactInfo.address}
+                  </span>
+                </li>
+              )}
+            </ul>
+          </div>
+        </div>
+
+        {/* Bottom Bar */}
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border/40 pt-8 md:flex-row">
+          <p className="text-sm text-muted-foreground">{copyright}</p>
+          <div className="flex gap-4">
+            {socialLinks.linkedin && (
+              <a
+                href={socialLinks.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted-foreground transition-colors hover:text-primary"
+                aria-label="LinkedIn"
+              >
+                <Linkedin size={20} />
+              </a>
+            )}
+            {socialLinks.twitter && (
+              <a
+                href={socialLinks.twitter}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted-foreground transition-colors hover:text-primary"
+                aria-label="Twitter"
+              >
+                <Twitter size={20} />
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+};

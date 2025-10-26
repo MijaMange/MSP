@@ -1,0 +1,282 @@
+// src/pages/Index.tsx
+import { useEffect, useMemo, useState } from "react";
+import { Header } from "@/components/Header";
+import { Hero } from "@/components/Hero";
+import { Footer } from "@/components/Footer";
+import { CTASection } from "@/components/CTASection";
+import { ServiceCard } from "@/components/ServiceCard";
+import { Testimonial } from "@/components/Testimonial";
+import {
+  getServices,
+  getTestimonials,
+  type Service,
+  type Testimonial as TestimonialType,
+} from "@/lib/db";
+import { config } from "@/config";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
+import { applyTheme } from "@/lib/applyTheme";
+import { useContent } from "@/hooks/useContent";
+import PartnerLogo from "@/components/PartnerLogo";
+
+// 🧰 Vårt nya "verktygsställ" som staplar knapparna nere till höger
+import FloatingTools from "@/components/FloatingTools";
+
+// ✅ API måste sluta med /api/content
+const API = "https://express-js-on-vercel-lovat-nine.vercel.app/api/content";
+
+// ✅ Läs ?domain= från URL, fallback till Texas
+const domainParam =
+  new URLSearchParams(window.location.search).get("domain")?.trim().toLowerCase();
+const DOMAIN = domainParam || "stronglink-texas.local";
+
+// 🔧 Lokala presets (Graphite = default)
+const GRAPHITE_PRESET = {
+  background: "222 20% 8%",
+  foreground: "0 0% 98%",
+  border: "220 15% 22%",
+  input: "220 15% 22%",
+  ring: "221 100% 60%",
+  primary: "221 100% 60%",
+  secondary: "221 15% 18%",
+  muted: "220 15% 18%",
+  accent: "221 15% 18%",
+  card: "222 20% 10%",
+  popover: "222 20% 10%",
+  // behåll våra rundade hörn
+  radius: "12px",
+} as const;
+
+const Index = () => {
+  const [services, setServices] = useState<Service[]>([]);
+  const [testimonials, setTestimonials] = useState<TestimonialType[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  // Hämta innehåll från ditt API
+  const {
+    data,
+    loading: contentLoading,
+    error: contentError,
+    url: requestUrl, // från hooken, för debuglänken
+  } = useContent(API, DOMAIN);
+
+  // ── Plocka sektioner & tema från API ─────────────────────────────────────
+  const settingsFromDb = data?.content?.settings ?? null;
+  // Vi lämnar API:ets themeSlug ifred, men detta används bara om det inte finns override
+  const themeSlug: string = settingsFromDb?.themeSlug ?? "graphite";
+
+  const themeFromDb =
+    (data?.content?.theme && (data.content.theme as any)[themeSlug]) ??
+    (data?.content?.theme && (data.content.theme as any).default) ??
+    (typeof data?.content?.theme === "object" ? data?.content?.theme : null) ??
+    null;
+
+  const headerFromDb = data?.content?.header?.default ?? null;
+
+  const heroFromDb =
+    data?.content?.pages?.home?.find?.((b: any) => b?.kind === "hero")?.data ??
+    data?.content?.hero?.home ??
+    data?.content?.page?.home ??
+    null;
+
+  const ctaFromDb = data?.content?.cta?.default ?? null;
+  const footerFromDb = data?.content?.footer?.default ?? null;
+
+  // ── Applicera theme i rätt ordning ───────────────────────────────────────
+  // 1) Local override (om finns) vinner alltid
+  // 2) Annars API:s tema (med våra rundade hörn på 12px)
+  // 3) Fallback till Graphite (dark)
+  const hasLocalOverride = useMemo(() => {
+    try {
+      return !!localStorage.getItem("themeOverride");
+    } catch {
+      return false;
+    }
+  }, []);
+
+  useEffect(() => {
+    // prova läsa override varje gång vi har nya API-data (eller på första mount)
+    try {
+      const raw = localStorage.getItem("themeOverride");
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        applyTheme(parsed);
+        return;
+      }
+    } catch {
+      // ignore
+    }
+
+    if (themeFromDb) {
+      applyTheme({ ...themeFromDb, radius: "12px" });
+    } else {
+      applyTheme(GRAPHITE_PRESET);
+    }
+  }, [themeFromDb]);
+
+  // Lokala fallback-data (mockar)
+  useEffect(() => {
+    const loadData = async () => {
+      const [servicesData, testimonialsData] = await Promise.all([
+        getServices(config.tenantId),
+        getTestimonials(config.tenantId),
+      ]);
+      setServices(servicesData.slice(0, 6));
+      setTestimonials(testimonialsData);
+      setIsLoading(false);
+    };
+    loadData();
+  }, []);
+
+  return (
+    <div className="flex min-h-screen flex-col bg-background text-foreground transition-colors duration-500">
+      <Header
+        nav={headerFromDb?.nav?.map?.((n: any) => ({ to: n.href, label: n.label }))}
+        cta={
+          headerFromDb?.cta
+            ? { href: headerFromDb.cta.href, label: headerFromDb.cta.label }
+            : undefined
+        }
+        logoUrl={headerFromDb?.logoUrl}
+        tenantName={headerFromDb?.brandName}
+      />
+
+      {/* Debug-rad (kan tas bort senare) */}
+      <div className="bg-emerald-50 text-emerald-900 border-b border-emerald-200 py-2">
+        <div className="container text-sm flex flex-wrap gap-4 items-center">
+          <span>
+            <strong>Domain:</strong> {DOMAIN}
+          </span>
+          {requestUrl && (
+            <a href={requestUrl} target="_blank" rel="noreferrer" className="underline">
+              Open API request
+            </a>
+          )}
+          {contentLoading && <span>Loading content…</span>}
+          {contentError && <span className="text-red-700">API error: {contentError}</span>}
+          {!contentLoading && !contentError && heroFromDb?.title && (
+            <span>
+              <strong>Hero:</strong> {heroFromDb.title}
+            </span>
+          )}
+          {!contentLoading && !contentError && (
+            <span>
+              <strong>Theme:</strong> {hasLocalOverride ? "Custom (local override)" : themeSlug}
+            </span>
+          )}
+        </div>
+      </div>
+
+      <main className="flex-1">
+        <Hero
+          title={heroFromDb?.title ?? config.tagline}
+          subtitle={
+            heroFromDb?.subtitle ??
+            "Protect your business with comprehensive managed IT services and cybersecurity."
+          }
+          image={heroFromDb?.image}
+          primaryCta={
+            heroFromDb?.ctaPrimary ?? { label: config.ctaText, href: config.ctaUrl }
+          }
+          secondaryCta={
+            heroFromDb?.ctaSecondary ?? { label: "View Our Services", href: "/services" }
+          }
+        />
+
+        {/* Partnerloggor */}
+        <section className="border-y border-border/40 bg-muted/30 py-12 transition-colors duration-500">
+          <div className="container">
+            <p className="mb-8 text-center text-sm font-medium uppercase tracking-wider text-muted-foreground">
+              Trusted Partners
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-8 md:gap-12">
+              {config.partnerLogos.map((p) => (
+                <PartnerLogo key={p.name} name={p.name} src={p.url} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Tjänster */}
+        <section className="py-20 bg-background transition-colors duration-500">
+          <div className="container">
+            <div className="mb-12 text-center">
+              <h2 className="mb-4 text-3xl font-bold md:text-4xl text-foreground">
+                {data?.content?.services?.title ?? "Our MSP Services"}
+              </h2>
+              <p className="text-lg text-muted-foreground">
+                {data?.content?.services?.subtitle ??
+                  "Comprehensive solutions to keep your business secure and efficient"}
+              </p>
+            </div>
+
+            {isLoading ? (
+              <div className="text-center text-muted-foreground">Loading services...</div>
+            ) : (
+              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {services.map((service) => (
+                  <ServiceCard key={service.id} service={service} />
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* Testimonials */}
+        <section className="bg-muted/30 py-20 transition-colors duration-500">
+          <div className="container">
+            <div className="mb-12 text-center">
+              <h2 className="mb-4 text-3xl font-bold md:text-4xl text-foreground">
+                {data?.content?.testimonials?.title ?? "What Our Clients Say"}
+              </h2>
+              <p className="text-lg text-muted-foreground">
+                {data?.content?.testimonials?.subtitle ?? "Don't just take our word for it"}
+              </p>
+            </div>
+
+            {isLoading ? (
+              <div className="text-center text-muted-foreground">Loading testimonials...</div>
+            ) : (
+              <Carousel className="mx-auto max-w-5xl">
+                <CarouselContent>
+                  {testimonials.map((testimonial) => (
+                    <CarouselItem key={testimonial.id} className="md:basis-1/2 lg:basis-1/3">
+                      <Testimonial testimonial={testimonial} />
+                    </CarouselItem>
+                  ))}
+                </CarouselContent>
+                <CarouselPrevious />
+                <CarouselNext />
+              </Carousel>
+            )}
+          </div>
+        </section>
+
+        <CTASection
+          title={ctaFromDb?.title}
+          text={ctaFromDb?.text}
+          buttonText={ctaFromDb?.buttonText}
+          buttonHref={ctaFromDb?.buttonHref}
+        />
+      </main>
+
+      <Footer
+        text={footerFromDb?.text}
+        quickLinks={footerFromDb?.quickLinks}
+        legalLinks={footerFromDb?.legalLinks}
+        contact={footerFromDb?.contact}
+        social={footerFromDb?.social}
+      />
+
+      {/* ➜ Allt staplat nere till höger */}
+      <FloatingTools api={API} domain={DOMAIN} />
+    </div>
+  );
+};
+
+export default Index;

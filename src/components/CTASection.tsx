@@ -1,0 +1,35 @@
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+
+type CTAProps = {
+  title?: string;
+  text?: string;
+  buttonText?: string;
+  buttonHref?: string;
+};
+
+export const CTASection = ({
+  title,
+  text,
+  buttonText,
+  buttonHref,
+}: CTAProps) => {
+  const _title = title ?? "Ready to strengthen your security?";
+  const _text =
+    text ??
+    "Get a free assessment and discover how we can reduce risk and improve uptime.";
+  const _btnText = buttonText ?? "Get Your Free Security Assessment";
+  const _btnHref = buttonHref ?? "/contact";
+
+  return (
+    <section className="bg-muted/30 py-16">
+      <div className="container text-center">
+        <h2 className="mb-4 text-3xl font-bold text-foreground">{_title}</h2>
+        <p className="mx-auto mb-8 max-w-2xl text-muted-foreground">{_text}</p>
+        <Button asChild size="lg">
+          <Link to={_btnHref}>{_btnText}</Link>
+        </Button>
+      </div>
+    </section>
+  );
+};
