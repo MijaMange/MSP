@@ -1,5 +1,6 @@
 // src/components/AdminSitePicker.tsx
 import { useMemo, useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { Globe, X } from "lucide-react";
 import { supabase, isSupabaseConnected } from "@/lib/supabase";
 
@@ -18,6 +19,7 @@ export default function AdminSitePicker({
   sites?: string[];
   alwaysShow?: boolean;
 }) {
+  const navigate = useNavigate();
   const [fetchedSites, setFetchedSites] = useState<string[] | null>(null);
   const isVisible = useMemo(() => {
     if (alwaysShow) return true;
@@ -71,9 +73,8 @@ export default function AdminSitePicker({
   const options = fetchedSites ?? sites;
 
   const onChange = (next: string) => {
-    const url = new URL(window.location.href);
-    url.searchParams.set("domain", next.trim());
-    window.location.href = url.toString(); // clean refetch
+    navigate(`/?domain=${encodeURIComponent(next.trim())}`);
+    setOpen(false);
   };
 
   return (
