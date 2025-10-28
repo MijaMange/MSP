@@ -86,31 +86,8 @@ const Index = () => {
   const ctaFromDb = data?.content?.cta?.default ?? null;
   const footerFromDb = data?.content?.footer?.default ?? null;
 
-  // ── Applicera theme i rätt ordning ───────────────────────────────────────
-  // 1) Local override (om finns) vinner alltid
-  // 2) Annars API:s tema (med våra rundade hörn på 12px)
-  // 3) Fallback till Graphite (dark)
-  const hasLocalOverride = useMemo(() => {
-    try {
-      return !!localStorage.getItem("themeOverride");
-    } catch {
-      return false;
-    }
-  }, []);
-
+  // ── Applicera theme: API först, fallback till Graphite ──────────────────
   useEffect(() => {
-    // prova läsa override varje gång vi har nya API-data (eller på första mount)
-    try {
-      const raw = localStorage.getItem("themeOverride");
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        applyTheme(parsed);
-        return;
-      }
-    } catch {
-      // ignore
-    }
-
     if (themeFromDb) {
       applyTheme({ ...themeFromDb, radius: "12px" });
     } else {
@@ -165,7 +142,7 @@ const Index = () => {
           )}
           {!contentLoading && !contentError && (
             <span>
-              <strong>Theme:</strong> {hasLocalOverride ? "Custom (local override)" : themeSlug}
+              <strong>Theme:</strong> {themeSlug}
             </span>
           )}
         </div>
