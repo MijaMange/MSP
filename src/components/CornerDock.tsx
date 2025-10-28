@@ -11,15 +11,14 @@ export default function CornerDock({ api, domain }: CornerDockProps) {
   // Fast dock, vertikal stapel, konsekvent spacing
   return (
     <div className="fixed bottom-4 right-4 z-[70] flex flex-col items-end gap-3">
-      {/* Varje child är "relative" och sköter sin egen panel inuti sig */}
       <div className="relative">
-        <AdminSitePicker dock alwaysShow />
+        <AdminSitePicker alwaysShow />
       </div>
       <div className="relative">
-        <ThemeSwitcher dock />
+        <ThemeSwitcher />
       </div>
       <div className="relative">
-        <TestBadge api={api} domain={domain} dock />
+        <TestBadge api={api} domain={domain} inline />
       </div>
     </div>
   );

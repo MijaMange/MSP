@@ -10,20 +10,7 @@ export default function FloatingTools({ api, domain }: { api: string; domain: st
       <ThemeSwitcher />
 
       {/* Mitten: Switch site */}
-      <AdminSitePicker
-        sites={[
-          "stronglink-texas.local",
-          "stronglink-florida.local",
-          "stronglink-california.local",
-          "stronglink-newyork.local",
-          "stronglink-chicago.local",
-          "stronglink-seattle.local",
-          "stronglink-denver.local",
-          "stronglink-boston.local",
-          "stronglink-atlanta.local",
-          "stronglink-phoenix.local",
-        ]}
-      />
+      <AdminSitePicker />
 
       {/* Nederst: API-badge (inline – inga fixed-positioner i komponenten) */}
       <TestBadge api={api} domain={domain} inline />

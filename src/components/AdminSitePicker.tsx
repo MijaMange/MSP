@@ -1,6 +1,7 @@
 // src/components/AdminSitePicker.tsx
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import { Globe, X } from "lucide-react";
+import { supabase, isSupabaseConnected } from "@/lib/supabase";
 
 const DEFAULT_SITES = [
   "stronglink-texas.local",
@@ -17,6 +18,7 @@ export default function AdminSitePicker({
   sites?: string[];
   alwaysShow?: boolean;
 }) {
+  const [fetchedSites, setFetchedSites] = useState<string[] | null>(null);
   const isVisible = useMemo(() => {
     if (alwaysShow) return true;
     const host = window.location.hostname;
@@ -35,6 +37,38 @@ export default function AdminSitePicker({
     sites[0];
 
   const [open, setOpen] = useState(false);
+
+  // Hämta domäner från databasen (fallback till prop/default)
+  useEffect(() => {
+    const load = async () => {
+      if (!isSupabaseConnected || !supabase) return;
+      try {
+        // Försök tabell 'sites' först
+        let { data, error } = await supabase.from("sites").select("domain").order("domain");
+        if (error) throw error;
+        let list = (data as any[] | null)?.map((r: any) => String(r.domain)).filter(Boolean) || [];
+
+        // Om tom lista, försök 'tenants'
+        if (!list.length) {
+          const res2 = await supabase.from("tenants").select("domain").order("domain");
+          if (!res2.error) {
+            list = (res2.data as any[] | null)?.map((r: any) => String(r.domain)).filter(Boolean) || [];
+          }
+        }
+
+        if (list.length) {
+          // Slå ihop med ev. prop-sajter och deduplicera
+          const merged = Array.from(new Set([...(sites || []), ...list])).sort();
+          setFetchedSites(merged);
+        }
+      } catch (e) {
+        console.warn("AdminSitePicker: kunde inte ladda domäner från DB, använder fallback.", e);
+      }
+    };
+    load();
+  }, [sites]);
+
+  const options = fetchedSites ?? sites;
 
   const onChange = (next: string) => {
     const url = new URL(window.location.href);
@@ -69,7 +103,7 @@ export default function AdminSitePicker({
           </div>
 
           <div className="max-h-56 overflow-auto pr-1 space-y-2 mb-3">
-            {sites.map((d) => (
+            {options.map((d) => (
               <button
                 key={d}
                 onClick={() => onChange(d)}
