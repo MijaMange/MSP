@@ -1,5 +1,6 @@
 // src/pages/Index.tsx
 import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Footer } from "@/components/Footer";
@@ -30,11 +31,6 @@ import FloatingTools from "@/components/FloatingTools";
 // ✅ API måste sluta med /api/content
 const API = "https://express-js-on-vercel-lovat-nine.vercel.app/api/content";
 
-// ✅ Läs ?domain= från URL, fallback till Texas
-const domainParam =
-  new URLSearchParams(window.location.search).get("domain")?.trim().toLowerCase();
-const DOMAIN = domainParam || "stronglink-texas.local";
-
 // 🔧 Lokala presets (Graphite = default)
 const GRAPHITE_PRESET = {
   background: "222 20% 8%",
@@ -53,6 +49,9 @@ const GRAPHITE_PRESET = {
 } as const;
 
 const Index = () => {
+  const [searchParams] = useSearchParams();
+  const DOMAIN = searchParams.get("domain")?.trim().toLowerCase() || "stronglink-texas.local";
+  
   const [services, setServices] = useState<Service[]>([]);
   const [testimonials, setTestimonials] = useState<TestimonialType[]>([]);
   const [isLoading, setIsLoading] = useState(true);
