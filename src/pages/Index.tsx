@@ -76,7 +76,7 @@ const Index = () => {
     (typeof data?.content?.theme === "object" ? data?.content?.theme : null) ??
     null;
 
-  const headerFromDb = data?.content?.header?.default ?? null;
+  const headerFromDb = data?.content?.header ?? null;
 
   const heroFromDb =
     data?.content?.pages?.home?.find?.((b: any) => b?.kind === "hero")?.data ??
