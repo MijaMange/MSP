@@ -56,6 +56,16 @@ const Index = () => {
   const [testimonials, setTestimonials] = useState<TestimonialType[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
+  // 🧹 Rensa lokal themeOverride när domänen byts
+  useEffect(() => {
+    try {
+      localStorage.removeItem("themeOverride");
+      console.log("🧹 Cleared theme override for domain:", DOMAIN);
+    } catch {
+      // ignore
+    }
+  }, [DOMAIN]);
+
   // Hämta innehåll från ditt API
   const {
     data,
@@ -66,14 +76,33 @@ const Index = () => {
 
   // ── Plocka sektioner & tema från API ─────────────────────────────────────
   const settingsFromDb = data?.content?.settings ?? null;
-  // Vi lämnar API:ets themeSlug ifred, men detta används bara om det inte finns override
   const themeSlug: string = settingsFromDb?.themeSlug ?? "graphite";
 
-  const themeFromDb =
-    (data?.content?.theme && (data.content.theme as any)[themeSlug]) ??
-    (data?.content?.theme && (data.content.theme as any).default) ??
-    (typeof data?.content?.theme === "object" ? data?.content?.theme : null) ??
-    null;
+  // 🎨 Extrahera tema från API med bättre logik
+  const themeFromDb = (() => {
+    const apiTheme = data?.content?.theme;
+    if (!apiTheme || typeof apiTheme !== "object") return null;
+
+    // 1️⃣ Försök hitta specifikt tema baserat på themeSlug
+    if (themeSlug && (apiTheme as any)[themeSlug]) {
+      console.log("✅ Using theme from API:", themeSlug);
+      return (apiTheme as any)[themeSlug];
+    }
+
+    // 2️⃣ Försök använda default-tema
+    if ((apiTheme as any).default) {
+      console.log("✅ Using default theme from API");
+      return (apiTheme as any).default;
+    }
+
+    // 3️⃣ Om apiTheme själv är ett färgobjekt (har background/primary etc)
+    if ((apiTheme as any).background || (apiTheme as any).primary) {
+      console.log("✅ Using theme object directly from API");
+      return apiTheme;
+    }
+
+    return null;
+  })();
 
   const headerFromDb = data?.content?.header ?? null;
 
@@ -89,8 +118,10 @@ const Index = () => {
   // ── Applicera theme: API först, fallback till Graphite ──────────────────
   useEffect(() => {
     if (themeFromDb) {
+      console.log("🎨 Applying theme from API:", themeFromDb);
       applyTheme({ ...themeFromDb, radius: "12px" });
     } else {
+      console.log("🎨 Applying fallback Graphite theme");
       applyTheme(GRAPHITE_PRESET);
     }
   }, [themeFromDb]);

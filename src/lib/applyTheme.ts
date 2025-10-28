@@ -117,6 +117,19 @@ export function applyTheme(theme: ThemeInput) {
 
   // 4️⃣ Radius – alltid rundade hörn (12px)
   root.style.setProperty("--radius", "12px");
+
+  // 5️⃣ Sätt gradient-variabler baserat på primary + accent för Hero/Header
+  const primaryVar = getComputedStyle(root).getPropertyValue(`--primary`).trim();
+  const accentVar = getComputedStyle(root).getPropertyValue(`--accent`).trim();
+  
+  if (primaryVar && accentVar) {
+    root.style.setProperty("--gradient-primary", `linear-gradient(135deg, hsl(${primaryVar}), hsl(${accentVar}))`);
+    root.style.setProperty("--gradient-hero", `linear-gradient(to bottom right, hsl(${primaryVar} / 0.05), hsl(${accentVar} / 0.1))`);
+  } else if (primaryVar) {
+    // Fallback om accent saknas - använd ljusare primary
+    root.style.setProperty("--gradient-primary", `linear-gradient(135deg, hsl(${primaryVar}), hsl(${primaryVar}))`);
+    root.style.setProperty("--gradient-hero", `linear-gradient(to bottom right, hsl(${primaryVar} / 0.05), hsl(${primaryVar} / 0.1))`);
+  }
 }
 
 export default applyTheme;

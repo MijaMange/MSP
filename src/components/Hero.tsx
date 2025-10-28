@@ -45,7 +45,7 @@ export const Hero = ({
       className={`relative overflow-hidden py-20 md:py-32 ${
         dark
           ? "bg-gradient-to-br from-gray-950 via-gray-900 to-gray-950 text-white"
-          : "bg-gradient-to-br from-background via-primary/5 to-background text-foreground"
+          : "text-foreground"
       }`}
       style={
         image
@@ -53,6 +53,10 @@ export const Hero = ({
               backgroundImage: `url(${image})`,
               backgroundSize: "cover",
               backgroundPosition: "center",
+            }
+          : !dark
+          ? {
+              background: "var(--gradient-hero, linear-gradient(to bottom right, hsl(var(--primary) / 0.05), hsl(var(--accent) / 0.1)))",
             }
           : undefined
       }
