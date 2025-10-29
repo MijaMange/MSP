@@ -83,22 +83,31 @@ const Index = () => {
     const apiTheme = data?.content?.theme;
     if (!apiTheme || typeof apiTheme !== "object") return null;
 
+    let rawTheme: any = null;
+
     // 1️⃣ Försök hitta specifikt tema baserat på themeSlug
     if (themeSlug && (apiTheme as any)[themeSlug]) {
-      console.log("✅ Using theme from API:", themeSlug);
-      return (apiTheme as any)[themeSlug];
+      rawTheme = (apiTheme as any)[themeSlug];
     }
-
     // 2️⃣ Försök använda default-tema
-    if ((apiTheme as any).default) {
-      console.log("✅ Using default theme from API");
-      return (apiTheme as any).default;
+    else if ((apiTheme as any).default) {
+      rawTheme = (apiTheme as any).default;
+    }
+    // 3️⃣ Annars använd apiTheme själv
+    else {
+      rawTheme = apiTheme;
     }
 
-    // 3️⃣ Om apiTheme själv är ett färgobjekt (har background/primary etc)
-    if ((apiTheme as any).background || (apiTheme as any).primary) {
-      console.log("✅ Using theme object directly from API");
-      return apiTheme;
+    // 🔑 VIKTIGT: Om temat har en .colors property, använd den istället
+    if (rawTheme?.colors && typeof rawTheme.colors === "object") {
+      console.log("✅ Using theme.colors from API for domain:", DOMAIN);
+      return rawTheme.colors;
+    }
+
+    // 4️⃣ Om rawTheme själv är ett färgobjekt (har background/primary etc)
+    if (rawTheme?.background || rawTheme?.primary) {
+      console.log("✅ Using theme object directly from API for domain:", DOMAIN);
+      return rawTheme;
     }
 
     return null;
