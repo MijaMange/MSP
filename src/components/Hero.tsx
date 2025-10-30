@@ -86,8 +86,8 @@ export const Hero = ({
           className="absolute inset-0 z-0"
           style={{
             background: isDarkBg
-              ? "linear-gradient(180deg, rgba(255,255,255,0.28), rgba(255,255,255,0.18), rgba(255,255,255,0.36))"
-              : "linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.35), rgba(0,0,0,0.5))",
+              ? "linear-gradient(180deg, rgba(0,0,0,0.15), rgba(0,0,0,0.25), rgba(0,0,0,0.35))"
+              : "linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.25), rgba(0,0,0,0.4))",
           }}
         />
       )}
@@ -149,31 +149,19 @@ export const Hero = ({
       {/* Innehåll */}
       <div className="container relative z-10">
         <div className="mx-auto max-w-3xl text-center">
-          <div
-            className={`mb-6 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium shadow-sm ${
-              isDarkBg
-                ? "border-primary/40 bg-primary/15 text-primary-foreground/90"
-                : "border-primary/30 bg-primary/10 text-primary"
-            }`}
-          >
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 backdrop-blur-sm px-4 py-2 text-sm font-medium shadow-sm text-white">
             <Shield size={16} />
             Trusted by 500+ Businesses
           </div>
 
           <h1 
-            className={`mb-6 text-4xl font-heading font-bold tracking-tight sm:text-5xl md:text-6xl opacity-0 animate-fade-in ${
-              isDarkBg ? "drop-shadow-[0_2px_8px_rgba(0,0,0,.5)]" : "drop-shadow-[0_2px_6px_rgba(0,0,0,.35)]"
-            }`}
+            className="mb-6 text-4xl font-heading font-bold tracking-tight sm:text-5xl md:text-6xl opacity-0 animate-fade-in text-white drop-shadow-[0_2px_8px_rgba(0,0,0,.6)]"
           >
             {heroTitle}
           </h1>
 
           <p
-            className={`mb-8 text-lg md:text-xl font-light opacity-0 animate-fade-in [animation-delay:200ms] ${
-              isDarkBg 
-                ? "text-gray-100 drop-shadow-[0_1px_4px_rgba(0,0,0,.4)]" 
-                : "text-slate-800 drop-shadow-[0_1px_3px_rgba(0,0,0,.25)]"
-            }`}
+            className="mb-8 text-lg md:text-xl font-light opacity-0 animate-fade-in [animation-delay:200ms] text-gray-100 drop-shadow-[0_1px_4px_rgba(0,0,0,.5)]"
           >
             {heroSubtitle}
           </p>
@@ -195,9 +183,9 @@ export const Hero = ({
 
             <Button
               size="lg"
-              variant={isDarkBg ? "secondary" : "outline"}
+              variant="outline"
               asChild
-              className="shadow-md hover:shadow-lg transition-all duration-300 hover:scale-105"
+              className="shadow-md hover:shadow-lg transition-all duration-300 hover:scale-105 border-white/40 bg-white/5 backdrop-blur-sm text-white hover:bg-white/15"
             >
               <Link to={secondary.href}>{secondary.label}</Link>
             </Button>
