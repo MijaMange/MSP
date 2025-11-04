@@ -82,7 +82,7 @@ const Index = () => {
   const settingsFromDb = data?.content?.settings ?? null;
   const themeSlug: string = settingsFromDb?.themeSlug ?? "graphite";
 
-  // 🎨 Extrahera tema från API med bättre logik
+  // 🎨 Extrahera tema från API med bättre logik (prioritera light mode)
   const themeFromDb = (() => {
     const apiTheme = data?.content?.theme;
     if (!apiTheme || typeof apiTheme !== "object") return null;
@@ -100,6 +100,24 @@ const Index = () => {
     // 3️⃣ Annars använd apiTheme själv
     else {
       rawTheme = apiTheme;
+    }
+
+    // 🌓 Filtrera bort dark mode om det finns, prioritera light mode
+    if (rawTheme?.mode === 'dark') {
+      console.log("⚠️ Theme has mode='dark', looking for light alternative...");
+      // Leta efter ett light-tema bland alla tillgängliga teman
+      const allThemes = Object.entries(apiTheme);
+      const lightTheme = allThemes.find(([key, theme]: [string, any]) => 
+        theme?.mode === 'light' || theme?.colors?.mode === 'light'
+      );
+      
+      if (lightTheme) {
+        console.log("✅ Found light theme:", lightTheme[0]);
+        rawTheme = lightTheme[1];
+      } else {
+        console.log("⚠️ No light theme found, will use fallback Microsoft theme");
+        return null; // Trigger fallback
+      }
     }
 
     // 🔑 VIKTIGT: Om temat har en .colors property, använd den istället
