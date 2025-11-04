@@ -1,7 +1,7 @@
 export const mockServices = [
   {
     id: '1',
-    tenant_id: 'stronglink-demo',
+    tenant_id: 'secure-default',
     category: 'Cybersecurity',
     title: '24/7 Security Monitoring',
     description: 'Round-the-clock threat detection and response to keep your business protected from cyber attacks.',
@@ -10,7 +10,7 @@ export const mockServices = [
   },
   {
     id: '2',
-    tenant_id: 'stronglink-demo',
+    tenant_id: 'secure-default',
     category: 'Cloud Services',
     title: 'Cloud Migration & Management',
     description: 'Seamlessly migrate to the cloud and optimize your infrastructure for performance and cost.',
@@ -19,7 +19,7 @@ export const mockServices = [
   },
   {
     id: '3',
-    tenant_id: 'stronglink-demo',
+    tenant_id: 'secure-default',
     category: 'IT Support',
     title: 'Managed IT Services',
     description: 'Comprehensive IT support and maintenance to keep your systems running smoothly.',
@@ -28,7 +28,7 @@ export const mockServices = [
   },
   {
     id: '4',
-    tenant_id: 'stronglink-demo',
+    tenant_id: 'secure-default',
     category: 'Cybersecurity',
     title: 'Compliance & Risk Management',
     description: 'Ensure regulatory compliance and minimize security risks across your organization.',
@@ -37,7 +37,7 @@ export const mockServices = [
   },
   {
     id: '5',
-    tenant_id: 'stronglink-demo',
+    tenant_id: 'secure-default',
     category: 'Network',
     title: 'Network Infrastructure',
     description: 'Design, deploy, and maintain robust network infrastructure for your business.',
@@ -46,7 +46,7 @@ export const mockServices = [
   },
   {
     id: '6',
-    tenant_id: 'stronglink-demo',
+    tenant_id: 'secure-default',
     category: 'IT Support',
     title: 'Help Desk Support',
     description: 'Fast, friendly technical support when your team needs it most.',
@@ -58,7 +58,7 @@ export const mockServices = [
 export const mockTestimonials = [
   {
     id: '1',
-    tenant_id: 'stronglink-demo',
+    tenant_id: 'secure-default',
     author: 'Sarah Johnson',
     role: 'CTO, TechCorp Inc.',
     quote: 'StrongLink transformed our IT infrastructure. Their proactive approach to security has given us peace of mind.',
@@ -66,7 +66,7 @@ export const mockTestimonials = [
   },
   {
     id: '2',
-    tenant_id: 'stronglink-demo',
+    tenant_id: 'secure-default',
     author: 'Michael Chen',
     role: 'CEO, Growth Solutions',
     quote: 'Outstanding service and expertise. They\'ve become an invaluable extension of our team.',
@@ -74,7 +74,7 @@ export const mockTestimonials = [
   },
   {
     id: '3',
-    tenant_id: 'stronglink-demo',
+    tenant_id: 'secure-default',
     author: 'Emily Rodriguez',
     role: 'IT Director, Global Finance',
     quote: 'Response times are incredible. Our systems have never been more reliable.',

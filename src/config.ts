@@ -1,14 +1,14 @@
 // Tenant configuration - edit this file for each MSP deployment
 export const config = {
-  tenantId: 'stronglink-texas',
-  tenantName: 'Stronglink.ai Texas',
+  tenantId: 'secure-texas',
+  tenantName: 'Secure Texas',
   tagline: 'Enterprise-Grade IT & Cybersecurity Solutions',
   primaryColor: 'hsl(210, 100%, 45%)', // Blue - used for accents
   logoUrl: '/partners/stronglink-logo.png',
 
   // Contact info
   phone: '+1 (555) 123-4567',
-  email: 'contact@stronglink.ai',
+  email: 'contact@secure-texas.local',
   address: '123 Tech Boulevard, Suite 500, Austin, TX 78701',
 
   // Call-to-action button
@@ -17,8 +17,8 @@ export const config = {
 
   // Social links
   social: {
-    linkedin: 'https://linkedin.com/company/stronglink',
-    twitter: 'https://twitter.com/stronglink',
+    linkedin: 'https://linkedin.com/company/secure',
+    twitter: 'https://twitter.com/secure',
   },
 
   // Featured partner logos (✅ now local for reliable loading)
