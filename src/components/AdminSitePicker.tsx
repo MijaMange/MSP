@@ -5,7 +5,7 @@ import { Globe, X } from "lucide-react";
 import { supabase, isSupabaseConnected } from "@/lib/supabase";
 
 const DEFAULT_SITES = [
-  "stronglink-texas.local",
+  "secure-texas.local",
 ];
 
 export default function AdminSitePicker({

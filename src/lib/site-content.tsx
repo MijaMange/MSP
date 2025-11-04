@@ -19,7 +19,7 @@ export function SiteContentProvider({ children }: { children: React.ReactNode })
     const domain =
       typeof window !== 'undefined'
         ? window.location.hostname
-        : 'stronglink-texas.local'; // fallback för SSR/preview
+        : 'secure-default.local'; // fallback för SSR/preview
 
     loadContent(domain)
       .then((d) => {

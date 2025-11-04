@@ -50,11 +50,16 @@ const GRAPHITE_PRESET = {
 
 const Index = () => {
   const [searchParams] = useSearchParams();
-  const DOMAIN = searchParams.get("domain")?.trim().toLowerCase() || "stronglink-texas.local";
+  const DOMAIN = searchParams.get("domain")?.trim().toLowerCase() || 
+                 window.location.hostname || 
+                 "secure-default.local";
   
   const [services, setServices] = useState<Service[]>([]);
   const [testimonials, setTestimonials] = useState<TestimonialType[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  
+  // 📍 Log resolved domain
+  console.log("🌐 Resolved domain:", DOMAIN);
 
   // 🧹 Rensa lokal themeOverride när domänen byts
   useEffect(() => {
@@ -163,7 +168,7 @@ const Index = () => {
       />
 
       {/* Debug-rad (kan tas bort senare) */}
-      <div className="bg-emerald-50 text-emerald-900 border-b border-emerald-200 py-2">
+      <div className={`border-b py-2 ${contentError ? 'bg-red-50 text-red-900 border-red-200' : 'bg-emerald-50 text-emerald-900 border-emerald-200'}`}>
         <div className="container text-sm flex flex-wrap gap-4 items-center">
           <span>
             <strong>Domain:</strong> {DOMAIN}
@@ -174,7 +179,11 @@ const Index = () => {
             </a>
           )}
           {contentLoading && <span>Loading content…</span>}
-          {contentError && <span className="text-red-700">API error: {contentError}</span>}
+          {contentError && (
+            <span className="text-red-700">
+              ⚠️ Site not found for this domain. Using fallback data.
+            </span>
+          )}
           {!contentLoading && !contentError && heroFromDb?.title && (
             <span>
               <strong>Hero:</strong> {heroFromDb.title}
