@@ -6,10 +6,6 @@ import { supabase, isSupabaseConnected } from "@/lib/supabase";
 
 const DEFAULT_SITES = [
   "stronglink-texas.local",
-  "stronglink-florida.local",
-  "stronglink-california.local",
-  "stronglink-newyork.local",
-  "stronglink-chicago.local",
 ];
 
 export default function AdminSitePicker({
@@ -59,8 +55,10 @@ export default function AdminSitePicker({
         }
 
         if (list.length) {
+          // Filtrera bort svenska domäner (.se)
+          const filtered = list.filter(d => !d.endsWith('.se'));
           // Slå ihop med ev. prop-sajter och deduplicera
-          const merged = Array.from(new Set([...(sites || []), ...list])).sort();
+          const merged = Array.from(new Set([...(sites || []), ...filtered])).sort();
           setFetchedSites(merged);
         }
       } catch (e) {
