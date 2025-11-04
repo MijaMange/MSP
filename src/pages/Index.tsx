@@ -31,21 +31,20 @@ import FloatingTools from "@/components/FloatingTools";
 // ✅ API måste sluta med /api/content
 const API = "https://express-js-on-vercel-lovat-nine.vercel.app/api/content";
 
-// 🔧 Lokala presets (Graphite = default)
-const GRAPHITE_PRESET = {
-  background: "222 20% 8%",
-  foreground: "0 0% 98%",
-  border: "220 15% 22%",
-  input: "220 15% 22%",
-  ring: "221 100% 60%",
-  primary: "221 100% 60%",
-  secondary: "221 15% 18%",
-  muted: "220 15% 18%",
-  accent: "221 15% 18%",
-  card: "222 20% 10%",
-  popover: "222 20% 10%",
-  // behåll våra rundade hörn
-  radius: "12px",
+// 🔧 Lokala presets (Microsoft = default)
+const MICROSOFT_PRESET = {
+  background: "#f5f6f8",
+  foreground: "#1a1a1a",
+  border: "#e5e7eb",
+  input: "#e5e7eb",
+  ring: "#94a3b8",
+  primary: "#0078d4",
+  secondary: "#f1f3f6",
+  muted: "#eef1f5",
+  accent: "#106ebe",
+  card: "#ffffff",
+  popover: "#ffffff",
+  radius: "16px",
 } as const;
 
 const Index = () => {
@@ -129,14 +128,14 @@ const Index = () => {
   const ctaFromDb = data?.content?.cta?.default ?? null;
   const footerFromDb = data?.content?.footer?.default ?? null;
 
-  // ── Applicera theme: API först, fallback till Graphite ──────────────────
+  // ── Applicera theme: API först, fallback till Microsoft ──────────────────
   useEffect(() => {
     if (themeFromDb) {
       console.log("🎨 Applying theme from API:", themeFromDb);
-      applyTheme({ ...themeFromDb, radius: "12px" });
+      applyTheme({ ...themeFromDb, radius: "16px" });
     } else {
-      console.log("🎨 Applying fallback Graphite theme");
-      applyTheme(GRAPHITE_PRESET);
+      console.log("🎨 Applying fallback Microsoft theme");
+      applyTheme(MICROSOFT_PRESET);
     }
   }, [themeFromDb]);
 
