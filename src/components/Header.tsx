@@ -39,7 +39,7 @@ export const Header = ({
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 text-foreground backdrop-blur-md">
+    <header className="sticky top-0 z-50 w-full border-b border-gray-200 bg-white/80 backdrop-blur-md" style={{ backgroundColor: 'rgba(255, 255, 255, 0.8)' }}>
       <nav className="container flex h-16 items-center justify-between">
         <Link to="/" className="flex items-center gap-2 group">
           <img
@@ -63,7 +63,7 @@ export const Header = ({
               }
             }}
           />
-          <span className="text-xl font-bold tracking-tight group-hover:text-primary transition-colors">
+          <span className="text-xl font-bold tracking-tight text-gray-900 group-hover:text-gray-700 transition-colors">
             {brandName}
           </span>
         </Link>
@@ -74,8 +74,8 @@ export const Header = ({
             <Link
               key={link.to}
               to={link.to}
-              className={`text-sm font-medium transition-colors hover:text-primary ${
-                isActive(link.to) ? "text-primary" : "text-muted-foreground"
+              className={`text-sm font-medium transition-colors ${
+                isActive(link.to) ? "text-gray-900" : "text-gray-600 hover:text-gray-900"
               }`}
               aria-current={isActive(link.to) ? "page" : undefined}
             >
@@ -84,7 +84,7 @@ export const Header = ({
           ))}
           <Button
             asChild
-            className="ml-2 bg-primary text-primary-foreground hover:bg-primary/90 shadow-md hover:shadow-lg transition-all duration-300"
+            className="ml-2 bg-gray-900 text-white hover:bg-gray-800 shadow-sm transition-all duration-200"
           >
             <Link to={primaryCta.href}>{primaryCta.label}</Link>
           </Button>
@@ -93,7 +93,7 @@ export const Header = ({
         {/* 📱 Mobile Menu Button */}
         <button
           onClick={() => setIsMenuOpen((v) => !v)}
-          className="md:hidden text-muted-foreground hover:text-primary transition-colors"
+          className="md:hidden text-gray-600 hover:text-gray-900 transition-colors"
           aria-label="Toggle menu"
           aria-expanded={isMenuOpen}
           aria-controls={panelId}
@@ -106,7 +106,8 @@ export const Header = ({
       {isMenuOpen && (
         <div
           id={panelId}
-          className="border-t border-border/40 bg-background/95 md:hidden animate-fade-in"
+          className="border-t border-gray-200 bg-white md:hidden animate-fade-in"
+          style={{ backgroundColor: '#ffffff' }}
         >
           <div className="container flex flex-col gap-4 py-4">
             {navLinks.map((link) => (
@@ -114,14 +115,14 @@ export const Header = ({
                 key={link.to}
                 to={link.to}
                 onClick={() => setIsMenuOpen(false)}
-                className={`text-sm font-medium transition-colors hover:text-primary ${
-                  isActive(link.to) ? "text-primary" : "text-muted-foreground"
+                className={`text-sm font-medium transition-colors ${
+                  isActive(link.to) ? "text-gray-900" : "text-gray-600 hover:text-gray-900"
                 }`}
               >
                 {link.label}
               </Link>
             ))}
-            <Button asChild className="w-full mt-2 bg-primary text-primary-foreground">
+            <Button asChild className="w-full mt-2 bg-gray-900 text-white hover:bg-gray-800">
               <Link to={primaryCta.href} onClick={() => setIsMenuOpen(false)}>
                 {primaryCta.label}
               </Link>
