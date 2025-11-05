@@ -54,6 +54,7 @@ const Index = () => {
   const hostname = typeof window !== "undefined" ? window.location.hostname : "";
   const queryDomain = (searchParams.get("domain") || "").trim().toLowerCase();
   const isPreviewHost = /(?:lovable|tenantflow|launchpad)/i.test(hostname);
+  const [showDebug, setShowDebug] = useState(false);
 
   const DOMAIN = useMemo(() => {
     try {
@@ -232,36 +233,48 @@ const Index = () => {
       />
 
       {/* Debug-rad (kan tas bort senare) */}
-      <div className={`border-b py-2 ${contentError ? 'bg-red-50 text-red-900 border-red-200' : 'bg-emerald-50 text-emerald-900 border-emerald-200'}`}>
-        <div className="container text-sm flex flex-wrap gap-4 items-center">
-          <span>
-            <strong>Domain:</strong> {DOMAIN}
-          </span>
-          {requestUrl && (
-            <a href={requestUrl} target="_blank" rel="noreferrer" className="underline">
-              Open API request
-            </a>
-          )}
-          {contentLoading && <span>Loading content…</span>}
-          {contentError && (
-            <span className="text-red-700">
-              ⚠️ Site not found for this domain. Using fallback data.
-            </span>
-          )}
-          {!contentLoading && !contentError && heroFromDb?.title && (
-            <span>
-              <strong>Hero:</strong> {heroFromDb.title}
-            </span>
-          )}
-          {!contentLoading && !contentError && (
-            <span>
-              <strong>Theme:</strong> {themeSlug}
-            </span>
-          )}
-          <span>
-            <strong>Promos:</strong> {promos.length}
-          </span>
-        </div>
+      <div className="relative">
+        <button
+          onClick={() => setShowDebug(!showDebug)}
+          className="absolute top-0 right-4 z-10 px-3 py-1 text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-b-md transition-colors"
+          aria-label="Toggle debug info"
+        >
+          {showDebug ? "Hide" : "Debug"} ℹ️
+        </button>
+        
+        {showDebug && (
+          <div className={`border-b py-2 ${contentError ? 'bg-red-50 text-red-900 border-red-200' : 'bg-emerald-50 text-emerald-900 border-emerald-200'} animate-fade-in`}>
+            <div className="container text-sm flex flex-wrap gap-4 items-center">
+              <span>
+                <strong>Domain:</strong> {DOMAIN}
+              </span>
+              {requestUrl && (
+                <a href={requestUrl} target="_blank" rel="noreferrer" className="underline">
+                  Open API request
+                </a>
+              )}
+              {contentLoading && <span>Loading content…</span>}
+              {contentError && (
+                <span className="text-red-700">
+                  ⚠️ Site not found for this domain. Using fallback data.
+                </span>
+              )}
+              {!contentLoading && !contentError && heroFromDb?.title && (
+                <span>
+                  <strong>Hero:</strong> {heroFromDb.title}
+                </span>
+              )}
+              {!contentLoading && !contentError && (
+                <span>
+                  <strong>Theme:</strong> {themeSlug}
+                </span>
+              )}
+              <span>
+                <strong>Promos:</strong> {promos.length}
+              </span>
+            </div>
+          </div>
+        )}
       </div>
 
       <main className="flex-1">
