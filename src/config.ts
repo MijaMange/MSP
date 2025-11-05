@@ -4,7 +4,7 @@ export const config = {
   tenantName: 'Secure Texas',
   tagline: 'Enterprise-Grade IT & Cybersecurity Solutions',
   primaryColor: 'hsl(210, 100%, 45%)', // Blue - used for accents
-  logoUrl: '/partners/stronglink-logo.png',
+  logoUrl: '', // No default logo - will come from API
 
   // Contact info
   phone: '+1 (555) 123-4567',

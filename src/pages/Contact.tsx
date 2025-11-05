@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useState, useEffect, useMemo } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -13,6 +14,25 @@ import { toast } from '@/hooks/use-toast';
 import { createLead } from '@/lib/db';
 import { config } from '@/config';
 import { Mail, Phone, MapPin } from 'lucide-react';
+import { useContent } from '@/hooks/useContent';
+import { applyTheme } from '@/lib/applyTheme';
+
+const API = "https://express-js-on-vercel-lovat-nine.vercel.app/api/content";
+
+const MICROSOFT_PRESET = {
+  background: "#f5f6f8",
+  foreground: "#1a1a1a",
+  border: "#e5e7eb",
+  input: "#e5e7eb",
+  ring: "#94a3b8",
+  primary: "#0078d4",
+  secondary: "#f1f3f6",
+  muted: "#eef1f5",
+  accent: "#106ebe",
+  card: "#ffffff",
+  popover: "#ffffff",
+  radius: "16px",
+} as const;
 
 const formSchema = z.object({
   full_name: z.string().min(2, 'Name must be at least 2 characters'),
@@ -24,7 +44,75 @@ const formSchema = z.object({
 type FormData = z.infer<typeof formSchema>;
 
 const Contact = () => {
+  const [searchParams] = useSearchParams();
+  const hostname = typeof window !== "undefined" ? window.location.hostname : "";
+  const queryDomain = (searchParams.get("domain") || "").trim().toLowerCase();
+  const isPreviewHost = /(?:lovable|tenantflow|launchpad)/i.test(hostname);
+
+  const DOMAIN = useMemo(() => {
+    try {
+      const persisted = (localStorage.getItem("selectedDomain") || "").trim().toLowerCase();
+      if (queryDomain) return queryDomain;
+      if (isPreviewHost && persisted) return persisted;
+      if (isPreviewHost) return "secure-texas.local";
+    } catch {}
+    return hostname || "secure-default.local";
+  }, [queryDomain, isPreviewHost, hostname]);
+
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const { data } = useContent(API, DOMAIN);
+
+  const headerFromDb = data?.content?.header ?? null;
+  const footerFromDb = data?.content?.footer?.default ?? null;
+
+  const settingsFromDb = data?.content?.settings ?? null;
+  const themeSlug: string = settingsFromDb?.themeSlug ?? "graphite";
+
+  const themeFromDb = (() => {
+    const apiTheme = data?.content?.theme;
+    if (!apiTheme || typeof apiTheme !== "object") return null;
+
+    let rawTheme: any = null;
+
+    if (themeSlug && (apiTheme as any)[themeSlug]) {
+      rawTheme = (apiTheme as any)[themeSlug];
+    } else if ((apiTheme as any).default) {
+      rawTheme = (apiTheme as any).default;
+    } else {
+      rawTheme = apiTheme;
+    }
+
+    if (rawTheme?.mode === 'dark') {
+      const allThemes = Object.entries(apiTheme);
+      const lightTheme = allThemes.find(([key, theme]: [string, any]) => 
+        theme?.mode === 'light' || theme?.colors?.mode === 'light'
+      );
+      if (lightTheme) {
+        rawTheme = lightTheme[1];
+      } else {
+        return null;
+      }
+    }
+
+    if (rawTheme?.colors && typeof rawTheme.colors === "object") {
+      return rawTheme.colors;
+    }
+
+    if (rawTheme?.background || rawTheme?.primary) {
+      return rawTheme;
+    }
+
+    return null;
+  })();
+
+  useEffect(() => {
+    if (themeFromDb) {
+      applyTheme({ ...themeFromDb, radius: "16px" });
+    } else {
+      applyTheme(MICROSOFT_PRESET);
+    }
+  }, [themeFromDb]);
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -65,18 +153,27 @@ const Contact = () => {
   };
 
   return (
-    <div className="flex min-h-screen flex-col">
-      <Header />
+    <div className="flex min-h-screen flex-col bg-white" style={{ backgroundColor: '#ffffff' }}>
+      <Header
+        nav={headerFromDb?.nav?.map?.((n: any) => ({ to: n.href, label: n.label }))}
+        cta={
+          headerFromDb?.cta
+            ? { href: headerFromDb.cta.href, label: headerFromDb.cta.label }
+            : undefined
+        }
+        logoUrl={headerFromDb?.logoUrl}
+        tenantName={headerFromDb?.brandName}
+      />
       
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="bg-gradient-to-b from-background to-muted/20 py-20">
+        <section className="bg-white py-20" style={{ backgroundColor: '#ffffff' }}>
           <div className="container">
             <div className="mx-auto max-w-3xl text-center">
-              <h1 className="mb-4 text-4xl font-bold tracking-tight md:text-5xl">
+              <h1 className="mb-4 text-4xl font-bold tracking-tight md:text-5xl text-gray-900">
                 Get In Touch
               </h1>
-              <p className="text-lg text-muted-foreground">
+              <p className="text-lg text-gray-600">
                 Ready to secure your business? Contact us for a free consultation.
               </p>
             </div>
@@ -84,7 +181,7 @@ const Contact = () => {
         </section>
 
         {/* Contact Section */}
-        <section className="py-16">
+        <section className="py-16 bg-white">
           <div className="container">
             <div className="grid gap-8 lg:grid-cols-2">
               {/* Contact Form */}
@@ -158,7 +255,7 @@ const Contact = () => {
                         )}
                       />
 
-                      <Button type="submit" className="w-full" disabled={isSubmitting}>
+                      <Button type="submit" className="w-full bg-gray-900 text-white hover:bg-gray-800" disabled={isSubmitting}>
                         {isSubmitting ? 'Sending...' : 'Send Message'}
                       </Button>
                     </form>
@@ -175,36 +272,36 @@ const Contact = () => {
                   </CardHeader>
                   <CardContent className="space-y-4">
                     <div className="flex items-start gap-3">
-                      <Phone className="mt-0.5 h-5 w-5 text-primary" />
+                      <Phone className="mt-0.5 h-5 w-5 text-gray-900" />
                       <div>
                         <p className="font-medium">Phone</p>
-                        <a href={`tel:${config.phone}`} className="text-muted-foreground hover:text-primary">
+                        <a href={`tel:${config.phone}`} className="text-gray-600 hover:text-gray-900">
                           {config.phone}
                         </a>
                       </div>
                     </div>
 
                     <div className="flex items-start gap-3">
-                      <Mail className="mt-0.5 h-5 w-5 text-primary" />
+                      <Mail className="mt-0.5 h-5 w-5 text-gray-900" />
                       <div>
                         <p className="font-medium">Email</p>
-                        <a href={`mailto:${config.email}`} className="text-muted-foreground hover:text-primary">
+                        <a href={`mailto:${config.email}`} className="text-gray-600 hover:text-gray-900">
                           {config.email}
                         </a>
                       </div>
                     </div>
 
                     <div className="flex items-start gap-3">
-                      <MapPin className="mt-0.5 h-5 w-5 text-primary" />
+                      <MapPin className="mt-0.5 h-5 w-5 text-gray-900" />
                       <div>
                         <p className="font-medium">Address</p>
-                        <p className="text-muted-foreground">{config.address}</p>
+                        <p className="text-gray-600">{config.address}</p>
                       </div>
                     </div>
                   </CardContent>
                 </Card>
 
-                <Card className="bg-primary text-primary-foreground">
+                <Card className="bg-gray-900 text-white">
                   <CardHeader>
                     <CardTitle>Business Hours</CardTitle>
                   </CardHeader>
@@ -232,7 +329,13 @@ const Contact = () => {
         </section>
       </main>
 
-      <Footer />
+      <Footer
+        text={footerFromDb?.text}
+        quickLinks={footerFromDb?.quickLinks}
+        legalLinks={footerFromDb?.legalLinks}
+        contact={footerFromDb?.contact}
+        social={footerFromDb?.social}
+      />
     </div>
   );
 };
