@@ -46,8 +46,21 @@ export const Header = ({
             src={brandLogo}
             alt={`${brandName} logo`}
             className="h-8 w-8 transition-transform group-hover:scale-110"
+            loading="lazy"
+            decoding="async"
             onError={(e) => {
-              e.currentTarget.src = config.logoUrl;
+              const img = e.currentTarget as HTMLImageElement;
+              const tried = img.getAttribute("data-fallback") || "";
+              if (!tried) {
+                img.setAttribute("data-fallback", "1");
+                img.src = config.logoUrl; // fallback to tenant config logo
+              } else if (tried === "1") {
+                img.setAttribute("data-fallback", "2");
+                img.src = "/stronglink-logo.svg"; // final CDN/public fallback
+              } else {
+                // stop further errors
+                img.onerror = null;
+              }
             }}
           />
           <span className="text-xl font-bold tracking-tight group-hover:text-primary transition-colors">
