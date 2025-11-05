@@ -81,6 +81,7 @@ const Index = () => {
   const [testimonials, setTestimonials] = useState<TestimonialType[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [promos, setPromos] = useState<PromoRow[]>([]);
+  const [promosLoading, setPromosLoading] = useState(true);
   const [promosError, setPromosError] = useState<string | null>(null);
 
   // 📍 Log resolved domain
@@ -99,17 +100,20 @@ const Index = () => {
   // 🎯 Hämta promos via RPC (kopplad till domänen)
   useEffect(() => {
     let active = true;
+    setPromosLoading(true);
     (async () => {
       try {
         const res = await loadPromos(PROMO_DOMAIN, "home");
         if (!active) return;
         setPromos(res);
         setPromosError(null);
+        setPromosLoading(false);
         console.log("🎯 Promos loaded for domain:", PROMO_DOMAIN, res);
       } catch (e: any) {
         if (!active) return;
         setPromos([]);
         setPromosError(e?.message ?? "error");
+        setPromosLoading(false);
         console.warn("⚠️ Failed to load promos for:", PROMO_DOMAIN, e);
       }
     })();
@@ -278,7 +282,7 @@ const Index = () => {
       </div>
 
       <main className="flex-1">
-        {promos.length > 0 ? (
+        {promosLoading ? null : promos.length > 0 ? (
           <PartnerPromoBanner items={promos} />
         ) : (
           <Hero
