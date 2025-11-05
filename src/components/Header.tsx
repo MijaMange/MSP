@@ -24,6 +24,13 @@ export const Header = ({
   const location = useLocation();
   const panelId = useId();
 
+  // Fallback tenant name based on preview domain selection
+  let selectedDomain = '';
+  try {
+    selectedDomain = (localStorage.getItem('selectedDomain') || '').trim().toLowerCase();
+  } catch {}
+  const nameToShow = tenantName || (selectedDomain === 'secure-texas.local' ? config.tenantName : undefined);
+
   // ✅ Fallbacks (om inget kommer från Supabase)
   const navLinks: NavItem[] =
     nav ?? [
@@ -51,9 +58,9 @@ export const Header = ({
           ) : (
             <div className="h-8 w-8 bg-black transition-transform group-hover:scale-110" />
           )}
-          {tenantName && (
+          {nameToShow && (
             <span className="text-xl font-bold tracking-tight text-gray-900 group-hover:text-gray-700 transition-colors">
-              {tenantName}
+              {nameToShow}
             </span>
           )}
         </Link>
