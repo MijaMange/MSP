@@ -262,52 +262,71 @@ const Index = () => {
 
       <main className="flex-1">
         {promos.length > 0 ? (
-          <section aria-label="Promotions" className="bg-gradient-to-br from-primary/5 to-accent/5 py-16">
-            <div className="container">
-              <Carousel className="mx-auto max-w-6xl">
+          <section aria-label="Promotions" className="relative w-full bg-gradient-to-br from-primary/5 to-accent/5 py-20 md:py-28">
+            <div className="container max-w-7xl">
+              <Carousel 
+                opts={{
+                  align: "start",
+                  loop: true,
+                }}
+                className="w-full"
+              >
                 <CarouselContent>
                   {promos.map((p) => (
                     <CarouselItem key={p.id}>
-                      <div className="flex flex-col md:flex-row items-center gap-8 p-8 bg-card rounded-lg border border-border shadow-sm">
-                        {p.data?.imageUrl && (
-                          <div className="flex-shrink-0">
-                            <img src={p.data.imageUrl} alt={p.data?.highlight || p.slug} className="h-24 w-auto object-contain" />
+                      <div className="relative overflow-hidden rounded-2xl bg-card border border-border shadow-xl">
+                        <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12 p-8 md:p-12 lg:p-16">
+                          {/* Left: Content */}
+                          <div className="flex-1 space-y-6">
+                            {p.data?.highlight && (
+                              <span className="inline-block px-4 py-2 text-sm font-semibold bg-accent text-accent-foreground rounded-full">
+                                {p.data.highlight}
+                              </span>
+                            )}
+                            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground leading-tight">
+                              {p.data?.title ?? p.slug}
+                            </h1>
+                            <p className="text-lg md:text-xl text-muted-foreground max-w-2xl">
+                              {p.data?.body}
+                            </p>
+                            {p.data?.bullets && (
+                              <ul className="flex flex-col gap-3">
+                                {p.data.bullets.map((bullet: string, i: number) => (
+                                  <li key={i} className="flex items-center gap-3 text-base md:text-lg text-foreground">
+                                    <span className="flex-shrink-0 w-6 h-6 rounded-full bg-accent/20 text-accent flex items-center justify-center font-bold">✓</span>
+                                    <span>{bullet}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                            {p.data?.cta && (
+                              <div className="pt-4">
+                                <a
+                                  href={p.data.cta.href}
+                                  className="inline-flex items-center justify-center px-8 py-4 bg-primary text-primary-foreground rounded-xl font-semibold text-lg hover:bg-primary/90 transition-all hover:scale-105 shadow-lg"
+                                >
+                                  {p.data.cta.label}
+                                </a>
+                              </div>
+                            )}
                           </div>
-                        )}
-                        <div className="flex-1 text-center md:text-left">
-                          {p.data?.highlight && (
-                            <span className="inline-block px-3 py-1 mb-3 text-sm font-medium bg-accent text-accent-foreground rounded-full">
-                              {p.data.highlight}
-                            </span>
-                          )}
-                          <h2 className="text-2xl md:text-3xl font-bold mb-3 text-foreground">
-                            {p.data?.title ?? p.slug}
-                          </h2>
-                          <p className="text-muted-foreground mb-4">{p.data?.body}</p>
-                          {p.data?.bullets && (
-                            <ul className="flex flex-wrap gap-3 mb-6 justify-center md:justify-start">
-                              {p.data.bullets.map((bullet: string, i: number) => (
-                                <li key={i} className="text-sm text-muted-foreground flex items-center gap-1">
-                                  <span className="text-accent">✓</span> {bullet}
-                                </li>
-                              ))}
-                            </ul>
-                          )}
-                          {p.data?.cta && (
-                            <a
-                              href={p.data.cta.href}
-                              className="inline-flex items-center justify-center px-6 py-3 bg-primary text-primary-foreground rounded-lg font-medium hover:bg-primary/90 transition-colors"
-                            >
-                              {p.data.cta.label}
-                            </a>
+                          {/* Right: Partner Logo */}
+                          {p.data?.imageUrl && (
+                            <div className="flex-shrink-0 w-full md:w-80 lg:w-96 flex items-center justify-center p-8 bg-background/50 rounded-xl">
+                              <img 
+                                src={p.data.imageUrl} 
+                                alt={p.data?.highlight || p.slug} 
+                                className="w-full h-auto max-h-48 object-contain"
+                              />
+                            </div>
                           )}
                         </div>
                       </div>
                     </CarouselItem>
                   ))}
                 </CarouselContent>
-                <CarouselPrevious />
-                <CarouselNext />
+                <CarouselPrevious className="left-4 md:left-8" />
+                <CarouselNext className="right-4 md:right-8" />
               </Carousel>
             </div>
           </section>
