@@ -40,8 +40,17 @@ export const Header = ({
     <header className="sticky top-0 z-50 w-full border-b border-gray-200 bg-white/80 backdrop-blur-md" style={{ backgroundColor: 'rgba(255, 255, 255, 0.8)' }}>
       <nav className="container flex h-16 items-center justify-between">
         <Link to="/" className="flex items-center gap-2 group">
-          {/* Svart box som placeholder för logo */}
-          <div className="h-8 w-8 bg-black transition-transform group-hover:scale-110" />
+          {logoUrl ? (
+            <img
+              src={logoUrl}
+              alt={`${tenantName || ''} logo`}
+              className="h-8 w-8 transition-transform group-hover:scale-110"
+              loading="lazy"
+              decoding="async"
+            />
+          ) : (
+            <div className="h-8 w-8 bg-black transition-transform group-hover:scale-110" />
+          )}
           {tenantName && (
             <span className="text-xl font-bold tracking-tight text-gray-900 group-hover:text-gray-700 transition-colors">
               {tenantName}
