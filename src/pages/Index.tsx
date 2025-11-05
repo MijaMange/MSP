@@ -50,10 +50,30 @@ const MICROSOFT_PRESET = {
 
 const Index = () => {
   const [searchParams] = useSearchParams();
-  const DOMAIN = searchParams.get("domain")?.trim().toLowerCase() || 
-                 window.location.hostname || 
-                 "secure-default.local";
-  const PROMO_DOMAIN = DOMAIN.includes("lovable") ? "secure-texas.local" : DOMAIN;
+  const hostname = typeof window !== "undefined" ? window.location.hostname : "";
+  const queryDomain = (searchParams.get("domain") || "").trim().toLowerCase();
+  const isPreviewHost = /(?:lovable|tenantflow|launchpad)/i.test(hostname);
+
+  const DOMAIN = useMemo(() => {
+    try {
+      const persisted = (localStorage.getItem("selectedDomain") || "").trim().toLowerCase();
+      if (queryDomain) return queryDomain;
+      if (isPreviewHost && persisted) return persisted;
+      if (isPreviewHost) return "secure-texas.local";
+    } catch {}
+    return hostname || "secure-default.local";
+  }, [queryDomain, isPreviewHost, hostname]);
+
+  const PROMO_DOMAIN = isPreviewHost ? "secure-texas.local" : DOMAIN;
+
+  // Persist the selected domain from query so reloads in preview keep working
+  useEffect(() => {
+    if (queryDomain) {
+      try {
+        localStorage.setItem("selectedDomain", queryDomain);
+      } catch {}
+    }
+  }, [queryDomain]);
 
   const [services, setServices] = useState<Service[]>([]);
   const [testimonials, setTestimonials] = useState<TestimonialType[]>([]);
