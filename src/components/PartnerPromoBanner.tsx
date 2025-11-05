@@ -1,5 +1,8 @@
 // src/components/PartnerPromoBanner.tsx
 import { useEffect, useState } from "react";
+import awsLogo from "@/assets/aws-logo.png";
+import hubspotLogo from "@/assets/hubspot-logo.png";
+import stronglinkLogo from "@/assets/stronglink-logo.png";
 import {
   Carousel,
   CarouselContent,
@@ -89,7 +92,12 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
                     {p.data?.imageUrl && (
                       <div className="flex-shrink-0 w-full md:w-72 lg:w-80 flex items-center justify-center p-6 bg-background/50 rounded-xl">
                         <img
-                          src={p.data.imageUrl}
+                          src={
+                            p.data.imageUrl.includes("aws-logo") ? awsLogo :
+                            p.data.imageUrl.includes("hubspot-logo") ? hubspotLogo :
+                            p.data.imageUrl.includes("stronglink-logo") ? stronglinkLogo :
+                            p.data.imageUrl
+                          }
                           alt={p.data?.highlight || p.slug}
                           className="w-full h-auto max-h-40 object-contain"
                           loading="lazy"
