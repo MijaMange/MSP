@@ -294,6 +294,7 @@ const Index = () => {
             secondaryCta={
               heroFromDb?.ctaSecondary ?? { label: "View Our Services", href: "/services" }
             }
+            showWatermark={false}
           />
         )}
 
