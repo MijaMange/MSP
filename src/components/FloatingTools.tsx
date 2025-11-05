@@ -1,7 +1,7 @@
 // src/components/FloatingTools.tsx
 import ThemeSwitcher from "@/components/ThemeSwitcher";
 import AdminSitePicker from "@/components/AdminSitePicker";
-import TestBadge from "@/components/TestBadge";
+// import TestBadge from "@/components/TestBadge";
 
 export default function FloatingTools({ api, domain }: { api: string; domain: string }) {
   return (
@@ -13,7 +13,7 @@ export default function FloatingTools({ api, domain }: { api: string; domain: st
       <AdminSitePicker />
 
       {/* Nederst: API-badge (inline – inga fixed-positioner i komponenten) */}
-      <TestBadge api={api} domain={domain} inline />
+      {/* <TestBadge api={api} domain={domain} inline /> */}
     </div>
   );
 }

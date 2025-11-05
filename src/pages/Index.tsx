@@ -24,6 +24,7 @@ import {
 import { applyTheme } from "@/lib/applyTheme";
 import { useContent } from "@/hooks/useContent";
 import PartnerLogo from "@/components/PartnerLogo";
+import { loadPromos, type PromoRow } from "@/integrations/supabase/promos";
 
 // 🧰 Vårt nya "verktygsställ" som staplar knapparna nere till höger
 import FloatingTools from "@/components/FloatingTools";
@@ -52,11 +53,14 @@ const Index = () => {
   const DOMAIN = searchParams.get("domain")?.trim().toLowerCase() || 
                  window.location.hostname || 
                  "secure-default.local";
-  
+  const PROMO_DOMAIN = DOMAIN.includes("lovable") ? "secure-texas.local" : DOMAIN;
+
   const [services, setServices] = useState<Service[]>([]);
   const [testimonials, setTestimonials] = useState<TestimonialType[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  
+  const [promos, setPromos] = useState<PromoRow[]>([]);
+  const [promosError, setPromosError] = useState<string | null>(null);
+
   // 📍 Log resolved domain
   console.log("🌐 Resolved domain:", DOMAIN);
 
@@ -68,6 +72,28 @@ const Index = () => {
     } catch {
       // ignore
     }
+  }, [DOMAIN]);
+
+  // 🎯 Hämta promos via RPC (kopplad till domänen)
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      try {
+        const res = await loadPromos(DOMAIN, "home");
+        if (!active) return;
+        setPromos(res);
+        setPromosError(null);
+        console.log("🎯 Promos loaded:", res);
+      } catch (e: any) {
+        if (!active) return;
+        setPromos([]);
+        setPromosError(e?.message ?? "error");
+        console.warn("⚠️ Failed to load promos", e);
+      }
+    })();
+    return () => {
+      active = false;
+    };
   }, [DOMAIN]);
 
   // Hämta innehåll från ditt API
@@ -215,6 +241,17 @@ const Index = () => {
       </div>
 
       <main className="flex-1">
+        {promos.length > 0 && (
+          <section aria-label="Promotions" className="border-b border-border/40 bg-accent/10">
+            <div className="container py-3 flex flex-wrap items-center gap-2">
+              {promos.map((p) => (
+                <span key={p.id} className="rounded-full bg-accent text-accent-foreground px-3 py-1 text-xs md:text-sm">
+                  {String(p?.data?.title ?? p.slug)}
+                </span>
+              ))}
+            </div>
+          </section>
+        )}
         <Hero
           title={heroFromDb?.title ?? config.tagline}
           subtitle={
