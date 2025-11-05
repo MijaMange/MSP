@@ -8,8 +8,6 @@ import {
   Carousel,
   CarouselContent,
   CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
   type CarouselApi,
 } from "@/components/ui/carousel";
 import type { PromoRow } from "@/integrations/supabase/promos";
@@ -142,15 +140,6 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
               </CarouselItem>
             ))}
           </CarouselContent>
-          
-          <CarouselPrevious 
-            className="left-2 lg:left-4 w-10 h-10 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors duration-200"
-            aria-label="Previous promotion"
-          />
-          <CarouselNext 
-            className="right-2 lg:right-4 w-10 h-10 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors duration-200"
-            aria-label="Next promotion"
-          />
         </Carousel>
 
         {/* Pill Dots */}
