@@ -33,8 +33,6 @@ export const Header = ({
     ];
 
   const primaryCta: Cta = cta ?? { href: config.ctaUrl, label: config.ctaText };
-  const brandLogo = logoUrl ?? config.logoUrl;
-  const brandName = tenantName ?? config.tenantName;
 
   const isActive = (path: string) => location.pathname === path;
 
@@ -42,30 +40,13 @@ export const Header = ({
     <header className="sticky top-0 z-50 w-full border-b border-gray-200 bg-white/80 backdrop-blur-md" style={{ backgroundColor: 'rgba(255, 255, 255, 0.8)' }}>
       <nav className="container flex h-16 items-center justify-between">
         <Link to="/" className="flex items-center gap-2 group">
-          <img
-            src={brandLogo}
-            alt={`${brandName} logo`}
-            className="h-8 w-8 transition-transform group-hover:scale-110"
-            loading="lazy"
-            decoding="async"
-            onError={(e) => {
-              const img = e.currentTarget as HTMLImageElement;
-              const tried = img.getAttribute("data-fallback") || "";
-              if (!tried) {
-                img.setAttribute("data-fallback", "1");
-                img.src = config.logoUrl; // fallback to tenant config logo
-              } else if (tried === "1") {
-                img.setAttribute("data-fallback", "2");
-                img.src = "/stronglink-logo.svg"; // final CDN/public fallback
-              } else {
-                // stop further errors
-                img.onerror = null;
-              }
-            }}
-          />
-          <span className="text-xl font-bold tracking-tight text-gray-900 group-hover:text-gray-700 transition-colors">
-            {brandName}
-          </span>
+          {/* Svart box som placeholder för logo */}
+          <div className="h-8 w-8 bg-black transition-transform group-hover:scale-110" />
+          {tenantName && (
+            <span className="text-xl font-bold tracking-tight text-gray-900 group-hover:text-gray-700 transition-colors">
+              {tenantName}
+            </span>
+          )}
         </Link>
 
         {/* 🌐 Desktop Navigation */}
