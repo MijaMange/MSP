@@ -102,7 +102,7 @@ const Privacy = () => {
             : undefined
         }
         logoUrl={headerFromDb?.logoUrl}
-        tenantName={headerFromDb?.brandName}
+        tenantName={headerFromDb?.brandName || settingsFromDb?.brandName}
       />
       
       <main className="flex-1 bg-white">

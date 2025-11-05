@@ -229,7 +229,7 @@ const Index = () => {
             : undefined
         }
         logoUrl={headerFromDb?.logoUrl}
-        tenantName={headerFromDb?.brandName}
+        tenantName={headerFromDb?.brandName || settingsFromDb?.brandName}
       />
 
       {/* Debug-rad (kan tas bort senare) */}

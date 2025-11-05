@@ -128,7 +128,7 @@ const Services = () => {
             : undefined
         }
         logoUrl={headerFromDb?.logoUrl}
-        tenantName={headerFromDb?.brandName}
+        tenantName={headerFromDb?.brandName || settingsFromDb?.brandName}
       />
       
       <main className="flex-1">
