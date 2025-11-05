@@ -128,7 +128,7 @@ const Services = () => {
             : undefined
         }
         logoUrl={headerFromDb?.logoUrl}
-        tenantName={headerFromDb?.brandName || settingsFromDb?.brandName || (DOMAIN === 'secure-texas.local' ? config.tenantName : undefined)}
+        tenantName={data ? (headerFromDb?.brandName || settingsFromDb?.brandName || (DOMAIN === 'secure-texas.local' ? config.tenantName : undefined)) : undefined}
       />
       
       <main className="flex-1">
