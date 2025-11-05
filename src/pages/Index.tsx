@@ -233,7 +233,7 @@ const Index = () => {
             : undefined
         }
         logoUrl={headerFromDb?.logoUrl}
-        tenantName={headerFromDb?.brandName || settingsFromDb?.brandName}
+        tenantName={headerFromDb?.brandName || settingsFromDb?.brandName || (DOMAIN === 'secure-texas.local' ? config.tenantName : undefined)}
       />
 
       {/* Debug-rad (kan tas bort senare) */}

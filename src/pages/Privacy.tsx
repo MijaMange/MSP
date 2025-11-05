@@ -102,7 +102,7 @@ const Privacy = () => {
             : undefined
         }
         logoUrl={headerFromDb?.logoUrl}
-        tenantName={headerFromDb?.brandName || settingsFromDb?.brandName}
+        tenantName={headerFromDb?.brandName || settingsFromDb?.brandName || (DOMAIN === 'secure-texas.local' ? config.tenantName : undefined)}
       />
       
       <main className="flex-1 bg-white">
