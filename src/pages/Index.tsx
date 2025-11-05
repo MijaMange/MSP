@@ -298,7 +298,7 @@ const Index = () => {
         )}
 
         {/* Partnerloggor */}
-        <section className="border-y border-gray-200 bg-gray-50 py-12 transition-colors duration-500">
+        <section className="border-y border-gray-200 bg-white py-12 transition-colors duration-500">
           <div className="container">
             <p className="mb-8 text-center text-sm font-medium uppercase tracking-wider text-gray-500">
               Trusted Partners
