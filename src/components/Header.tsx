@@ -45,7 +45,7 @@ export const Header = ({
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-gray-200 bg-white/80 backdrop-blur-md" style={{ backgroundColor: 'rgba(255, 255, 255, 0.8)' }}>
-      <nav className="container flex h-16 items-center justify-between">
+      <nav className="container flex h-20 items-center justify-between">
         <Link to="/" className="flex items-center gap-2 group">
           {logoUrl ? (
             <img
