@@ -51,7 +51,7 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
       role="region" 
       aria-roledescription="carousel"
       aria-label="Partner Promotions"
-      className="relative w-full bg-gradient-to-br from-primary/5 via-background to-accent/5 py-8 md:py-12"
+      className="relative w-full bg-background py-8 md:py-12"
     >
       <div className="container max-w-[1040px] mx-auto px-4">
         <Carousel
@@ -76,16 +76,16 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
                 aria-roledescription="slide"
                 aria-label={`${index + 1} of ${count}`}
               >
-                <article className="relative overflow-hidden rounded-2xl bg-card border border-border/50 shadow-xl transition-all duration-500 ease-out hover:shadow-primary/10 hover:border-primary/20">
+                <article className="relative overflow-hidden rounded-2xl bg-card transition-all duration-500 ease-out">
                   <div className="flex flex-col lg:flex-row items-stretch gap-0 h-full">
                     {/* Left copy */}
-                    <div className="flex-1 flex flex-col justify-center p-6 md:p-8 lg:p-10 space-y-4 lg:space-y-5">
+                    <div className="flex-1 flex flex-col justify-center p-6 md:p-8 lg:p-12 space-y-4 lg:space-y-5">
                       {p.data?.highlight && (
-                        <span className="inline-block w-fit px-4 py-1.5 text-xs md:text-sm font-semibold bg-primary/10 text-primary rounded-full border border-primary/20 animate-fade-in">
+                        <span className="inline-block w-fit px-4 py-1.5 text-xs md:text-sm font-medium text-muted-foreground animate-fade-in">
                           {p.data.highlight}
                         </span>
                       )}
-                      <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-foreground leading-[1.2] tracking-tight animate-fade-in">
+                      <h2 className="text-2xl md:text-3xl lg:text-4xl font-semibold text-foreground leading-[1.15] tracking-tight animate-fade-in">
                         {p.data?.title ?? p.slug}
                       </h2>
                       {p.data?.body && (
@@ -96,9 +96,8 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
                       {Array.isArray(p.data?.bullets) && p.data!.bullets.length > 0 && (
                         <ul className="grid gap-2 sm:gap-3 animate-fade-in">
                           {p.data!.bullets.slice(0, 4).map((bullet: string, i: number) => (
-                            <li key={i} className="flex items-start gap-3 text-foreground group">
-                              <span className="flex-shrink-0 w-5 h-5 mt-0.5 rounded-full bg-primary/15 text-primary flex items-center justify-center text-xs font-bold transition-transform group-hover:scale-110">
-                                ✓
+                            <li key={i} className="flex items-start gap-3 text-foreground/80">
+                              <span className="flex-shrink-0 w-1 h-1 mt-2 rounded-full bg-foreground/40">
                               </span>
                               <span className="text-sm md:text-base leading-relaxed">{bullet}</span>
                             </li>
@@ -106,10 +105,10 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
                         </ul>
                       )}
                       {p.data?.cta && (
-                        <div className="pt-1 animate-fade-in">
+                        <div className="pt-2 animate-fade-in">
                           <a
                             href={p.data.cta.href}
-                            className="inline-flex items-center justify-center px-6 py-2.5 bg-primary text-primary-foreground rounded-lg font-semibold text-sm hover:bg-primary/90 transition-all duration-300 hover:scale-[1.03] hover:shadow-lg hover:shadow-primary/25 active:scale-[0.98]"
+                            className="inline-flex items-center justify-center px-6 py-2.5 bg-foreground text-background rounded-full font-medium text-sm hover:bg-foreground/90 transition-all duration-200 active:scale-[0.97]"
                             aria-label={p.data.cta.label}
                           >
                             {p.data.cta.label}
@@ -120,8 +119,8 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
 
                     {/* Right logo card */}
                     {p.data?.imageUrl && (
-                      <div className="flex-shrink-0 w-full lg:w-[280px] flex items-center justify-center p-6 lg:p-8">
-                        <div className="w-full h-full min-h-[180px] lg:min-h-[220px] flex items-center justify-center p-6 lg:p-8 bg-white dark:bg-white rounded-xl shadow-md">
+                      <div className="flex-shrink-0 w-full lg:w-[280px] flex items-center justify-center p-6 lg:p-10">
+                        <div className="w-full h-full min-h-[180px] lg:min-h-[220px] flex items-center justify-center">
                           <img
                             src={
                               p.data.imageUrl.includes("aws-logo") ? awsLogo :
@@ -130,7 +129,7 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
                               p.data.imageUrl
                             }
                             alt={`${p.data?.highlight || p.slug} logo`}
-                            className="w-full h-auto max-h-[140px] lg:max-h-[160px] object-contain drop-shadow-sm"
+                            className="w-full h-auto max-h-[140px] lg:max-h-[160px] object-contain opacity-80"
                             loading="lazy"
                             decoding="async"
                           />
@@ -144,11 +143,11 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
           </CarouselContent>
           
           <CarouselPrevious 
-            className="left-2 lg:left-4 w-10 h-10 rounded-full bg-background/95 backdrop-blur-sm border border-border/50 shadow-md hover:bg-background hover:border-primary/50 hover:scale-110 transition-all duration-300"
+            className="left-2 lg:left-4 w-10 h-10 rounded-full bg-foreground/5 backdrop-blur-sm hover:bg-foreground/10 transition-colors duration-200"
             aria-label="Previous promotion"
           />
           <CarouselNext 
-            className="right-2 lg:right-4 w-10 h-10 rounded-full bg-background/95 backdrop-blur-sm border border-border/50 shadow-md hover:bg-background hover:border-primary/50 hover:scale-110 transition-all duration-300"
+            className="right-2 lg:right-4 w-10 h-10 rounded-full bg-foreground/5 backdrop-blur-sm hover:bg-foreground/10 transition-colors duration-200"
             aria-label="Next promotion"
           />
         </Carousel>
@@ -168,8 +167,8 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
                 aria-label={`Go to promotion ${i + 1}`}
                 className={`transition-all duration-300 rounded-full ${
                   selectedIndex === i 
-                    ? "w-8 h-3 bg-primary shadow-md shadow-primary/30" 
-                    : "w-3 h-3 bg-muted-foreground/40 hover:bg-muted-foreground/60 hover:scale-110"
+                    ? "w-6 h-1.5 bg-foreground/80" 
+                    : "w-1.5 h-1.5 bg-foreground/20 hover:bg-foreground/40"
                 }`}
                 onClick={() => api?.scrollTo(i)}
               />
