@@ -261,31 +261,72 @@ const Index = () => {
       </div>
 
       <main className="flex-1">
-        {promos.length > 0 && (
-          <section aria-label="Promotions" className="border-b border-border/40 bg-accent/10">
-            <div className="container py-3 flex flex-wrap items-center gap-2">
-              {promos.map((p) => (
-                <span key={p.id} className="rounded-full bg-accent text-accent-foreground px-3 py-1 text-xs md:text-sm">
-                  {String(p?.data?.title ?? p.slug)}
-                </span>
-              ))}
+        {promos.length > 0 ? (
+          <section aria-label="Promotions" className="bg-gradient-to-br from-primary/5 to-accent/5 py-16">
+            <div className="container">
+              <Carousel className="mx-auto max-w-6xl">
+                <CarouselContent>
+                  {promos.map((p) => (
+                    <CarouselItem key={p.id}>
+                      <div className="flex flex-col md:flex-row items-center gap-8 p-8 bg-card rounded-lg border border-border shadow-sm">
+                        {p.data?.imageUrl && (
+                          <div className="flex-shrink-0">
+                            <img src={p.data.imageUrl} alt={p.data?.highlight || p.slug} className="h-24 w-auto object-contain" />
+                          </div>
+                        )}
+                        <div className="flex-1 text-center md:text-left">
+                          {p.data?.highlight && (
+                            <span className="inline-block px-3 py-1 mb-3 text-sm font-medium bg-accent text-accent-foreground rounded-full">
+                              {p.data.highlight}
+                            </span>
+                          )}
+                          <h2 className="text-2xl md:text-3xl font-bold mb-3 text-foreground">
+                            {p.data?.title ?? p.slug}
+                          </h2>
+                          <p className="text-muted-foreground mb-4">{p.data?.body}</p>
+                          {p.data?.bullets && (
+                            <ul className="flex flex-wrap gap-3 mb-6 justify-center md:justify-start">
+                              {p.data.bullets.map((bullet: string, i: number) => (
+                                <li key={i} className="text-sm text-muted-foreground flex items-center gap-1">
+                                  <span className="text-accent">✓</span> {bullet}
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                          {p.data?.cta && (
+                            <a
+                              href={p.data.cta.href}
+                              className="inline-flex items-center justify-center px-6 py-3 bg-primary text-primary-foreground rounded-lg font-medium hover:bg-primary/90 transition-colors"
+                            >
+                              {p.data.cta.label}
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    </CarouselItem>
+                  ))}
+                </CarouselContent>
+                <CarouselPrevious />
+                <CarouselNext />
+              </Carousel>
             </div>
           </section>
+        ) : (
+          <Hero
+            title={heroFromDb?.title ?? config.tagline}
+            subtitle={
+              heroFromDb?.subtitle ??
+              "Protect your business with comprehensive managed IT services and cybersecurity."
+            }
+            image={heroFromDb?.image}
+            primaryCta={
+              heroFromDb?.ctaPrimary ?? { label: config.ctaText, href: config.ctaUrl }
+            }
+            secondaryCta={
+              heroFromDb?.ctaSecondary ?? { label: "View Our Services", href: "/services" }
+            }
+          />
         )}
-        <Hero
-          title={heroFromDb?.title ?? config.tagline}
-          subtitle={
-            heroFromDb?.subtitle ??
-            "Protect your business with comprehensive managed IT services and cybersecurity."
-          }
-          image={heroFromDb?.image}
-          primaryCta={
-            heroFromDb?.ctaPrimary ?? { label: config.ctaText, href: config.ctaUrl }
-          }
-          secondaryCta={
-            heroFromDb?.ctaSecondary ?? { label: "View Our Services", href: "/services" }
-          }
-        />
 
         {/* Partnerloggor */}
         <section className="border-y border-border/40 bg-muted/30 py-12 transition-colors duration-500">
