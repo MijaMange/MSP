@@ -79,22 +79,22 @@ const Index = () => {
     let active = true;
     (async () => {
       try {
-        const res = await loadPromos(DOMAIN, "home");
+        const res = await loadPromos(PROMO_DOMAIN, "home");
         if (!active) return;
         setPromos(res);
         setPromosError(null);
-        console.log("🎯 Promos loaded:", res);
+        console.log("🎯 Promos loaded for domain:", PROMO_DOMAIN, res);
       } catch (e: any) {
         if (!active) return;
         setPromos([]);
         setPromosError(e?.message ?? "error");
-        console.warn("⚠️ Failed to load promos", e);
+        console.warn("⚠️ Failed to load promos for:", PROMO_DOMAIN, e);
       }
     })();
     return () => {
       active = false;
     };
-  }, [DOMAIN]);
+  }, [PROMO_DOMAIN]);
 
   // Hämta innehåll från ditt API
   const {
