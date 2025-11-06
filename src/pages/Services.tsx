@@ -2,7 +2,7 @@ import { useEffect, useState, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
-import { CTASection } from '@/components/CTASection';
+
 import { ServiceCard } from '@/components/ServiceCard';
 import { getServices, type Service } from '@/lib/db';
 import { config } from '@/config';
@@ -184,13 +184,6 @@ const Services = () => {
             )}
           </div>
         </section>
-
-        <CTASection
-          title={ctaFromDb?.title}
-          text={ctaFromDb?.text}
-          buttonText={ctaFromDb?.buttonText}
-          buttonHref={ctaFromDb?.buttonHref}
-        />
       </main>
 
       <Footer

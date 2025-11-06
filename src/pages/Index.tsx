@@ -7,7 +7,7 @@ import hero3 from "@/assets/hero-3.jpg";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Footer } from "@/components/Footer";
-import { CTASection } from "@/components/CTASection";
+
 import { ServiceCard } from "@/components/ServiceCard";
 import { Testimonial } from "@/components/Testimonial";
 import {
@@ -363,13 +363,6 @@ const Index = () => {
 
         {/* Category Grid */}
         <CategoryGrid />
-
-        <CTASection
-          title={ctaFromDb?.title}
-          text={ctaFromDb?.text}
-          buttonText={ctaFromDb?.buttonText}
-          buttonHref={ctaFromDb?.buttonHref}
-        />
       </main>
 
       <Footer
