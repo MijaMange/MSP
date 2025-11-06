@@ -65,7 +65,7 @@ export const Header = ({
             <div className="h-8 w-8 bg-black transition-transform group-hover:scale-110" />
           )}
           {nameToShow && (
-            <span className="text-xl font-bold tracking-tight text-gray-900 group-hover:text-gray-700 transition-colors">
+            <span className="text-xl font-bold tracking-tight bg-gradient-to-r from-gray-900 via-gray-600 to-gray-900 bg-clip-text text-transparent bg-[length:200%_auto] animate-[shimmer_3s_linear_infinite] group-hover:from-gray-700 group-hover:via-gray-400 group-hover:to-gray-700 transition-all">
               {nameToShow}
             </span>
           )}
