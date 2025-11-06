@@ -245,7 +245,7 @@ const Products = () => {
       <main className="flex-1">
         {/* Hero Section */}
         <section className="bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-16">
-          <div className="container mx-auto px-4 max-w-6xl">
+          <div className="container mx-auto px-4">
             <h1 className="text-4xl md:text-5xl font-bold mb-4">Our Products</h1>
             <p className="text-lg text-muted-foreground max-w-2xl">
               Explore our comprehensive range of professional software solutions. 
@@ -256,7 +256,7 @@ const Products = () => {
 
         {/* Filters */}
         <section className="border-b bg-card">
-          <div className="container mx-auto px-4 py-6 max-w-6xl">
+          <div className="container mx-auto px-4 py-6">
             <div className="flex flex-col md:flex-row gap-4 md:items-center md:justify-between">
               <div className="flex flex-wrap gap-2">
                 <Badge
@@ -300,7 +300,7 @@ const Products = () => {
 
         {/* Products Grid */}
         <section className="py-16">
-          <div className="container mx-auto px-4 max-w-6xl">
+          <div className="container mx-auto px-4">
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {sortedProducts.map((product) => (
                 <Card key={product.slug} className="flex flex-col hover:shadow-lg transition-shadow">
@@ -340,7 +340,7 @@ const Products = () => {
 
         {/* SEO Section */}
         <section className="bg-muted/30 py-12">
-          <div className="container mx-auto px-4 max-w-6xl">
+          <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto prose prose-slate dark:prose-invert">
               <h2 className="text-2xl font-bold mb-4">Professional Software Solutions for Modern Businesses</h2>
               <p className="text-muted-foreground">

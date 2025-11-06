@@ -168,63 +168,50 @@ export const Header = ({
                     Products
                   </Link>
                 </NavigationMenuTrigger>
-                <NavigationMenuContent className="!w-screen left-0 top-full">
-                  <div className="w-full bg-card border-t p-8">
-                    <div className="container mx-auto max-w-6xl">
-                      <div className="grid grid-cols-4 gap-8">
-                        <div>
-                          <Link to="/products" className="block mb-4">
-                            <h3 className="text-sm font-semibold text-foreground mb-2">All Products</h3>
-                            <p className="text-xs text-muted-foreground">Browse our complete product catalog</p>
-                          </Link>
-                        </div>
-                        <div>
-                          <h3 className="text-sm font-semibold text-foreground mb-3">Cloud & Infrastructure</h3>
-                          <ul className="space-y-2">
-                            <li>
-                              <Link to="/products/cloud" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
-                                Cloud Solutions
-                              </Link>
-                            </li>
-                          </ul>
-                        </div>
-                        <div>
-                          <h3 className="text-sm font-semibold text-foreground mb-3">Security & IT</h3>
-                          <ul className="space-y-2">
-                            <li>
-                              <Link to="/products/security" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
-                                Security Solutions
-                              </Link>
-                            </li>
-                            <li>
-                              <Link to="/products/it" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
-                                IT & Productivity
-                              </Link>
-                            </li>
-                          </ul>
-                        </div>
-                        <div>
-                          <h3 className="text-sm font-semibold text-foreground mb-3">Business Tools</h3>
-                          <ul className="space-y-2">
-                            <li>
-                              <Link to="/products/finance" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
-                                Finance & Accounting
-                              </Link>
-                            </li>
-                            <li>
-                              <Link to="/products/crm" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
-                                CRM & Sales
-                              </Link>
-                            </li>
-                            <li>
-                              <Link to="/products/hr" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
-                                HR & People
-                              </Link>
-                            </li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
+                <NavigationMenuContent>
+                  <div className="w-[300px] p-4 bg-card">
+                    <ul className="space-y-2">
+                      <li>
+                        <Link to="/products" className="block px-4 py-2 text-sm font-semibold text-foreground hover:bg-muted rounded-md transition-colors">
+                          All Products
+                        </Link>
+                      </li>
+                      <li className="border-t pt-2">
+                        <Link to="/products/cloud" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
+                          Cloud & Infrastructure
+                        </Link>
+                      </li>
+                      <li>
+                        <Link to="/products/security" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
+                          Security Solutions
+                        </Link>
+                      </li>
+                      <li>
+                        <Link to="/products/finance" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
+                          Finance & Accounting
+                        </Link>
+                      </li>
+                      <li>
+                        <Link to="/products/it" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
+                          IT & Productivity
+                        </Link>
+                      </li>
+                      <li>
+                        <Link to="/products/crm" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
+                          CRM & Sales
+                        </Link>
+                      </li>
+                      <li>
+                        <Link to="/products/ecommerce" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
+                          E-commerce & Marketing
+                        </Link>
+                      </li>
+                      <li>
+                        <Link to="/products/hr" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
+                          HR & People
+                        </Link>
+                      </li>
+                    </ul>
                   </div>
                 </NavigationMenuContent>
               </NavigationMenuItem>
