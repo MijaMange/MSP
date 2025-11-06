@@ -267,34 +267,34 @@ export const Header = ({
           <NavigationMenu>
             <NavigationMenuList>
               <NavigationMenuItem>
-                <NavigationMenuTrigger className="text-sm font-medium text-gray-600 hover:text-gray-900 bg-transparent hover:bg-transparent data-[state=open]:bg-transparent">
+                <NavigationMenuTrigger className="text-sm font-medium text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent">
                   Contact
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
-                  <div className="w-[300px] p-4 bg-white">
+                  <div className="w-[300px] p-4 bg-card">
                     <ul className="space-y-2">
                       <li>
-                        <Link to="/contact" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md transition-colors">
+                        <Link to="/contact" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
                           Contact us
                         </Link>
                       </li>
                       <li>
-                        <Link to="/contact/support" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md transition-colors">
+                        <Link to="/contact/support" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
                           Support information
                         </Link>
                       </li>
                       <li>
-                        <Link to="/contact/sales" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md transition-colors">
+                        <Link to="/contact/sales" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
                           Sales inquiries
                         </Link>
                       </li>
                       <li>
-                        <Link to="/contact/partners" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md transition-colors">
+                        <Link to="/contact/partners" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
                           Partner inquiries
                         </Link>
                       </li>
                       <li>
-                        <Link to="/contact/locations" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md transition-colors">
+                        <Link to="/contact/locations" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
                           Our locations
                         </Link>
                       </li>
