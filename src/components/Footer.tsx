@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Mail, Phone, MapPin, Linkedin, Twitter } from "lucide-react";
 import { config } from "@/config";
+import { useEffect, useState } from "react";
 
 type FooterProps = {
   companyInfo?: {
@@ -28,8 +29,19 @@ export const Footer = ({
   social,
   text,
 }: FooterProps) => {
-  const tenant = config.tenantName;
-  const logo = config.logoUrl;
+  // Get logo and tenant name from localStorage (same as Header)
+  const [storedLogoUrl, setStoredLogoUrl] = useState('');
+  const [storedTenantName, setStoredTenantName] = useState('');
+
+  useEffect(() => {
+    try {
+      setStoredLogoUrl(localStorage.getItem('logoUrl') || '');
+      setStoredTenantName(localStorage.getItem('tenantName') || '');
+    } catch {}
+  }, []);
+
+  const tenant = storedTenantName || config.tenantName;
+  const logo = storedLogoUrl || config.logoUrl;
 
   const desc =
     companyInfo?.description ??
@@ -71,7 +83,11 @@ export const Footer = ({
           {/* Company Info */}
           <div>
             <div className="mb-4 flex items-center gap-2">
-              <img src={logo} alt={`${tenant} logo`} className="h-8 w-8" />
+              {logo ? (
+                <img src={logo} alt={`${tenant} logo`} className="h-8 w-8" />
+              ) : (
+                <div className="h-8 w-8 rounded bg-primary" />
+              )}
               <span className="text-lg font-bold">{tenant}</span>
             </div>
             <p className="text-sm text-muted-foreground">{desc}</p>
