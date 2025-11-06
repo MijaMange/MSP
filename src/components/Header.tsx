@@ -89,7 +89,7 @@ export const Header = ({
         <div className="absolute top-0 right-1/3 w-80 h-80 bg-pink-500/35 rounded-full blur-3xl animate-[aurora-drift_25s_ease-in-out_infinite_reverse]" style={{ animationDelay: '-8s' }} />
       </div>
       <nav className="container flex h-16 items-center justify-between animate-fade-in relative z-10">
-        <Link to="/" className="flex items-center gap-3 group animate-slide-in-right border-l-2 border-r-2 border-border pl-4 pr-4 h-16" style={{ animationDelay: '0.1s' }}>
+        <Link to="/" className="flex items-center gap-3 group animate-slide-in-right border-l-2 border-border pl-4 pr-4 h-16" style={{ animationDelay: '0.1s' }}>
           {logoToShow ? (
             <img
               src={logoToShow}
