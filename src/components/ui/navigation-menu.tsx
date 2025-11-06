@@ -63,7 +63,7 @@ const NavigationMenuContent = React.forwardRef<
   <NavigationMenuPrimitive.Content
     ref={ref}
     className={cn(
-      "left-0 top-0 w-full data-[motion^=from-]:animate-in data-[motion^=to-]:animate-out data-[motion^=from-]:fade-in data-[motion^=to-]:fade-out data-[motion=from-end]:slide-in-from-right-52 data-[motion=from-start]:slide-in-from-left-52 data-[motion=to-end]:slide-out-to-right-52 data-[motion=to-start]:slide-out-to-left-52 md:absolute md:w-auto",
+      "left-0 right-0 top-0 w-screen md:absolute md:w-screen data-[motion^=from-]:animate-in data-[motion^=to-]:animate-out data-[state=open]:fade-in data-[state=closed]:fade-out",
       className,
     )}
     {...props}
@@ -81,7 +81,7 @@ const NavigationMenuViewport = React.forwardRef<
     <div className="container mx-auto px-4 md:px-6">
       <NavigationMenuPrimitive.Viewport
         className={cn(
-          "origin-top-center h-[var(--radix-navigation-menu-viewport-height)] w-full overflow-hidden rounded-none bg-transparent text-foreground shadow-none",
+          "nav-viewport-full origin-top-center h-[var(--radix-navigation-menu-viewport-height)] w-screen max-w-none overflow-visible rounded-none bg-transparent text-foreground shadow-none",
           "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-90",
           className,
         )}

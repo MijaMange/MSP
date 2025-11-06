@@ -190,7 +190,7 @@ export const Header = ({
                     Products
                   </Link>
                 </NavigationMenuTrigger>
-                <NavigationMenuContent className="left-0 right-0 w-screen border-2 border-white/20 bg-background/95 backdrop-blur-md">
+                <NavigationMenuContent className="left-0 right-0 w-screen min-w-screen max-w-none border-0 bg-background/95 backdrop-blur-md">
                   <div className="container py-12 px-8 max-w-full">
                     <div className="grid grid-cols-4 gap-12">
                       <div>
