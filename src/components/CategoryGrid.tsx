@@ -74,8 +74,8 @@ export const CategoryGrid = () => {
           </p>
         </div>
 
-        {/* Category Full-Width Boxes */}
-        <div className="flex flex-col gap-4">
+        {/* Category Boxes - 2 per row */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {categories.map((category, index) => (
             <Link
               key={category.id}
