@@ -354,7 +354,7 @@ const Index = () => {
                 }`}
               >
                 {/* Background layer - moves slower */}
-                <div className="absolute inset-0 animate-[float-slow_20s_ease-in-out_infinite]">
+                <div className="absolute inset-0 animate-[float-slow_35s_ease-in-out_infinite]">
                   <img
                     src={img}
                     alt={`Professional collaboration ${index + 1}`}
@@ -365,11 +365,11 @@ const Index = () => {
                 
                 {/* Floating particles for depth */}
                 <div className="absolute inset-0 pointer-events-none">
-                  <div className="absolute top-[20%] left-[30%] w-8 h-8 bg-white/60 rounded-full blur-md animate-[particle-float-1_8s_ease-in-out_infinite]" />
-                  <div className="absolute top-[60%] right-[25%] w-12 h-12 bg-white/50 rounded-full blur-md animate-[particle-float-2_12s_ease-in-out_infinite]" />
-                  <div className="absolute bottom-[30%] left-[50%] w-10 h-10 bg-white/55 rounded-full blur-md animate-[particle-float-3_10s_ease-in-out_infinite]" />
-                  <div className="absolute top-[40%] left-[70%] w-6 h-6 bg-white/60 rounded-full blur-sm animate-[particle-float-1_9s_ease-in-out_infinite_1s]" />
-                  <div className="absolute bottom-[50%] right-[40%] w-8 h-8 bg-white/45 rounded-full blur-md animate-[particle-float-2_11s_ease-in-out_infinite_2s]" />
+                  <div className="absolute top-[20%] left-[30%] w-8 h-8 bg-white/60 rounded-full blur-md animate-[particle-float-1_25s_ease-in-out_infinite]" />
+                  <div className="absolute top-[60%] right-[25%] w-12 h-12 bg-white/50 rounded-full blur-md animate-[particle-float-2_30s_ease-in-out_infinite]" />
+                  <div className="absolute bottom-[30%] left-[50%] w-10 h-10 bg-white/55 rounded-full blur-md animate-[particle-float-3_28s_ease-in-out_infinite]" />
+                  <div className="absolute top-[40%] left-[70%] w-6 h-6 bg-white/60 rounded-full blur-sm animate-[particle-float-1_27s_ease-in-out_infinite_1s]" />
+                  <div className="absolute bottom-[50%] right-[40%] w-8 h-8 bg-white/45 rounded-full blur-md animate-[particle-float-2_32s_ease-in-out_infinite_2s]" />
                 </div>
               </div>
             ))}
