@@ -66,7 +66,7 @@ export const CategoryGrid = () => {
       <div className="container">
         {/* Section Intro */}
         <div className="max-w-2xl mx-auto mb-16 text-center">
-          <h2 className="text-4xl font-bold mb-4 bg-gradient-to-r from-blue-600 via-purple-600 to-blue-600 bg-[length:200%_auto] animate-[shimmer_3s_linear_infinite] bg-clip-text text-transparent transition-transform duration-300 hover:scale-105 cursor-default">
+          <h2 className="text-4xl font-bold mb-4 bg-gradient-to-r from-blue-600 via-purple-600 to-blue-600 bg-[length:200%_auto] animate-[shimmer_3s_linear_infinite] bg-clip-text text-transparent">
             Explore Solution Areas
           </h2>
           <p className="text-lg text-muted-foreground">
@@ -75,12 +75,12 @@ export const CategoryGrid = () => {
         </div>
 
         {/* Category Boxes - 2 per row */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {categories.map((category, index) => (
             <Link
               key={category.id}
               to={category.href}
-              className="group relative overflow-hidden rounded-lg border-2 border-border transition-all duration-300 hover:shadow-2xl hover:scale-110 hover:border-primary/50 hover:z-10 animate-fade-in h-32 md:h-40"
+              className="group relative overflow-hidden rounded-lg border-2 border-border transition-all duration-300 hover:shadow-2xl hover:scale-[1.15] hover:border-primary/50 hover:z-10 animate-fade-in h-32 md:h-40"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
               {/* White background with subtle gradient on hover */}
