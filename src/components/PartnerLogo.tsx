@@ -61,8 +61,8 @@ export default function PartnerLogo({ name, src, className }: Props) {
 
   const filterClasses = useMemo(() => {
     if (isDark) {
-      // MÖRKT TEMA → inverterad, gråskala med blå tint
-      return "invert grayscale opacity-70 hover:opacity-90 transition-all duration-300 [filter:invert(1)_grayscale(1)_sepia(0.3)_hue-rotate(180deg)_saturate(1.5)_brightness(0.9)]";
+      // MÖRKT TEMA → inverterad, gråskala med starkare blå tint
+      return "opacity-70 hover:opacity-90 transition-all duration-300 [filter:invert(1)_grayscale(1)_sepia(0.5)_hue-rotate(180deg)_saturate(2.5)_brightness(0.85)]";
     }
     // LJUS TEMA → behåll neutral/färg, lite nedtonad; blir tydligare vid hover
     return "grayscale-[25%] opacity-80 hover:opacity-100 hover:grayscale-0 transition-all duration-300";
