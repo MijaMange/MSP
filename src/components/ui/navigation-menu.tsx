@@ -11,7 +11,7 @@ const NavigationMenu = React.forwardRef<
 >(({ className, children, ...props }, ref) => (
   <NavigationMenuPrimitive.Root
     ref={ref}
-    className={cn("relative z-10 flex max-w-max flex-1 items-center justify-center", className)}
+    className={cn("relative z-10 flex w-full items-center justify-center", className)}
     {...props}
   >
     {children}
@@ -77,7 +77,7 @@ const NavigationMenuViewport = React.forwardRef<
   React.ElementRef<typeof NavigationMenuPrimitive.Viewport>,
   React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.Viewport>
 >(({ className, ...props }, ref) => (
-  <div className={cn("fixed inset-x-0 top-[var(--header-h,64px)] z-[60] bg-background border-t")}> 
+  <div className={cn("absolute inset-x-0 top-full z-[60] bg-background border-t")}> 
     <div className="container mx-auto px-4 md:px-6">
       <NavigationMenuPrimitive.Viewport
         className={cn(
