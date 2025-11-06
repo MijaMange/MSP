@@ -24,8 +24,7 @@ export const CTASection = ({
   return (
     <section className="bg-muted/30 py-16">
       <div className="container text-center">
-        <h2 className="mb-4 text-3xl font-bold text-foreground">{_title}</h2>
-        <p className="mx-auto mb-8 max-w-2xl text-muted-foreground">{_text}</p>
+        <h2 className="mb-8 text-3xl font-bold text-foreground">{_title}</h2>
         <Button asChild size="lg">
           <Link to={_btnHref}>{_btnText}</Link>
         </Button>
