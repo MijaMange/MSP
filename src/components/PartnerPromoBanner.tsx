@@ -153,7 +153,11 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
                               p.data.imageUrl
                             }
                             alt={`${p.data?.highlight || p.slug} logo`}
-                            className="w-full h-auto max-h-[180px] lg:max-h-[220px] object-contain opacity-90"
+                            className={`w-full h-auto object-contain opacity-90 ${
+                              p.data.imageUrl.includes("aws-logo") || p.data.imageUrl.includes("hubspot-logo")
+                                ? "max-h-[220px] lg:max-h-[280px]"
+                                : "max-h-[180px] lg:max-h-[220px]"
+                            }`}
                             loading="lazy"
                             decoding="async"
                           />
