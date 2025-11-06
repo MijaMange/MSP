@@ -77,7 +77,7 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
                   <div className="flex flex-col lg:flex-row items-stretch gap-0 h-full">
                     {/* Left copy */}
                     <div className="flex-1 flex flex-col justify-center p-6 md:p-8 lg:p-12 space-y-4 lg:space-y-5">
-                      <h2 className="text-2xl md:text-3xl lg:text-4xl font-semibold text-foreground leading-[1.15] tracking-tight animate-fade-in bg-gradient-to-r from-foreground via-foreground/60 to-foreground bg-[length:200%_auto] animate-[shimmer_3s_linear_infinite]">
+                      <h2 className="text-2xl md:text-3xl lg:text-4xl font-semibold text-foreground leading-[1.15] tracking-tight animate-fade-in">
                         {(() => {
                           const title = p.data?.title ?? p.slug;
                           const companyName = p.data?.highlight;
@@ -106,7 +106,7 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
                         })()}
                       </h2>
                       {p.data?.body && (
-                        <p className="text-sm md:text-base text-muted-foreground max-w-xl leading-relaxed animate-fade-in bg-gradient-to-r from-muted-foreground via-foreground/40 to-muted-foreground bg-[length:200%_auto] animate-[shimmer_4s_linear_infinite]">
+                        <p className="text-sm md:text-base text-muted-foreground max-w-xl leading-relaxed animate-fade-in">
                           {p.data.body}
                         </p>
                       )}
