@@ -122,7 +122,7 @@ export const Header = ({
 
 
         {/* 🌐 Desktop Navigation */}
-        <div className="hidden items-center md:flex">
+        <div className="hidden items-center md:flex gap-1">
           {/* Home Link */}
           {navLinks.map((link) => link.to === "/" && (
             <Link
@@ -136,6 +136,8 @@ export const Header = ({
               {link.label}
             </Link>
           ))}
+          
+          <span className="text-muted-foreground px-1">/</span>
           
           {/* Products Dropdown */}
           <NavigationMenu>
@@ -194,6 +196,8 @@ export const Header = ({
             </NavigationMenuList>
           </NavigationMenu>
 
+          <span className="text-muted-foreground px-1">/</span>
+
           {/* FAQ Dropdown */}
           <NavigationMenu>
             <NavigationMenuList>
@@ -230,7 +234,7 @@ export const Header = ({
                         </Link>
                       </li>
                       <li>
-                        <Link to="/faq/technical" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md transition-colors">
+                        <Link to="/faq/technical" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
                           Technical Requirements
                         </Link>
                       </li>
@@ -262,6 +266,8 @@ export const Header = ({
               </NavigationMenuItem>
             </NavigationMenuList>
           </NavigationMenu>
+
+          <span className="text-muted-foreground px-1">/</span>
 
           {/* Contact Dropdown */}
           <NavigationMenu>
@@ -305,12 +311,12 @@ export const Header = ({
             </NavigationMenuList>
           </NavigationMenu>
 
-          <Button
-            asChild
-            className="ml-4"
+          <Link 
+            to={primaryCta.href}
+            className="h-20 flex items-center justify-center px-8 bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_100%] text-primary-foreground font-medium text-sm hover:bg-[position:100%_0] transition-all duration-500 rounded-none -my-[1px]"
           >
-            <Link to={primaryCta.href}>{primaryCta.label}</Link>
-          </Button>
+            {primaryCta.label}
+          </Link>
         </div>
 
         {/* 📱 Mobile Menu Button */}
