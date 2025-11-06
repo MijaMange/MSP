@@ -80,29 +80,32 @@ export const CategoryGrid = () => {
             <Link
               key={category.id}
               to={category.href}
-              className="group relative overflow-hidden rounded-lg bg-card border border-border transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 animate-fade-in"
+              className="group relative overflow-hidden rounded-lg border border-border transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 animate-fade-in h-32 md:h-40"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
-              <div className="flex flex-col">
-                {/* Content on top */}
-                <div className="p-6 md:p-8">
-                  <h3 className="text-xl md:text-2xl font-bold mb-2 text-foreground group-hover:text-primary transition-colors duration-300">
+              {/* Animated gradient background */}
+              <div className={`absolute inset-0 bg-gradient-to-br ${category.gradient} animate-[shimmer_3s_ease-in-out_infinite]`}>
+                <div className="absolute inset-0 bg-gradient-to-br from-transparent via-white/10 to-transparent animate-[shimmer_3s_ease-in-out_infinite]" />
+              </div>
+              
+              {/* Content overlay */}
+              <div className="relative h-full flex items-center justify-between px-8 md:px-12">
+                {/* Text */}
+                <div className="flex-1">
+                  <h3 className="text-xl md:text-2xl font-bold mb-1 text-white drop-shadow-lg">
                     {category.title}
                   </h3>
-                  <p className="text-sm md:text-base text-muted-foreground transition-all duration-300 group-hover:text-foreground">
+                  <p className="text-sm md:text-base text-white/90 drop-shadow">
                     {category.description}
                   </p>
                 </div>
-
-                {/* Animated gradient background with icon */}
-                <div className={`w-full h-48 md:h-56 overflow-hidden border-t border-border relative bg-gradient-to-br ${category.gradient} animate-[shimmer_3s_ease-in-out_infinite]`}>
-                  <div className="absolute inset-0 bg-gradient-to-br from-transparent via-white/10 to-transparent animate-[shimmer_3s_ease-in-out_infinite]" />
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <category.icon 
-                      className="w-24 h-24 md:w-32 md:h-32 text-white/90 transition-all duration-500 group-hover:scale-110 group-hover:rotate-12" 
-                      strokeWidth={1.5}
-                    />
-                  </div>
+                
+                {/* Icon */}
+                <div className="ml-6">
+                  <category.icon 
+                    className="w-16 h-16 md:w-20 md:h-20 text-white/80 transition-all duration-500 group-hover:scale-110 group-hover:rotate-12" 
+                    strokeWidth={1.5}
+                  />
                 </div>
               </div>
             </Link>
