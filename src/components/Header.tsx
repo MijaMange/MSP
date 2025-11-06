@@ -71,9 +71,9 @@ export const Header = ({
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b-0 bg-background/80 backdrop-blur-md relative pt-16 pb-4">
+    <header className="sticky top-0 z-50 w-full border-b-0 bg-background/80 backdrop-blur-md relative pt-12 pb-4">
       {/* Top border line - animated */}
-      <div className="absolute top-16 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-primary to-transparent bg-[length:200%_100%] animate-border-pulse" />
+      <div className="absolute top-12 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-primary to-transparent bg-[length:200%_100%] animate-border-pulse" />
       
       {/* Bottom border line (along bottom of nav/CTA) - animated */}
       <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-primary to-transparent bg-[length:200%_100%] animate-border-pulse" style={{ animationDelay: '0.5s' }} />
@@ -89,7 +89,10 @@ export const Header = ({
         <div className="absolute top-0 right-1/3 w-80 h-80 bg-pink-500/35 rounded-full blur-3xl animate-[aurora-drift_25s_ease-in-out_infinite_reverse]" style={{ animationDelay: '-8s' }} />
       </div>
       <nav className="container flex h-16 items-center justify-between animate-fade-in relative z-10">
-        <Link to="/" className="flex items-center gap-3 group animate-slide-in-right border-l-2 border-border pl-4 pr-4 h-16" style={{ animationDelay: '0.1s' }}>
+        {/* Vertical animated line on the left */}
+        <div className="absolute left-0 top-0 bottom-0 w-[1px] bg-gradient-to-b from-transparent via-primary to-transparent bg-[length:100%_200%] animate-border-pulse" style={{ animationDelay: '1s' }} />
+        
+        <Link to="/" className="flex items-center gap-3 group animate-slide-in-right pl-6 pr-4 h-16" style={{ animationDelay: '0.1s' }}>
           {logoToShow ? (
             <img
               src={logoToShow}
@@ -388,9 +391,12 @@ export const Header = ({
             </NavigationMenuList>
           </NavigationMenu>
 
+          {/* Vertical animated line on the right of CTA */}
+          <div className="absolute right-0 top-0 bottom-0 w-[1px] bg-gradient-to-b from-transparent via-primary to-transparent bg-[length:100%_200%] animate-border-pulse" style={{ animationDelay: '1.5s' }} />
+          
           <Link 
             to={primaryCta.href}
-            className="h-16 flex items-center justify-center px-8 bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_100%] text-primary-foreground font-medium text-sm hover:bg-[position:100%_0] transition-all duration-500 border-l-2 border-r-2 border-border animate-scale-in"
+            className="h-16 flex items-center justify-center px-8 bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_100%] text-primary-foreground font-medium text-sm hover:bg-[position:100%_0] transition-all duration-500 animate-scale-in"
             style={{ animationDelay: '0.4s' }}
           >
             {primaryCta.label}
