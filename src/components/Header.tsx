@@ -86,9 +86,7 @@ export const Header = ({
             <div className="h-12 w-12 rounded bg-primary transition-transform group-hover:scale-110" />
           )}
           {nameToShow && (
-            <span className="text-2xl font-bold tracking-tight bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent animate-gradient bg-[length:200%_auto]">
-              {nameToShow}
-            </span>
+            <span className="text-2xl font-bold tracking-tight text-foreground">{nameToShow}</span>
           )}
         </Link>
 
