@@ -80,12 +80,31 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
                     {/* Left copy */}
                     <div className="flex-1 flex flex-col justify-center p-6 md:p-8 lg:p-12 space-y-4 lg:space-y-5">
                       {p.data?.highlight && (
-                        <span className="inline-block w-fit px-4 py-1.5 text-xs md:text-sm font-semibold bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent animate-fade-in bg-[length:200%_auto] animate-[shimmer_3s_linear_infinite]">
+                        <span className="inline-block w-fit px-4 py-1.5 text-xs md:text-sm font-medium text-gray-600 animate-fade-in">
                           {p.data.highlight}
                         </span>
                       )}
                       <h2 className="text-2xl md:text-3xl lg:text-4xl font-semibold text-gray-900 leading-[1.15] tracking-tight animate-fade-in">
-                        {p.data?.title ?? p.slug}
+                        {(() => {
+                          const title = p.data?.title ?? p.slug;
+                          const companyName = p.data?.highlight;
+                          
+                          if (!companyName || !title.includes(companyName)) {
+                            return title;
+                          }
+                          
+                          const parts = title.split(companyName);
+                          
+                          return (
+                            <>
+                              {parts[0]}
+                              <span className="bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent bg-[length:200%_auto] animate-[shimmer_3s_linear_infinite]">
+                                {companyName}
+                              </span>
+                              {parts[1]}
+                            </>
+                          );
+                        })()}
                       </h2>
                       {p.data?.body && (
                         <p className="text-sm md:text-base text-gray-600 max-w-xl leading-relaxed animate-fade-in">
