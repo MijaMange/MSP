@@ -53,8 +53,8 @@ export default function PartnerLogo({ name, src, className }: Props) {
   // Container och filter-klasser per tema
   const containerClasses = useMemo(() => {
     if (isDark) {
-      // MÖRKT TEMA → transparent med subtil border
-      return "border border-white/10 rounded-lg px-8 py-4 hover:border-white/20 transition-all duration-300 hover:scale-105";
+      // MÖRKT TEMA → transparent, ingen border
+      return "px-8 py-4 transition-all duration-300 hover:scale-105";
     }
     return "transition-all duration-300 hover:scale-105";
   }, [isDark]);
