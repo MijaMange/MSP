@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, ChevronDown, Search } from "lucide-react";
-import { useId, useState, useEffect } from "react";
+import { useId, useState, useEffect, useRef } from "react";
 import { config } from "@/config";
 import { Button } from "@/components/ui/button";
 import {
@@ -31,7 +31,7 @@ export const Header = ({
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const location = useLocation();
   const panelId = useId();
-
+  const headerRef = useRef<HTMLElement>(null);
   // Store tenant name and logo in localStorage
   useEffect(() => {
     if (tenantName) {
@@ -46,6 +46,18 @@ export const Header = ({
     }
   }, [tenantName, logoUrl]);
 
+  // Measure header height and expose as CSS var for dropdown positioning
+  useEffect(() => {
+    const updateHeaderVar = () => {
+      const el = headerRef.current;
+      if (!el) return;
+      const h = el.offsetHeight;
+      document.documentElement.style.setProperty("--header-h", `${h}px`);
+    };
+    updateHeaderVar();
+    window.addEventListener("resize", updateHeaderVar);
+    return () => window.removeEventListener("resize", updateHeaderVar);
+  }, []);
   // Retrieve stored values from localStorage
   let selectedDomain = '';
   let storedTenantName = '';
@@ -71,7 +83,7 @@ export const Header = ({
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b-0 bg-background/80 backdrop-blur-md relative pt-12 pb-6 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1px] after:bg-gradient-to-r after:from-transparent after:via-primary after:to-transparent after:bg-[length:200%_100%] after:animate-border-pulse">
+    <header ref={headerRef} className="sticky top-0 z-50 w-full border-b-0 bg-background/80 backdrop-blur-md relative pt-12 pb-6 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1px] after:bg-gradient-to-r after:from-transparent after:via-primary after:to-transparent after:bg-[length:200%_100%] after:animate-border-pulse">
       {/* Aurora Borealis Background - Subtle */}
       <div className="absolute inset-0 -z-10 opacity-20 overflow-hidden">
         {/* Main aurora waves */}

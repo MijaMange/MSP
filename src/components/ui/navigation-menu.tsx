@@ -77,12 +77,14 @@ const NavigationMenuViewport = React.forwardRef<
   React.ElementRef<typeof NavigationMenuPrimitive.Viewport>,
   React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.Viewport>
 >(({ className, ...props }, ref) => (
-  <div className={cn("absolute left-1/2 top-full -translate-x-1/2 z-50 w-screen flex justify-center")}> 
+  <div className={cn("fixed left-0 right-0 top-[var(--header-h,64px)] z-50 w-screen flex justify-center")}> 
     <NavigationMenuPrimitive.Viewport
       className={cn(
-        "origin-top-center relative h-[var(--radix-navigation-menu-viewport-height)] w-full overflow-hidden rounded-none border-t bg-background text-foreground shadow-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-90",
+        "origin-top-center h-[var(--radix-navigation-menu-viewport-height)] w-full overflow-hidden rounded-none border-t bg-background text-foreground shadow-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-90",
         className,
       )}
+      // Force viewport to span the full viewport width regardless of Radix inline width
+      style={{ ["--radix-navigation-menu-viewport-width" as any]: "100vw" }}
       ref={ref}
       {...props}
     />
