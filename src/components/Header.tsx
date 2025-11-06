@@ -71,12 +71,8 @@ export const Header = ({
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <>
-      {/* Top border line */}
-      <div className="w-full h-[1px] bg-border" />
-      
-      <header className="sticky top-0 z-50 w-full bg-background/80 backdrop-blur-md relative pt-12 pb-6">
-        <nav className="container flex h-16 items-center justify-between animate-fade-in">
+    <header className="sticky top-0 z-50 w-full bg-background/80 backdrop-blur-md relative pt-12 pb-6 border-y border-foreground/30">
+      <nav className="container flex h-16 items-center justify-between animate-fade-in">
         <Link to="/" className="flex items-center gap-3 group animate-slide-in-right" style={{ animationDelay: '0.1s' }}>
           {logoToShow ? (
             <img
@@ -480,9 +476,5 @@ export const Header = ({
         </div>
         )}
       </header>
-      
-      {/* Bottom border line */}
-      <div className="w-full h-[1px] bg-border" />
-    </>
-  );
+    );
 };
