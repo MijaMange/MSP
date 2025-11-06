@@ -45,7 +45,7 @@ export const Header = ({
       { to: "/contact", label: "Contact" },
     ];
 
-  const primaryCta: Cta = cta ?? { href: config.ctaUrl, label: config.ctaText };
+  const primaryCta: Cta = cta ?? { href: config.ctaUrl, label: "Explore our solutions" };
 
   const isActive = (path: string) => location.pathname === path;
 
@@ -224,7 +224,7 @@ export const Header = ({
 
           <Button
             asChild
-            className="ml-4 bg-gray-900 text-white hover:bg-gray-800 shadow-sm transition-all duration-200"
+            className="ml-4 bg-gray-900/75 text-white hover:bg-gray-900/90 shadow-sm transition-all duration-200"
           >
             <Link to={primaryCta.href}>{primaryCta.label}</Link>
           </Button>
@@ -345,7 +345,7 @@ export const Header = ({
               </Link>
             ))}
 
-            <Button asChild className="w-full mt-2 bg-gray-900 text-white hover:bg-gray-800">
+            <Button asChild className="w-full mt-2 bg-gray-900/75 text-white hover:bg-gray-900/90">
               <Link to={primaryCta.href} onClick={() => setIsMenuOpen(false)}>
                 {primaryCta.label}
               </Link>
