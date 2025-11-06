@@ -42,7 +42,6 @@ export const Header = ({
   const navLinks: NavItem[] =
     nav ?? [
       { to: "/", label: "Home" },
-      { to: "/services", label: "Services" },
       { to: "/contact", label: "Contact" },
     ];
 
@@ -74,7 +73,8 @@ export const Header = ({
 
         {/* 🌐 Desktop Navigation */}
         <div className="hidden items-center gap-6 md:flex">
-          {navLinks.map((link) => (
+          {/* Home Link */}
+          {navLinks.map((link) => link.to === "/" && (
             <Link
               key={link.to}
               to={link.to}
@@ -208,6 +208,20 @@ export const Header = ({
             </NavigationMenuList>
           </NavigationMenu>
 
+          {/* Contact Link */}
+          {navLinks.map((link) => link.to === "/contact" && (
+            <Link
+              key={link.to}
+              to={link.to}
+              className={`text-sm font-medium transition-colors ${
+                isActive(link.to) ? "text-gray-900" : "text-gray-600 hover:text-gray-900"
+              }`}
+              aria-current={isActive(link.to) ? "page" : undefined}
+            >
+              {link.label}
+            </Link>
+          ))}
+
           <Button
             asChild
             className="ml-2 bg-gray-900 text-white hover:bg-gray-800 shadow-sm transition-all duration-200"
@@ -236,7 +250,8 @@ export const Header = ({
           style={{ backgroundColor: '#ffffff' }}
         >
           <div className="container flex flex-col gap-4 py-4">
-            {navLinks.map((link) => (
+            {/* Home Link */}
+            {navLinks.map((link) => link.to === "/" && (
               <Link
                 key={link.to}
                 to={link.to}
@@ -315,6 +330,20 @@ export const Header = ({
                 </div>
               </div>
             </div>
+
+            {/* Contact Link */}
+            {navLinks.map((link) => link.to === "/contact" && (
+              <Link
+                key={link.to}
+                to={link.to}
+                onClick={() => setIsMenuOpen(false)}
+                className={`text-sm font-medium transition-colors ${
+                  isActive(link.to) ? "text-gray-900" : "text-gray-600 hover:text-gray-900"
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
 
             <Button asChild className="w-full mt-2 bg-gray-900 text-white hover:bg-gray-800">
               <Link to={primaryCta.href} onClick={() => setIsMenuOpen(false)}>
