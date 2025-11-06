@@ -85,6 +85,14 @@ const Privacy = () => {
   })();
 
   useEffect(() => {
+    try {
+      const raw = localStorage.getItem("themeOverride");
+      if (raw) {
+        const data = JSON.parse(raw);
+        applyTheme({ ...data, radius: "16px" });
+        return;
+      }
+    } catch {}
     if (themeFromDb) {
       applyTheme({ ...themeFromDb, radius: "16px" });
     } else {
@@ -93,7 +101,7 @@ const Privacy = () => {
   }, [themeFromDb]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-white" style={{ backgroundColor: '#ffffff' }}>
+    <div className="flex min-h-screen flex-col bg-background text-foreground">
       <Header
         nav={headerFromDb?.nav?.map?.((n: any) => ({ to: n.href, label: n.label }))}
         cta={
@@ -105,7 +113,7 @@ const Privacy = () => {
         tenantName={data ? (headerFromDb?.brandName || settingsFromDb?.brandName || (DOMAIN === 'secure-texas.local' ? config.tenantName : undefined)) : undefined}
       />
       
-      <main className="flex-1 bg-white">
+      <main className="flex-1">
         <div className="container py-16">
           <div className="mx-auto max-w-3xl">
             <h1 className="mb-8 text-4xl font-bold text-gray-900">Privacy Policy</h1>

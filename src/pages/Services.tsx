@@ -96,6 +96,14 @@ const Services = () => {
   })();
 
   useEffect(() => {
+    try {
+      const raw = localStorage.getItem("themeOverride");
+      if (raw) {
+        const data = JSON.parse(raw);
+        applyTheme({ ...data, radius: "16px" });
+        return;
+      }
+    } catch {}
     if (themeFromDb) {
       applyTheme({ ...themeFromDb, radius: "16px" });
     } else {
@@ -119,7 +127,7 @@ const Services = () => {
       : services.filter((s) => s.category === selectedCategory);
 
   return (
-    <div className="flex min-h-screen flex-col bg-white" style={{ backgroundColor: '#ffffff' }}>
+    <div className="flex min-h-screen flex-col bg-background text-foreground">
       <Header
         nav={headerFromDb?.nav?.map?.((n: any) => ({ to: n.href, label: n.label }))}
         cta={
@@ -133,7 +141,7 @@ const Services = () => {
       
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="bg-white py-20" style={{ backgroundColor: '#ffffff' }}>
+        <section className="py-20 bg-gradient-to-br from-primary/10 via-background to-secondary/10">
           <div className="container">
             <div className="mx-auto max-w-3xl text-center">
               <h1 className="mb-4 text-4xl font-bold tracking-tight md:text-5xl text-gray-900">

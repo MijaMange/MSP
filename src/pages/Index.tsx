@@ -87,15 +87,6 @@ const Index = () => {
   // 📍 Log resolved domain
   console.log("🌐 Resolved domain:", DOMAIN);
 
-  // 🧹 Rensa lokal themeOverride när domänen byts
-  useEffect(() => {
-    try {
-      localStorage.removeItem("themeOverride");
-      console.log("🧹 Cleared theme override for domain:", DOMAIN);
-    } catch {
-      // ignore
-    }
-  }, [DOMAIN]);
 
   // 🎯 Hämta promos via RPC (kopplad till domänen)
   useEffect(() => {
@@ -198,8 +189,16 @@ const Index = () => {
   const ctaFromDb = data?.content?.cta?.default ?? null;
   const footerFromDb = data?.content?.footer?.default ?? null;
 
-  // ── Applicera theme: API först, fallback till Microsoft ──────────────────
+  // Apply theme: respect local override if present; else use API or fallback
   useEffect(() => {
+    try {
+      const raw = localStorage.getItem("themeOverride");
+      if (raw) {
+        const data = JSON.parse(raw);
+        applyTheme({ ...data, radius: "16px" });
+        return;
+      }
+    } catch {}
     if (themeFromDb) {
       console.log("🎨 Applying theme from API:", themeFromDb);
       applyTheme({ ...themeFromDb, radius: "16px" });
@@ -224,7 +223,7 @@ const Index = () => {
   }, []);
 
   return (
-    <div className="flex min-h-screen flex-col bg-white transition-colors duration-500" style={{ backgroundColor: '#ffffff' }}>
+    <div className="flex min-h-screen flex-col bg-background text-foreground transition-colors duration-500">
       <Header
         nav={headerFromDb?.nav?.map?.((n: any) => ({ to: n.href, label: n.label }))}
         cta={
