@@ -1,9 +1,9 @@
 // src/pages/Index.tsx
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import testimonialsHero from "@/assets/testimonials-hero.jpg";
-import hero2 from "@/assets/hero-2.jpg";
-import hero3 from "@/assets/hero-3.jpg";
+import heroSoft1 from "@/assets/hero-soft-1.jpg";
+import heroSoft2 from "@/assets/hero-soft-2.jpg";
+import heroSoft3 from "@/assets/hero-soft-3.jpg";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Footer } from "@/components/Footer";
@@ -89,7 +89,7 @@ const Index = () => {
   const [promosError, setPromosError] = useState<string | null>(null);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
-  const heroImages = [testimonialsHero, hero2, hero3];
+  const heroImages = [heroSoft1, heroSoft2, heroSoft3];
 
   // Rotate hero images every 5 seconds
   useEffect(() => {
