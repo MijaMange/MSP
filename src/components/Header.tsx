@@ -53,20 +53,20 @@ export const Header = ({
   return (
     <header className="sticky top-0 z-50 w-full border-b-0 bg-background/80 backdrop-blur-md relative pt-4 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1px] after:bg-gradient-to-r after:from-transparent after:via-primary after:to-transparent after:bg-[length:200%_100%] after:animate-border-pulse">
       <nav className="container flex h-20 items-center justify-between animate-fade-in">
-        <Link to="/" className="flex items-center gap-2 group animate-slide-in-right" style={{ animationDelay: '0.1s' }}>
+        <Link to="/" className="flex items-center gap-3 group animate-slide-in-right" style={{ animationDelay: '0.1s' }}>
           {logoUrl ? (
             <img
               src={logoUrl}
               alt={`${tenantName || ''} logo`}
-              className="h-8 w-8 transition-transform group-hover:scale-110"
+              className="h-12 w-12 transition-transform group-hover:scale-110"
               loading="lazy"
               decoding="async"
             />
           ) : (
-            <div className="h-8 w-8 rounded bg-primary transition-transform group-hover:scale-110" />
+            <div className="h-12 w-12 rounded bg-primary transition-transform group-hover:scale-110" />
           )}
           {nameToShow && (
-            <span className="text-xl font-bold tracking-tight text-foreground">{nameToShow}</span>
+            <span className="text-2xl font-bold tracking-tight text-foreground">{nameToShow}</span>
           )}
         </Link>
 
