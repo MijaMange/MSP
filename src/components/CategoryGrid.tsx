@@ -84,8 +84,8 @@ export const CategoryGrid = () => {
               style={{ animationDelay: `${index * 0.1}s` }}
             >
               <div className="relative h-full transform-gpu will-change-transform transition-transform duration-300 ease-out group-hover:scale-110 z-0">
-                {/* White background with subtle gradient on hover */}
-                <div className="absolute inset-px bg-background group-hover:bg-gradient-to-br group-hover:from-blue-50 group-hover:to-purple-50 transition-all duration-300 overflow-hidden z-0" />
+                {/* Background with proper dark mode support */}
+                <div className="absolute inset-px bg-card group-hover:bg-accent/20 transition-all duration-300 overflow-hidden z-0" />
                 
                 {/* Content overlay */}
                 <div className="relative z-10 h-full flex items-center justify-between px-8 md:px-12">
