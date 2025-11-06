@@ -260,19 +260,47 @@ export const Header = ({
             </NavigationMenuList>
           </NavigationMenu>
 
-          {/* Contact Link */}
-          {navLinks.map((link) => link.to === "/contact" && (
-            <Link
-              key={link.to}
-              to={link.to}
-              className={`text-sm font-medium transition-colors px-4 ${
-                isActive(link.to) ? "text-gray-900 font-semibold" : "text-gray-600 hover:text-gray-900"
-              }`}
-              aria-current={isActive(link.to) ? "page" : undefined}
-            >
-              {link.label}
-            </Link>
-          ))}
+          {/* Contact Dropdown */}
+          <NavigationMenu>
+            <NavigationMenuList>
+              <NavigationMenuItem>
+                <NavigationMenuTrigger className="text-sm font-medium text-gray-600 hover:text-gray-900 bg-transparent hover:bg-transparent data-[state=open]:bg-transparent">
+                  Contact
+                </NavigationMenuTrigger>
+                <NavigationMenuContent>
+                  <div className="w-[300px] p-4 bg-white">
+                    <ul className="space-y-2">
+                      <li>
+                        <Link to="/contact" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md transition-colors">
+                          Contact us
+                        </Link>
+                      </li>
+                      <li>
+                        <Link to="/contact/support" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md transition-colors">
+                          Support information
+                        </Link>
+                      </li>
+                      <li>
+                        <Link to="/contact/sales" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md transition-colors">
+                          Sales inquiries
+                        </Link>
+                      </li>
+                      <li>
+                        <Link to="/contact/partners" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md transition-colors">
+                          Partner inquiries
+                        </Link>
+                      </li>
+                      <li>
+                        <Link to="/contact/locations" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md transition-colors">
+                          Our locations
+                        </Link>
+                      </li>
+                    </ul>
+                  </div>
+                </NavigationMenuContent>
+              </NavigationMenuItem>
+            </NavigationMenuList>
+          </NavigationMenu>
 
           <Button
             asChild
@@ -383,19 +411,27 @@ export const Header = ({
               </div>
             </div>
 
-            {/* Contact Link */}
-            {navLinks.map((link) => link.to === "/contact" && (
-              <Link
-                key={link.to}
-                to={link.to}
-                onClick={() => setIsMenuOpen(false)}
-                className={`text-sm font-medium transition-colors ${
-                  isActive(link.to) ? "text-gray-900" : "text-gray-600 hover:text-gray-900"
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
+            {/* Mobile Contact Section */}
+            <div className="space-y-2">
+              <div className="text-sm font-medium text-gray-900 px-2">Contact</div>
+              <div className="pl-4 space-y-2">
+                <Link to="/contact" onClick={() => setIsMenuOpen(false)} className="block text-sm text-gray-600 hover:text-gray-900">
+                  Contact us
+                </Link>
+                <Link to="/contact/support" onClick={() => setIsMenuOpen(false)} className="block text-sm text-gray-600 hover:text-gray-900">
+                  Support information
+                </Link>
+                <Link to="/contact/sales" onClick={() => setIsMenuOpen(false)} className="block text-sm text-gray-600 hover:text-gray-900">
+                  Sales inquiries
+                </Link>
+                <Link to="/contact/partners" onClick={() => setIsMenuOpen(false)} className="block text-sm text-gray-600 hover:text-gray-900">
+                  Partner inquiries
+                </Link>
+                <Link to="/contact/locations" onClick={() => setIsMenuOpen(false)} className="block text-sm text-gray-600 hover:text-gray-900">
+                  Our locations
+                </Link>
+              </div>
+            </div>
 
             <Button asChild className="w-full mt-2 bg-gray-900/75 text-white hover:bg-gray-900/90">
               <Link to={primaryCta.href} onClick={() => setIsMenuOpen(false)}>
