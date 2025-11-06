@@ -349,10 +349,12 @@ const Index = () => {
                 key={index}
                 src={img}
                 alt={`Professional collaboration ${index + 1}`}
-                className={`absolute inset-0 h-full w-full object-cover transition-all duration-1000 ${
+                className={`absolute inset-0 h-full w-full object-cover transition-all duration-1000 ease-in-out ${
                   index === currentImageIndex
-                    ? 'opacity-100 scale-100'
-                    : 'opacity-0 scale-105'
+                    ? 'translate-x-0 opacity-100'
+                    : index < currentImageIndex || (currentImageIndex === 0 && index === heroImages.length - 1)
+                    ? '-translate-x-full opacity-0'
+                    : 'translate-x-full opacity-0'
                 }`}
               />
             ))}
