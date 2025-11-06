@@ -309,10 +309,10 @@ const Index = () => {
               {/* Content on top of aurora */}
               <div className="relative z-10">
                 {/* Separator space */}
-                <div className="h-28" />
+                <div className="h-16" />
                 
                 {/* Trusted Partners Section */}
-                <section className="py-12 overflow-hidden">
+                <section className="py-8 overflow-hidden">
                   <div className="container">
                     <p className="mb-8 text-center text-sm font-medium uppercase tracking-wider text-muted-foreground">
                       Trusted Partners
