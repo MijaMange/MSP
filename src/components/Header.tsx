@@ -75,6 +75,9 @@ export const Header = ({
       {/* Top border line */}
       <div className="absolute top-12 left-0 right-0 h-[1px] bg-border" />
       
+      {/* Middle border line (along bottom of nav/CTA) */}
+      <div className="absolute top-[calc(3rem+4rem)] left-0 right-0 h-[1px] bg-border" />
+      
       {/* Bottom border line */}
       <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-primary to-transparent bg-[length:200%_100%] animate-border-pulse" />
       
