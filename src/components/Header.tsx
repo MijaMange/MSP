@@ -52,8 +52,8 @@ export const Header = ({
 
   return (
     <header className="sticky top-0 z-50 w-full border-b-0 bg-background/80 backdrop-blur-md relative after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1px] after:bg-gradient-to-r after:from-transparent after:via-primary after:to-transparent after:bg-[length:200%_100%] after:animate-border-pulse">
-      <nav className="container flex h-20 items-center justify-between">
-        <Link to="/" className="flex items-center gap-2 group">
+      <nav className="container flex h-20 items-center justify-between animate-fade-in">
+        <Link to="/" className="flex items-center gap-2 group animate-slide-in-right" style={{ animationDelay: '0.1s' }}>
           {logoUrl ? (
             <img
               src={logoUrl}
@@ -71,7 +71,7 @@ export const Header = ({
         </Link>
 
         {/* 🔍 Search Bar */}
-        <div className="hidden md:flex items-center max-w-xs mx-6 relative">
+        <div className="hidden md:flex items-center max-w-xs mx-6 relative animate-fade-in" style={{ animationDelay: '0.2s' }}>
           <div className="relative w-full">
             	<input
               type="search"
@@ -122,13 +122,13 @@ export const Header = ({
 
 
         {/* 🌐 Desktop Navigation */}
-        <div className="hidden items-center md:flex gap-1">
+        <div className="hidden items-center md:flex gap-1 animate-slide-in-right" style={{ animationDelay: '0.3s' }}>
           {/* Home Link */}
           {navLinks.map((link) => link.to === "/" && (
             <Link
               key={link.to}
               to={link.to}
-              className={`text-sm font-medium transition-colors px-4 ${
+              className={`text-sm font-medium transition-all duration-200 px-4 hover:-translate-y-0.5 ${
                 isActive(link.to) ? "text-foreground font-semibold" : "text-muted-foreground hover:text-foreground"
               }`}
               aria-current={isActive(link.to) ? "page" : undefined}
@@ -143,7 +143,7 @@ export const Header = ({
           <NavigationMenu>
             <NavigationMenuList>
               <NavigationMenuItem>
-                <NavigationMenuTrigger className="text-sm font-medium text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent">
+                <NavigationMenuTrigger className="text-sm font-medium text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200 hover:-translate-y-0.5">
                   Products
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
@@ -202,7 +202,7 @@ export const Header = ({
           <NavigationMenu>
             <NavigationMenuList>
               <NavigationMenuItem>
-                <NavigationMenuTrigger className="text-sm font-medium text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent">
+                <NavigationMenuTrigger className="text-sm font-medium text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200 hover:-translate-y-0.5">
                   FAQ
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
@@ -273,7 +273,7 @@ export const Header = ({
           <NavigationMenu>
             <NavigationMenuList>
               <NavigationMenuItem>
-                <NavigationMenuTrigger className="text-sm font-medium text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent">
+                <NavigationMenuTrigger className="text-sm font-medium text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200 hover:-translate-y-0.5">
                   Contact
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
@@ -313,7 +313,8 @@ export const Header = ({
 
           <Link 
             to={primaryCta.href}
-            className="h-20 flex items-center justify-center px-8 bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_100%] text-primary-foreground font-medium text-sm hover:bg-[position:100%_0] transition-all duration-500 rounded-none -my-[1px]"
+            className="h-20 flex items-center justify-center px-8 bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_100%] text-primary-foreground font-medium text-sm hover:bg-[position:100%_0] transition-all duration-500 rounded-none -my-[1px] animate-scale-in"
+            style={{ animationDelay: '0.4s' }}
           >
             {primaryCta.label}
           </Link>
