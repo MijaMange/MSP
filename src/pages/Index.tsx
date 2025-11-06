@@ -352,13 +352,14 @@ const Index = () => {
                 key={index}
                 src={img}
                 alt={`Professional collaboration ${index + 1}`}
-                className={`absolute inset-0 h-full w-full object-cover transition-all duration-1000 ease-in-out ${
+                className={`absolute inset-0 h-full w-full object-cover transition-all duration-1000 ease-in-out brightness-110 saturate-110 contrast-95 ${
                   index === currentImageIndex
                     ? 'translate-x-0 opacity-100'
                     : index < currentImageIndex || (currentImageIndex === 0 && index === heroImages.length - 1)
                     ? '-translate-x-full opacity-0'
                     : 'translate-x-full opacity-0'
                 }`}
+                style={{ filter: 'blur(0.5px)' }}
               />
             ))}
           </div>
