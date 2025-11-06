@@ -140,15 +140,15 @@ export default {
         },
         "float-slow": {
           "0%, 100%": { transform: "translate(0, 0) scale(1.08)" },
-          "25%": { transform: "translate(8%, -5%) scale(1.10)" },
-          "50%": { transform: "translate(-6%, 8%) scale(1.08)" },
-          "75%": { transform: "translate(-8%, -4%) scale(1.09)" },
+          "25%": { transform: "translate(1%, -0.5%) scale(1.10)" },
+          "50%": { transform: "translate(-0.5%, 1%) scale(1.08)" },
+          "75%": { transform: "translate(-1%, -0.5%) scale(1.09)" },
         },
         "float-fast": {
           "0%, 100%": { transform: "translate(0, 0)" },
-          "25%": { transform: "translate(-15%, 10%)" },
-          "50%": { transform: "translate(10%, -15%)" },
-          "75%": { transform: "translate(15%, 5%)" },
+          "25%": { transform: "translate(-1.5%, 1%)" },
+          "50%": { transform: "translate(1%, -1.5%)" },
+          "75%": { transform: "translate(1.5%, 0.5%)" },
         },
         "particle-float-1": {
           "0%, 100%": { transform: "translate(0, 0)", opacity: "0.6" },
