@@ -71,8 +71,14 @@ export const Header = ({
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b-0 bg-background/80 backdrop-blur-md relative pt-12 pb-6 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1px] after:bg-gradient-to-r after:from-transparent after:via-primary after:to-transparent after:bg-[length:200%_100%] after:animate-border-pulse">
-      <nav className="container flex h-16 items-center justify-between animate-fade-in">
+    <header className="sticky top-0 z-50 w-full border-b-0 bg-background/80 backdrop-blur-md relative pt-12 pb-6 overflow-hidden after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1px] after:bg-gradient-to-r after:from-transparent after:via-primary after:to-transparent after:bg-[length:200%_100%] after:animate-border-pulse">
+      {/* Aurora Borealis Background */}
+      <div className="absolute inset-0 -z-10 opacity-30">
+        <div className="absolute inset-0 bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-green-500/20 animate-[aurora_15s_ease-in-out_infinite]" />
+        <div className="absolute inset-0 bg-gradient-to-l from-yellow-400/15 via-green-400/15 to-pink-400/15 animate-[aurora_20s_ease-in-out_infinite_reverse]" style={{ animationDelay: '-5s' }} />
+        <div className="absolute inset-0 bg-gradient-to-br from-purple-400/10 via-pink-500/10 to-yellow-400/10 animate-[aurora_25s_ease-in-out_infinite]" style={{ animationDelay: '-10s' }} />
+      </div>
+      <nav className="container flex h-16 items-center justify-between animate-fade-in relative z-10">
         <Link to="/" className="flex items-center gap-3 group animate-slide-in-right" style={{ animationDelay: '0.1s' }}>
           {logoToShow ? (
             <img
