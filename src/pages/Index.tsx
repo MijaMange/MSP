@@ -254,10 +254,10 @@ const Index = () => {
       <div className="relative">
         <button
           onClick={() => setShowDebug(!showDebug)}
-          className="absolute top-0 right-4 z-10 px-3 py-1 text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-b-md transition-colors"
+          className="absolute top-0 right-4 z-10 px-2 py-0.5 text-[10px] bg-muted/30 hover:bg-muted/50 text-muted-foreground/50 hover:text-muted-foreground rounded-b transition-all opacity-30 hover:opacity-100"
           aria-label="Toggle debug info"
         >
-          {showDebug ? "Hide" : "Debug"} ℹ️
+          {showDebug ? "Hide" : "Debug"}
         </button>
         
         {showDebug && (
