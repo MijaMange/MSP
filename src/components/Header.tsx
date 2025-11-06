@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { Menu, X, ChevronDown, Search } from "lucide-react";
 import { useId, useState } from "react";
 import { config } from "@/config";
 import { Button } from "@/components/ui/button";
@@ -70,6 +70,20 @@ export const Header = ({
             </span>
           )}
         </Link>
+
+        {/* 🔍 Search Bar */}
+        <div className="hidden md:flex items-center flex-1 max-w-md mx-8">
+          <div className="relative w-full">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+            <input
+              type="search"
+              placeholder="Search products, solutions..."
+              className="w-full pl-10 pr-4 py-2 text-sm bg-gray-50 border border-gray-200 rounded-full text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-300 focus:bg-white transition-all duration-200"
+              aria-label="Search"
+            />
+          </div>
+        </div>
+
 
         {/* 🌐 Desktop Navigation */}
         <div className="hidden items-center md:flex">
