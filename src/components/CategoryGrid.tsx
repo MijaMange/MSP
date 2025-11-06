@@ -80,17 +80,17 @@ export const CategoryGrid = () => {
             <Link
               key={category.id}
               to={category.href}
-              className="group relative overflow-hidden rounded-lg border border-border transition-all duration-300 hover:shadow-2xl hover:scale-105 animate-fade-in h-32 md:h-40"
+              className="group relative overflow-hidden rounded-lg border-2 border-border transition-all duration-300 hover:shadow-2xl hover:scale-110 hover:border-primary/50 hover:z-10 animate-fade-in h-32 md:h-40"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
-              {/* White background */}
-              <div className="absolute inset-0 bg-background" />
+              {/* White background with subtle gradient on hover */}
+              <div className="absolute inset-0 bg-background group-hover:bg-gradient-to-br group-hover:from-blue-50 group-hover:to-purple-50 transition-all duration-300" />
               
               {/* Content overlay */}
               <div className="relative h-full flex items-center justify-between px-8 md:px-12">
                 {/* Text */}
                 <div className="flex-1">
-                  <h3 className="text-xl md:text-2xl font-bold mb-1 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                  <h3 className="text-xl md:text-2xl font-bold mb-1 bg-gradient-to-r from-blue-600 via-purple-600 to-blue-600 bg-[length:200%_auto] animate-[shimmer_3s_linear_infinite] bg-clip-text text-transparent">
                     {category.title}
                   </h3>
                   <p className="text-sm md:text-base text-muted-foreground">
