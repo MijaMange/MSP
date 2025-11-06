@@ -95,10 +95,16 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
                           
                           const parts = title.split(companyName);
                           
+                          // Determine gradient color based on company
+                          const isStrongLink = companyName.toLowerCase().includes('stronglink');
+                          const gradientClass = isStrongLink
+                            ? "bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent bg-[length:200%_auto] animate-[shimmer_3s_linear_infinite]"
+                            : "bg-gradient-to-r from-orange-500 via-orange-600 to-orange-500 bg-clip-text text-transparent bg-[length:200%_auto] animate-[shimmer_3s_linear_infinite]";
+                          
                           return (
                             <>
                               {parts[0]}
-                              <span className="bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent bg-[length:200%_auto] animate-[shimmer_3s_linear_infinite]">
+                              <span className={gradientClass}>
                                 {companyName}
                               </span>
                               {parts[1]}
