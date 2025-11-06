@@ -79,11 +79,6 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
                   <div className="flex flex-col lg:flex-row items-stretch gap-0 h-full">
                     {/* Left copy */}
                     <div className="flex-1 flex flex-col justify-center p-6 md:p-8 lg:p-12 space-y-4 lg:space-y-5">
-                      {p.data?.highlight && (
-                        <span className="inline-block w-fit px-4 py-1.5 text-xs md:text-sm font-medium text-gray-600 animate-fade-in">
-                          {p.data.highlight}
-                        </span>
-                      )}
                       <h2 className="text-2xl md:text-3xl lg:text-4xl font-semibold text-gray-900 leading-[1.15] tracking-tight animate-fade-in">
                         {(() => {
                           const title = p.data?.title ?? p.slug;
