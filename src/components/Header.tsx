@@ -178,8 +178,8 @@ export const Header = ({
                     Products
                   </Link>
                 </NavigationMenuTrigger>
-                <NavigationMenuContent className="left-0 w-screen">
-                  <div className="container py-12 px-8">
+                <NavigationMenuContent className="left-0 right-0 w-screen border-2 border-white/20 bg-background/95 backdrop-blur-md">
+                  <div className="container py-12 px-8 max-w-full">
                     <div className="grid grid-cols-4 gap-12">
                       <div>
                         <h3 className="text-sm font-bold text-primary mb-6">All Products</h3>
@@ -253,8 +253,8 @@ export const Header = ({
                 <NavigationMenuTrigger className="text-sm font-medium text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200 hover:-translate-y-0.5">
                   FAQ
                 </NavigationMenuTrigger>
-                <NavigationMenuContent className="left-0 w-screen">
-                  <div className="container py-12 px-8">
+                <NavigationMenuContent className="left-0 right-0 w-screen border-2 border-white/20 bg-background/95 backdrop-blur-md">
+                  <div className="container py-12 px-8 max-w-full">
                     <div className="grid grid-cols-3 gap-12">
                       <div>
                         <h3 className="text-sm font-bold text-primary mb-6">General</h3>
@@ -332,8 +332,8 @@ export const Header = ({
                 <NavigationMenuTrigger className="text-sm font-medium text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200 hover:-translate-y-0.5">
                   Contact
                 </NavigationMenuTrigger>
-                <NavigationMenuContent className="left-0 w-screen">
-                  <div className="container py-12 px-8">
+                <NavigationMenuContent className="left-0 right-0 w-screen border-2 border-white/20 bg-background/95 backdrop-blur-md">
+                  <div className="container py-12 px-8 max-w-full">
                     <div className="grid grid-cols-3 gap-12">
                       <div>
                         <h3 className="text-sm font-bold text-primary mb-6">Get in Touch</h3>
