@@ -167,7 +167,7 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
         {/* Pill Dots */}
         {count > 1 && (
           <div 
-            className="mt-8 flex items-center justify-center gap-1.5 opacity-40"
+            className="mt-8 flex items-center justify-center gap-1.5 opacity-20"
             role="tablist"
             aria-label="Carousel navigation"
           >
