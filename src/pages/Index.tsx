@@ -309,21 +309,21 @@ const Index = () => {
             <p className="mb-8 text-center text-sm font-medium uppercase tracking-wider text-muted-foreground">
               Trusted Partners
             </p>
-            <div className="relative">
-              <div className="flex animate-scroll-left">
-                {/* First set of logos */}
-                {config.partnerLogos.map((p) => (
-                  <div key={p.name} className="flex-shrink-0 mx-8">
-                    <PartnerLogo name={p.name} src={p.url} />
-                  </div>
-                ))}
-                {/* Duplicate set for seamless loop */}
-                {config.partnerLogos.map((p) => (
-                  <div key={`${p.name}-2`} className="flex-shrink-0 mx-8">
-                    <PartnerLogo name={p.name} src={p.url} />
-                  </div>
-                ))}
-              </div>
+          </div>
+          <div className="relative overflow-hidden">
+            <div className="flex animate-scroll-left">
+              {/* First set of logos */}
+              {config.partnerLogos.map((p) => (
+                <div key={p.name} className="flex-shrink-0 mx-8">
+                  <PartnerLogo name={p.name} src={p.url} />
+                </div>
+              ))}
+              {/* Duplicate set for seamless loop */}
+              {config.partnerLogos.map((p) => (
+                <div key={`${p.name}-2`} className="flex-shrink-0 mx-8">
+                  <PartnerLogo name={p.name} src={p.url} />
+                </div>
+              ))}
             </div>
           </div>
         </section>
