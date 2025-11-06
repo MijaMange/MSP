@@ -28,6 +28,7 @@ export const Header = ({
   tenantName,
 }: HeaderProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isSearchFocused, setIsSearchFocused] = useState(false);
   const location = useLocation();
   const panelId = useId();
 
@@ -72,16 +73,53 @@ export const Header = ({
         </Link>
 
         {/* 🔍 Search Bar */}
-        <div className="hidden md:flex items-center max-w-xs mx-6">
+        <div className="hidden md:flex items-center max-w-xs mx-6 relative">
           <div className="relative w-full">
             <input
               type="search"
-              placeholder=""
+              placeholder="Search"
               className="w-full pl-4 pr-10 py-2 text-sm bg-gray-50 border border-gray-200 rounded-full text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-300 focus:bg-white transition-all duration-200"
               aria-label="Search"
+              onFocus={() => setIsSearchFocused(true)}
+              onBlur={() => setTimeout(() => setIsSearchFocused(false), 200)}
             />
             <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
           </div>
+          
+          {/* Search Dropdown */}
+          {isSearchFocused && (
+            <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-2xl shadow-lg p-6 z-50 animate-fade-in">
+              <div className="space-y-4">
+                <h3 className="text-xs font-medium text-gray-500 uppercase tracking-wide">Quick Links</h3>
+                <ul className="space-y-3">
+                  <li>
+                    <Link to="/products/cloud" className="flex items-center gap-2 text-sm text-gray-700 hover:text-gray-900 transition-colors group">
+                      <span className="text-gray-400 group-hover:text-gray-600 transition-colors">→</span>
+                      Cloud & Infrastructure
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/products/security" className="flex items-center gap-2 text-sm text-gray-700 hover:text-gray-900 transition-colors group">
+                      <span className="text-gray-400 group-hover:text-gray-600 transition-colors">→</span>
+                      Security Solutions
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/faq/general" className="flex items-center gap-2 text-sm text-gray-700 hover:text-gray-900 transition-colors group">
+                      <span className="text-gray-400 group-hover:text-gray-600 transition-colors">→</span>
+                      FAQ & Support
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/contact" className="flex items-center gap-2 text-sm text-gray-700 hover:text-gray-900 transition-colors group">
+                      <span className="text-gray-400 group-hover:text-gray-600 transition-colors">→</span>
+                      Contact Us
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          )}
         </div>
 
 
