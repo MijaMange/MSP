@@ -74,18 +74,18 @@ export const CategoryGrid = () => {
           </p>
         </div>
 
-        {/* Category Boxes - 2 per row */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Category Boxes - 2 per row, vägg i vägg */}
+        <div className="grid grid-cols-1 md:grid-cols-2 border-l border-t border-border">
           {categories.map((category, index) => (
             <Link
               key={category.id}
               to={category.href}
-              className="group relative block w-full rounded-lg border-2 border-border transform-gpu will-change-transform transition-transform duration-300 ease-out hover:scale-105 hover:shadow-xl hover:z-20 h-32 md:h-40"
+              className="group relative block w-full border-r border-b border-border transform-gpu will-change-transform transition-transform duration-300 ease-out hover:scale-105 hover:shadow-xl hover:z-20 h-32 md:h-40"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
               <div className="relative h-full transform-gpu will-change-transform transition-transform duration-300 ease-out group-hover:scale-110 z-0">
                 {/* White background with subtle gradient on hover */}
-                <div className="absolute inset-px bg-background group-hover:bg-gradient-to-br group-hover:from-blue-50 group-hover:to-purple-50 transition-all duration-300 rounded-lg overflow-hidden z-0" />
+                <div className="absolute inset-px bg-background group-hover:bg-gradient-to-br group-hover:from-blue-50 group-hover:to-purple-50 transition-all duration-300 overflow-hidden z-0" />
                 
                 {/* Content overlay */}
                 <div className="relative z-10 h-full flex items-center justify-between px-8 md:px-12">
