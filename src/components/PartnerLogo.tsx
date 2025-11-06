@@ -53,30 +53,30 @@ export default function PartnerLogo({ name, src, className }: Props) {
   // Container och filter-klasser per tema
   const containerClasses = useMemo(() => {
     if (isDark) {
-      // MÖRKT TEMA → ljus bakgrund för kontrast
-      return "bg-white/90 rounded-lg px-4 py-2";
+      // MÖRKT TEMA → ljus bakgrund med skugga och animation
+      return "bg-white rounded-xl px-6 py-3 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105";
     }
-    return "";
+    return "transition-all duration-300 hover:scale-105";
   }, [isDark]);
 
   const filterClasses = useMemo(() => {
     if (isDark) {
-      // MÖRKT TEMA → behåll original färger (ingen filter)
-      return "opacity-95 hover:opacity-100";
+      // MÖRKT TEMA → behåll original färger med smooth fade
+      return "opacity-90 hover:opacity-100 transition-opacity duration-300";
     }
     // LJUS TEMA → behåll neutral/färg, lite nedtonad; blir tydligare vid hover
-    return "grayscale-[25%] opacity-80 hover:opacity-100 hover:grayscale-0";
+    return "grayscale-[25%] opacity-80 hover:opacity-100 hover:grayscale-0 transition-all duration-300";
   }, [isDark]);
 
   return (
-    <div className={containerClasses}>
+    <div className={`inline-flex items-center justify-center ${containerClasses}`}>
       <img
         src={src}
         alt={name}
         loading="lazy"
         height={36}
         className={[
-          "h-8 md:h-9 transition-all duration-300",
+          "h-8 md:h-9",
           filterClasses,
           className || "",
         ].join(" ")}
