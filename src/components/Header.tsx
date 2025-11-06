@@ -73,10 +73,10 @@ export const Header = ({
         {/* 🔍 Search Bar */}
         <div className="hidden md:flex items-center max-w-xs mx-6 relative">
           <div className="relative w-full">
-            <input
+            	<input
               type="search"
               placeholder="Search"
-              className="w-full pl-4 pr-10 py-2 text-sm bg-muted/50 dark:bg-muted border border-border dark:border-white/20 rounded-full text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:bg-background transition-all duration-200"
+              className="w-full pl-4 pr-10 py-2 text-sm bg-muted/50 dark:bg-muted/40 border border-border dark:border-foreground/30 rounded-full text-foreground placeholder-muted-foreground dark:ring-1 dark:ring-foreground/15 focus:outline-none focus:ring-2 focus:ring-ring focus:bg-background transition-all duration-200"
               aria-label="Search"
               onFocus={() => setIsSearchFocused(true)}
               onBlur={() => setTimeout(() => setIsSearchFocused(false), 200)}
