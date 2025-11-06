@@ -54,7 +54,7 @@ export default function PartnerLogo({ name, src, className }: Props) {
   const containerClasses = useMemo(() => {
     if (isDark) {
       // MÖRKT TEMA → ljus bakgrund med skugga och animation
-      return "bg-white rounded-xl px-6 py-3 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105";
+      return "bg-white rounded-lg px-8 py-4 shadow-md hover:shadow-xl transition-all duration-300 hover:scale-105";
     }
     return "transition-all duration-300 hover:scale-105";
   }, [isDark]);
@@ -62,7 +62,7 @@ export default function PartnerLogo({ name, src, className }: Props) {
   const filterClasses = useMemo(() => {
     if (isDark) {
       // MÖRKT TEMA → behåll original färger med smooth fade
-      return "opacity-90 hover:opacity-100 transition-opacity duration-300";
+      return "opacity-100 hover:opacity-100 transition-opacity duration-300";
     }
     // LJUS TEMA → behåll neutral/färg, lite nedtonad; blir tydligare vid hover
     return "grayscale-[25%] opacity-80 hover:opacity-100 hover:grayscale-0 transition-all duration-300";
