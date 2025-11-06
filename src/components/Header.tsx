@@ -150,6 +150,11 @@ export const Header = ({
                   <div className="w-[300px] p-4 bg-white">
                     <ul className="space-y-2">
                       <li>
+                        <Link to="/products" className="block px-4 py-2 text-sm font-semibold text-gray-900 hover:bg-gray-100 rounded-md transition-colors">
+                          All Products
+                        </Link>
+                      </li>
+                      <li className="border-t pt-2">
                         <Link to="/products/cloud" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md transition-colors">
                           Cloud & Infrastructure
                         </Link>
@@ -348,6 +353,9 @@ export const Header = ({
             <div className="space-y-2">
               <div className="text-sm font-medium text-gray-900 px-2">Products</div>
               <div className="pl-4 space-y-2">
+                <Link to="/products" onClick={() => setIsMenuOpen(false)} className="block text-sm font-semibold text-gray-900 hover:text-gray-900">
+                  All Products
+                </Link>
                 <Link to="/products/cloud" onClick={() => setIsMenuOpen(false)} className="block text-sm text-gray-600 hover:text-gray-900">
                   Cloud & Infrastructure
                 </Link>
