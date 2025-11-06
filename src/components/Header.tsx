@@ -3,7 +3,6 @@ import { Menu, X, ChevronDown, Search } from "lucide-react";
 import { useId, useState, useEffect } from "react";
 import { config } from "@/config";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -158,7 +157,7 @@ export const Header = ({
             </Link>
           ))}
           
-          <Separator orientation="vertical" className="h-16 mx-3" />
+          <span className="text-muted-foreground px-1 text-4xl font-extralight">/</span>
           
           {/* Products Dropdown */}
           <NavigationMenu>
@@ -219,7 +218,7 @@ export const Header = ({
             </NavigationMenuList>
           </NavigationMenu>
 
-          <Separator orientation="vertical" className="h-16 mx-3" />
+          <span className="text-muted-foreground px-1 text-4xl font-extralight">/</span>
 
           {/* FAQ Dropdown */}
           <NavigationMenu>
@@ -290,7 +289,7 @@ export const Header = ({
             </NavigationMenuList>
           </NavigationMenu>
 
-          <Separator orientation="vertical" className="h-16 mx-3" />
+          <span className="text-muted-foreground px-1 text-4xl font-extralight">/</span>
 
           {/* Contact Dropdown */}
           <NavigationMenu>
