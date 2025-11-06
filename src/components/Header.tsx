@@ -76,7 +76,7 @@ export const Header = ({
           <div className="relative w-full">
             <input
               type="search"
-              placeholder="Search products, categories or features…"
+              placeholder=""
               className="w-full pl-4 pr-10 py-2 text-sm bg-gray-50 border border-gray-200 rounded-full text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-300 focus:bg-white transition-all duration-200"
               aria-label="Search"
             />
