@@ -139,6 +139,75 @@ export const Header = ({
             </NavigationMenuList>
           </NavigationMenu>
 
+          {/* FAQ Dropdown */}
+          <NavigationMenu>
+            <NavigationMenuList>
+              <NavigationMenuItem>
+                <NavigationMenuTrigger className="text-sm font-medium text-gray-600 hover:text-gray-900 bg-transparent hover:bg-transparent data-[state=open]:bg-transparent">
+                  FAQ
+                </NavigationMenuTrigger>
+                <NavigationMenuContent>
+                  <div className="w-[300px] p-4 bg-white">
+                    <ul className="space-y-2">
+                      <li>
+                        <Link to="/faq/general" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md transition-colors">
+                          General Questions
+                        </Link>
+                      </li>
+                      <li>
+                        <Link to="/faq/pricing" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md transition-colors">
+                          Pricing & Billing
+                        </Link>
+                      </li>
+                      <li>
+                        <Link to="/faq/onboarding" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md transition-colors">
+                          Onboarding & Implementation
+                        </Link>
+                      </li>
+                      <li>
+                        <Link to="/faq/security" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md transition-colors">
+                          Security & Compliance
+                        </Link>
+                      </li>
+                      <li>
+                        <Link to="/faq/support" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md transition-colors">
+                          Support & SLA
+                        </Link>
+                      </li>
+                      <li>
+                        <Link to="/faq/technical" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md transition-colors">
+                          Technical Requirements
+                        </Link>
+                      </li>
+                      <li>
+                        <div className="px-4 py-2">
+                          <div className="text-sm font-semibold text-gray-900 mb-2">Product Category FAQs</div>
+                          <ul className="space-y-1 pl-2">
+                            <li>
+                              <Link to="/faq/products/cloud" className="block px-2 py-1 text-sm text-gray-600 hover:bg-gray-100 rounded-md transition-colors">
+                                Cloud & Infrastructure
+                              </Link>
+                            </li>
+                            <li>
+                              <Link to="/faq/products/security" className="block px-2 py-1 text-sm text-gray-600 hover:bg-gray-100 rounded-md transition-colors">
+                                Security Solutions
+                              </Link>
+                            </li>
+                            <li>
+                              <Link to="/faq/products/finance" className="block px-2 py-1 text-sm text-gray-600 hover:bg-gray-100 rounded-md transition-colors">
+                                Finance & Accounting
+                              </Link>
+                            </li>
+                          </ul>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+                </NavigationMenuContent>
+              </NavigationMenuItem>
+            </NavigationMenuList>
+          </NavigationMenu>
+
           <Button
             asChild
             className="ml-2 bg-gray-900 text-white hover:bg-gray-800 shadow-sm transition-all duration-200"
@@ -205,6 +274,45 @@ export const Header = ({
                 <Link to="/products/hr" onClick={() => setIsMenuOpen(false)} className="block text-sm text-gray-600 hover:text-gray-900">
                   HR & People
                 </Link>
+              </div>
+            </div>
+
+            {/* Mobile FAQ Section */}
+            <div className="space-y-2">
+              <div className="text-sm font-medium text-gray-900 px-2">FAQ</div>
+              <div className="pl-4 space-y-2">
+                <Link to="/faq/general" onClick={() => setIsMenuOpen(false)} className="block text-sm text-gray-600 hover:text-gray-900">
+                  General Questions
+                </Link>
+                <Link to="/faq/pricing" onClick={() => setIsMenuOpen(false)} className="block text-sm text-gray-600 hover:text-gray-900">
+                  Pricing & Billing
+                </Link>
+                <Link to="/faq/onboarding" onClick={() => setIsMenuOpen(false)} className="block text-sm text-gray-600 hover:text-gray-900">
+                  Onboarding & Implementation
+                </Link>
+                <Link to="/faq/security" onClick={() => setIsMenuOpen(false)} className="block text-sm text-gray-600 hover:text-gray-900">
+                  Security & Compliance
+                </Link>
+                <Link to="/faq/support" onClick={() => setIsMenuOpen(false)} className="block text-sm text-gray-600 hover:text-gray-900">
+                  Support & SLA
+                </Link>
+                <Link to="/faq/technical" onClick={() => setIsMenuOpen(false)} className="block text-sm text-gray-600 hover:text-gray-900">
+                  Technical Requirements
+                </Link>
+                <div className="pt-2">
+                  <div className="text-xs font-semibold text-gray-900 px-2 mb-1">Product Category FAQs</div>
+                  <div className="pl-4 space-y-1">
+                    <Link to="/faq/products/cloud" onClick={() => setIsMenuOpen(false)} className="block text-sm text-gray-600 hover:text-gray-900">
+                      Cloud & Infrastructure
+                    </Link>
+                    <Link to="/faq/products/security" onClick={() => setIsMenuOpen(false)} className="block text-sm text-gray-600 hover:text-gray-900">
+                      Security Solutions
+                    </Link>
+                    <Link to="/faq/products/finance" onClick={() => setIsMenuOpen(false)} className="block text-sm text-gray-600 hover:text-gray-900">
+                      Finance & Accounting
+                    </Link>
+                  </div>
+                </div>
               </div>
             </div>
 
