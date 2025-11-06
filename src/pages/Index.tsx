@@ -357,10 +357,10 @@ const Index = () => {
         )}
 
         {/* Full-width Image Section with Carousel */}
-        <section className="w-full relative -mt-24">
+        <section className="w-full relative">
           <div className="relative h-[400px] md:h-[500px] lg:h-[600px] w-full overflow-hidden">
-            {/* Gradient fade at top - blend with aurora */}
-            <div className="absolute top-0 left-0 right-0 h-48 bg-gradient-to-b from-background/0 via-background/20 to-transparent z-10 pointer-events-none" />
+            {/* Gradient fade at top - transparent blend */}
+            <div className="absolute top-0 left-0 right-0 h-48 bg-gradient-to-b from-transparent via-transparent to-black/0 z-10 pointer-events-none" />
             
             {/* Gradient fade at bottom */}
             <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent z-10 pointer-events-none" />
@@ -372,7 +372,7 @@ const Index = () => {
                 alt={`Professional collaboration ${index + 1}`}
                 className={`absolute inset-0 h-full w-full object-cover transition-all duration-1000 ease-in-out ${
                   index === currentImageIndex
-                    ? 'translate-x-0 opacity-100'
+                    ? 'translate-x-0 opacity-90'
                     : index < currentImageIndex || (currentImageIndex === 0 && index === heroImages.length - 1)
                     ? '-translate-x-full opacity-0'
                     : 'translate-x-full opacity-0'
