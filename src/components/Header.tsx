@@ -73,7 +73,7 @@ export const Header = ({
   return (
     <header className="sticky top-0 z-50 w-full border-b-0 bg-background/80 backdrop-blur-md relative pt-12 pb-6 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1px] after:bg-gradient-to-r after:from-transparent after:via-primary after:to-transparent after:bg-[length:200%_100%] after:animate-border-pulse">
       <nav className="container flex h-16 items-center justify-between animate-fade-in">
-        <Link to="/" className="flex items-center gap-3 group animate-slide-in-right" style={{ animationDelay: '0.1s' }}>
+        <Link to="/" className="flex items-center gap-3 group animate-slide-in-right pr-6 border-r border-border" style={{ animationDelay: '0.1s' }}>
           {logoToShow ? (
             <img
               src={logoToShow}
@@ -142,7 +142,7 @@ export const Header = ({
 
 
         {/* 🌐 Desktop Navigation */}
-        <div className="hidden items-center md:flex gap-1 animate-slide-in-right" style={{ animationDelay: '0.3s' }}>
+        <div className="hidden items-center md:flex gap-1 pl-6 border-l border-border animate-slide-in-right" style={{ animationDelay: '0.3s' }}>
           {/* Home Link */}
           {navLinks.map((link) => link.to === "/" && (
             <Link

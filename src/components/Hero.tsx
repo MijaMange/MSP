@@ -155,7 +155,7 @@ export const Hero = ({
           </div>
 
           <h1 
-            className="mb-6 text-4xl font-heading font-bold tracking-tight sm:text-5xl md:text-6xl opacity-0 animate-fade-in text-white drop-shadow-[0_2px_8px_rgba(0,0,0,.6)]"
+            className="mb-6 text-5xl font-heading font-extrabold tracking-tight sm:text-6xl md:text-7xl lg:text-8xl opacity-0 animate-fade-in text-white drop-shadow-[0_2px_8px_rgba(0,0,0,.6)]"
           >
             {heroTitle}
           </h1>
