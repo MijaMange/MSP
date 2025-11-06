@@ -138,6 +138,30 @@ export default {
           "0%": { transform: "scale(1.05) translate(0, 0)" },
           "100%": { transform: "scale(1.15) translate(-2%, -2%)" },
         },
+        "float-slow": {
+          "0%, 100%": { transform: "translate(0, 0) scale(1.1)" },
+          "25%": { transform: "translate(1%, -0.5%) scale(1.12)" },
+          "50%": { transform: "translate(-0.5%, 1%) scale(1.1)" },
+          "75%": { transform: "translate(-1%, -0.5%) scale(1.11)" },
+        },
+        "float-fast": {
+          "0%, 100%": { transform: "translate(0, 0)" },
+          "25%": { transform: "translate(-2%, 1%)" },
+          "50%": { transform: "translate(1%, -2%)" },
+          "75%": { transform: "translate(2%, 0.5%)" },
+        },
+        "particle-float-1": {
+          "0%, 100%": { transform: "translate(0, 0)", opacity: "0.3" },
+          "50%": { transform: "translate(-20px, -30px)", opacity: "0.6" },
+        },
+        "particle-float-2": {
+          "0%, 100%": { transform: "translate(0, 0)", opacity: "0.2" },
+          "50%": { transform: "translate(25px, -20px)", opacity: "0.5" },
+        },
+        "particle-float-3": {
+          "0%, 100%": { transform: "translate(0, 0)", opacity: "0.25" },
+          "50%": { transform: "translate(-15px, 25px)", opacity: "0.55" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",

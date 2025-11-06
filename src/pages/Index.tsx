@@ -344,30 +344,43 @@ const Index = () => {
         )}
 
         {/* Full-width Image Section with Carousel */}
-        <section className="w-full relative" style={{ perspective: '1000px' }}>
-          <div className="relative h-[400px] md:h-[500px] lg:h-[600px] w-full overflow-hidden">
-            
+        <section className="w-full relative overflow-hidden">
+          <div className="relative h-[400px] md:h-[500px] lg:h-[600px] w-full">
             {heroImages.map((img, index) => (
-              <img
+              <div
                 key={index}
-                src={img}
-                alt={`Professional collaboration ${index + 1}`}
-                className={`absolute inset-0 h-full w-full object-cover brightness-110 saturate-110 contrast-95 ${
-                  index === currentImageIndex
-                    ? 'opacity-100'
-                    : 'opacity-0'
+                className={`absolute inset-0 transition-opacity duration-1000 ${
+                  index === currentImageIndex ? 'opacity-100' : 'opacity-0'
                 }`}
-                style={{ 
-                  filter: 'blur(0.5px)',
-                  transition: 'all 1.2s cubic-bezier(0.4, 0, 0.2, 1)',
-                  transform: index === currentImageIndex 
-                    ? 'translateX(0) translateZ(0) rotateY(0deg) scale(1.05)' 
-                    : index < currentImageIndex || (currentImageIndex === 0 && index === heroImages.length - 1)
-                    ? 'translateX(-100%) translateZ(-100px) rotateY(-15deg) scale(0.9)'
-                    : 'translateX(100%) translateZ(-100px) rotateY(15deg) scale(0.9)',
-                  animation: index === currentImageIndex ? 'ken-burns 15s ease-in-out infinite alternate' : 'none'
-                }}
-              />
+              >
+                {/* Background layer - moves slower */}
+                <div className="absolute inset-0 animate-[float-slow_20s_ease-in-out_infinite]">
+                  <img
+                    src={img}
+                    alt={`Professional collaboration ${index + 1}`}
+                    className="absolute inset-0 h-full w-full object-cover brightness-110 saturate-110 contrast-95 scale-110"
+                    style={{ filter: 'blur(0.5px)' }}
+                  />
+                </div>
+                
+                {/* Foreground layer - moves faster in opposite direction */}
+                <div className="absolute inset-0 animate-[float-fast_15s_ease-in-out_infinite] pointer-events-none">
+                  <div 
+                    className="absolute inset-0 bg-gradient-to-br from-transparent via-white/5 to-transparent"
+                    style={{ 
+                      mixBlendMode: 'overlay',
+                      transform: 'translateZ(50px)'
+                    }}
+                  />
+                </div>
+                
+                {/* Floating particles for depth */}
+                <div className="absolute inset-0 pointer-events-none">
+                  <div className="absolute top-[20%] left-[30%] w-2 h-2 bg-white/30 rounded-full blur-sm animate-[particle-float-1_8s_ease-in-out_infinite]" />
+                  <div className="absolute top-[60%] right-[25%] w-3 h-3 bg-white/20 rounded-full blur-sm animate-[particle-float-2_12s_ease-in-out_infinite]" />
+                  <div className="absolute bottom-[30%] left-[50%] w-2 h-2 bg-white/25 rounded-full blur-sm animate-[particle-float-3_10s_ease-in-out_infinite]" />
+                </div>
+              </div>
             ))}
           </div>
         </section>
