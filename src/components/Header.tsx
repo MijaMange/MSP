@@ -78,16 +78,6 @@ export const Header = ({
       {/* Bottom border line (along bottom of nav/CTA) - animated */}
       <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-primary to-transparent bg-[length:200%_100%] animate-border-pulse" style={{ animationDelay: '0.5s' }} />
       
-      {/* Aurora Borealis Background - Subtle */}
-      <div className="absolute inset-0 -z-10 opacity-20 overflow-hidden">
-        {/* Main aurora waves */}
-        <div className="absolute inset-0 bg-gradient-to-r from-pink-500/30 via-purple-500/35 to-green-500/30 animate-[aurora-wave_12s_ease-in-out_infinite] blur-3xl" />
-        <div className="absolute inset-0 bg-gradient-to-l from-yellow-400/25 via-green-400/30 to-pink-400/25 animate-[aurora-wave_18s_ease-in-out_infinite_reverse] blur-3xl" style={{ animationDelay: '-4s' }} />
-        
-        {/* Dense aurora spots - very subtle */}
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-purple-500/40 rounded-full blur-3xl animate-[aurora-drift_20s_ease-in-out_infinite]" />
-        <div className="absolute top-0 right-1/3 w-80 h-80 bg-pink-500/35 rounded-full blur-3xl animate-[aurora-drift_25s_ease-in-out_infinite_reverse]" style={{ animationDelay: '-8s' }} />
-      </div>
       <nav className="container flex h-16 items-center justify-between animate-fade-in relative z-10">
         {/* Vertical animated line on the left */}
         <div className="absolute left-0 top-0 bottom-0 w-[1px] bg-gradient-to-b from-transparent via-primary to-transparent bg-[length:100%_200%] animate-border-pulse" style={{ animationDelay: '1s' }} />
