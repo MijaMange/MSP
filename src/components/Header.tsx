@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, ChevronDown, Search } from "lucide-react";
-import { useId, useState } from "react";
+import { useId, useState, useEffect } from "react";
 import { config } from "@/config";
 import { Button } from "@/components/ui/button";
 import {
@@ -32,12 +32,24 @@ export const Header = ({
   const location = useLocation();
   const panelId = useId();
 
-  // Fallback tenant name based on preview domain selection
+  // Store and retrieve tenant name from localStorage
+  useEffect(() => {
+    if (tenantName) {
+      try {
+        localStorage.setItem('tenantName', tenantName);
+      } catch {}
+    }
+  }, [tenantName]);
+
+  // Fallback tenant name based on preview domain selection or stored value
   let selectedDomain = '';
+  let storedTenantName = '';
   try {
     selectedDomain = (localStorage.getItem('selectedDomain') || '').trim().toLowerCase();
+    storedTenantName = localStorage.getItem('tenantName') || '';
   } catch {}
-  const nameToShow = tenantName || (selectedDomain === 'secure-texas.local' ? config.tenantName : undefined);
+  
+  const nameToShow = tenantName || storedTenantName || (selectedDomain === 'secure-texas.local' ? config.tenantName : undefined);
 
   // ✅ Fallbacks (om inget kommer från Supabase)
   const navLinks: NavItem[] =
@@ -144,7 +156,9 @@ export const Header = ({
             <NavigationMenuList>
               <NavigationMenuItem>
                 <NavigationMenuTrigger className="text-sm font-medium text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200 hover:-translate-y-0.5">
-                  Products
+                  <Link to="/products" className="flex items-center">
+                    Products
+                  </Link>
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
                   <div className="w-[300px] p-4 bg-card">
