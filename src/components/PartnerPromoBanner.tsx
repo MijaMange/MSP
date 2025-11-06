@@ -144,19 +144,31 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
                     {/* Right logo card */}
                     {p.data?.imageUrl && (
                       <div className="flex-shrink-0 w-full lg:w-[320px] flex items-center justify-center p-6 lg:p-10">
-                        <div className="w-full h-full min-h-[220px] lg:min-h-[260px] flex items-center justify-center">
-                          <img
-                            src={
-                              p.data.imageUrl.includes("aws-logo") ? awsLogo :
-                              p.data.imageUrl.includes("hubspot-logo") ? hubspotLogo :
-                              p.data.imageUrl.includes("stronglink-logo") ? stronglinkLogo :
-                              p.data.imageUrl
-                            }
-                            alt={`${p.data?.highlight || p.slug} logo`}
-                            className="w-full h-auto max-h-[180px] lg:max-h-[220px] object-contain opacity-90"
-                            loading="lazy"
-                            decoding="async"
-                          />
+                        <div className="w-full h-full min-h-[220px] lg:min-h-[260px] flex items-center justify-center relative">
+                          {(() => {
+                            const isStrongLink = p.data?.imageUrl.includes('stronglink-logo');
+                            const gradientClass = isStrongLink
+                              ? "absolute inset-0 bg-gradient-to-br from-indigo-500/20 via-purple-500/20 to-indigo-500/20 bg-[length:200%_200%] animate-[shimmer_4s_ease-in-out_infinite] rounded-2xl"
+                              : "absolute inset-0 bg-gradient-to-br from-orange-400/20 via-orange-500/20 to-orange-400/20 bg-[length:200%_200%] animate-[shimmer_4s_ease-in-out_infinite] rounded-2xl";
+                            
+                            return (
+                              <>
+                                <div className={gradientClass}></div>
+                                <img
+                                  src={
+                                    p.data.imageUrl.includes("aws-logo") ? awsLogo :
+                                    p.data.imageUrl.includes("hubspot-logo") ? hubspotLogo :
+                                    p.data.imageUrl.includes("stronglink-logo") ? stronglinkLogo :
+                                    p.data.imageUrl
+                                  }
+                                  alt={`${p.data?.highlight || p.slug} logo`}
+                                  className="w-full h-auto max-h-[180px] lg:max-h-[220px] object-contain opacity-90 relative z-10"
+                                  loading="lazy"
+                                  decoding="async"
+                                />
+                              </>
+                            );
+                          })()}
                         </div>
                       </div>
                     )}
