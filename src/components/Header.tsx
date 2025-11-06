@@ -190,7 +190,7 @@ export const Header = ({
                     Products
                   </Link>
                 </NavigationMenuTrigger>
-                <NavigationMenuContent className="left-0 right-0 w-screen min-w-screen max-w-none border-0 bg-background/95 backdrop-blur-md">
+                <NavigationMenuContent className="w-full border border-border bg-background shadow-lg z-[80]">
                   <div className="container py-12 px-8 max-w-full">
                     <div className="grid grid-cols-4 gap-12">
                       <div>
@@ -265,7 +265,7 @@ export const Header = ({
                 <NavigationMenuTrigger className="text-sm font-medium text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200 hover:-translate-y-0.5">
                   FAQ
                 </NavigationMenuTrigger>
-                <NavigationMenuContent className="left-0 right-0 w-screen border-2 border-white/20 bg-background/95 backdrop-blur-md">
+                <NavigationMenuContent className="w-full border border-border bg-background shadow-lg z-[80]">
                   <div className="container py-12 px-8 max-w-full">
                     <div className="grid grid-cols-3 gap-12">
                       <div>
@@ -344,7 +344,7 @@ export const Header = ({
                 <NavigationMenuTrigger className="text-sm font-medium text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200 hover:-translate-y-0.5">
                   Contact
                 </NavigationMenuTrigger>
-                <NavigationMenuContent className="left-0 right-0 w-screen border-2 border-white/20 bg-background/95 backdrop-blur-md">
+                <NavigationMenuContent className="w-full border border-border bg-background shadow-lg z-[80]">
                   <div className="container py-12 px-8 max-w-full">
                     <div className="grid grid-cols-3 gap-12">
                       <div>

@@ -63,7 +63,7 @@ const NavigationMenuContent = React.forwardRef<
   <NavigationMenuPrimitive.Content
     ref={ref}
     className={cn(
-      "left-0 right-0 top-0 w-screen md:absolute md:w-screen data-[motion^=from-]:animate-in data-[motion^=to-]:animate-out data-[state=open]:fade-in data-[state=closed]:fade-out",
+      "w-full data-[motion^=from-]:animate-in data-[motion^=to-]:animate-out data-[state=open]:fade-in data-[state=closed]:fade-out",
       className,
     )}
     {...props}
@@ -77,11 +77,11 @@ const NavigationMenuViewport = React.forwardRef<
   React.ElementRef<typeof NavigationMenuPrimitive.Viewport>,
   React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.Viewport>
 >(({ className, ...props }, ref) => (
-  <div className={cn("absolute inset-x-0 top-full z-[60] bg-background border-t")}> 
+  <div className={cn("fixed inset-x-0 top-[var(--header-h,64px)] z-[80] bg-background border-t")}> 
     <div className="container mx-auto px-4 md:px-6">
       <NavigationMenuPrimitive.Viewport
         className={cn(
-          "nav-viewport-full origin-top-center h-[var(--radix-navigation-menu-viewport-height)] w-screen max-w-none overflow-visible rounded-none bg-transparent text-foreground shadow-none",
+          "origin-top-center h-[var(--radix-navigation-menu-viewport-height)] w-full max-w-none overflow-visible rounded-none bg-transparent text-foreground shadow-none",
           "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-90",
           className,
         )}
