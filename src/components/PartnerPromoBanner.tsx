@@ -113,8 +113,8 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
                       {Array.isArray(p.data?.bullets) && p.data!.bullets.length > 0 && (
                         <ul className="grid gap-2 sm:gap-3 animate-fade-in">
                           {p.data!.bullets.slice(0, 4).map((bullet: string, i: number) => (
-                            <li key={i} className="flex items-start gap-3 text-gray-700">
-                              <span className="flex-shrink-0 w-1 h-1 mt-2 rounded-full bg-gray-400">
+                            <li key={i} className="flex items-start gap-3 text-foreground">
+                              <span className="flex-shrink-0 w-1 h-1 mt-2 rounded-full bg-muted-foreground">
                               </span>
                               <span className="text-sm md:text-base leading-relaxed">{bullet}</span>
                             </li>
@@ -125,7 +125,7 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
                         <div className="pt-2 animate-fade-in">
                           <a
                             href={p.data.cta.href}
-                            className="inline-flex items-center justify-center px-6 py-2.5 bg-gray-900 text-white rounded-full font-medium text-sm hover:bg-gray-800 transition-all duration-200 active:scale-[0.97]"
+                            className="inline-flex items-center justify-center px-6 py-2.5 bg-primary text-primary-foreground rounded-full font-medium text-sm hover:opacity-90 transition-all duration-200 active:scale-[0.97]"
                             aria-label={p.data.cta.label}
                           >
                             {p.data.cta.label}
@@ -179,8 +179,8 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
                 aria-label={`Go to promotion ${i + 1}`}
                 className={`transition-all duration-300 rounded-full ${
                   selectedIndex === i 
-                    ? "w-6 h-1.5 bg-gray-900" 
-                    : "w-1.5 h-1.5 bg-gray-300 hover:bg-gray-400"
+                    ? "w-6 h-1.5 bg-foreground" 
+                    : "w-1.5 h-1.5 bg-muted-foreground hover:bg-foreground/60"
                 }`}
                 onClick={() => api?.scrollTo(i)}
               />
