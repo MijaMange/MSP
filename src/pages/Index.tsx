@@ -319,31 +319,6 @@ const Index = () => {
         {/* Category Grid */}
         <CategoryGrid />
 
-        {/* Tjänster */}
-        <section className="py-20 bg-muted/30 transition-colors duration-500">
-          <div className="container">
-            <div className="mb-12 text-center">
-              <h2 className="mb-4 text-3xl font-bold md:text-4xl text-foreground">
-                {data?.content?.services?.title ?? "Our MSP Services"}
-              </h2>
-              <p className="text-lg text-muted-foreground">
-                {data?.content?.services?.subtitle ??
-                  "Comprehensive solutions to keep your business secure and efficient"}
-              </p>
-            </div>
-
-            {isLoading ? (
-              <div className="text-center text-muted-foreground">Loading services...</div>
-            ) : (
-              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {services.map((service) => (
-                  <ServiceCard key={service.id} service={service} />
-                ))}
-              </div>
-            )}
-          </div>
-        </section>
-
         {/* Testimonials */}
         <section className="bg-background py-20 transition-colors duration-500">
           <div className="container">
