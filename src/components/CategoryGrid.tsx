@@ -69,7 +69,7 @@ export const CategoryGrid = () => {
             Explore Solution Areas
           </h2>
           <p className="text-lg text-muted-foreground">
-            Browse our comprehensive range of enterprise solutions designed to modernize your business operations.
+            Enterprise solutions designed to modernize your operations.
           </p>
         </div>
 
