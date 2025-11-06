@@ -167,7 +167,7 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
         {/* Pill Dots */}
         {count > 1 && (
           <div 
-            className="mt-5 flex items-center justify-center gap-2"
+            className="mt-8 flex items-center justify-center gap-1.5 opacity-40"
             role="tablist"
             aria-label="Carousel navigation"
           >
@@ -179,8 +179,8 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
                 aria-label={`Go to promotion ${i + 1}`}
                 className={`transition-all duration-300 rounded-full ${
                   selectedIndex === i 
-                    ? "w-6 h-1.5 bg-foreground" 
-                    : "w-1.5 h-1.5 bg-muted-foreground hover:bg-foreground/60"
+                    ? "w-4 h-1 bg-foreground" 
+                    : "w-1 h-1 bg-muted-foreground hover:bg-foreground/60"
                 }`}
                 onClick={() => api?.scrollTo(i)}
               />
