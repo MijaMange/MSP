@@ -7,7 +7,7 @@ const categories = [
     title: "Cloud & Infrastructure",
     description: "Scale your operations with resilient cloud solutions",
     icon: Cloud,
-    gradient: "from-blue-500 via-cyan-500 to-blue-600",
+    gradient: "from-slate-600 via-slate-700 to-slate-800",
     href: "/products?category=cloud",
   },
   {
@@ -15,7 +15,7 @@ const categories = [
     title: "Security Solutions",
     description: "Protect your business with enterprise-grade security",
     icon: Shield,
-    gradient: "from-indigo-500 via-purple-500 to-indigo-600",
+    gradient: "from-slate-700 via-slate-800 to-slate-900",
     href: "/products?category=security",
   },
   {
@@ -23,7 +23,7 @@ const categories = [
     title: "Finance & Accounting",
     description: "Streamline financial operations and compliance",
     icon: DollarSign,
-    gradient: "from-green-500 via-emerald-500 to-green-600",
+    gradient: "from-zinc-600 via-zinc-700 to-zinc-800",
     href: "/products?category=finance",
   },
   {
@@ -31,7 +31,7 @@ const categories = [
     title: "IT & Productivity",
     description: "Empower teams with modern collaboration tools",
     icon: Laptop,
-    gradient: "from-violet-500 via-purple-500 to-violet-600",
+    gradient: "from-gray-600 via-gray-700 to-gray-800",
     href: "/products?category=it",
   },
   {
@@ -39,7 +39,7 @@ const categories = [
     title: "CRM & Sales",
     description: "Drive revenue with intelligent customer management",
     icon: Users,
-    gradient: "from-orange-500 via-amber-500 to-orange-600",
+    gradient: "from-slate-600 via-gray-700 to-slate-800",
     href: "/products?category=crm",
   },
   {
@@ -47,7 +47,7 @@ const categories = [
     title: "E-commerce & Marketing",
     description: "Grow your digital presence and conversions",
     icon: ShoppingCart,
-    gradient: "from-pink-500 via-rose-500 to-pink-600",
+    gradient: "from-zinc-700 via-slate-800 to-zinc-900",
     href: "/products?category=ecommerce",
   },
   {
@@ -55,7 +55,7 @@ const categories = [
     title: "HR & People",
     description: "Build and nurture high-performing teams",
     icon: HeartHandshake,
-    gradient: "from-teal-500 via-cyan-500 to-teal-600",
+    gradient: "from-gray-600 via-slate-700 to-gray-800",
     href: "/products?category=hr",
   },
   {
@@ -63,7 +63,7 @@ const categories = [
     title: "View All",
     description: "Explore our complete range of solutions",
     icon: ArrowRight,
-    gradient: "from-slate-600 via-slate-700 to-slate-800",
+    gradient: "from-slate-800 via-slate-900 to-black",
     href: "/products",
   },
 ];
@@ -88,7 +88,7 @@ export const CategoryGrid = () => {
             <Link
               key={category.id}
               to={category.href}
-              className="group relative overflow-hidden rounded-lg border border-border transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 animate-fade-in h-32 md:h-40"
+              className="group relative overflow-hidden rounded-lg border border-border transition-all duration-300 hover:shadow-2xl hover:scale-105 animate-fade-in h-32 md:h-40"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
               {/* Animated gradient background */}
