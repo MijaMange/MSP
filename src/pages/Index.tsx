@@ -344,7 +344,7 @@ const Index = () => {
         )}
 
         {/* Full-width Image Section with Carousel */}
-        <section className="w-full relative">
+        <section className="w-full relative" style={{ perspective: '1000px' }}>
           <div className="relative h-[400px] md:h-[500px] lg:h-[600px] w-full overflow-hidden">
             
             {heroImages.map((img, index) => (
@@ -352,14 +352,21 @@ const Index = () => {
                 key={index}
                 src={img}
                 alt={`Professional collaboration ${index + 1}`}
-                className={`absolute inset-0 h-full w-full object-cover transition-all duration-1000 ease-in-out brightness-110 saturate-110 contrast-95 ${
+                className={`absolute inset-0 h-full w-full object-cover brightness-110 saturate-110 contrast-95 ${
                   index === currentImageIndex
-                    ? 'translate-x-0 opacity-100'
-                    : index < currentImageIndex || (currentImageIndex === 0 && index === heroImages.length - 1)
-                    ? '-translate-x-full opacity-0'
-                    : 'translate-x-full opacity-0'
+                    ? 'opacity-100'
+                    : 'opacity-0'
                 }`}
-                style={{ filter: 'blur(0.5px)' }}
+                style={{ 
+                  filter: 'blur(0.5px)',
+                  transition: 'all 1.2s cubic-bezier(0.4, 0, 0.2, 1)',
+                  transform: index === currentImageIndex 
+                    ? 'translateX(0) translateZ(0) rotateY(0deg) scale(1.05)' 
+                    : index < currentImageIndex || (currentImageIndex === 0 && index === heroImages.length - 1)
+                    ? 'translateX(-100%) translateZ(-100px) rotateY(-15deg) scale(0.9)'
+                    : 'translateX(100%) translateZ(-100px) rotateY(15deg) scale(0.9)',
+                  animation: index === currentImageIndex ? 'ken-burns 15s ease-in-out infinite alternate' : 'none'
+                }}
               />
             ))}
           </div>
