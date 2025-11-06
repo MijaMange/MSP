@@ -49,7 +49,7 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
       role="region" 
       aria-roledescription="carousel"
       aria-label="Partner Promotions"
-      className="relative w-full bg-background pt-16 md:pt-20 lg:pt-24 pb-14 md:pb-20 lg:pb-24">
+      className="relative w-full bg-background pt-16 md:pt-20 lg:pt-24 pb-4 md:pb-6 lg:pb-8">
       <div className="container max-w-[1040px] mx-auto px-4 pb-8 md:pb-12 lg:pb-16">
         <Carousel
           opts={{ 
