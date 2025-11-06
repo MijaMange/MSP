@@ -362,7 +362,7 @@ const Index = () => {
                   <img
                     src={img}
                     alt={`Professional collaboration ${index + 1}`}
-                    className="absolute inset-0 h-full w-full object-cover brightness-110 saturate-110 contrast-95 scale-110"
+                    className="absolute inset-0 h-full w-full object-cover brightness-110 saturate-110 contrast-95"
                     style={{ filter: 'blur(0.5px)' }}
                   />
                 </div>

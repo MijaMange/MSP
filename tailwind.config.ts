@@ -139,10 +139,10 @@ export default {
           "100%": { transform: "scale(1.15) translate(-2%, -2%)" },
         },
         "float-slow": {
-          "0%, 100%": { transform: "translate(0, 0) scale(1.1)" },
-          "25%": { transform: "translate(8%, -5%) scale(1.15)" },
-          "50%": { transform: "translate(-6%, 8%) scale(1.1)" },
-          "75%": { transform: "translate(-8%, -4%) scale(1.13)" },
+          "0%, 100%": { transform: "translate(0, 0) scale(1.02)" },
+          "25%": { transform: "translate(8%, -5%) scale(1.04)" },
+          "50%": { transform: "translate(-6%, 8%) scale(1.02)" },
+          "75%": { transform: "translate(-8%, -4%) scale(1.03)" },
         },
         "float-fast": {
           "0%, 100%": { transform: "translate(0, 0)" },
