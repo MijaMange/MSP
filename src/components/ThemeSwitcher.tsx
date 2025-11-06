@@ -172,13 +172,13 @@ export default function ThemeSwitcher() {
   const [current, setCurrent] = useState<{ key?: string; label: string }>(() => {
     const ov = loadOverride();
     if (ov) return { label: "Custom" };
-    return { key: "graphite", label: THEMES.graphite.label };
+    return { key: "light", label: THEMES.light.label };
   });
 
-  // Apply on mount: local override if exists, else Graphite
+  // Apply on mount: local override if exists, else light theme
   useEffect(() => {
     const ov = loadOverride();
-    applyTheme(ov ? ov.data : THEMES.graphite.data);
+    applyTheme(ov ? ov.data : THEMES.light.data);
   }, []);
 
   const list = useMemo(

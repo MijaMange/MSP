@@ -25,15 +25,19 @@ export function SiteContentProvider({ children }: { children: React.ReactNode })
       .then((d) => {
         setData(d);
         setLoading(false);
-        // sätt CSS-variabler från theme om du vill
-        const theme = d.content?.theme?.default;
-        if (theme?.colors) {
-          const r = document.documentElement.style;
-          const c = theme.colors;
-          if (c.primary) r.setProperty('--color-primary', c.primary);
-          if (c.accent) r.setProperty('--color-accent', c.accent);
-          if (c.text) r.setProperty('--color-text', c.text);
-          if (c.bg) r.setProperty('--color-bg', c.bg);
+        // Don't override theme variables here - let ThemeSwitcher handle it
+        // Only apply if there's NO theme override in localStorage
+        const hasThemeOverride = localStorage.getItem('themeOverride');
+        if (!hasThemeOverride) {
+          const theme = d.content?.theme?.default;
+          if (theme?.colors) {
+            const r = document.documentElement.style;
+            const c = theme.colors;
+            if (c.primary) r.setProperty('--color-primary', c.primary);
+            if (c.accent) r.setProperty('--color-accent', c.accent);
+            if (c.text) r.setProperty('--color-text', c.text);
+            if (c.bg) r.setProperty('--color-bg', c.bg);
+          }
         }
       })
       .catch((e) => {
