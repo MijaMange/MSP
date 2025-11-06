@@ -76,14 +76,38 @@ export default {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
-        aurora: {
+        "aurora-wave": {
           "0%, 100%": {
-            backgroundPosition: "0% 50%",
-            opacity: "0.3",
+            transform: "translateX(0%) translateY(0%) scale(1)",
+            opacity: "0.8",
+          },
+          "33%": {
+            transform: "translateX(10%) translateY(-5%) scale(1.1)",
+            opacity: "0.9",
+          },
+          "66%": {
+            transform: "translateX(-8%) translateY(3%) scale(0.95)",
+            opacity: "0.75",
+          },
+        },
+        "aurora-drift": {
+          "0%, 100%": {
+            transform: "translate(0%, 0%) scale(1)",
+            opacity: "0.7",
           },
           "50%": {
-            backgroundPosition: "100% 50%",
-            opacity: "0.5",
+            transform: "translate(30%, 20%) scale(1.2)",
+            opacity: "0.85",
+          },
+        },
+        "aurora-pulse": {
+          "0%, 100%": {
+            transform: "scale(1)",
+            opacity: "0.4",
+          },
+          "50%": {
+            transform: "scale(1.3)",
+            opacity: "0.7",
           },
         },
         "fade-in": {
