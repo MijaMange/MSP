@@ -1,6 +1,7 @@
 // src/pages/Index.tsx
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import testimonialsHero from "@/assets/testimonials-hero.jpg";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Footer } from "@/components/Footer";
@@ -319,33 +320,14 @@ const Index = () => {
         {/* Category Grid */}
         <CategoryGrid />
 
-        {/* Testimonials */}
-        <section className="bg-background py-20 transition-colors duration-500">
-          <div className="container">
-            <div className="mb-12 text-center">
-              <h2 className="mb-4 text-3xl font-bold md:text-4xl text-foreground">
-                {data?.content?.testimonials?.title ?? "What Our Clients Say"}
-              </h2>
-              <p className="text-lg text-muted-foreground">
-                {data?.content?.testimonials?.subtitle ?? "Don't just take our word for it"}
-              </p>
-            </div>
-
-            {isLoading ? (
-              <div className="text-center text-muted-foreground">Loading testimonials...</div>
-            ) : (
-              <Carousel className="mx-auto max-w-5xl">
-                <CarouselContent>
-                  {testimonials.map((testimonial) => (
-                    <CarouselItem key={testimonial.id} className="md:basis-1/2 lg:basis-1/3">
-                      <Testimonial testimonial={testimonial} />
-                    </CarouselItem>
-                  ))}
-                </CarouselContent>
-                <CarouselPrevious />
-                <CarouselNext />
-              </Carousel>
-            )}
+        {/* Full-width Image Section */}
+        <section className="w-full">
+          <div className="relative h-[400px] md:h-[500px] lg:h-[600px] w-full overflow-hidden">
+            <img
+              src={testimonialsHero}
+              alt="Professional collaboration"
+              className="h-full w-full object-cover"
+            />
           </div>
         </section>
 
