@@ -2,6 +2,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import testimonialsHero from "@/assets/testimonials-hero.jpg";
+import hero2 from "@/assets/hero-2.jpg";
+import hero3 from "@/assets/hero-3.jpg";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Footer } from "@/components/Footer";
@@ -85,6 +87,17 @@ const Index = () => {
   const [promos, setPromos] = useState<PromoRow[]>([]);
   const [promosLoading, setPromosLoading] = useState(true);
   const [promosError, setPromosError] = useState<string | null>(null);
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  const heroImages = [testimonialsHero, hero2, hero3];
+
+  // Rotate hero images every 5 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImageIndex((prev) => (prev + 1) % heroImages.length);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
 
   // 📍 Log resolved domain
   console.log("🌐 Resolved domain:", DOMAIN);
@@ -328,14 +341,21 @@ const Index = () => {
           </div>
         </section>
 
-        {/* Full-width Image Section */}
-        <section className="w-full">
+        {/* Full-width Image Section with Carousel */}
+        <section className="w-full relative">
           <div className="relative h-[400px] md:h-[500px] lg:h-[600px] w-full overflow-hidden">
-            <img
-              src={testimonialsHero}
-              alt="Professional collaboration"
-              className="h-full w-full object-cover"
-            />
+            {heroImages.map((img, index) => (
+              <img
+                key={index}
+                src={img}
+                alt={`Professional collaboration ${index + 1}`}
+                className={`absolute inset-0 h-full w-full object-cover transition-all duration-1000 ${
+                  index === currentImageIndex
+                    ? 'opacity-100 scale-100'
+                    : 'opacity-0 scale-105'
+                }`}
+              />
+            ))}
           </div>
         </section>
 
