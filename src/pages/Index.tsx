@@ -346,8 +346,6 @@ const Index = () => {
         {/* Full-width Image Section with Carousel */}
         <section className="w-full relative">
           <div className="relative h-[400px] md:h-[500px] lg:h-[600px] w-full overflow-hidden">
-            {/* Gradient fade at top */}
-            <div className="absolute top-0 left-0 right-0 h-16 bg-gradient-to-b from-background via-background/80 to-transparent z-10 pointer-events-none" />
             
             {heroImages.map((img, index) => (
               <img
