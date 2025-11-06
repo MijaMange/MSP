@@ -299,29 +299,14 @@ const Index = () => {
         {promosLoading ? null : promos.length > 0 ? (
           <div className="-mb-px">
             <PartnerPromoBanner items={promos} />
-            {/* Aurora separator strip - only up to title */}
-            <div className="relative border-t border-border/50 -mt-16">
-              {/* Aurora background layers */}
-              <div className="absolute inset-0 bg-gradient-to-r from-pink-500/20 via-purple-500/25 to-green-500/20 animate-[aurora-wave_12s_ease-in-out_infinite] blur-2xl" />
-              <div className="absolute inset-0 bg-gradient-to-l from-yellow-400/15 via-green-400/20 to-pink-400/15 animate-[aurora-wave_18s_ease-in-out_infinite_reverse] blur-2xl" style={{ animationDelay: '-4s' }} />
-              <div className="absolute top-0 left-1/4 w-64 h-64 bg-purple-500/30 rounded-full blur-3xl animate-[aurora-drift_20s_ease-in-out_infinite]" />
-              
-              {/* Content on top of aurora */}
-              <div className="relative z-10">
-                {/* Separator space */}
-                <div className="h-16" />
-                
-                {/* Trusted Partners Title */}
-                <div className="container pb-8">
-                  <p className="text-center text-sm font-medium uppercase tracking-wider text-muted-foreground">
-                    Trusted Partners
-                  </p>
-                </div>
-              </div>
-            </div>
             
-            {/* Partners logos on black background */}
-            <section className="py-8 overflow-hidden bg-background">
+            {/* Trusted Partners Section on black background */}
+            <section className="py-16 overflow-hidden bg-background">
+              <div className="container">
+                <p className="mb-8 text-center text-sm font-medium uppercase tracking-wider text-muted-foreground">
+                  Trusted Partners
+                </p>
+              </div>
               <div className="relative overflow-hidden">
                 <div className="flex animate-scroll-left">
                   {/* First set of logos */}
