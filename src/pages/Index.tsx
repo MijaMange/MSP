@@ -302,9 +302,9 @@ const Index = () => {
         )}
 
         {/* Partnerloggor */}
-        <section className="border-y border-gray-200 bg-white py-12 transition-colors duration-500">
+        <section className="border-y border-border bg-background py-12 transition-colors duration-500">
           <div className="container">
-            <p className="mb-8 text-center text-sm font-medium uppercase tracking-wider text-gray-500">
+            <p className="mb-8 text-center text-sm font-medium uppercase tracking-wider text-muted-foreground">
               Trusted Partners
             </p>
             <div className="flex flex-wrap items-center justify-center gap-8 md:gap-12">
@@ -316,20 +316,20 @@ const Index = () => {
         </section>
 
         {/* Tjänster */}
-        <section className="py-20 bg-white transition-colors duration-500">
+        <section className="py-20 bg-muted/30 transition-colors duration-500">
           <div className="container">
             <div className="mb-12 text-center">
-              <h2 className="mb-4 text-3xl font-bold md:text-4xl text-gray-900">
+              <h2 className="mb-4 text-3xl font-bold md:text-4xl text-foreground">
                 {data?.content?.services?.title ?? "Our MSP Services"}
               </h2>
-              <p className="text-lg text-gray-600">
+              <p className="text-lg text-muted-foreground">
                 {data?.content?.services?.subtitle ??
                   "Comprehensive solutions to keep your business secure and efficient"}
               </p>
             </div>
 
             {isLoading ? (
-              <div className="text-center text-gray-600">Loading services...</div>
+              <div className="text-center text-muted-foreground">Loading services...</div>
             ) : (
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {services.map((service) => (
@@ -341,19 +341,19 @@ const Index = () => {
         </section>
 
         {/* Testimonials */}
-        <section className="bg-gray-50 py-20 transition-colors duration-500">
+        <section className="bg-background py-20 transition-colors duration-500">
           <div className="container">
             <div className="mb-12 text-center">
-              <h2 className="mb-4 text-3xl font-bold md:text-4xl text-gray-900">
+              <h2 className="mb-4 text-3xl font-bold md:text-4xl text-foreground">
                 {data?.content?.testimonials?.title ?? "What Our Clients Say"}
               </h2>
-              <p className="text-lg text-gray-600">
+              <p className="text-lg text-muted-foreground">
                 {data?.content?.testimonials?.subtitle ?? "Don't just take our word for it"}
               </p>
             </div>
 
             {isLoading ? (
-              <div className="text-center text-gray-600">Loading testimonials...</div>
+              <div className="text-center text-muted-foreground">Loading testimonials...</div>
             ) : (
               <Carousel className="mx-auto max-w-5xl">
                 <CarouselContent>
