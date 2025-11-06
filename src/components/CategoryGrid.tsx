@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Cloud, Shield, DollarSign, Laptop, Users, ShoppingCart, HeartHandshake } from "lucide-react";
+import { Cloud, Shield, DollarSign, Laptop, Users, ShoppingCart, HeartHandshake, ArrowRight } from "lucide-react";
 
 const categories = [
   {
@@ -57,6 +57,14 @@ const categories = [
     icon: HeartHandshake,
     gradient: "from-teal-500 via-cyan-500 to-teal-600",
     href: "/products?category=hr",
+  },
+  {
+    id: "view-all",
+    title: "View All",
+    description: "Explore our complete range of solutions",
+    icon: ArrowRight,
+    gradient: "from-slate-600 via-slate-700 to-slate-800",
+    href: "/products",
   },
 ];
 
