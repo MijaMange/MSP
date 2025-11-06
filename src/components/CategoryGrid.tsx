@@ -80,7 +80,7 @@ export const CategoryGrid = () => {
             <Link
               key={category.id}
               to={category.href}
-              className="group relative rounded-lg border-2 border-border transition-all duration-300 hover:shadow-2xl hover:scale-[1.15] hover:border-primary/50 hover:z-20 animate-fade-in h-32 md:h-40"
+              className="group relative block w-full rounded-lg border-2 border-border transform-gpu will-change-transform transition-transform duration-300 ease-out hover:scale-110 hover:shadow-2xl hover:border-primary/50 hover:z-20 animate-fade-in h-32 md:h-40"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
               {/* White background with subtle gradient on hover */}
