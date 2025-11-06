@@ -84,8 +84,9 @@ export default function ThemeSwitcher() {
 
   const clearOverride = () => {
     localStorage.removeItem("themeOverride");
-    // Let your Index.tsx effect re-apply the DB theme:
-    window.location.reload();
+    applyTheme(THEMES.light.data);
+    setCurrent({ key: "light", label: THEMES.light.label });
+    setOpen(false);
   };
 
   return (
@@ -117,7 +118,7 @@ export default function ThemeSwitcher() {
               onClick={clearOverride}
               className="w-full rounded-xl bg-muted/40 hover:bg-muted px-4 py-3 text-left transition"
             >
-              Use API/Default theme
+              Reset to default (Light)
             </button>
           </div>
         </div>
