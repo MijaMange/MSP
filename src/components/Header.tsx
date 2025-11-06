@@ -72,14 +72,11 @@ export const Header = ({
 
   return (
     <header className="sticky top-0 z-50 w-full border-b-0 bg-background/80 backdrop-blur-md relative pt-12 pb-6">
-      {/* Top border line */}
-      <div className="absolute top-12 left-0 right-0 h-[1px] bg-border" />
+      {/* Top border line - animated */}
+      <div className="absolute top-12 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-primary to-transparent bg-[length:200%_100%] animate-border-pulse" />
       
-      {/* Middle border line (along bottom of nav/CTA) */}
-      <div className="absolute top-[calc(3rem+4rem)] left-0 right-0 h-[1px] bg-border" />
-      
-      {/* Bottom border line */}
-      <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-primary to-transparent bg-[length:200%_100%] animate-border-pulse" />
+      {/* Middle border line (along bottom of nav/CTA) - animated */}
+      <div className="absolute top-[calc(3rem+4rem)] left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-primary to-transparent bg-[length:200%_100%] animate-border-pulse" style={{ animationDelay: '0.5s' }} />
       
       {/* Aurora Borealis Background - Subtle */}
       <div className="absolute inset-0 -z-10 opacity-20 overflow-hidden">
