@@ -71,9 +71,9 @@ export const Header = ({
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b-0 bg-background/80 backdrop-blur-md relative pt-12 pb-6 overflow-hidden after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1px] after:bg-gradient-to-r after:from-transparent after:via-primary after:to-transparent after:bg-[length:200%_100%] after:animate-border-pulse">
+    <header className="sticky top-0 z-50 w-full border-b-0 bg-background/80 backdrop-blur-md relative pt-12 pb-6 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1px] after:bg-gradient-to-r after:from-transparent after:via-primary after:to-transparent after:bg-[length:200%_100%] after:animate-border-pulse">
       {/* Aurora Borealis Background - Subtle */}
-      <div className="absolute inset-0 -z-10 opacity-20">
+      <div className="absolute inset-0 -z-10 opacity-20 overflow-hidden">
         {/* Main aurora waves */}
         <div className="absolute inset-0 bg-gradient-to-r from-pink-500/30 via-purple-500/35 to-green-500/30 animate-[aurora-wave_12s_ease-in-out_infinite] blur-3xl" />
         <div className="absolute inset-0 bg-gradient-to-l from-yellow-400/25 via-green-400/30 to-pink-400/25 animate-[aurora-wave_18s_ease-in-out_infinite_reverse] blur-3xl" style={{ animationDelay: '-4s' }} />
