@@ -345,7 +345,7 @@ const Index = () => {
 
         {/* Full-width Image Section with Carousel */}
         <section className="w-full relative overflow-hidden">
-          <div className="relative h-[400px] md:h-[500px] lg:h-[600px] w-full">
+          <div className="relative h-[400px] md:h-[500px] lg:h-[600px] w-full overflow-hidden">
             {heroImages.map((img, index) => (
               <div
                 key={index}
@@ -358,7 +358,7 @@ const Index = () => {
                 }`}
               >
                 {/* Background layer - moves slower */}
-                <div className="absolute inset-0 animate-[float-slow_35s_ease-in-out_infinite]">
+                <div className="absolute inset-0 overflow-hidden animate-[float-slow_35s_ease-in-out_infinite]">
                   <img
                     src={img}
                     alt={`Professional collaboration ${index + 1}`}
