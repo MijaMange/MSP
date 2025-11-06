@@ -303,6 +303,31 @@ const Index = () => {
           />
         )}
 
+        {/* Partnerloggor - Scrolling Band */}
+        <section className="border-y border-border bg-background py-12 transition-colors duration-500 overflow-hidden">
+          <div className="container">
+            <p className="mb-8 text-center text-sm font-medium uppercase tracking-wider text-muted-foreground">
+              Trusted Partners
+            </p>
+            <div className="relative">
+              <div className="flex animate-scroll-left">
+                {/* First set of logos */}
+                {config.partnerLogos.map((p) => (
+                  <div key={p.name} className="flex-shrink-0 mx-8">
+                    <PartnerLogo name={p.name} src={p.url} />
+                  </div>
+                ))}
+                {/* Duplicate set for seamless loop */}
+                {config.partnerLogos.map((p) => (
+                  <div key={`${p.name}-2`} className="flex-shrink-0 mx-8">
+                    <PartnerLogo name={p.name} src={p.url} />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Full-width Image Section */}
         <section className="w-full">
           <div className="relative h-[400px] md:h-[500px] lg:h-[600px] w-full overflow-hidden">
@@ -311,20 +336,6 @@ const Index = () => {
               alt="Professional collaboration"
               className="h-full w-full object-cover"
             />
-          </div>
-        </section>
-
-        {/* Partnerloggor */}
-        <section className="border-y border-border bg-background py-12 transition-colors duration-500">
-          <div className="container">
-            <p className="mb-8 text-center text-sm font-medium uppercase tracking-wider text-muted-foreground">
-              Trusted Partners
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-8 md:gap-12">
-              {config.partnerLogos.map((p) => (
-                <PartnerLogo key={p.name} name={p.name} src={p.url} />
-              ))}
-            </div>
           </div>
         </section>
 
