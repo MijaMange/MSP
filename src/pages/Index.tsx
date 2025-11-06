@@ -301,6 +301,9 @@ const Index = () => {
             <PartnerPromoBanner items={promos} />
             {/* Aurora separator strip extending into Trusted Partners section */}
             <div className="relative border-y border-border/50 -mt-16">
+              {/* Gradient fade-in at the top */}
+              <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-background via-background/50 to-transparent z-20 pointer-events-none" />
+              
               {/* Aurora background layers */}
               <div className="absolute inset-0 bg-gradient-to-r from-pink-500/10 via-purple-500/12 to-green-500/10 animate-[aurora-wave_12s_ease-in-out_infinite] blur-2xl" />
               <div className="absolute inset-0 bg-gradient-to-l from-yellow-400/8 via-green-400/10 to-pink-400/8 animate-[aurora-wave_18s_ease-in-out_infinite_reverse] blur-2xl" style={{ animationDelay: '-4s' }} />
