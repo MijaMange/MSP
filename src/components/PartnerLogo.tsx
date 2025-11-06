@@ -61,11 +61,11 @@ export default function PartnerLogo({ name, src, className }: Props) {
 
   const filterClasses = useMemo(() => {
     if (isDark) {
-      // MÖRKT TEMA → gråskala + inverterad för ljus monokrom look
+      // MÖRKT TEMA → gråskala + inverterad för ljusa logotyper
       return "opacity-80 hover:opacity-100 transition-all duration-300 [filter:grayscale(1)_invert(1)_brightness(1)]";
     }
-    // LJUS TEMA → gråskala + stark blå tint
-    return "opacity-75 hover:opacity-100 transition-all duration-300 [filter:grayscale(1)_sepia(0.3)_hue-rotate(180deg)_saturate(3)_brightness(0.75)]";
+    // LJUS TEMA → ren svart monokrom
+    return "opacity-70 hover:opacity-90 transition-all duration-300 [filter:grayscale(1)_brightness(0.2)_contrast(1.5)]";
   }, [isDark]);
 
   return (
