@@ -51,7 +51,7 @@ export const Header = ({
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur-md">
+    <header className="sticky top-0 z-50 w-full border-b-0 bg-background/80 backdrop-blur-md relative after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1px] after:bg-gradient-to-r after:from-transparent after:via-primary after:to-transparent after:bg-[length:200%_100%] after:animate-border-pulse">
       <nav className="container flex h-20 items-center justify-between">
         <Link to="/" className="flex items-center gap-2 group">
           {logoUrl ? (

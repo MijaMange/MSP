@@ -92,6 +92,10 @@ export default {
           "0%": { backgroundPosition: "200% center" },
           "100%": { backgroundPosition: "-200% center" },
         },
+        "border-pulse": {
+          "0%": { backgroundPosition: "0% center" },
+          "100%": { backgroundPosition: "200% center" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -99,6 +103,7 @@ export default {
         "fade-in": "fade-in 0.9s ease-out forwards",
         "scale-in": "scale-in 0.6s ease-out forwards",
         "slide-in-right": "slide-in-right 0.7s ease-out forwards",
+        "border-pulse": "border-pulse 3s linear infinite",
       },
     },
   },
