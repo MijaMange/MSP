@@ -7,7 +7,6 @@ const categories = [
     title: "Cloud & Infrastructure",
     description: "Scale your operations with resilient cloud solutions",
     icon: Cloud,
-    gradient: "from-slate-600 via-slate-700 to-slate-800",
     href: "/products?category=cloud",
   },
   {
@@ -15,7 +14,6 @@ const categories = [
     title: "Security Solutions",
     description: "Protect your business with enterprise-grade security",
     icon: Shield,
-    gradient: "from-slate-700 via-slate-800 to-slate-900",
     href: "/products?category=security",
   },
   {
@@ -23,7 +21,6 @@ const categories = [
     title: "Finance & Accounting",
     description: "Streamline financial operations and compliance",
     icon: DollarSign,
-    gradient: "from-zinc-600 via-zinc-700 to-zinc-800",
     href: "/products?category=finance",
   },
   {
@@ -31,7 +28,6 @@ const categories = [
     title: "IT & Productivity",
     description: "Empower teams with modern collaboration tools",
     icon: Laptop,
-    gradient: "from-gray-600 via-gray-700 to-gray-800",
     href: "/products?category=it",
   },
   {
@@ -39,7 +35,6 @@ const categories = [
     title: "CRM & Sales",
     description: "Drive revenue with intelligent customer management",
     icon: Users,
-    gradient: "from-slate-600 via-gray-700 to-slate-800",
     href: "/products?category=crm",
   },
   {
@@ -47,7 +42,6 @@ const categories = [
     title: "E-commerce & Marketing",
     description: "Grow your digital presence and conversions",
     icon: ShoppingCart,
-    gradient: "from-zinc-700 via-slate-800 to-zinc-900",
     href: "/products?category=ecommerce",
   },
   {
@@ -55,7 +49,6 @@ const categories = [
     title: "HR & People",
     description: "Build and nurture high-performing teams",
     icon: HeartHandshake,
-    gradient: "from-gray-600 via-slate-700 to-gray-800",
     href: "/products?category=hr",
   },
   {
@@ -63,7 +56,6 @@ const categories = [
     title: "View All",
     description: "Explore our complete range of solutions",
     icon: ArrowRight,
-    gradient: "from-slate-800 via-slate-900 to-black",
     href: "/products",
   },
 ];
@@ -91,19 +83,17 @@ export const CategoryGrid = () => {
               className="group relative overflow-hidden rounded-lg border border-border transition-all duration-300 hover:shadow-2xl hover:scale-105 animate-fade-in h-32 md:h-40"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
-              {/* Animated gradient background */}
-              <div className={`absolute inset-0 bg-gradient-to-br ${category.gradient} animate-[shimmer_3s_ease-in-out_infinite]`}>
-                <div className="absolute inset-0 bg-gradient-to-br from-transparent via-white/10 to-transparent animate-[shimmer_3s_ease-in-out_infinite]" />
-              </div>
+              {/* White background */}
+              <div className="absolute inset-0 bg-background" />
               
               {/* Content overlay */}
               <div className="relative h-full flex items-center justify-between px-8 md:px-12">
                 {/* Text */}
                 <div className="flex-1">
-                  <h3 className="text-xl md:text-2xl font-bold mb-1 text-white drop-shadow-lg">
+                  <h3 className="text-xl md:text-2xl font-bold mb-1 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
                     {category.title}
                   </h3>
-                  <p className="text-sm md:text-base text-white/90 drop-shadow">
+                  <p className="text-sm md:text-base text-muted-foreground">
                     {category.description}
                   </p>
                 </div>
@@ -111,7 +101,7 @@ export const CategoryGrid = () => {
                 {/* Icon */}
                 <div className="ml-6">
                   <category.icon 
-                    className="w-16 h-16 md:w-20 md:h-20 text-white/80 transition-all duration-500 group-hover:scale-110 group-hover:rotate-12" 
+                    className="w-16 h-16 md:w-20 md:h-20 text-foreground/70 transition-all duration-500 group-hover:scale-110 group-hover:rotate-12 group-hover:text-foreground" 
                     strokeWidth={1.5}
                   />
                 </div>
