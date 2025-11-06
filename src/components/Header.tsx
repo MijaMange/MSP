@@ -172,13 +172,13 @@ export const Header = ({
                   <div className="container py-12 px-8">
                     <div className="grid grid-cols-4 gap-12">
                       <div>
-                        <h3 className="text-sm font-bold text-foreground mb-6">All Products</h3>
+                        <h3 className="text-sm font-bold text-primary mb-6">All Products</h3>
                         <Link to="/products" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
                           View all →
                         </Link>
                       </div>
                       <div>
-                        <h3 className="text-sm font-bold text-foreground mb-6">Cloud & Security</h3>
+                        <h3 className="text-sm font-bold text-primary mb-6">Cloud & Security</h3>
                         <ul className="space-y-3">
                           <li>
                             <Link to="/products/cloud" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
@@ -193,7 +193,7 @@ export const Header = ({
                         </ul>
                       </div>
                       <div>
-                        <h3 className="text-sm font-bold text-foreground mb-6">Business</h3>
+                        <h3 className="text-sm font-bold text-primary mb-6">Business</h3>
                         <ul className="space-y-3">
                           <li>
                             <Link to="/products/finance" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
@@ -213,7 +213,7 @@ export const Header = ({
                         </ul>
                       </div>
                       <div>
-                        <h3 className="text-sm font-bold text-foreground mb-6">Operations</h3>
+                        <h3 className="text-sm font-bold text-primary mb-6">Operations</h3>
                         <ul className="space-y-3">
                           <li>
                             <Link to="/products/it" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
@@ -247,7 +247,7 @@ export const Header = ({
                   <div className="container py-12 px-8">
                     <div className="grid grid-cols-3 gap-12">
                       <div>
-                        <h3 className="text-sm font-bold text-foreground mb-6">General</h3>
+                        <h3 className="text-sm font-bold text-primary mb-6">General</h3>
                         <ul className="space-y-3">
                           <li>
                             <Link to="/faq/general" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
@@ -267,7 +267,7 @@ export const Header = ({
                         </ul>
                       </div>
                       <div>
-                        <h3 className="text-sm font-bold text-foreground mb-6">Technical</h3>
+                        <h3 className="text-sm font-bold text-primary mb-6">Technical</h3>
                         <ul className="space-y-3">
                           <li>
                             <Link to="/faq/security" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
@@ -287,7 +287,7 @@ export const Header = ({
                         </ul>
                       </div>
                       <div>
-                        <h3 className="text-sm font-bold text-foreground mb-6">By Product</h3>
+                        <h3 className="text-sm font-bold text-primary mb-6">By Product</h3>
                         <ul className="space-y-3">
                           <li>
                             <Link to="/faq/products/cloud" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
@@ -326,7 +326,7 @@ export const Header = ({
                   <div className="container py-12 px-8">
                     <div className="grid grid-cols-3 gap-12">
                       <div>
-                        <h3 className="text-sm font-bold text-foreground mb-6">Get in Touch</h3>
+                        <h3 className="text-sm font-bold text-primary mb-6">Get in Touch</h3>
                         <ul className="space-y-3">
                           <li>
                             <Link to="/contact" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
@@ -341,7 +341,7 @@ export const Header = ({
                         </ul>
                       </div>
                       <div>
-                        <h3 className="text-sm font-bold text-foreground mb-6">Business</h3>
+                        <h3 className="text-sm font-bold text-primary mb-6">Business</h3>
                         <ul className="space-y-3">
                           <li>
                             <Link to="/contact/sales" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
@@ -356,7 +356,7 @@ export const Header = ({
                         </ul>
                       </div>
                       <div>
-                        <h3 className="text-sm font-bold text-foreground mb-6">Locations</h3>
+                        <h3 className="text-sm font-bold text-primary mb-6">Locations</h3>
                         <ul className="space-y-3">
                           <li>
                             <Link to="/contact/locations" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
