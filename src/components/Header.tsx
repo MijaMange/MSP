@@ -168,50 +168,66 @@ export const Header = ({
                     Products
                   </Link>
                 </NavigationMenuTrigger>
-                <NavigationMenuContent>
-                  <div className="w-[300px] p-4 bg-card">
-                    <ul className="space-y-2">
-                      <li>
-                        <Link to="/products" className="block px-4 py-2 text-sm font-semibold text-foreground hover:bg-muted rounded-md transition-colors">
-                          All Products
+                <NavigationMenuContent className="left-0 w-screen">
+                  <div className="container py-8">
+                    <div className="grid grid-cols-4 gap-8">
+                      <div>
+                        <h3 className="text-sm font-semibold text-foreground mb-4">All Products</h3>
+                        <Link to="/products" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
+                          View all →
                         </Link>
-                      </li>
-                      <li className="border-t pt-2">
-                        <Link to="/products/cloud" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
-                          Cloud & Infrastructure
-                        </Link>
-                      </li>
-                      <li>
-                        <Link to="/products/security" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
-                          Security Solutions
-                        </Link>
-                      </li>
-                      <li>
-                        <Link to="/products/finance" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
-                          Finance & Accounting
-                        </Link>
-                      </li>
-                      <li>
-                        <Link to="/products/it" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
-                          IT & Productivity
-                        </Link>
-                      </li>
-                      <li>
-                        <Link to="/products/crm" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
-                          CRM & Sales
-                        </Link>
-                      </li>
-                      <li>
-                        <Link to="/products/ecommerce" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
-                          E-commerce & Marketing
-                        </Link>
-                      </li>
-                      <li>
-                        <Link to="/products/hr" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
-                          HR & People
-                        </Link>
-                      </li>
-                    </ul>
+                      </div>
+                      <div>
+                        <h3 className="text-sm font-semibold text-foreground mb-4">Cloud & Security</h3>
+                        <ul className="space-y-3">
+                          <li>
+                            <Link to="/products/cloud" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
+                              Cloud & Infrastructure
+                            </Link>
+                          </li>
+                          <li>
+                            <Link to="/products/security" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
+                              Security Solutions
+                            </Link>
+                          </li>
+                        </ul>
+                      </div>
+                      <div>
+                        <h3 className="text-sm font-semibold text-foreground mb-4">Business</h3>
+                        <ul className="space-y-3">
+                          <li>
+                            <Link to="/products/finance" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
+                              Finance & Accounting
+                            </Link>
+                          </li>
+                          <li>
+                            <Link to="/products/crm" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
+                              CRM & Sales
+                            </Link>
+                          </li>
+                          <li>
+                            <Link to="/products/ecommerce" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
+                              E-commerce & Marketing
+                            </Link>
+                          </li>
+                        </ul>
+                      </div>
+                      <div>
+                        <h3 className="text-sm font-semibold text-foreground mb-4">Operations</h3>
+                        <ul className="space-y-3">
+                          <li>
+                            <Link to="/products/it" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
+                              IT & Productivity
+                            </Link>
+                          </li>
+                          <li>
+                            <Link to="/products/hr" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
+                              HR & People
+                            </Link>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
                   </div>
                 </NavigationMenuContent>
               </NavigationMenuItem>
@@ -227,62 +243,70 @@ export const Header = ({
                 <NavigationMenuTrigger className="text-sm font-medium text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200 hover:-translate-y-0.5">
                   FAQ
                 </NavigationMenuTrigger>
-                <NavigationMenuContent>
-                  <div className="w-[300px] p-4 bg-card">
-                    <ul className="space-y-2">
-                      <li>
-                        <Link to="/faq/general" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
-                          General Questions
-                        </Link>
-                      </li>
-                      <li>
-                        <Link to="/faq/pricing" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
-                          Pricing & Billing
-                        </Link>
-                      </li>
-                      <li>
-                        <Link to="/faq/onboarding" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
-                          Onboarding & Implementation
-                        </Link>
-                      </li>
-                      <li>
-                        <Link to="/faq/security" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
-                          Security & Compliance
-                        </Link>
-                      </li>
-                      <li>
-                        <Link to="/faq/support" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
-                          Support & SLA
-                        </Link>
-                      </li>
-                      <li>
-                        <Link to="/faq/technical" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
-                          Technical Requirements
-                        </Link>
-                      </li>
-                      <li>
-                        <div className="px-4 py-2">
-                          <div className="text-sm font-semibold text-foreground mb-2">Product Category FAQs</div>
-                          <ul className="space-y-1 pl-2">
-                            <li>
-                              <Link to="/faq/products/cloud" className="block px-2 py-1 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
-                                Cloud & Infrastructure
-                              </Link>
-                            </li>
-                            <li>
-                              <Link to="/faq/products/security" className="block px-2 py-1 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
-                                Security Solutions
-                              </Link>
-                            </li>
-                            <li>
-                              <Link to="/faq/products/finance" className="block px-2 py-1 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
-                                Finance & Accounting
-                              </Link>
-                            </li>
-                          </ul>
-                        </div>
-                      </li>
-                    </ul>
+                <NavigationMenuContent className="left-0 w-screen">
+                  <div className="container py-8">
+                    <div className="grid grid-cols-3 gap-8">
+                      <div>
+                        <h3 className="text-sm font-semibold text-foreground mb-4">General</h3>
+                        <ul className="space-y-3">
+                          <li>
+                            <Link to="/faq/general" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
+                              General Questions
+                            </Link>
+                          </li>
+                          <li>
+                            <Link to="/faq/pricing" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
+                              Pricing & Billing
+                            </Link>
+                          </li>
+                          <li>
+                            <Link to="/faq/onboarding" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
+                              Onboarding & Implementation
+                            </Link>
+                          </li>
+                        </ul>
+                      </div>
+                      <div>
+                        <h3 className="text-sm font-semibold text-foreground mb-4">Technical</h3>
+                        <ul className="space-y-3">
+                          <li>
+                            <Link to="/faq/security" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
+                              Security & Compliance
+                            </Link>
+                          </li>
+                          <li>
+                            <Link to="/faq/support" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
+                              Support & SLA
+                            </Link>
+                          </li>
+                          <li>
+                            <Link to="/faq/technical" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
+                              Technical Requirements
+                            </Link>
+                          </li>
+                        </ul>
+                      </div>
+                      <div>
+                        <h3 className="text-sm font-semibold text-foreground mb-4">By Product</h3>
+                        <ul className="space-y-3">
+                          <li>
+                            <Link to="/faq/products/cloud" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
+                              Cloud & Infrastructure
+                            </Link>
+                          </li>
+                          <li>
+                            <Link to="/faq/products/security" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
+                              Security Solutions
+                            </Link>
+                          </li>
+                          <li>
+                            <Link to="/faq/products/finance" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
+                              Finance & Accounting
+                            </Link>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
                   </div>
                 </NavigationMenuContent>
               </NavigationMenuItem>
@@ -298,35 +322,50 @@ export const Header = ({
                 <NavigationMenuTrigger className="text-sm font-medium text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200 hover:-translate-y-0.5">
                   Contact
                 </NavigationMenuTrigger>
-                <NavigationMenuContent>
-                  <div className="w-[300px] p-4 bg-card">
-                    <ul className="space-y-2">
-                      <li>
-                        <Link to="/contact" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
-                          Contact us
-                        </Link>
-                      </li>
-                      <li>
-                        <Link to="/contact/support" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
-                          Support information
-                        </Link>
-                      </li>
-                      <li>
-                        <Link to="/contact/sales" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
-                          Sales inquiries
-                        </Link>
-                      </li>
-                      <li>
-                        <Link to="/contact/partners" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
-                          Partner inquiries
-                        </Link>
-                      </li>
-                      <li>
-                        <Link to="/contact/locations" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
-                          Our locations
-                        </Link>
-                      </li>
-                    </ul>
+                <NavigationMenuContent className="left-0 w-screen">
+                  <div className="container py-8">
+                    <div className="grid grid-cols-3 gap-8">
+                      <div>
+                        <h3 className="text-sm font-semibold text-foreground mb-4">Get in Touch</h3>
+                        <ul className="space-y-3">
+                          <li>
+                            <Link to="/contact" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
+                              Contact us
+                            </Link>
+                          </li>
+                          <li>
+                            <Link to="/contact/support" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
+                              Support information
+                            </Link>
+                          </li>
+                        </ul>
+                      </div>
+                      <div>
+                        <h3 className="text-sm font-semibold text-foreground mb-4">Business</h3>
+                        <ul className="space-y-3">
+                          <li>
+                            <Link to="/contact/sales" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
+                              Sales inquiries
+                            </Link>
+                          </li>
+                          <li>
+                            <Link to="/contact/partners" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
+                              Partner inquiries
+                            </Link>
+                          </li>
+                        </ul>
+                      </div>
+                      <div>
+                        <h3 className="text-sm font-semibold text-foreground mb-4">Locations</h3>
+                        <ul className="space-y-3">
+                          <li>
+                            <Link to="/contact/locations" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
+                              Our locations
+                            </Link>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
                   </div>
                 </NavigationMenuContent>
               </NavigationMenuItem>
