@@ -225,7 +225,7 @@ const Index = () => {
   }, []);
 
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground transition-colors duration-500">
+    <div className="flex min-h-screen flex-col bg-background text-foreground transition-colors duration-500 pt-4">
       <Header
         nav={headerFromDb?.nav?.map?.((n: any) => ({ to: n.href, label: n.label }))}
         cta={
