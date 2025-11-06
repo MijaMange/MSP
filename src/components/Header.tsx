@@ -71,8 +71,12 @@ export const Header = ({
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b-0 bg-background/80 backdrop-blur-md relative pt-12 pb-6 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1px] after:bg-gradient-to-r after:from-transparent after:via-primary after:to-transparent after:bg-[length:200%_100%] after:animate-border-pulse">
-      <nav className="container flex h-16 items-center justify-between animate-fade-in">
+    <>
+      {/* Top border line */}
+      <div className="w-full h-[1px] bg-border" />
+      
+      <header className="sticky top-0 z-50 w-full bg-background/80 backdrop-blur-md relative pt-12 pb-6">
+        <nav className="container flex h-16 items-center justify-between animate-fade-in">
         <Link to="/" className="flex items-center gap-3 group animate-slide-in-right" style={{ animationDelay: '0.1s' }}>
           {logoToShow ? (
             <img
@@ -335,7 +339,7 @@ export const Header = ({
 
           <Link 
             to={primaryCta.href}
-            className="h-16 flex items-center justify-center px-8 bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_100%] text-primary-foreground font-medium text-sm hover:bg-[position:100%_0] transition-all duration-500 rounded-none border-t-2 border-b-2 border-foreground/30 animate-scale-in"
+            className="h-16 flex items-center justify-center px-8 bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_100%] text-primary-foreground font-medium text-sm hover:bg-[position:100%_0] transition-all duration-500 rounded-none border-l-2 border-r-2 border-foreground/30 animate-scale-in"
             style={{ animationDelay: '0.4s' }}
           >
             {primaryCta.label}
@@ -474,7 +478,11 @@ export const Header = ({
             </Button>
           </div>
         </div>
-      )}
-    </header>
+        )}
+      </header>
+      
+      {/* Bottom border line */}
+      <div className="w-full h-[1px] bg-border" />
+    </>
   );
 };
