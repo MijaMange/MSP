@@ -22,59 +22,59 @@ const products = [
     name: 'Amazon Web Services (AWS)',
     category: 'Cloud & Infrastructure',
     slug: 'aws',
-    description: 'Omfattande molnplattform med hundratals tjänster för lagring, beräkning och AI.',
+    description: 'Comprehensive cloud platform with hundreds of services for storage, computing, and AI.',
     features: [
-      'Skalbar infrastruktur',
-      'Global tillgänglighet',
-      'AI och maskininlärning',
-      'Säker datalagring',
+      'Scalable infrastructure',
+      'Global availability',
+      'AI and machine learning',
+      'Secure data storage',
     ],
   },
   {
     name: 'Microsoft Azure',
     category: 'Cloud & Infrastructure',
     slug: 'azure',
-    description: 'Microsofts molnplattform med integration till befintliga Microsoft-verktyg.',
+    description: 'Microsoft cloud platform with integration to existing Microsoft tools.',
     features: [
-      'Hybrid cloud-lösningar',
-      'DevOps-verktyg',
-      'AI och analytics',
-      'Enterprise-säkerhet',
+      'Hybrid cloud solutions',
+      'DevOps tools',
+      'AI and analytics',
+      'Enterprise security',
     ],
   },
   {
     name: 'Google Cloud Platform',
     category: 'Cloud & Infrastructure',
     slug: 'gcp',
-    description: 'Googles molnplattform med fokus på data, AI och containerisering.',
+    description: 'Google cloud platform with focus on data, AI and containerization.',
     features: [
-      'Kubernetes och containers',
-      'BigQuery för dataanalys',
-      'Machine learning verktyg',
-      'Global nätverk',
+      'Kubernetes and containers',
+      'BigQuery for data analysis',
+      'Machine learning tools',
+      'Global network',
     ],
   },
   {
     name: 'Norton Security',
     category: 'Security Solutions',
     slug: 'norton',
-    description: 'Avancerat antivirus och säkerhetsskydd för företag och privatpersoner.',
+    description: 'Advanced antivirus and security protection for businesses and individuals.',
     features: [
-      'Realtidsskydd mot malware',
-      'VPN-skydd',
-      'Identitetsskydd',
-      'Säker moln-backup',
+      'Real-time malware protection',
+      'VPN protection',
+      'Identity protection',
+      'Secure cloud backup',
     ],
   },
   {
     name: 'McAfee',
     category: 'Security Solutions',
     slug: 'mcafee',
-    description: 'Heltäckande cybersäkerhetslösning med företagsfokus.',
+    description: 'Comprehensive cybersecurity solution with enterprise focus.',
     features: [
       'Endpoint protection',
-      'Brandvägg och intrångsskydd',
-      'Email-säkerhet',
+      'Firewall and intrusion prevention',
+      'Email security',
       'Threat intelligence',
     ],
   },
@@ -82,35 +82,35 @@ const products = [
     name: 'QuickBooks',
     category: 'Finance & Accounting',
     slug: 'quickbooks',
-    description: 'Populär bokföringsprogramvara för små och medelstora företag.',
+    description: 'Popular accounting software for small and medium-sized businesses.',
     features: [
-      'Automatisk bokföring',
-      'Fakturering och betalningar',
-      'Skattehantering',
-      'Finansiell rapportering',
+      'Automated bookkeeping',
+      'Invoicing and payments',
+      'Tax management',
+      'Financial reporting',
     ],
   },
   {
     name: 'Fortnox',
     category: 'Finance & Accounting',
     slug: 'fortnox',
-    description: 'Svenskt molnbaserat ekonomisystem för företag.',
+    description: 'Swedish cloud-based accounting system for businesses.',
     features: [
-      'Bokföring och fakturering',
-      'Integration med banker',
-      'Lönehantering',
-      'Momsrapporter',
+      'Bookkeeping and invoicing',
+      'Bank integration',
+      'Payroll management',
+      'VAT reports',
     ],
   },
   {
     name: 'Xero',
     category: 'Finance & Accounting',
     slug: 'xero',
-    description: 'Molnbaserad bokföringsprogramvara med stark automation.',
+    description: 'Cloud-based accounting software with strong automation.',
     features: [
-      'Realtidsrapportering',
-      'Bankavstämning',
-      'Projekt- och tidrapportering',
+      'Real-time reporting',
+      'Bank reconciliation',
+      'Project and time tracking',
       'Multi-currency support',
     ],
   },
@@ -118,108 +118,108 @@ const products = [
     name: 'Microsoft 365',
     category: 'IT & Productivity',
     slug: 'microsoft-365',
-    description: 'Komplett produktivitetssvit med Office-appar och molntjänster.',
+    description: 'Complete productivity suite with Office apps and cloud services.',
     features: [
       'Word, Excel, PowerPoint',
-      'Teams för samarbete',
-      'OneDrive molnlagring',
-      'Email med Outlook',
+      'Teams for collaboration',
+      'OneDrive cloud storage',
+      'Email with Outlook',
     ],
   },
   {
     name: 'Slack',
     category: 'IT & Productivity',
     slug: 'slack',
-    description: 'Modern kommunikationsplattform för team och projekt.',
+    description: 'Modern communication platform for teams and projects.',
     features: [
-      'Kanaler och direktmeddelanden',
-      'Fildelning',
-      'Integration med 2000+ appar',
-      'Video- och röstsamtal',
+      'Channels and direct messages',
+      'File sharing',
+      'Integration with 2000+ apps',
+      'Video and voice calls',
     ],
   },
   {
     name: 'Salesforce',
     category: 'CRM & Sales',
     slug: 'salesforce',
-    description: 'Världsledande CRM-plattform för försäljning och kundrelationer.',
+    description: 'World-leading CRM platform for sales and customer relationships.',
     features: [
-      'Lead- och säljhantering',
-      'AI-driven försäljningsinsikt',
-      'Automation av arbetsflöden',
-      'Anpassningsbara dashboards',
+      'Lead and sales management',
+      'AI-driven sales insights',
+      'Workflow automation',
+      'Customizable dashboards',
     ],
   },
   {
     name: 'HubSpot',
     category: 'CRM & Sales',
     slug: 'hubspot',
-    description: 'All-in-one plattform för marketing, försäljning och kundservice.',
+    description: 'All-in-one platform for marketing, sales and customer service.',
     features: [
-      'Gratis CRM',
+      'Free CRM',
       'Marketing automation',
-      'Email-verktyg',
-      'Analytics och rapporter',
+      'Email tools',
+      'Analytics and reports',
     ],
   },
   {
     name: 'Shopify',
     category: 'E-commerce & Marketing',
     slug: 'shopify',
-    description: 'Ledande e-handelsplattform för att starta och driva online-butiker.',
+    description: 'Leading e-commerce platform to start and run online stores.',
     features: [
-      'Enkel butiksbyggare',
-      'Betalningsintegration',
-      'Produkthantering',
-      'Marketing-verktyg',
+      'Easy store builder',
+      'Payment integration',
+      'Product management',
+      'Marketing tools',
     ],
   },
   {
     name: 'WooCommerce',
     category: 'E-commerce & Marketing',
     slug: 'woocommerce',
-    description: 'Flexibel e-handelslösning som WordPress-plugin.',
+    description: 'Flexible e-commerce solution as WordPress plugin.',
     features: [
-      'Open source och anpassningsbar',
-      'Tusentals tillägg',
-      'SEO-optimerad',
-      'Fullständig kontrolle över butiken',
+      'Open source and customizable',
+      'Thousands of extensions',
+      'SEO-optimized',
+      'Full control over your store',
     ],
   },
   {
     name: 'BambooHR',
     category: 'HR & People',
     slug: 'bamboohr',
-    description: 'HR-plattform för medarbetarhantering och rekrytering.',
+    description: 'HR platform for employee management and recruitment.',
     features: [
-      'Medarbetardatabas',
-      'Tidrapportering',
+      'Employee database',
+      'Time tracking',
       'Performance management',
-      'Onboarding-verktyg',
+      'Onboarding tools',
     ],
   },
   {
     name: 'Workday',
     category: 'HR & People',
     slug: 'workday',
-    description: 'Enterprise HR och ekonomisystem i molnet.',
+    description: 'Enterprise HR and financial system in the cloud.',
     features: [
-      'HCM och talanghantering',
-      'Löneadministration',
+      'HCM and talent management',
+      'Payroll administration',
       'Workforce planning',
-      'Analytics och insights',
+      'Analytics and insights',
     ],
   },
   {
     name: 'Personio',
     category: 'HR & People',
     slug: 'personio',
-    description: 'Europeisk HR-plattform för små och medelstora företag.',
+    description: 'European HR platform for small and medium-sized businesses.',
     features: [
-      'Rekrytering och onboarding',
-      'Frånvarohantering',
-      'Lönehantering',
-      'Medarbetarutveckling',
+      'Recruitment and onboarding',
+      'Absence management',
+      'Payroll management',
+      'Employee development',
     ],
   },
 ];
@@ -246,10 +246,10 @@ const Products = () => {
         {/* Hero Section */}
         <section className="bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-16">
           <div className="container mx-auto px-4">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">Våra Produkter</h1>
+            <h1 className="text-4xl md:text-5xl font-bold mb-4">Our Products</h1>
             <p className="text-lg text-muted-foreground max-w-2xl">
-              Utforska vårt omfattande sortiment av professionella mjukvarulösningar. 
-              Bläddra bland kategorier och hitta rätt verktyg för ditt företags behov.
+              Explore our comprehensive range of professional software solutions. 
+              Browse categories and find the right tools for your business needs.
             </p>
           </div>
         </section>
@@ -264,7 +264,7 @@ const Products = () => {
                   className="cursor-pointer px-4 py-2"
                   onClick={() => setSelectedCategory('All')}
                 >
-                  Alla kategorier
+                  All categories
                 </Badge>
                 {categories.map(cat => (
                   <Badge
@@ -323,7 +323,7 @@ const Products = () => {
                       </ul>
                     </div>
                     <Button asChild className="w-full">
-                      <a href={`/products/${product.slug}`}>Läs mer</a>
+                      <a href={`/products/${product.slug}`}>Learn more</a>
                     </Button>
                   </CardContent>
                 </Card>
@@ -332,7 +332,7 @@ const Products = () => {
 
             {sortedProducts.length === 0 && (
               <div className="text-center py-12">
-                <p className="text-muted-foreground">Inga produkter hittades i denna kategori.</p>
+                <p className="text-muted-foreground">No products found in this category.</p>
               </div>
             )}
           </div>
@@ -342,16 +342,16 @@ const Products = () => {
         <section className="bg-muted/30 py-12">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto prose prose-slate dark:prose-invert">
-              <h2 className="text-2xl font-bold mb-4">Professionella Mjukvarulösningar för Moderna Företag</h2>
+              <h2 className="text-2xl font-bold mb-4">Professional Software Solutions for Modern Businesses</h2>
               <p className="text-muted-foreground">
-                Vi erbjuder ett omfattande utbud av branschledande mjukvarulösningar som täcker alla aspekter 
-                av modern verksamhet. Från molninfrastruktur och säkerhetslösningar till ekonomisystem och 
-                HR-plattformar – vårt sortiment hjälper företag att digitalisera och effektivisera sina processer.
+                We offer a comprehensive range of industry-leading software solutions covering all aspects 
+                of modern business operations. From cloud infrastructure and security solutions to financial 
+                systems and HR platforms – our portfolio helps businesses digitalize and streamline their processes.
               </p>
               <p className="text-muted-foreground">
-                Varje produkt i vårt sortiment är noggrant utvald för att möta höga krav på funktionalitet, 
-                säkerhet och användarvänlighet. Oavsett om du driver ett litet företag eller en stor organisation, 
-                hittar du verktyg som passar dina specifika behov och hjälper dig att växa.
+                Every product in our portfolio is carefully selected to meet high standards of functionality, 
+                security, and user-friendliness. Whether you run a small business or a large organization, 
+                you'll find tools that fit your specific needs and help you grow.
               </p>
             </div>
           </div>
