@@ -32,24 +32,32 @@ export const Header = ({
   const location = useLocation();
   const panelId = useId();
 
-  // Store and retrieve tenant name from localStorage
+  // Store tenant name and logo in localStorage
   useEffect(() => {
     if (tenantName) {
       try {
         localStorage.setItem('tenantName', tenantName);
       } catch {}
     }
-  }, [tenantName]);
+    if (logoUrl) {
+      try {
+        localStorage.setItem('logoUrl', logoUrl);
+      } catch {}
+    }
+  }, [tenantName, logoUrl]);
 
-  // Fallback tenant name based on preview domain selection or stored value
+  // Retrieve stored values from localStorage
   let selectedDomain = '';
   let storedTenantName = '';
+  let storedLogoUrl = '';
   try {
     selectedDomain = (localStorage.getItem('selectedDomain') || '').trim().toLowerCase();
     storedTenantName = localStorage.getItem('tenantName') || '';
+    storedLogoUrl = localStorage.getItem('logoUrl') || '';
   } catch {}
   
   const nameToShow = tenantName || storedTenantName || (selectedDomain === 'secure-texas.local' ? config.tenantName : undefined);
+  const logoToShow = logoUrl || storedLogoUrl;
 
   // ✅ Fallbacks (om inget kommer från Supabase)
   const navLinks: NavItem[] =
@@ -66,10 +74,10 @@ export const Header = ({
     <header className="sticky top-0 z-50 w-full border-b-0 bg-background/80 backdrop-blur-md relative pt-4 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1px] after:bg-gradient-to-r after:from-transparent after:via-primary after:to-transparent after:bg-[length:200%_100%] after:animate-border-pulse">
       <nav className="container flex h-24 items-center justify-between animate-fade-in">
         <Link to="/" className="flex items-center gap-3 group animate-slide-in-right" style={{ animationDelay: '0.1s' }}>
-          {logoUrl ? (
+          {logoToShow ? (
             <img
-              src={logoUrl}
-              alt={`${tenantName || ''} logo`}
+              src={logoToShow}
+              alt={`${nameToShow || ''} logo`}
               className="h-12 w-12 transition-transform group-hover:scale-110"
               loading="lazy"
               decoding="async"
