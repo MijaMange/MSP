@@ -71,7 +71,13 @@ export const Header = ({
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b-0 bg-background/80 backdrop-blur-md relative pt-12 pb-6 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1px] after:bg-gradient-to-r after:from-transparent after:via-primary after:to-transparent after:bg-[length:200%_100%] after:animate-border-pulse">
+    <header className="sticky top-0 z-50 w-full border-b-0 bg-background/80 backdrop-blur-md relative pt-12 pb-6">
+      {/* Top border line */}
+      <div className="absolute top-12 left-0 right-0 h-[1px] bg-border" />
+      
+      {/* Bottom border line */}
+      <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-primary to-transparent bg-[length:200%_100%] animate-border-pulse" />
+      
       {/* Aurora Borealis Background - Subtle */}
       <div className="absolute inset-0 -z-10 opacity-20 overflow-hidden">
         {/* Main aurora waves */}
@@ -83,7 +89,7 @@ export const Header = ({
         <div className="absolute top-0 right-1/3 w-80 h-80 bg-pink-500/35 rounded-full blur-3xl animate-[aurora-drift_25s_ease-in-out_infinite_reverse]" style={{ animationDelay: '-8s' }} />
       </div>
       <nav className="container flex h-16 items-center justify-between animate-fade-in relative z-10">
-        <Link to="/" className="flex items-center gap-3 group animate-slide-in-right" style={{ animationDelay: '0.1s' }}>
+        <Link to="/" className="flex items-center gap-3 group animate-slide-in-right border-l-2 border-r-2 border-border pl-4 pr-4 h-16" style={{ animationDelay: '0.1s' }}>
           {logoToShow ? (
             <img
               src={logoToShow}
@@ -384,7 +390,7 @@ export const Header = ({
 
           <Link 
             to={primaryCta.href}
-            className="h-[calc(4rem+1.5rem)] flex items-center justify-center px-8 bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_100%] text-primary-foreground font-medium text-sm hover:bg-[position:100%_0] transition-all duration-500 rounded-none border-l-2 border-r-2 border-foreground/30 animate-scale-in -mb-6"
+            className="h-16 flex items-center justify-center px-8 bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_100%] text-primary-foreground font-medium text-sm hover:bg-[position:100%_0] transition-all duration-500 border-l-2 border-r-2 border-border animate-scale-in"
             style={{ animationDelay: '0.4s' }}
           >
             {primaryCta.label}
