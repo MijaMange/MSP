@@ -299,11 +299,43 @@ const Index = () => {
         {promosLoading ? null : promos.length > 0 ? (
           <div className="-mb-px">
             <PartnerPromoBanner items={promos} />
-            {/* Aurora separator strip */}
-            <div className="relative h-28 overflow-hidden border-y border-border/50 -mt-16">
+            {/* Aurora separator strip extending into Trusted Partners section */}
+            <div className="relative border-y border-border/50 -mt-16">
+              {/* Aurora background layers */}
               <div className="absolute inset-0 bg-gradient-to-r from-pink-500/20 via-purple-500/25 to-green-500/20 animate-[aurora-wave_12s_ease-in-out_infinite] blur-2xl" />
               <div className="absolute inset-0 bg-gradient-to-l from-yellow-400/15 via-green-400/20 to-pink-400/15 animate-[aurora-wave_18s_ease-in-out_infinite_reverse] blur-2xl" style={{ animationDelay: '-4s' }} />
               <div className="absolute top-0 left-1/4 w-64 h-64 bg-purple-500/30 rounded-full blur-3xl animate-[aurora-drift_20s_ease-in-out_infinite]" />
+              
+              {/* Content on top of aurora */}
+              <div className="relative z-10">
+                {/* Separator space */}
+                <div className="h-28" />
+                
+                {/* Trusted Partners Section */}
+                <section className="py-12 overflow-hidden">
+                  <div className="container">
+                    <p className="mb-8 text-center text-sm font-medium uppercase tracking-wider text-muted-foreground">
+                      Trusted Partners
+                    </p>
+                  </div>
+                  <div className="relative overflow-hidden">
+                    <div className="flex animate-scroll-left">
+                      {/* First set of logos */}
+                      {config.partnerLogos.map((p) => (
+                        <div key={p.name} className="flex-shrink-0 mx-8">
+                          <PartnerLogo name={p.name} src={p.url} />
+                        </div>
+                      ))}
+                      {/* Duplicate set for seamless loop */}
+                      {config.partnerLogos.map((p) => (
+                        <div key={`${p.name}-dup`} className="flex-shrink-0 mx-8">
+                          <PartnerLogo name={p.name} src={p.url} />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </section>
+              </div>
             </div>
           </div>
         ) : (
@@ -323,31 +355,6 @@ const Index = () => {
             showWatermark={false}
           />
         )}
-
-        {/* Partnerloggor - Scrolling Band */}
-        <section className="border-y border-border bg-background py-12 transition-colors duration-500 overflow-hidden">
-          <div className="container">
-            <p className="mb-8 text-center text-sm font-medium uppercase tracking-wider text-muted-foreground">
-              Trusted Partners
-            </p>
-          </div>
-          <div className="relative overflow-hidden">
-            <div className="flex animate-scroll-left">
-              {/* First set of logos */}
-              {config.partnerLogos.map((p) => (
-                <div key={p.name} className="flex-shrink-0 mx-8">
-                  <PartnerLogo name={p.name} src={p.url} />
-                </div>
-              ))}
-              {/* Duplicate set for seamless loop */}
-              {config.partnerLogos.map((p) => (
-                <div key={`${p.name}-dup`} className="flex-shrink-0 mx-8">
-                  <PartnerLogo name={p.name} src={p.url} />
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
 
         {/* Full-width Image Section with Carousel */}
         <section className="w-full relative">
