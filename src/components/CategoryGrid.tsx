@@ -64,7 +64,7 @@ export const CategoryGrid = () => {
     <section className="py-24 bg-background transition-colors duration-500">
       <div className="container">
         {/* Section Intro */}
-        <div className="max-w-2xl mb-16">
+        <div className="max-w-2xl mx-auto mb-16 text-center">
           <h2 className="text-4xl font-bold mb-4 text-foreground">
             Explore Solution Areas
           </h2>
