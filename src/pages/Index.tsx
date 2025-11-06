@@ -288,7 +288,7 @@ const Index = () => {
             <PartnerPromoBanner items={promos} />
             
             {/* Trusted Partners Section on black background */}
-            <section className="-mt-8 pb-8 overflow-hidden bg-background">
+            <section className="-mt-4 pb-8 overflow-hidden bg-background">
               <div className="container">
                 <p className="mb-8 text-center text-sm font-medium uppercase tracking-wider text-muted-foreground">
                   Trusted Partners
