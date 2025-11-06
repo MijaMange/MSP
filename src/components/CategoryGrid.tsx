@@ -1,60 +1,61 @@
 import { Link } from "react-router-dom";
-import cloudImg from "@/assets/categories/cloud-infrastructure.jpg";
-import securityImg from "@/assets/categories/security.jpg";
-import financeImg from "@/assets/categories/finance.jpg";
-import itProductivityImg from "@/assets/categories/it-productivity.jpg";
-import crmSalesImg from "@/assets/categories/crm-sales.jpg";
-import ecommerceImg from "@/assets/categories/ecommerce.jpg";
-import hrPeopleImg from "@/assets/categories/hr-people.jpg";
+import { Cloud, Shield, DollarSign, Laptop, Users, ShoppingCart, HeartHandshake } from "lucide-react";
 
 const categories = [
   {
     id: "cloud",
     title: "Cloud & Infrastructure",
     description: "Scale your operations with resilient cloud solutions",
-    image: cloudImg,
+    icon: Cloud,
+    gradient: "from-blue-500 via-cyan-500 to-blue-600",
     href: "/products?category=cloud",
   },
   {
     id: "security",
     title: "Security Solutions",
     description: "Protect your business with enterprise-grade security",
-    image: securityImg,
+    icon: Shield,
+    gradient: "from-indigo-500 via-purple-500 to-indigo-600",
     href: "/products?category=security",
   },
   {
     id: "finance",
     title: "Finance & Accounting",
     description: "Streamline financial operations and compliance",
-    image: financeImg,
+    icon: DollarSign,
+    gradient: "from-green-500 via-emerald-500 to-green-600",
     href: "/products?category=finance",
   },
   {
     id: "it-productivity",
     title: "IT & Productivity",
     description: "Empower teams with modern collaboration tools",
-    image: itProductivityImg,
+    icon: Laptop,
+    gradient: "from-violet-500 via-purple-500 to-violet-600",
     href: "/products?category=it",
   },
   {
     id: "crm-sales",
     title: "CRM & Sales",
     description: "Drive revenue with intelligent customer management",
-    image: crmSalesImg,
+    icon: Users,
+    gradient: "from-orange-500 via-amber-500 to-orange-600",
     href: "/products?category=crm",
   },
   {
     id: "ecommerce",
     title: "E-commerce & Marketing",
     description: "Grow your digital presence and conversions",
-    image: ecommerceImg,
+    icon: ShoppingCart,
+    gradient: "from-pink-500 via-rose-500 to-pink-600",
     href: "/products?category=ecommerce",
   },
   {
     id: "hr-people",
     title: "HR & People",
     description: "Build and nurture high-performing teams",
-    image: hrPeopleImg,
+    icon: HeartHandshake,
+    gradient: "from-teal-500 via-cyan-500 to-teal-600",
     href: "/products?category=hr",
   },
 ];
@@ -93,13 +94,15 @@ export const CategoryGrid = () => {
                   </p>
                 </div>
 
-                {/* Image below - smaller height */}
-                <div className="w-full h-48 md:h-56 overflow-hidden border-t border-border">
-                  <img
-                    src={category.image}
-                    alt={category.title}
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  />
+                {/* Animated gradient background with icon */}
+                <div className={`w-full h-48 md:h-56 overflow-hidden border-t border-border relative bg-gradient-to-br ${category.gradient} animate-[shimmer_3s_ease-in-out_infinite]`}>
+                  <div className="absolute inset-0 bg-gradient-to-br from-transparent via-white/10 to-transparent animate-[shimmer_3s_ease-in-out_infinite]" />
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <category.icon 
+                      className="w-24 h-24 md:w-32 md:h-32 text-white/90 transition-all duration-500 group-hover:scale-110 group-hover:rotate-12" 
+                      strokeWidth={1.5}
+                    />
+                  </div>
                 </div>
               </div>
             </Link>
