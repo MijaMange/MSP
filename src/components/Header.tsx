@@ -157,7 +157,7 @@ export const Header = ({
             </Link>
           ))}
           
-          <span className="text-muted-foreground px-1 text-2xl font-extralight">/</span>
+          <span className="text-muted-foreground px-1 text-4xl font-extralight">/</span>
           
           {/* Products Dropdown */}
           <NavigationMenu>
@@ -218,7 +218,7 @@ export const Header = ({
             </NavigationMenuList>
           </NavigationMenu>
 
-          <span className="text-muted-foreground px-1 text-2xl font-extralight">/</span>
+          <span className="text-muted-foreground px-1 text-4xl font-extralight">/</span>
 
           {/* FAQ Dropdown */}
           <NavigationMenu>
@@ -289,7 +289,7 @@ export const Header = ({
             </NavigationMenuList>
           </NavigationMenu>
 
-          <span className="text-muted-foreground px-1 text-2xl font-extralight">/</span>
+          <span className="text-muted-foreground px-1 text-4xl font-extralight">/</span>
 
           {/* Contact Dropdown */}
           <NavigationMenu>
