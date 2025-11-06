@@ -1,8 +1,15 @@
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
 import { useId, useState } from "react";
 import { config } from "@/config";
 import { Button } from "@/components/ui/button";
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "@/components/ui/navigation-menu";
 
 type NavItem = { to: string; label: string };
 type Cta = { href: string; label: string };
@@ -79,6 +86,59 @@ export const Header = ({
               {link.label}
             </Link>
           ))}
+          
+          {/* Products Dropdown */}
+          <NavigationMenu>
+            <NavigationMenuList>
+              <NavigationMenuItem>
+                <NavigationMenuTrigger className="text-sm font-medium text-gray-600 hover:text-gray-900 bg-transparent hover:bg-transparent data-[state=open]:bg-transparent">
+                  Products
+                </NavigationMenuTrigger>
+                <NavigationMenuContent>
+                  <div className="w-[300px] p-4 bg-white">
+                    <ul className="space-y-2">
+                      <li>
+                        <Link to="/products/cloud" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md transition-colors">
+                          Cloud & Infrastructure
+                        </Link>
+                      </li>
+                      <li>
+                        <Link to="/products/security" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md transition-colors">
+                          Security Solutions
+                        </Link>
+                      </li>
+                      <li>
+                        <Link to="/products/finance" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md transition-colors">
+                          Finance & Accounting
+                        </Link>
+                      </li>
+                      <li>
+                        <Link to="/products/it" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md transition-colors">
+                          IT & Productivity
+                        </Link>
+                      </li>
+                      <li>
+                        <Link to="/products/crm" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md transition-colors">
+                          CRM & Sales
+                        </Link>
+                      </li>
+                      <li>
+                        <Link to="/products/ecommerce" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md transition-colors">
+                          E-commerce & Marketing
+                        </Link>
+                      </li>
+                      <li>
+                        <Link to="/products/hr" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md transition-colors">
+                          HR & People
+                        </Link>
+                      </li>
+                    </ul>
+                  </div>
+                </NavigationMenuContent>
+              </NavigationMenuItem>
+            </NavigationMenuList>
+          </NavigationMenu>
+
           <Button
             asChild
             className="ml-2 bg-gray-900 text-white hover:bg-gray-800 shadow-sm transition-all duration-200"
@@ -119,6 +179,35 @@ export const Header = ({
                 {link.label}
               </Link>
             ))}
+            
+            {/* Mobile Products Section */}
+            <div className="space-y-2">
+              <div className="text-sm font-medium text-gray-900 px-2">Products</div>
+              <div className="pl-4 space-y-2">
+                <Link to="/products/cloud" onClick={() => setIsMenuOpen(false)} className="block text-sm text-gray-600 hover:text-gray-900">
+                  Cloud & Infrastructure
+                </Link>
+                <Link to="/products/security" onClick={() => setIsMenuOpen(false)} className="block text-sm text-gray-600 hover:text-gray-900">
+                  Security Solutions
+                </Link>
+                <Link to="/products/finance" onClick={() => setIsMenuOpen(false)} className="block text-sm text-gray-600 hover:text-gray-900">
+                  Finance & Accounting
+                </Link>
+                <Link to="/products/it" onClick={() => setIsMenuOpen(false)} className="block text-sm text-gray-600 hover:text-gray-900">
+                  IT & Productivity
+                </Link>
+                <Link to="/products/crm" onClick={() => setIsMenuOpen(false)} className="block text-sm text-gray-600 hover:text-gray-900">
+                  CRM & Sales
+                </Link>
+                <Link to="/products/ecommerce" onClick={() => setIsMenuOpen(false)} className="block text-sm text-gray-600 hover:text-gray-900">
+                  E-commerce & Marketing
+                </Link>
+                <Link to="/products/hr" onClick={() => setIsMenuOpen(false)} className="block text-sm text-gray-600 hover:text-gray-900">
+                  HR & People
+                </Link>
+              </div>
+            </div>
+
             <Button asChild className="w-full mt-2 bg-gray-900 text-white hover:bg-gray-800">
               <Link to={primaryCta.href} onClick={() => setIsMenuOpen(false)}>
                 {primaryCta.label}
