@@ -72,17 +72,15 @@ export const Header = ({
 
   return (
     <header className="sticky top-0 z-50 w-full border-b-0 bg-background/80 backdrop-blur-md relative pt-12 pb-6 overflow-hidden after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1px] after:bg-gradient-to-r after:from-transparent after:via-primary after:to-transparent after:bg-[length:200%_100%] after:animate-border-pulse">
-      {/* Aurora Borealis Background */}
-      <div className="absolute inset-0 -z-10">
+      {/* Aurora Borealis Background - Subtle */}
+      <div className="absolute inset-0 -z-10 opacity-20">
         {/* Main aurora waves */}
-        <div className="absolute inset-0 bg-gradient-to-r from-pink-500/50 via-purple-500/60 to-green-500/50 animate-[aurora-wave_12s_ease-in-out_infinite] blur-3xl opacity-80" />
-        <div className="absolute inset-0 bg-gradient-to-l from-yellow-400/45 via-green-400/55 to-pink-400/45 animate-[aurora-wave_18s_ease-in-out_infinite_reverse] blur-3xl opacity-75" style={{ animationDelay: '-4s' }} />
+        <div className="absolute inset-0 bg-gradient-to-r from-pink-500/30 via-purple-500/35 to-green-500/30 animate-[aurora-wave_12s_ease-in-out_infinite] blur-3xl" />
+        <div className="absolute inset-0 bg-gradient-to-l from-yellow-400/25 via-green-400/30 to-pink-400/25 animate-[aurora-wave_18s_ease-in-out_infinite_reverse] blur-3xl" style={{ animationDelay: '-4s' }} />
         
-        {/* Dense aurora spots */}
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-purple-500/60 rounded-full blur-3xl animate-[aurora-drift_20s_ease-in-out_infinite] opacity-70" />
-        <div className="absolute top-0 right-1/3 w-80 h-80 bg-pink-500/55 rounded-full blur-3xl animate-[aurora-drift_25s_ease-in-out_infinite_reverse] opacity-65" style={{ animationDelay: '-8s' }} />
-        <div className="absolute -top-20 left-1/2 w-72 h-72 bg-green-400/50 rounded-full blur-3xl animate-[aurora-pulse_15s_ease-in-out_infinite]" style={{ animationDelay: '-5s' }} />
-        <div className="absolute top-10 right-1/4 w-64 h-64 bg-yellow-400/45 rounded-full blur-3xl animate-[aurora-pulse_22s_ease-in-out_infinite]" style={{ animationDelay: '-12s' }} />
+        {/* Dense aurora spots - very subtle */}
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-purple-500/40 rounded-full blur-3xl animate-[aurora-drift_20s_ease-in-out_infinite]" />
+        <div className="absolute top-0 right-1/3 w-80 h-80 bg-pink-500/35 rounded-full blur-3xl animate-[aurora-drift_25s_ease-in-out_infinite_reverse]" style={{ animationDelay: '-8s' }} />
       </div>
       <nav className="container flex h-16 items-center justify-between animate-fade-in relative z-10">
         <Link to="/" className="flex items-center gap-3 group animate-slide-in-right" style={{ animationDelay: '0.1s' }}>
