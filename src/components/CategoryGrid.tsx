@@ -66,7 +66,7 @@ export const CategoryGrid = () => {
       <div className="container">
         {/* Section Intro */}
         <div className="max-w-2xl mx-auto mb-16 text-center">
-          <h2 className="text-4xl font-bold mb-4 text-foreground">
+          <h2 className="text-4xl font-bold mb-4 bg-gradient-to-r from-blue-600 via-purple-600 to-blue-600 bg-[length:200%_auto] animate-[shimmer_3s_linear_infinite] bg-clip-text text-transparent">
             Explore Solution Areas
           </h2>
           <p className="text-lg text-muted-foreground">
