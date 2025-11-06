@@ -77,7 +77,7 @@ export const Footer = ({
     text ?? `© ${new Date().getFullYear()} ${tenant}. All rights reserved.`;
 
   return (
-    <footer className="border-t border-border/40 bg-muted/30">
+    <footer className="relative border-t-0 bg-muted/30 before:absolute before:top-0 before:left-0 before:right-0 before:h-[1px] before:bg-gradient-to-r before:from-transparent before:via-primary before:to-transparent before:bg-[length:200%_100%] before:animate-border-pulse">
       <div className="container py-12">
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
           {/* Company Info */}
@@ -94,14 +94,14 @@ export const Footer = ({
           </div>
 
           {/* Quick Links */}
-          <div>
+          <div className="animate-fade-in" style={{ animationDelay: '0.1s' }}>
             <h3 className="mb-4 font-semibold">Quick Links</h3>
             <ul className="space-y-2 text-sm">
               {quick.map((link) => (
                 <li key={link.href}>
                   <Link
                     to={link.href}
-                    className="text-muted-foreground hover:text-primary"
+                    className="text-muted-foreground hover:text-primary transition-all duration-200 hover:translate-x-1 inline-block"
                   >
                     {link.label}
                   </Link>
@@ -111,14 +111,14 @@ export const Footer = ({
           </div>
 
           {/* Legal */}
-          <div>
+          <div className="animate-fade-in" style={{ animationDelay: '0.2s' }}>
             <h3 className="mb-4 font-semibold">Legal</h3>
             <ul className="space-y-2 text-sm">
               {legal.map((link) => (
                 <li key={link.href}>
                   <Link
                     to={link.href}
-                    className="text-muted-foreground hover:text-primary"
+                    className="text-muted-foreground hover:text-primary transition-all duration-200 hover:translate-x-1 inline-block"
                   >
                     {link.label}
                   </Link>
@@ -128,15 +128,15 @@ export const Footer = ({
           </div>
 
           {/* Contact */}
-          <div>
+          <div className="animate-fade-in" style={{ animationDelay: '0.3s' }}>
             <h3 className="mb-4 font-semibold">Contact</h3>
             <ul className="space-y-3 text-sm">
               {contactInfo.phone && (
                 <li className="flex items-start gap-2">
-                  <Phone size={16} className="mt-0.5 text-primary" />
+                  <Phone size={16} className="mt-0.5 text-primary transition-transform duration-200 group-hover:scale-110" />
                   <a
                     href={`tel:${contactInfo.phone}`}
-                    className="text-muted-foreground hover:text-primary"
+                    className="text-muted-foreground hover:text-primary transition-colors duration-200 group"
                   >
                     {contactInfo.phone}
                   </a>
@@ -144,10 +144,10 @@ export const Footer = ({
               )}
               {contactInfo.email && (
                 <li className="flex items-start gap-2">
-                  <Mail size={16} className="mt-0.5 text-primary" />
+                  <Mail size={16} className="mt-0.5 text-primary transition-transform duration-200 group-hover:scale-110" />
                   <a
                     href={`mailto:${contactInfo.email}`}
-                    className="text-muted-foreground hover:text-primary"
+                    className="text-muted-foreground hover:text-primary transition-colors duration-200 group"
                   >
                     {contactInfo.email}
                   </a>
@@ -174,7 +174,7 @@ export const Footer = ({
                 href={socialLinks.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-muted-foreground transition-colors hover:text-primary"
+                className="text-muted-foreground transition-all duration-300 hover:text-primary hover:scale-110 hover:-translate-y-1 inline-block"
                 aria-label="LinkedIn"
               >
                 <Linkedin size={20} />
@@ -185,7 +185,7 @@ export const Footer = ({
                 href={socialLinks.twitter}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-muted-foreground transition-colors hover:text-primary"
+                className="text-muted-foreground transition-all duration-300 hover:text-primary hover:scale-110 hover:-translate-y-1 inline-block"
                 aria-label="Twitter"
               >
                 <Twitter size={20} />

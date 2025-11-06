@@ -22,10 +22,10 @@ export const CTASection = ({
   const _btnHref = buttonHref ?? "/contact";
 
   return (
-    <section className="bg-muted/30 py-16">
+    <section className="bg-muted/30 py-16 animate-fade-in">
       <div className="container text-center">
-        <h2 className="mb-8 text-3xl font-bold text-foreground">{_title}</h2>
-        <Button asChild size="lg" variant="outline" className="bg-background text-foreground border-2 border-foreground hover:bg-foreground hover:text-background">
+        <h2 className="mb-8 text-3xl font-bold text-foreground animate-scale-in">{_title}</h2>
+        <Button asChild size="lg" variant="outline" className="bg-background text-foreground border-2 border-foreground hover:bg-foreground hover:text-background transition-all duration-300 hover:scale-105 hover:shadow-xl">
           <Link to={_btnHref}>{_btnText}</Link>
         </Button>
       </div>
