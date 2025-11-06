@@ -1,8 +1,6 @@
 // src/pages/Index.tsx
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import heroSoft1 from "@/assets/hero-soft-1.jpg";
-import heroSoft2 from "@/assets/hero-soft-2.jpg";
 import heroSoft3 from "@/assets/hero-soft-3.jpg";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
@@ -87,17 +85,6 @@ const Index = () => {
   const [promos, setPromos] = useState<PromoRow[]>([]);
   const [promosLoading, setPromosLoading] = useState(true);
   const [promosError, setPromosError] = useState<string | null>(null);
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
-
-  const heroImages = [heroSoft1, heroSoft2, heroSoft3];
-
-  // Rotate hero images every 5 seconds
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentImageIndex((prev) => (prev + 1) % heroImages.length);
-    }, 5000);
-    return () => clearInterval(interval);
-  }, []);
 
   // 📍 Log resolved domain
   console.log("🌐 Resolved domain:", DOMAIN);
@@ -343,40 +330,29 @@ const Index = () => {
           />
         )}
 
-        {/* Full-width Image Section with Carousel */}
+        {/* Full-width Image Section */}
         <section className="w-full relative overflow-hidden">
           <div className="relative h-[400px] md:h-[500px] lg:h-[600px] w-full overflow-hidden">
-            {heroImages.map((img, index) => (
-              <div
-                key={index}
-                className={`absolute inset-0 transition-all duration-1000 ease-in-out ${
-                  index === currentImageIndex 
-                    ? 'translate-x-0 opacity-100' 
-                    : index < currentImageIndex || (currentImageIndex === 0 && index === heroImages.length - 1)
-                    ? '-translate-x-full opacity-0'
-                    : 'translate-x-full opacity-0'
-                }`}
-              >
-                {/* Background layer - moves slower */}
-                <div className="absolute inset-0 overflow-hidden animate-[float-slow_35s_ease-in-out_infinite]">
-                  <img
-                    src={img}
-                    alt={`Professional collaboration ${index + 1}`}
-                    className="absolute inset-0 h-full w-full object-cover brightness-110 saturate-110 contrast-95"
-                    style={{ filter: 'blur(0.5px)' }}
-                  />
-                </div>
-                
-                {/* Floating particles for depth */}
-                <div className="absolute inset-0 pointer-events-none">
-                  <div className="absolute top-[20%] left-[30%] w-8 h-8 bg-white/60 rounded-full blur-md animate-[particle-float-1_25s_ease-in-out_infinite]" />
-                  <div className="absolute top-[60%] right-[25%] w-12 h-12 bg-white/50 rounded-full blur-md animate-[particle-float-2_30s_ease-in-out_infinite]" />
-                  <div className="absolute bottom-[30%] left-[50%] w-10 h-10 bg-white/55 rounded-full blur-md animate-[particle-float-3_28s_ease-in-out_infinite]" />
-                  <div className="absolute top-[40%] left-[70%] w-6 h-6 bg-white/60 rounded-full blur-sm animate-[particle-float-1_27s_ease-in-out_infinite_1s]" />
-                  <div className="absolute bottom-[50%] right-[40%] w-8 h-8 bg-white/45 rounded-full blur-md animate-[particle-float-2_32s_ease-in-out_infinite_2s]" />
-                </div>
+            <div className="absolute inset-0">
+              {/* Background layer - moves slower */}
+              <div className="absolute inset-0 overflow-hidden animate-[float-slow_35s_ease-in-out_infinite]">
+                <img
+                  src={heroSoft3}
+                  alt="Professional collaboration"
+                  className="absolute inset-0 h-full w-full object-cover brightness-110 saturate-110 contrast-95"
+                  style={{ filter: 'blur(0.5px)' }}
+                />
               </div>
-            ))}
+              
+              {/* Floating particles for depth */}
+              <div className="absolute inset-0 pointer-events-none">
+                <div className="absolute top-[20%] left-[30%] w-8 h-8 bg-white/60 rounded-full blur-md animate-[particle-float-1_25s_ease-in-out_infinite]" />
+                <div className="absolute top-[60%] right-[25%] w-12 h-12 bg-white/50 rounded-full blur-md animate-[particle-float-2_30s_ease-in-out_infinite]" />
+                <div className="absolute bottom-[30%] left-[50%] w-10 h-10 bg-white/55 rounded-full blur-md animate-[particle-float-3_28s_ease-in-out_infinite]" />
+                <div className="absolute top-[40%] left-[70%] w-6 h-6 bg-white/60 rounded-full blur-sm animate-[particle-float-1_27s_ease-in-out_infinite_1s]" />
+                <div className="absolute bottom-[50%] right-[40%] w-8 h-8 bg-white/45 rounded-full blur-md animate-[particle-float-2_32s_ease-in-out_infinite_2s]" />
+              </div>
+            </div>
           </div>
         </section>
 
