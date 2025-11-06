@@ -29,6 +29,7 @@ import { loadPromos, type PromoRow } from "@/integrations/supabase/promos";
 
 // 🧰 Vårt nya "verktygsställ" som staplar knapparna nere till höger
 import FloatingTools from "@/components/FloatingTools";
+import { CategoryGrid } from "@/components/CategoryGrid";
 
 // ✅ API måste sluta med /api/content
 const API = "https://express-js-on-vercel-lovat-nine.vercel.app/api/content";
@@ -314,6 +315,9 @@ const Index = () => {
             </div>
           </div>
         </section>
+
+        {/* Category Grid */}
+        <CategoryGrid />
 
         {/* Tjänster */}
         <section className="py-20 bg-muted/30 transition-colors duration-500">
