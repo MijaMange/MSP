@@ -335,7 +335,7 @@ export const Header = ({
 
           <Link 
             to={primaryCta.href}
-            className="h-16 flex items-center justify-center px-8 bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_100%] text-primary-foreground font-medium text-sm hover:bg-[position:100%_0] transition-all duration-500 rounded-none -my-[1px] animate-scale-in"
+            className="h-16 flex items-center justify-center px-8 bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_100%] text-primary-foreground font-medium text-sm hover:bg-[position:100%_0] transition-all duration-500 rounded-none -my-[1px] border-l border-r border-border animate-scale-in"
             style={{ animationDelay: '0.4s' }}
           >
             {primaryCta.label}
