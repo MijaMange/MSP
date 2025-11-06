@@ -80,12 +80,12 @@ export const CategoryGrid = () => {
             <Link
               key={category.id}
               to={category.href}
-              className="group relative block w-full border-r border-b border-border transform-gpu will-change-transform transition-transform duration-300 ease-out hover:scale-105 hover:shadow-xl hover:z-20 h-32 md:h-40"
+              className="group relative block w-full border-r border-b border-border transform-gpu will-change-transform transition-all duration-300 ease-out hover:scale-105 hover:shadow-xl hover:z-20 hover:border-2 hover:border-foreground/80 h-32 md:h-40"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
               <div className="relative h-full transform-gpu will-change-transform transition-transform duration-300 ease-out group-hover:scale-110 z-0">
-                {/* Background with proper dark mode support */}
-                <div className="absolute inset-px bg-card group-hover:bg-accent/20 transition-all duration-300 overflow-hidden z-0" />
+                {/* Keep background the same on hover */}
+                <div className="absolute inset-px bg-card transition-all duration-300 overflow-hidden z-0" />
                 
                 {/* Content overlay */}
                 <div className="relative z-10 h-full flex items-center justify-between px-8 md:px-12">
