@@ -302,9 +302,9 @@ const Index = () => {
             {/* Aurora separator strip extending into Trusted Partners section */}
             <div className="relative border-y border-border/50 -mt-16">
               {/* Aurora background layers */}
-              <div className="absolute inset-0 bg-gradient-to-r from-pink-500/20 via-purple-500/25 to-green-500/20 animate-[aurora-wave_12s_ease-in-out_infinite] blur-2xl" />
-              <div className="absolute inset-0 bg-gradient-to-l from-yellow-400/15 via-green-400/20 to-pink-400/15 animate-[aurora-wave_18s_ease-in-out_infinite_reverse] blur-2xl" style={{ animationDelay: '-4s' }} />
-              <div className="absolute top-0 left-1/4 w-64 h-64 bg-purple-500/30 rounded-full blur-3xl animate-[aurora-drift_20s_ease-in-out_infinite]" />
+              <div className="absolute inset-0 bg-gradient-to-r from-pink-500/10 via-purple-500/12 to-green-500/10 animate-[aurora-wave_12s_ease-in-out_infinite] blur-2xl" />
+              <div className="absolute inset-0 bg-gradient-to-l from-yellow-400/8 via-green-400/10 to-pink-400/8 animate-[aurora-wave_18s_ease-in-out_infinite_reverse] blur-2xl" style={{ animationDelay: '-4s' }} />
+              <div className="absolute top-0 left-1/4 w-64 h-64 bg-purple-500/15 rounded-full blur-3xl animate-[aurora-drift_20s_ease-in-out_infinite]" />
               
               {/* Content on top of aurora */}
               <div className="relative z-10">
