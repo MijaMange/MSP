@@ -49,9 +49,7 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
       role="region" 
       aria-roledescription="carousel"
       aria-label="Partner Promotions"
-      className="relative w-full bg-white dark:bg-white pt-16 md:pt-20 lg:pt-24 pb-14 md:pb-20 lg:pb-24"
-      style={{ backgroundColor: '#ffffff' }}
-    >
+      className="relative w-full bg-background pt-16 md:pt-20 lg:pt-24 pb-14 md:pb-20 lg:pb-24">
       <div className="container max-w-[1040px] mx-auto px-4 pb-8 md:pb-12 lg:pb-16">
         <Carousel
           opts={{ 
@@ -75,11 +73,11 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
                 aria-roledescription="slide"
                 aria-label={`${index + 1} of ${count}`}
               >
-                <article className="relative overflow-hidden rounded-2xl bg-white transition-all duration-500 ease-out" style={{ backgroundColor: '#ffffff' }}>
+                <article className="relative overflow-hidden rounded-2xl bg-card transition-all duration-500 ease-out">
                   <div className="flex flex-col lg:flex-row items-stretch gap-0 h-full">
                     {/* Left copy */}
                     <div className="flex-1 flex flex-col justify-center p-6 md:p-8 lg:p-12 space-y-4 lg:space-y-5">
-                      <h2 className="text-2xl md:text-3xl lg:text-4xl font-semibold text-gray-900 leading-[1.15] tracking-tight animate-fade-in">
+                      <h2 className="text-2xl md:text-3xl lg:text-4xl font-semibold text-foreground leading-[1.15] tracking-tight animate-fade-in">
                         {(() => {
                           const title = p.data?.title ?? p.slug;
                           const companyName = p.data?.highlight;
@@ -108,7 +106,7 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
                         })()}
                       </h2>
                       {p.data?.body && (
-                        <p className="text-sm md:text-base text-gray-600 max-w-xl leading-relaxed animate-fade-in">
+                        <p className="text-sm md:text-base text-muted-foreground max-w-xl leading-relaxed animate-fade-in">
                           {p.data.body}
                         </p>
                       )}

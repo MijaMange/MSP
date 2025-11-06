@@ -51,7 +51,7 @@ export const Header = ({
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-gray-200 bg-white/80 backdrop-blur-md" style={{ backgroundColor: 'rgba(255, 255, 255, 0.8)' }}>
+    <header className="sticky top-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur-md">
       <nav className="container flex h-20 items-center justify-between">
         <Link to="/" className="flex items-center gap-2 group">
           {logoUrl ? (
@@ -63,12 +63,10 @@ export const Header = ({
               decoding="async"
             />
           ) : (
-            <div className="h-8 w-8 bg-black transition-transform group-hover:scale-110" />
+            <div className="h-8 w-8 rounded bg-primary transition-transform group-hover:scale-110" />
           )}
           {nameToShow && (
-            <span className="text-xl font-bold tracking-tight bg-gradient-to-r from-gray-900 via-gray-600 to-gray-900 bg-clip-text text-transparent bg-[length:200%_auto] animate-[shimmer_3s_linear_infinite] group-hover:from-gray-700 group-hover:via-gray-400 group-hover:to-gray-700 transition-all">
-              {nameToShow}
-            </span>
+            <span className="text-xl font-bold tracking-tight text-foreground">{nameToShow}</span>
           )}
         </Link>
 
@@ -78,41 +76,41 @@ export const Header = ({
             <input
               type="search"
               placeholder="Search"
-              className="w-full pl-4 pr-10 py-2 text-sm bg-gray-50 border border-gray-200 rounded-full text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-300 focus:bg-white transition-all duration-200"
+              className="w-full pl-4 pr-10 py-2 text-sm bg-muted border border-border rounded-full text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:bg-background transition-all duration-200"
               aria-label="Search"
               onFocus={() => setIsSearchFocused(true)}
               onBlur={() => setTimeout(() => setIsSearchFocused(false), 200)}
             />
-            <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+            <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           </div>
           
           {/* Search Dropdown */}
           {isSearchFocused && (
-            <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-2xl shadow-lg p-6 z-50 animate-fade-in">
+            <div className="absolute top-full left-0 right-0 mt-2 bg-card border border-border rounded-2xl shadow-lg p-6 z-50 animate-fade-in">
               <div className="space-y-4">
-                <h3 className="text-xs font-medium text-gray-500 uppercase tracking-wide">Quick Links</h3>
+                <h3 className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Quick Links</h3>
                 <ul className="space-y-3">
                   <li>
-                    <Link to="/products/cloud" className="flex items-center gap-2 text-sm text-gray-700 hover:text-gray-900 transition-colors group">
-                      <span className="text-gray-400 group-hover:text-gray-600 transition-colors">→</span>
+                    <Link to="/products/cloud" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors group">
+                      <span className="text-muted-foreground group-hover:text-foreground transition-colors">→</span>
                       Cloud & Infrastructure
                     </Link>
                   </li>
                   <li>
-                    <Link to="/products/security" className="flex items-center gap-2 text-sm text-gray-700 hover:text-gray-900 transition-colors group">
-                      <span className="text-gray-400 group-hover:text-gray-600 transition-colors">→</span>
+                    <Link to="/products/security" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors group">
+                      <span className="text-muted-foreground group-hover:text-foreground transition-colors">→</span>
                       Security Solutions
                     </Link>
                   </li>
                   <li>
-                    <Link to="/faq/general" className="flex items-center gap-2 text-sm text-gray-700 hover:text-gray-900 transition-colors group">
-                      <span className="text-gray-400 group-hover:text-gray-600 transition-colors">→</span>
+                    <Link to="/faq/general" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors group">
+                      <span className="text-muted-foreground group-hover:text-foreground transition-colors">→</span>
                       FAQ & Support
                     </Link>
                   </li>
                   <li>
-                    <Link to="/contact" className="flex items-center gap-2 text-sm text-gray-700 hover:text-gray-900 transition-colors group">
-                      <span className="text-gray-400 group-hover:text-gray-600 transition-colors">→</span>
+                    <Link to="/contact" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors group">
+                      <span className="text-muted-foreground group-hover:text-foreground transition-colors">→</span>
                       Contact Us
                     </Link>
                   </li>
@@ -131,7 +129,7 @@ export const Header = ({
               key={link.to}
               to={link.to}
               className={`text-sm font-medium transition-colors px-4 ${
-                isActive(link.to) ? "text-gray-900 font-semibold" : "text-gray-600 hover:text-gray-900"
+                isActive(link.to) ? "text-foreground font-semibold" : "text-muted-foreground hover:text-foreground"
               }`}
               aria-current={isActive(link.to) ? "page" : undefined}
             >
@@ -143,49 +141,49 @@ export const Header = ({
           <NavigationMenu>
             <NavigationMenuList>
               <NavigationMenuItem>
-                <NavigationMenuTrigger className="text-sm font-medium text-gray-600 hover:text-gray-900 bg-transparent hover:bg-transparent data-[state=open]:bg-transparent">
+                <NavigationMenuTrigger className="text-sm font-medium text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent">
                   Products
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
-                  <div className="w-[300px] p-4 bg-white">
+                  <div className="w-[300px] p-4 bg-card">
                     <ul className="space-y-2">
                       <li>
-                        <Link to="/products" className="block px-4 py-2 text-sm font-semibold text-gray-900 hover:bg-gray-100 rounded-md transition-colors">
+                        <Link to="/products" className="block px-4 py-2 text-sm font-semibold text-foreground hover:bg-muted rounded-md transition-colors">
                           All Products
                         </Link>
                       </li>
                       <li className="border-t pt-2">
-                        <Link to="/products/cloud" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md transition-colors">
+                        <Link to="/products/cloud" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
                           Cloud & Infrastructure
                         </Link>
                       </li>
                       <li>
-                        <Link to="/products/security" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md transition-colors">
+                        <Link to="/products/security" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
                           Security Solutions
                         </Link>
                       </li>
                       <li>
-                        <Link to="/products/finance" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md transition-colors">
+                        <Link to="/products/finance" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
                           Finance & Accounting
                         </Link>
                       </li>
                       <li>
-                        <Link to="/products/it" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md transition-colors">
+                        <Link to="/products/it" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
                           IT & Productivity
                         </Link>
                       </li>
                       <li>
-                        <Link to="/products/crm" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md transition-colors">
+                        <Link to="/products/crm" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
                           CRM & Sales
                         </Link>
                       </li>
                       <li>
-                        <Link to="/products/ecommerce" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md transition-colors">
+                        <Link to="/products/ecommerce" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
                           E-commerce & Marketing
                         </Link>
                       </li>
                       <li>
-                        <Link to="/products/hr" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md transition-colors">
+                        <Link to="/products/hr" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
                           HR & People
                         </Link>
                       </li>
@@ -200,34 +198,34 @@ export const Header = ({
           <NavigationMenu>
             <NavigationMenuList>
               <NavigationMenuItem>
-                <NavigationMenuTrigger className="text-sm font-medium text-gray-600 hover:text-gray-900 bg-transparent hover:bg-transparent data-[state=open]:bg-transparent">
+                <NavigationMenuTrigger className="text-sm font-medium text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent">
                   FAQ
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
-                  <div className="w-[300px] p-4 bg-white">
+                  <div className="w-[300px] p-4 bg-card">
                     <ul className="space-y-2">
                       <li>
-                        <Link to="/faq/general" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md transition-colors">
+                        <Link to="/faq/general" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
                           General Questions
                         </Link>
                       </li>
                       <li>
-                        <Link to="/faq/pricing" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md transition-colors">
+                        <Link to="/faq/pricing" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
                           Pricing & Billing
                         </Link>
                       </li>
                       <li>
-                        <Link to="/faq/onboarding" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md transition-colors">
+                        <Link to="/faq/onboarding" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
                           Onboarding & Implementation
                         </Link>
                       </li>
                       <li>
-                        <Link to="/faq/security" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md transition-colors">
+                        <Link to="/faq/security" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
                           Security & Compliance
                         </Link>
                       </li>
                       <li>
-                        <Link to="/faq/support" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md transition-colors">
+                        <Link to="/faq/support" className="block px-4 py-2 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
                           Support & SLA
                         </Link>
                       </li>
@@ -238,20 +236,20 @@ export const Header = ({
                       </li>
                       <li>
                         <div className="px-4 py-2">
-                          <div className="text-sm font-semibold text-gray-900 mb-2">Product Category FAQs</div>
+                          <div className="text-sm font-semibold text-foreground mb-2">Product Category FAQs</div>
                           <ul className="space-y-1 pl-2">
                             <li>
-                              <Link to="/faq/products/cloud" className="block px-2 py-1 text-sm text-gray-600 hover:bg-gray-100 rounded-md transition-colors">
+                              <Link to="/faq/products/cloud" className="block px-2 py-1 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
                                 Cloud & Infrastructure
                               </Link>
                             </li>
                             <li>
-                              <Link to="/faq/products/security" className="block px-2 py-1 text-sm text-gray-600 hover:bg-gray-100 rounded-md transition-colors">
+                              <Link to="/faq/products/security" className="block px-2 py-1 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
                                 Security Solutions
                               </Link>
                             </li>
                             <li>
-                              <Link to="/faq/products/finance" className="block px-2 py-1 text-sm text-gray-600 hover:bg-gray-100 rounded-md transition-colors">
+                              <Link to="/faq/products/finance" className="block px-2 py-1 text-sm text-muted-foreground hover:bg-muted rounded-md transition-colors">
                                 Finance & Accounting
                               </Link>
                             </li>
@@ -309,7 +307,7 @@ export const Header = ({
 
           <Button
             asChild
-            className="ml-4 bg-gray-900/75 text-white hover:bg-gray-900/90 shadow-sm transition-all duration-200"
+            className="ml-4"
           >
             <Link to={primaryCta.href}>{primaryCta.label}</Link>
           </Button>
@@ -318,7 +316,7 @@ export const Header = ({
         {/* 📱 Mobile Menu Button */}
         <button
           onClick={() => setIsMenuOpen((v) => !v)}
-          className="md:hidden text-gray-600 hover:text-gray-900 transition-colors"
+          className="md:hidden text-muted-foreground hover:text-foreground transition-colors"
           aria-label="Toggle menu"
           aria-expanded={isMenuOpen}
           aria-controls={panelId}
@@ -331,8 +329,7 @@ export const Header = ({
       {isMenuOpen && (
         <div
           id={panelId}
-          className="border-t border-gray-200 bg-white md:hidden animate-fade-in"
-          style={{ backgroundColor: '#ffffff' }}
+          className="border-t border-border bg-background md:hidden animate-fade-in"
         >
           <div className="container flex flex-col gap-4 py-4">
             {/* Home Link */}
@@ -342,7 +339,7 @@ export const Header = ({
                 to={link.to}
                 onClick={() => setIsMenuOpen(false)}
                 className={`text-sm font-medium transition-colors ${
-                  isActive(link.to) ? "text-gray-900" : "text-gray-600 hover:text-gray-900"
+                  isActive(link.to) ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {link.label}
@@ -351,27 +348,27 @@ export const Header = ({
             
             {/* Mobile Products Section */}
             <div className="space-y-2">
-              <div className="text-sm font-medium text-gray-900 px-2">Products</div>
+              <div className="text-sm font-medium text-foreground px-2">Products</div>
               <div className="pl-4 space-y-2">
-                <Link to="/products" onClick={() => setIsMenuOpen(false)} className="block text-sm font-semibold text-gray-900 hover:text-gray-900">
+                <Link to="/products" onClick={() => setIsMenuOpen(false)} className="block text-sm font-semibold text-foreground hover:text-foreground">
                   All Products
                 </Link>
-                <Link to="/products/cloud" onClick={() => setIsMenuOpen(false)} className="block text-sm text-gray-600 hover:text-gray-900">
+                <Link to="/products/cloud" onClick={() => setIsMenuOpen(false)} className="block text-sm text-muted-foreground hover:text-foreground">
                   Cloud & Infrastructure
                 </Link>
-                <Link to="/products/security" onClick={() => setIsMenuOpen(false)} className="block text-sm text-gray-600 hover:text-gray-900">
+                <Link to="/products/security" onClick={() => setIsMenuOpen(false)} className="block text-sm text-muted-foreground hover:text-foreground">
                   Security Solutions
                 </Link>
-                <Link to="/products/finance" onClick={() => setIsMenuOpen(false)} className="block text-sm text-gray-600 hover:text-gray-900">
+                <Link to="/products/finance" onClick={() => setIsMenuOpen(false)} className="block text-sm text-muted-foreground hover:text-foreground">
                   Finance & Accounting
                 </Link>
-                <Link to="/products/it" onClick={() => setIsMenuOpen(false)} className="block text-sm text-gray-600 hover:text-gray-900">
+                <Link to="/products/it" onClick={() => setIsMenuOpen(false)} className="block text-sm text-muted-foreground hover:text-foreground">
                   IT & Productivity
                 </Link>
-                <Link to="/products/crm" onClick={() => setIsMenuOpen(false)} className="block text-sm text-gray-600 hover:text-gray-900">
+                <Link to="/products/crm" onClick={() => setIsMenuOpen(false)} className="block text-sm text-muted-foreground hover:text-foreground">
                   CRM & Sales
                 </Link>
-                <Link to="/products/ecommerce" onClick={() => setIsMenuOpen(false)} className="block text-sm text-gray-600 hover:text-gray-900">
+                <Link to="/products/ecommerce" onClick={() => setIsMenuOpen(false)} className="block text-sm text-muted-foreground hover:text-foreground">
                   E-commerce & Marketing
                 </Link>
                 <Link to="/products/hr" onClick={() => setIsMenuOpen(false)} className="block text-sm text-gray-600 hover:text-gray-900">
