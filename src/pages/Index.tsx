@@ -7,7 +7,6 @@ import heroSoft3 from "@/assets/hero-soft-3.jpg";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Footer } from "@/components/Footer";
-import { AnnouncementBar } from "@/components/AnnouncementBar";
 
 import { ServiceCard } from "@/components/ServiceCard";
 import { Testimonial } from "@/components/Testimonial";
@@ -240,11 +239,6 @@ const Index = () => {
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground transition-colors duration-500">
-      <AnnouncementBar 
-        message="🚀 New AI-powered security features coming soon"
-        linkText="Get Early Access"
-        linkHref="/contact"
-      />
       <Header
         nav={headerFromDb?.nav?.map?.((n: any) => ({ to: n.href, label: n.label }))}
         cta={
