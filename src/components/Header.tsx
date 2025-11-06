@@ -72,14 +72,14 @@ export const Header = ({
         </Link>
 
         {/* 🌐 Desktop Navigation */}
-        <div className="hidden items-center gap-6 md:flex">
+        <div className="hidden items-center md:flex">
           {/* Home Link */}
           {navLinks.map((link) => link.to === "/" && (
             <Link
               key={link.to}
               to={link.to}
-              className={`text-sm font-medium transition-colors ${
-                isActive(link.to) ? "text-gray-900" : "text-gray-600 hover:text-gray-900"
+              className={`text-sm font-medium transition-colors px-4 ${
+                isActive(link.to) ? "text-gray-900 font-semibold" : "text-gray-600 hover:text-gray-900"
               }`}
               aria-current={isActive(link.to) ? "page" : undefined}
             >
@@ -213,8 +213,8 @@ export const Header = ({
             <Link
               key={link.to}
               to={link.to}
-              className={`text-sm font-medium transition-colors ${
-                isActive(link.to) ? "text-gray-900" : "text-gray-600 hover:text-gray-900"
+              className={`text-sm font-medium transition-colors px-4 ${
+                isActive(link.to) ? "text-gray-900 font-semibold" : "text-gray-600 hover:text-gray-900"
               }`}
               aria-current={isActive(link.to) ? "page" : undefined}
             >
@@ -224,7 +224,7 @@ export const Header = ({
 
           <Button
             asChild
-            className="ml-2 bg-gray-900 text-white hover:bg-gray-800 shadow-sm transition-all duration-200"
+            className="ml-4 bg-gray-900 text-white hover:bg-gray-800 shadow-sm transition-all duration-200"
           >
             <Link to={primaryCta.href}>{primaryCta.label}</Link>
           </Button>

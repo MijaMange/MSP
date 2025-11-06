@@ -80,7 +80,7 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
                     {/* Left copy */}
                     <div className="flex-1 flex flex-col justify-center p-6 md:p-8 lg:p-12 space-y-4 lg:space-y-5">
                       {p.data?.highlight && (
-                        <span className="inline-block w-fit px-4 py-1.5 text-xs md:text-sm font-medium text-gray-600 animate-fade-in">
+                        <span className="inline-block w-fit px-4 py-1.5 text-xs md:text-sm font-semibold bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent animate-fade-in bg-[length:200%_auto] animate-[shimmer_3s_linear_infinite]">
                           {p.data.highlight}
                         </span>
                       )}
@@ -118,8 +118,8 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
 
                     {/* Right logo card */}
                     {p.data?.imageUrl && (
-                      <div className="flex-shrink-0 w-full lg:w-[280px] flex items-center justify-center p-6 lg:p-10">
-                        <div className="w-full h-full min-h-[180px] lg:min-h-[220px] flex items-center justify-center">
+                      <div className="flex-shrink-0 w-full lg:w-[320px] flex items-center justify-center p-6 lg:p-10">
+                        <div className="w-full h-full min-h-[220px] lg:min-h-[260px] flex items-center justify-center">
                           <img
                             src={
                               p.data.imageUrl.includes("aws-logo") ? awsLogo :
@@ -128,7 +128,7 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
                               p.data.imageUrl
                             }
                             alt={`${p.data?.highlight || p.slug} logo`}
-                            className="w-full h-auto max-h-[140px] lg:max-h-[160px] object-contain opacity-80"
+                            className="w-full h-auto max-h-[180px] lg:max-h-[220px] object-contain opacity-90"
                             loading="lazy"
                             decoding="async"
                           />
