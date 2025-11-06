@@ -363,17 +363,6 @@ const Index = () => {
                   />
                 </div>
                 
-                {/* Foreground layer - moves faster in opposite direction */}
-                <div className="absolute inset-0 animate-[float-fast_15s_ease-in-out_infinite] pointer-events-none">
-                  <div 
-                    className="absolute inset-0 bg-gradient-to-br from-transparent via-white/5 to-transparent"
-                    style={{ 
-                      mixBlendMode: 'overlay',
-                      transform: 'translateZ(50px)'
-                    }}
-                  />
-                </div>
-                
                 {/* Floating particles for depth */}
                 <div className="absolute inset-0 pointer-events-none">
                   <div className="absolute top-[20%] left-[30%] w-8 h-8 bg-white/60 rounded-full blur-md animate-[particle-float-1_8s_ease-in-out_infinite]" />
