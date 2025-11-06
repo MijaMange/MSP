@@ -303,6 +303,17 @@ const Index = () => {
           />
         )}
 
+        {/* Full-width Image Section */}
+        <section className="w-full">
+          <div className="relative h-[400px] md:h-[500px] lg:h-[600px] w-full overflow-hidden">
+            <img
+              src={testimonialsHero}
+              alt="Professional collaboration"
+              className="h-full w-full object-cover"
+            />
+          </div>
+        </section>
+
         {/* Partnerloggor */}
         <section className="border-y border-border bg-background py-12 transition-colors duration-500">
           <div className="container">
@@ -319,17 +330,6 @@ const Index = () => {
 
         {/* Category Grid */}
         <CategoryGrid />
-
-        {/* Full-width Image Section */}
-        <section className="w-full">
-          <div className="relative h-[400px] md:h-[500px] lg:h-[600px] w-full overflow-hidden">
-            <img
-              src={testimonialsHero}
-              alt="Professional collaboration"
-              className="h-full w-full object-cover"
-            />
-          </div>
-        </section>
 
         <CTASection
           title={ctaFromDb?.title}
