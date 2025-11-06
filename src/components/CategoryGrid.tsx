@@ -80,30 +80,32 @@ export const CategoryGrid = () => {
             <Link
               key={category.id}
               to={category.href}
-              className="group relative block w-full rounded-lg border-2 border-border transform-gpu will-change-transform transition-transform duration-300 ease-out hover:scale-110 hover:shadow-2xl hover:border-primary/50 hover:z-20 animate-fade-in h-32 md:h-40"
+              className="group relative block w-full rounded-lg border-2 border-border hover:shadow-2xl hover:border-primary/50 hover:z-20 animate-fade-in h-32 md:h-40"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
-              {/* White background with subtle gradient on hover */}
-              <div className="absolute inset-0 bg-background group-hover:bg-gradient-to-br group-hover:from-blue-50 group-hover:to-purple-50 transition-all duration-300 rounded-lg overflow-hidden" />
-              
-              {/* Content overlay */}
-              <div className="relative h-full flex items-center justify-between px-8 md:px-12">
-                {/* Text */}
-                <div className="flex-1">
-                  <h3 className="text-xl md:text-2xl font-bold mb-1 bg-gradient-to-r from-blue-600 via-purple-600 to-blue-600 bg-[length:200%_auto] animate-[shimmer_3s_linear_infinite] bg-clip-text text-transparent">
-                    {category.title}
-                  </h3>
-                  <p className="text-sm md:text-base text-muted-foreground">
-                    {category.description}
-                  </p>
-                </div>
+              <div className="relative h-full transform-gpu will-change-transform transition-transform duration-300 ease-out group-hover:scale-110">
+                {/* White background with subtle gradient on hover */}
+                <div className="absolute inset-0 bg-background group-hover:bg-gradient-to-br group-hover:from-blue-50 group-hover:to-purple-50 transition-all duration-300 rounded-lg overflow-hidden" />
                 
-                {/* Icon */}
-                <div className="ml-6">
-                  <category.icon 
-                    className="w-16 h-16 md:w-20 md:h-20 text-foreground/70 transition-all duration-500 group-hover:scale-110 group-hover:rotate-12 group-hover:text-foreground" 
-                    strokeWidth={1.5}
-                  />
+                {/* Content overlay */}
+                <div className="relative h-full flex items-center justify-between px-8 md:px-12">
+                  {/* Text */}
+                  <div className="flex-1">
+                    <h3 className="text-xl md:text-2xl font-bold mb-1 bg-gradient-to-r from-blue-600 via-purple-600 to-blue-600 bg-[length:200%_auto] animate-[shimmer_3s_linear_infinite] bg-clip-text text-transparent">
+                      {category.title}
+                    </h3>
+                    <p className="text-sm md:text-base text-muted-foreground">
+                      {category.description}
+                    </p>
+                  </div>
+                  
+                  {/* Icon */}
+                  <div className="ml-6">
+                    <category.icon 
+                      className="w-16 h-16 md:w-20 md:h-20 text-foreground/70 transition-all duration-500 group-hover:scale-110 group-hover:rotate-12 group-hover:text-foreground" 
+                      strokeWidth={1.5}
+                    />
+                  </div>
                 </div>
               </div>
             </Link>
