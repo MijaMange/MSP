@@ -87,6 +87,9 @@ export const CategoryGrid = () => {
                 {/* Keep background the same on hover */}
                 <div className="absolute inset-px bg-card transition-all duration-300 overflow-hidden z-0" />
                 
+                {/* Animated bottom border */}
+                <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-purple-500 via-pink-500 to-purple-500 animate-pulse" style={{ animationDuration: '3s' }} />
+                
                 {/* Content overlay */}
                 <div className="relative z-10 h-full flex items-center justify-between px-8 md:px-12">
                   {/* Text */}
