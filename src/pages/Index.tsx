@@ -382,7 +382,7 @@ const Index = () => {
                   {/* Center - enterprise tech illustration with connecting lines */}
                   <div className="hidden lg:flex items-center justify-center relative">
                     {/* Line down from center to Sales & Marketing */}
-                    <div className="absolute bottom-0 right-[calc(50%-1px)] w-[2px] h-64 translate-y-full bg-gradient-to-b from-purple-500 via-pink-500 to-transparent animate-border-pulse" style={{ animationDelay: '0.66s' }} />
+                    <div className="absolute bottom-0 right-[calc(50%-1.5cm)] w-[2px] h-64 translate-y-full bg-gradient-to-b from-purple-500 via-pink-500 to-transparent animate-border-pulse" style={{ animationDelay: '0.66s' }} />
                     
                     <div className="relative group">
                       {/* Border around image */}
