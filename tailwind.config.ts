@@ -169,7 +169,7 @@ export default {
         "fade-in": "fade-in 0.9s ease-out forwards",
         "scale-in": "scale-in 0.6s ease-out forwards",
         "slide-in-right": "slide-in-right 0.7s ease-out forwards",
-        "border-pulse": "border-pulse 3s linear infinite",
+        "border-pulse": "border-pulse 8s linear infinite",
         "scroll-left": "scroll-left 30s linear infinite",
       },
     },
