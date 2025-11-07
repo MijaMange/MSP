@@ -11,6 +11,7 @@ import {
   type CarouselApi,
 } from "@/components/ui/carousel";
 import type { PromoRow } from "@/integrations/supabase/promos";
+import { Particles3D } from "@/components/Particles3D";
 
 export type PartnerPromoBannerProps = {
   items: PromoRow[];
@@ -49,8 +50,13 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
       role="region" 
       aria-roledescription="carousel"
       aria-label="Partner Promotions"
-      className="relative w-full bg-black pt-16 md:pt-20 lg:pt-24 pb-4 md:pb-6 lg:pb-8">
-      <div className="container max-w-[1040px] mx-auto px-4 pb-8 md:pb-12 lg:pb-16">
+      className="relative w-full bg-black pt-16 md:pt-20 lg:pt-24 pb-4 md:pb-6 lg:pb-8 overflow-hidden">
+      {/* 3D Particles Background */}
+      <div className="absolute inset-0 z-0 opacity-30">
+        <Particles3D />
+      </div>
+      
+      <div className="container max-w-[1040px] mx-auto px-4 pb-8 md:pb-12 lg:pb-16 relative z-10">
         <Carousel
           opts={{ 
             align: "center", 
