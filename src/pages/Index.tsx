@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import heroSoft3 from "@/assets/hero-soft-3.jpg";
+import enterpriseTechCenter from "@/assets/enterprise-tech-center.png";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Footer } from "@/components/Footer";
@@ -378,9 +379,13 @@ const Index = () => {
                     </a>
                   </div>
 
-                  {/* Center - placeholder for central image/graphic */}
+                  {/* Center - enterprise tech illustration */}
                   <div className="hidden lg:flex items-center justify-center">
-                    <div className="w-48 h-48 bg-gradient-to-br from-purple-600/20 to-pink-600/20 backdrop-blur-sm border-2 border-purple-500/30" />
+                    <img 
+                      src={enterpriseTechCenter} 
+                      alt="Enterprise Technology Infrastructure" 
+                      className="w-64 h-64 object-contain"
+                    />
                   </div>
 
                   {/* Right top product */}
