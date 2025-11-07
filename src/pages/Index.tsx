@@ -330,27 +330,97 @@ const Index = () => {
           />
         )}
 
-        {/* Full-width Image Section */}
-        <section className="w-full relative overflow-hidden">
-          <div className="relative h-[400px] md:h-[500px] lg:h-[600px] w-full overflow-hidden">
+        {/* Full-width Image Section - AI Security Agents Style */}
+        <section className="w-full relative overflow-hidden bg-gray-950">
+          <div className="relative h-[600px] md:h-[700px] lg:h-[800px] w-full overflow-hidden">
+            {/* Dark background with image */}
             <div className="absolute inset-0">
-              {/* Background layer - moves slower */}
-              <div className="absolute inset-0 overflow-hidden animate-[float-slow_35s_ease-in-out_infinite]">
+              <div className="absolute inset-0 overflow-hidden">
                 <img
                   src={heroSoft3}
                   alt="Professional collaboration"
-                  className="absolute inset-0 h-full w-full object-cover brightness-110 saturate-110 contrast-95"
-                  style={{ filter: 'blur(0.5px)' }}
+                  className="absolute inset-0 h-full w-full object-cover brightness-[0.3] saturate-50"
                 />
               </div>
               
-              {/* Floating particles for depth */}
-              <div className="absolute inset-0 pointer-events-none">
-                <div className="absolute top-[20%] left-[30%] w-8 h-8 bg-white/60 rounded-full blur-md animate-[particle-float-1_25s_ease-in-out_infinite]" />
-                <div className="absolute top-[60%] right-[25%] w-12 h-12 bg-white/50 rounded-full blur-md animate-[particle-float-2_30s_ease-in-out_infinite]" />
-                <div className="absolute bottom-[30%] left-[50%] w-10 h-10 bg-white/55 rounded-full blur-md animate-[particle-float-3_28s_ease-in-out_infinite]" />
-                <div className="absolute top-[40%] left-[70%] w-6 h-6 bg-white/60 rounded-full blur-sm animate-[particle-float-1_27s_ease-in-out_infinite_1s]" />
-                <div className="absolute bottom-[50%] right-[40%] w-8 h-8 bg-white/45 rounded-full blur-md animate-[particle-float-2_32s_ease-in-out_infinite_2s]" />
+              {/* Dark overlay */}
+              <div className="absolute inset-0 bg-black/60" />
+            </div>
+
+            {/* Content overlay */}
+            <div className="relative z-10 h-full flex items-center justify-center">
+              <div className="container max-w-7xl px-6 md:px-12">
+                {/* Top centered title */}
+                <div className="text-center mb-16 md:mb-20">
+                  <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4">
+                    Enterprise Solutions
+                  </h2>
+                  <p className="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto">
+                    Comprehensive software solutions built to streamline your business operations.
+                  </p>
+                </div>
+
+                {/* Grid layout for products */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12 items-center">
+                  {/* Left product */}
+                  <div className="text-left md:text-right lg:text-left space-y-4">
+                    <h3 className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                      Cloud Infrastructure
+                    </h3>
+                    <p className="text-gray-300 text-sm md:text-base">
+                      Scalable cloud solutions designed for modern businesses with global reach.
+                    </p>
+                    <a
+                      href="/products?category=cloud"
+                      className="inline-flex items-center justify-center px-6 py-2.5 border-2 border-white/80 bg-transparent text-white font-semibold text-sm hover:bg-white/10 transition-all duration-200"
+                    >
+                      Learn More →
+                    </a>
+                  </div>
+
+                  {/* Center - placeholder for central image/graphic */}
+                  <div className="hidden lg:flex items-center justify-center">
+                    <div className="w-48 h-48 bg-gradient-to-br from-purple-600/20 to-pink-600/20 backdrop-blur-sm border-2 border-purple-500/30" />
+                  </div>
+
+                  {/* Right top product */}
+                  <div className="space-y-4">
+                    <h3 className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                      Security Solutions
+                    </h3>
+                    <p className="text-gray-300 text-sm md:text-base">
+                      Enterprise-grade security to protect your business from evolving threats.
+                    </p>
+                    <a
+                      href="/products?category=security"
+                      className="inline-flex items-center justify-center px-6 py-2.5 border-2 border-white/80 bg-transparent text-white font-semibold text-sm hover:bg-white/10 transition-all duration-200"
+                    >
+                      Learn More →
+                    </a>
+                  </div>
+
+                  {/* Bottom left - empty space on mobile */}
+                  <div className="hidden lg:block" />
+
+                  {/* Bottom center - empty */}
+                  <div className="hidden lg:block" />
+
+                  {/* Right bottom product */}
+                  <div className="space-y-4">
+                    <h3 className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                      Business Analytics
+                    </h3>
+                    <p className="text-gray-300 text-sm md:text-base">
+                      Data-driven insights through powerful analytics and reporting tools.
+                    </p>
+                    <a
+                      href="/products?category=finance"
+                      className="inline-flex items-center justify-center px-6 py-2.5 border-2 border-white/80 bg-transparent text-white font-semibold text-sm hover:bg-white/10 transition-all duration-200"
+                    >
+                      Learn More →
+                    </a>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
