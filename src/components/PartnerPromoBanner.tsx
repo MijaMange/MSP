@@ -49,7 +49,7 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
       role="region" 
       aria-roledescription="carousel"
       aria-label="Partner Promotions"
-      className="relative w-full bg-background pt-16 md:pt-20 lg:pt-24 pb-4 md:pb-6 lg:pb-8">
+      className="relative w-full bg-black pt-16 md:pt-20 lg:pt-24 pb-4 md:pb-6 lg:pb-8">
       <div className="container max-w-[1040px] mx-auto px-4 pb-8 md:pb-12 lg:pb-16">
         <Carousel
           opts={{ 
@@ -73,7 +73,7 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
                 aria-roledescription="slide"
                 aria-label={`${index + 1} of ${count}`}
               >
-                <article className="relative overflow-hidden rounded-2xl bg-background dark:bg-background transition-all duration-500 ease-out">
+                <article className="relative overflow-hidden rounded-2xl bg-card dark:bg-card transition-all duration-500 ease-out">
                   <div className="flex flex-col lg:flex-row items-stretch gap-0 h-full">
                     {/* Left copy */}
                     <div className="flex-1 flex flex-col justify-center p-6 md:p-8 lg:p-12 space-y-4 lg:space-y-5">
