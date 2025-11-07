@@ -361,40 +361,31 @@ const Index = () => {
                   </p>
                 </div>
 
-                {/* Grid layout for products */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12 items-center">
-                  {/* Left product */}
-                  <div className="text-left md:text-right lg:text-left space-y-4">
+                {/* Grid layout for products - 4 corners */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 max-w-5xl mx-auto">
+                  {/* Top Left - Technology & Infrastructure */}
+                  <div className="text-left space-y-4">
                     <h3 className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
-                      Cloud Infrastructure
+                      Technology & Infrastructure
                     </h3>
                     <p className="text-gray-300 text-sm md:text-base">
-                      Scalable cloud solutions designed for modern businesses with global reach.
+                      Cloud platforms, IT systems, and productivity tools for modern operations.
                     </p>
                     <a
-                      href="/products?category=cloud"
+                      href="/products"
                       className="inline-flex items-center justify-center px-6 py-2.5 border-2 border-white/80 bg-transparent text-white font-semibold text-sm hover:bg-white/10 transition-all duration-200"
                     >
                       Learn More →
                     </a>
                   </div>
 
-                  {/* Center - enterprise tech illustration */}
-                  <div className="hidden lg:flex items-center justify-center">
-                    <img 
-                      src={enterpriseTechCenter} 
-                      alt="Enterprise Technology Infrastructure" 
-                      className="w-64 h-64 object-contain"
-                    />
-                  </div>
-
-                  {/* Right top product */}
-                  <div className="space-y-4">
+                  {/* Top Right - Security & Compliance */}
+                  <div className="text-left space-y-4">
                     <h3 className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
-                      Security Solutions
+                      Security & Compliance
                     </h3>
                     <p className="text-gray-300 text-sm md:text-base">
-                      Enterprise-grade security to protect your business from evolving threats.
+                      Enterprise-grade security solutions to protect your business from evolving threats.
                     </p>
                     <a
                       href="/products?category=security"
@@ -404,19 +395,38 @@ const Index = () => {
                     </a>
                   </div>
 
-                  {/* Bottom left - empty space on mobile */}
-                  <div className="hidden lg:block" />
+                  {/* Center - enterprise tech illustration */}
+                  <div className="hidden md:flex items-center justify-center md:col-span-2 my-8">
+                    <img 
+                      src={enterpriseTechCenter} 
+                      alt="Enterprise Technology Infrastructure" 
+                      className="w-72 h-72 object-contain"
+                    />
+                  </div>
 
-                  {/* Bottom center - empty */}
-                  <div className="hidden lg:block" />
-
-                  {/* Right bottom product */}
-                  <div className="space-y-4">
+                  {/* Bottom Left - Sales & Marketing */}
+                  <div className="text-left space-y-4">
                     <h3 className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
-                      Business Analytics
+                      Sales & Marketing
                     </h3>
                     <p className="text-gray-300 text-sm md:text-base">
-                      Data-driven insights through powerful analytics and reporting tools.
+                      CRM systems, marketing automation, and e-commerce platforms to drive growth.
+                    </p>
+                    <a
+                      href="/products?category=crm"
+                      className="inline-flex items-center justify-center px-6 py-2.5 border-2 border-white/80 bg-transparent text-white font-semibold text-sm hover:bg-white/10 transition-all duration-200"
+                    >
+                      Learn More →
+                    </a>
+                  </div>
+
+                  {/* Bottom Right - Business Operations */}
+                  <div className="text-left space-y-4">
+                    <h3 className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                      Business Operations
+                    </h3>
+                    <p className="text-gray-300 text-sm md:text-base">
+                      Financial systems, HR platforms, and analytics for streamlined operations.
                     </p>
                     <a
                       href="/products?category=finance"
