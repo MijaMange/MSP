@@ -77,7 +77,7 @@ export const Footer = ({
     text ?? `© ${new Date().getFullYear()} ${tenant}. All rights reserved.`;
 
   return (
-    <footer className="relative border-t-0 bg-muted/30 before:absolute before:top-0 before:left-0 before:right-0 before:h-[1px] before:bg-gradient-to-r before:from-transparent before:via-primary before:to-transparent before:bg-[length:200%_100%] before:animate-border-pulse">
+    <footer className="relative border-t-0 bg-muted/30 before:absolute before:top-0 before:left-0 before:right-0 before:h-[1px] before:bg-gradient-to-r before:from-transparent before:via-teal-400 before:to-transparent before:bg-[length:200%_100%] before:animate-border-pulse">
       <div className="container py-12">
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
           {/* Company Info */}

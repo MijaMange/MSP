@@ -73,10 +73,10 @@ export const Header = ({
   return (
     <header className="sticky top-0 z-50 w-full border-b-0 bg-background/80 backdrop-blur-md relative pt-12">
       {/* Top border line - animated */}
-      <div className="absolute top-12 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-primary to-transparent bg-[length:200%_100%] animate-border-pulse" />
+      <div className="absolute top-12 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-teal-400 to-transparent bg-[length:200%_100%] animate-border-pulse" />
       
       {/* Bottom border line (along bottom of nav/CTA) - animated */}
-      <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-primary to-transparent bg-[length:200%_100%] animate-border-pulse" style={{ animationDelay: '0.5s' }} />
+      <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-teal-400 to-transparent bg-[length:200%_100%] animate-border-pulse" style={{ animationDelay: '0.5s' }} />
       
       {/* Aurora Borealis Background - Subtle */}
       <div className="absolute inset-0 -z-10 opacity-20 overflow-hidden">
@@ -90,7 +90,7 @@ export const Header = ({
       </div>
       <nav className="container flex h-16 items-center justify-between animate-fade-in relative z-10">
         {/* Vertical animated line on the left */}
-        <div className="absolute left-0 top-0 bottom-0 w-[1px] bg-gradient-to-b from-transparent via-primary to-transparent bg-[length:100%_200%] animate-border-pulse" style={{ animationDelay: '1s' }} />
+        <div className="absolute left-0 top-0 bottom-0 w-[1px] bg-gradient-to-b from-transparent via-teal-400 to-transparent bg-[length:100%_200%] animate-border-pulse" style={{ animationDelay: '1s' }} />
         
         <Link to="/" className="flex items-center gap-3 group animate-slide-in-right pl-6 pr-4 h-16" style={{ animationDelay: '0.1s' }}>
           {logoToShow ? (
