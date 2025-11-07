@@ -80,7 +80,7 @@ export const CategoryGrid = () => {
 
         {/* Category Boxes - 2 per row, vägg i vägg - max width container */}
         <div className="max-w-5xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 border-l border-t border-border">
+          <div className="grid grid-cols-1 md:grid-cols-2">
           {categories.map((category, index) => (
             <Link
               key={category.id}
@@ -90,7 +90,7 @@ export const CategoryGrid = () => {
             >
               <div className="relative h-full transform-gpu will-change-transform transition-transform duration-300 ease-out group-hover:scale-110 z-0">
                 {/* Keep background the same on hover */}
-                <div className="absolute inset-px bg-black transition-all duration-300 overflow-hidden z-0" />
+                <div className="absolute inset-0 bg-black transition-all duration-300 overflow-hidden z-0" />
                 
                 {/* Vertical divider on right side */}
                 <div className="absolute top-0 right-0 w-[1px] h-full bg-muted-foreground/20" />
