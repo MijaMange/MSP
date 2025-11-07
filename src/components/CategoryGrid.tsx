@@ -92,8 +92,13 @@ export const CategoryGrid = () => {
                 {/* Keep background the same on hover */}
                 <div className="absolute inset-0 bg-black transition-all duration-300 overflow-hidden z-0" />
                 
-                {/* Hover pulse overlay */}
-                <div className="absolute inset-0 pointer-events-none border-2 border-transparent group-hover:border-white/60 group-hover:animate-pulse z-20" />
+                {/* Hover orbiting dot with tail */}
+                <svg className="absolute inset-0 z-20 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200" width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
+                  {/* sharp dot */}
+                  <rect x="1" y="1" width="98" height="98" fill="none" stroke="white" strokeWidth="1.5" strokeDasharray="2 300" className="animate-dash" />
+                  {/* soft glow tail */}
+                  <rect x="1" y="1" width="98" height="98" fill="none" stroke="white" strokeOpacity="0.35" strokeWidth="6" strokeDasharray="2 300" className="animate-dash" style={{ filter: 'blur(6px)' }} />
+                </svg>
                 
                 {/* Vertical divider on right side */}
                 <div className="absolute top-0 right-0 w-[1px] h-full bg-muted-foreground/20" />
