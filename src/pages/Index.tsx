@@ -393,7 +393,7 @@ const Index = () => {
                       <div className="absolute top-1/2 right-full w-32 h-[2px] bg-gradient-to-l from-pink-500 via-purple-500 to-transparent animate-border-pulse" />
                       
                       {/* Line to right top product (Security & Compliance) */}
-                      <div className="absolute top-1/4 left-full w-32 h-[2px] bg-gradient-to-r from-pink-500 via-purple-500 to-transparent animate-border-pulse" style={{ animationDelay: '0.33s' }} />
+                      <div className="absolute left-full w-32 h-[2px] bg-gradient-to-r from-pink-500 via-purple-500 to-transparent animate-border-pulse" style={{ top: 'calc(25% - 1cm)', animationDelay: '0.33s' }} />
                       
                       <img 
                         src={enterpriseTechCenter} 
