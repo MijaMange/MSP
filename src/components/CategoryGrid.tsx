@@ -63,7 +63,7 @@ const categories = [
 
 export const CategoryGrid = () => {
   return (
-    <section className="py-24 bg-black transition-colors duration-500 relative overflow-hidden">
+    <section className="py-24 bg-background transition-colors duration-500 relative overflow-hidden">
       {/* 3D Particles Background */}
       <Particles3D />
       
@@ -90,7 +90,7 @@ export const CategoryGrid = () => {
             >
               <div className="relative h-full transform-gpu will-change-transform transition-transform duration-300 ease-out group-hover:scale-110 z-0">
                 {/* Keep background the same on hover */}
-                <div className="absolute inset-0 bg-black transition-all duration-300 overflow-hidden z-0" />
+                <div className="absolute inset-0 bg-background transition-all duration-300 overflow-hidden z-0" />
                 
                 {/* Hover soft glowing trail */}
                 <svg className="absolute inset-0 z-20 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300" width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>

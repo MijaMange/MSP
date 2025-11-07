@@ -335,7 +335,7 @@ const Index = () => {
         {/* Direct transition - no gradient, pure black */}
 
         {/* Full-width Image Section - AI Security Agents Style */}
-        <section className="w-full relative overflow-hidden bg-black">
+        <section className="w-full relative overflow-hidden bg-background">
           {/* 3D Particles Background - higher z-index */}
           <div className="absolute inset-0 z-10 pointer-events-none">
             <Particles3D />
