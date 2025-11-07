@@ -332,8 +332,7 @@ const Index = () => {
           />
         )}
 
-        {/* Smooth gradient transition from Trusted Partners to Enterprise Solutions */}
-        <div className="h-32 bg-gradient-to-b from-background to-black" />
+        {/* Direct transition - no gradient, pure black */}
 
         {/* Full-width Image Section - AI Security Agents Style */}
         <section className="w-full relative overflow-hidden bg-black">

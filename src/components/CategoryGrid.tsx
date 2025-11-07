@@ -63,7 +63,7 @@ const categories = [
 
 export const CategoryGrid = () => {
   return (
-    <section className="py-24 bg-background transition-colors duration-500 relative overflow-hidden">
+    <section className="py-24 bg-black transition-colors duration-500 relative overflow-hidden">
       {/* 3D Particles Background */}
       <Particles3D />
       
