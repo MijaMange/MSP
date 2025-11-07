@@ -122,13 +122,20 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
                         </ul>
                       )}
                       {p.data?.cta && (
-                        <div className="pt-2 animate-fade-in">
+                        <div className="pt-2 animate-fade-in flex flex-wrap gap-4">
                           <a
                             href={p.data.cta.href}
-                            className="inline-flex items-center justify-center px-6 py-2.5 bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-[length:200%_100%] text-gray-900 font-semibold text-sm hover:bg-[position:100%_0] transition-all duration-500 shadow-lg hover:shadow-teal-400/50 active:scale-[0.97]"
+                            className="inline-flex items-center justify-center px-6 py-2.5 bg-teal-400 text-gray-900 font-semibold text-sm hover:bg-teal-500 transition-all duration-200 shadow-lg hover:shadow-teal-400/50 active:scale-[0.97]"
                             aria-label={p.data.cta.label}
                           >
                             {p.data.cta.label}
+                          </a>
+                          <a
+                            href="/products"
+                            className="inline-flex items-center justify-center px-6 py-2.5 border-2 border-foreground bg-transparent text-foreground font-semibold text-sm hover:bg-foreground/10 transition-all duration-200 active:scale-[0.97]"
+                            aria-label="See Our Products"
+                          >
+                            See Our Products
                           </a>
                         </div>
                       )}
