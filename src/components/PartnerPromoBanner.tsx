@@ -73,7 +73,7 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
                 aria-roledescription="slide"
                 aria-label={`${index + 1} of ${count}`}
               >
-                <article className="relative overflow-hidden rounded-2xl bg-card dark:bg-card transition-all duration-500 ease-out">
+                <article className="relative overflow-hidden rounded-2xl bg-black transition-all duration-500 ease-out">
                   <div className="flex flex-col lg:flex-row items-stretch gap-0 h-full">
                     {/* Left copy */}
                     <div className="flex-1 flex flex-col justify-center p-6 md:p-8 lg:p-12 space-y-4 lg:space-y-5">
