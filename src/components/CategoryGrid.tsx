@@ -92,12 +92,14 @@ export const CategoryGrid = () => {
                 {/* Keep background the same on hover */}
                 <div className="absolute inset-0 bg-black transition-all duration-300 overflow-hidden z-0" />
                 
-                {/* Hover orbiting dot with tail */}
-                <svg className="absolute inset-0 z-20 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200" width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
-                  {/* sharp dot */}
-                  <rect x="1" y="1" width="98" height="98" fill="none" stroke="white" strokeWidth="1.5" strokeDasharray="2 300" className="animate-dash" />
-                  {/* soft glow tail */}
-                  <rect x="1" y="1" width="98" height="98" fill="none" stroke="white" strokeOpacity="0.35" strokeWidth="6" strokeDasharray="2 300" className="animate-dash" style={{ filter: 'blur(6px)' }} />
+                {/* Hover orbiting comet with tail */}
+                <svg className="absolute inset-0 z-20 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300" width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
+                  {/* bright comet head */}
+                  <rect x="1" y="1" width="98" height="98" fill="none" stroke="white" strokeWidth="2" strokeDasharray="8 300" className="animate-dash" />
+                  {/* mid glow */}
+                  <rect x="1" y="1" width="98" height="98" fill="none" stroke="white" strokeOpacity="0.5" strokeWidth="8" strokeDasharray="20 300" className="animate-dash" style={{ filter: 'blur(4px)' }} />
+                  {/* soft trailing glow */}
+                  <rect x="1" y="1" width="98" height="98" fill="none" stroke="white" strokeOpacity="0.2" strokeWidth="14" strokeDasharray="35 300" className="animate-dash" style={{ filter: 'blur(10px)' }} />
                 </svg>
                 
                 {/* Vertical divider on right side */}

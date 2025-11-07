@@ -86,6 +86,6 @@ All colors MUST be HSL.
     to { stroke-dashoffset: -400; }
   }
   .animate-dash {
-    animation: dash-move 2.2s linear infinite;
+    animation: dash-move 4.5s ease-in-out infinite;
   }
 }
