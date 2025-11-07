@@ -385,7 +385,7 @@ const Index = () => {
                       <img 
                         src={enterpriseTechCenter} 
                         alt="Enterprise Technology Infrastructure" 
-                        className="w-64 h-64 object-contain transition-all duration-700 group-hover:scale-110 group-hover:rotate-3 animate-[float-slow_20s_ease-in-out_infinite]"
+                        className="w-64 h-64 object-contain transition-all duration-700 group-hover:scale-105"
                       />
                       {/* Animated glow effect on hover */}
                       <div className="absolute inset-0 bg-gradient-to-r from-purple-600/20 to-pink-600/20 opacity-0 group-hover:opacity-100 blur-2xl transition-opacity duration-500 -z-10" />
@@ -408,24 +408,14 @@ const Index = () => {
                     </a>
                   </div>
 
-                  {/* Bottom left - animated border box */}
+                  {/* Bottom left - animated line to Sales & Marketing */}
                   <div className="hidden lg:block relative h-48">
-                    <div className="absolute inset-0 overflow-hidden">
-                      <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-purple-500 to-transparent bg-[length:200%_100%] animate-border-pulse" />
-                      <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-pink-500 to-transparent bg-[length:200%_100%] animate-border-pulse" style={{ animationDelay: '1s' }} />
-                      <div className="absolute top-0 bottom-0 left-0 w-[2px] bg-gradient-to-b from-transparent via-purple-500 to-transparent bg-[length:100%_200%] animate-border-pulse" style={{ animationDelay: '0.5s' }} />
-                      <div className="absolute top-0 bottom-0 right-0 w-[2px] bg-gradient-to-b from-transparent via-pink-500 to-transparent bg-[length:100%_200%] animate-border-pulse" style={{ animationDelay: '1.5s' }} />
-                    </div>
+                    <div className="absolute bottom-0 left-1/2 w-[2px] h-full bg-gradient-to-b from-transparent via-teal-400 to-teal-400 animate-border-pulse" />
                   </div>
 
-                  {/* Bottom center - animated border box */}
+                  {/* Bottom center - animated line to Sales & Marketing */}
                   <div className="hidden lg:block relative h-48">
-                    <div className="absolute inset-0 overflow-hidden">
-                      <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-teal-400 to-transparent bg-[length:200%_100%] animate-border-pulse" />
-                      <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-400 to-transparent bg-[length:200%_100%] animate-border-pulse" style={{ animationDelay: '1s' }} />
-                      <div className="absolute top-0 bottom-0 left-0 w-[2px] bg-gradient-to-b from-transparent via-teal-400 to-transparent bg-[length:100%_200%] animate-border-pulse" style={{ animationDelay: '0.5s' }} />
-                      <div className="absolute top-0 bottom-0 right-0 w-[2px] bg-gradient-to-b from-transparent via-cyan-400 to-transparent bg-[length:100%_200%] animate-border-pulse" style={{ animationDelay: '1.5s' }} />
-                    </div>
+                    <div className="absolute bottom-0 right-0 w-full h-[2px] bg-gradient-to-r from-transparent via-teal-400 to-teal-400 animate-border-pulse" style={{ animationDelay: '0.5s' }} />
                   </div>
 
                   {/* Right bottom product */}
