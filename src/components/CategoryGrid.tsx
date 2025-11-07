@@ -74,8 +74,9 @@ export const CategoryGrid = () => {
           </p>
         </div>
 
-        {/* Category Boxes - 2 per row, vägg i vägg */}
-        <div className="grid grid-cols-1 md:grid-cols-2 border-l border-t border-border">
+        {/* Category Boxes - 2 per row, vägg i vägg - max width container */}
+        <div className="max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 border-l border-t border-border">
           {categories.map((category, index) => (
             <Link
               key={category.id}
@@ -116,6 +117,7 @@ export const CategoryGrid = () => {
               </div>
             </Link>
           ))}
+        </div>
         </div>
       </div>
     </section>
