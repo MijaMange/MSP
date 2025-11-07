@@ -46,7 +46,7 @@ function ParticleField() {
 
 export function Particles3D() {
   return (
-    <div className="absolute inset-0 pointer-events-none">
+    <div className="absolute inset-0">
       <Canvas camera={{ position: [0, 0, 8], fov: 50 }}>
         <ambientLight intensity={0.5} />
         <ParticleField />

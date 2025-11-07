@@ -337,12 +337,14 @@ const Index = () => {
 
         {/* Full-width Image Section - AI Security Agents Style */}
         <section className="w-full relative overflow-hidden bg-gray-950">
-          {/* 3D Particles Background */}
-          <Particles3D />
+          {/* 3D Particles Background - higher z-index */}
+          <div className="absolute inset-0 z-10 pointer-events-none">
+            <Particles3D />
+          </div>
           
           <div className="relative h-[600px] md:h-[700px] lg:h-[800px] w-full overflow-hidden">
             {/* Dark background with image */}
-            <div className="absolute inset-0">
+            <div className="absolute inset-0 z-0">
               <div className="absolute inset-0 overflow-hidden">
                 <img
                   src={heroSoft3}
@@ -356,7 +358,7 @@ const Index = () => {
             </div>
 
             {/* Content overlay */}
-            <div className="relative z-10 h-full flex items-center justify-center">
+            <div className="relative z-20 h-full flex items-center justify-center">
               <div className="container max-w-7xl px-6 md:px-12">
                 {/* Top centered title */}
                 <div className="text-center mb-16 md:mb-20">
