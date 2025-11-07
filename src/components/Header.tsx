@@ -167,12 +167,13 @@ export const Header = ({
             <Link
               key={link.to}
               to={link.to}
-              className={`text-sm font-medium transition-all duration-200 px-4 hover:-translate-y-0.5 ${
+              className={`text-sm font-medium transition-all duration-200 px-4 hover:-translate-y-0.5 relative group ${
                 isActive(link.to) ? "text-foreground font-semibold" : "text-muted-foreground hover:text-foreground"
               }`}
               aria-current={isActive(link.to) ? "page" : undefined}
             >
               {link.label}
+              <span className="absolute -top-1 left-0 right-0 h-0.5 bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
             </Link>
           ))}
           
@@ -182,22 +183,23 @@ export const Header = ({
           <NavigationMenu>
             <NavigationMenuList>
               <NavigationMenuItem>
-                <NavigationMenuTrigger className="text-sm font-medium text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200 hover:-translate-y-0.5">
+                <NavigationMenuTrigger className="text-sm font-medium text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200 hover:-translate-y-0.5 relative group">
                   <Link to="/products" className="flex items-center">
                     Products
                   </Link>
+                  <span className="absolute -top-1 left-0 right-0 h-0.5 bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
                 </NavigationMenuTrigger>
                 <NavigationMenuContent className="w-full border border-border bg-background shadow-lg z-[80]">
                   <div className="py-8 px-8">
                     <div className="grid grid-cols-4 gap-8 max-w-4xl">
                       <div>
-                        <h3 className="text-sm font-bold text-primary mb-6">All Products</h3>
+                        <h3 className="text-sm font-bold text-primary mb-6 border-b border-teal-400/50 pb-2">All Products</h3>
                         <Link to="/products" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
                           View all →
                         </Link>
                       </div>
                       <div>
-                        <h3 className="text-sm font-bold text-primary mb-6">Cloud & Security</h3>
+                        <h3 className="text-sm font-bold text-primary mb-6 border-b border-teal-400/50 pb-2">Cloud & Security</h3>
                         <ul className="space-y-3">
                           <li>
                             <Link to="/products/cloud" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
@@ -212,7 +214,7 @@ export const Header = ({
                         </ul>
                       </div>
                       <div>
-                        <h3 className="text-sm font-bold text-primary mb-6">Business</h3>
+                        <h3 className="text-sm font-bold text-primary mb-6 border-b border-teal-400/50 pb-2">Business</h3>
                         <ul className="space-y-3">
                           <li>
                             <Link to="/products/finance" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
@@ -232,7 +234,7 @@ export const Header = ({
                         </ul>
                       </div>
                       <div>
-                        <h3 className="text-sm font-bold text-primary mb-6">Operations</h3>
+                        <h3 className="text-sm font-bold text-primary mb-6 border-b border-teal-400/50 pb-2">Operations</h3>
                         <ul className="space-y-3">
                           <li>
                             <Link to="/products/it" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
@@ -259,14 +261,15 @@ export const Header = ({
           <NavigationMenu>
             <NavigationMenuList>
               <NavigationMenuItem>
-                <NavigationMenuTrigger className="text-sm font-medium text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200 hover:-translate-y-0.5">
+                <NavigationMenuTrigger className="text-sm font-medium text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200 hover:-translate-y-0.5 relative group">
                   FAQ
+                  <span className="absolute -top-1 left-0 right-0 h-0.5 bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
                 </NavigationMenuTrigger>
                 <NavigationMenuContent className="w-full border border-border bg-background shadow-lg z-[80]">
                   <div className="py-8 px-8">
                     <div className="grid grid-cols-3 gap-8 max-w-3xl">
                       <div>
-                        <h3 className="text-sm font-bold text-primary mb-6">General</h3>
+                        <h3 className="text-sm font-bold text-primary mb-6 border-b border-teal-400/50 pb-2">General</h3>
                         <ul className="space-y-3">
                           <li>
                             <Link to="/faq/general" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
@@ -286,7 +289,7 @@ export const Header = ({
                         </ul>
                       </div>
                       <div>
-                        <h3 className="text-sm font-bold text-primary mb-6">Technical</h3>
+                        <h3 className="text-sm font-bold text-primary mb-6 border-b border-teal-400/50 pb-2">Technical</h3>
                         <ul className="space-y-3">
                           <li>
                             <Link to="/faq/security" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
@@ -306,7 +309,7 @@ export const Header = ({
                         </ul>
                       </div>
                       <div>
-                        <h3 className="text-sm font-bold text-primary mb-6">By Product</h3>
+                        <h3 className="text-sm font-bold text-primary mb-6 border-b border-teal-400/50 pb-2">By Product</h3>
                         <ul className="space-y-3">
                           <li>
                             <Link to="/faq/products/cloud" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
@@ -338,8 +341,9 @@ export const Header = ({
           <NavigationMenu>
             <NavigationMenuList>
               <NavigationMenuItem>
-                <NavigationMenuTrigger className="text-sm font-medium text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200 hover:-translate-y-0.5">
+                <NavigationMenuTrigger className="text-sm font-medium text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200 hover:-translate-y-0.5 relative group">
                   Contact
+                  <span className="absolute -top-1 left-0 right-0 h-0.5 bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
                 </NavigationMenuTrigger>
                 <NavigationMenuContent className="w-full border border-border bg-background shadow-lg z-[80]">
                   <div className="py-8 px-8">
