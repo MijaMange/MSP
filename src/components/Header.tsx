@@ -173,7 +173,7 @@ export const Header = ({
               aria-current={isActive(link.to) ? "page" : undefined}
             >
               {link.label}
-              <span className="absolute -top-1 left-0 right-0 h-0.5 bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
+              <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-[60%] h-[1px] bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
             </Link>
           ))}
           
@@ -187,7 +187,7 @@ export const Header = ({
                   <Link to="/products" className="flex items-center">
                     Products
                   </Link>
-                  <span className="absolute -top-1 left-0 right-0 h-0.5 bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
+                  <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-[60%] h-[1px] bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
                 </NavigationMenuTrigger>
                 <NavigationMenuContent className="w-full border border-border bg-background shadow-lg z-[80]">
                   <div className="py-8 px-8">
@@ -263,7 +263,7 @@ export const Header = ({
               <NavigationMenuItem>
                 <NavigationMenuTrigger className="text-sm font-medium text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200 hover:-translate-y-0.5 relative group">
                   FAQ
-                  <span className="absolute -top-1 left-0 right-0 h-0.5 bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
+                  <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-[60%] h-[1px] bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
                 </NavigationMenuTrigger>
                 <NavigationMenuContent className="w-full border border-border bg-background shadow-lg z-[80]">
                   <div className="py-8 px-8">
@@ -343,7 +343,7 @@ export const Header = ({
               <NavigationMenuItem>
                 <NavigationMenuTrigger className="text-sm font-medium text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200 hover:-translate-y-0.5 relative group">
                   Contact
-                  <span className="absolute -top-1 left-0 right-0 h-0.5 bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
+                  <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-[60%] h-[1px] bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
                 </NavigationMenuTrigger>
                 <NavigationMenuContent className="w-full border border-border bg-background shadow-lg z-[80]">
                   <div className="py-8 px-8">
