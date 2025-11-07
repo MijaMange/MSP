@@ -290,7 +290,7 @@ const Index = () => {
             <PartnerPromoBanner items={promos} />
             
             {/* Trusted Partners Section on black background */}
-            <section className="pt-2 pb-8 overflow-hidden bg-background">
+            <section className="pt-2 pb-8 overflow-hidden bg-black">
               <div className="container">
                 <p className="mb-8 text-center text-sm font-medium uppercase tracking-wider text-muted-foreground">
                   Trusted Partners
@@ -347,7 +347,7 @@ const Index = () => {
               <div className="container max-w-7xl px-6 md:px-12">
                 {/* Top centered title */}
                 <div className="text-center mb-16 md:mb-20">
-                  <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-[length:200%_auto] animate-[shimmer_3s_linear_infinite] bg-clip-text text-transparent">
+                  <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-[length:200%_auto] animate-[shimmer_3s_linear_infinite] bg-clip-text text-transparent">
                     Enterprise Solutions
                   </h2>
                   <p className="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto">
