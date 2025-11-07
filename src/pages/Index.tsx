@@ -423,7 +423,7 @@ const Index = () => {
                   <div className="hidden lg:block" />
 
                   {/* Right bottom product */}
-                  <div className="space-y-4">
+                   <div className="space-y-4 mt-8 lg:mt-12">
                     <h3 className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent transition-all duration-300 hover:scale-105 hover:tracking-wide cursor-pointer">
                       Sales & Marketing
                     </h3>
