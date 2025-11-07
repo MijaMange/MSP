@@ -90,7 +90,7 @@ export const CategoryGrid = () => {
             >
               <div className="relative h-full transform-gpu will-change-transform transition-transform duration-300 ease-out group-hover:scale-110 z-0">
                 {/* Keep background the same on hover */}
-                <div className="absolute inset-px bg-card transition-all duration-300 overflow-hidden z-0" />
+                <div className="absolute inset-px bg-black transition-all duration-300 overflow-hidden z-0" />
                 
                 {/* Vertical divider on right side */}
                 <div className="absolute top-0 right-0 w-[1px] h-full bg-muted-foreground/20" />
