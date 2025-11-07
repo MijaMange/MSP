@@ -392,8 +392,9 @@ const Index = () => {
                       {/* Line to right top product (Security & Compliance) */}
                       <div className="absolute top-1/4 left-full w-32 h-[2px] bg-gradient-to-r from-pink-500 via-purple-500 to-transparent animate-border-pulse" style={{ animationDelay: '0.33s' }} />
                       
-                      {/* Line to right bottom product (Sales & Marketing) */}
-                      <div className="absolute bottom-1/4 left-full w-32 h-[2px] bg-gradient-to-r from-purple-500 via-pink-500 to-transparent animate-border-pulse" style={{ animationDelay: '0.66s' }} />
+                      {/* Diagonal line to bottom right product (Sales & Marketing) */}
+                      <div className="absolute bottom-0 left-full w-[2px] h-32 bg-gradient-to-b from-purple-500 via-pink-500 to-transparent animate-border-pulse" style={{ animationDelay: '0.66s' }} />
+                      <div className="absolute bottom-[-8rem] left-full w-32 h-[2px] bg-gradient-to-r from-purple-500 via-pink-500 to-transparent animate-border-pulse" style={{ animationDelay: '0.66s' }} />
                       
                       <img 
                         src={enterpriseTechCenter} 
