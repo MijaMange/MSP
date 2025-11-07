@@ -193,13 +193,13 @@ export const Header = ({
                   <div className="py-8 px-8">
                     <div className="grid grid-cols-4 gap-8 max-w-4xl">
                       <div>
-                        <h3 className="text-sm font-bold text-primary mb-6 border-b border-teal-400/50 pb-2">All Products</h3>
+                        <h3 className="text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent mb-6 border-b-2 border-teal-400/50 pb-2">All Products</h3>
                         <Link to="/products" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
                           View all →
                         </Link>
                       </div>
                       <div>
-                        <h3 className="text-sm font-bold text-primary mb-6 border-b border-teal-400/50 pb-2">Cloud & Security</h3>
+                        <h3 className="text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent mb-6 border-b-2 border-teal-400/50 pb-2">Cloud & Security</h3>
                         <ul className="space-y-3">
                           <li>
                             <Link to="/products/cloud" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
@@ -214,7 +214,7 @@ export const Header = ({
                         </ul>
                       </div>
                       <div>
-                        <h3 className="text-sm font-bold text-primary mb-6 border-b border-teal-400/50 pb-2">Business</h3>
+                        <h3 className="text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent mb-6 border-b-2 border-teal-400/50 pb-2">Business</h3>
                         <ul className="space-y-3">
                           <li>
                             <Link to="/products/finance" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
@@ -234,7 +234,7 @@ export const Header = ({
                         </ul>
                       </div>
                       <div>
-                        <h3 className="text-sm font-bold text-primary mb-6 border-b border-teal-400/50 pb-2">Operations</h3>
+                        <h3 className="text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent mb-6 border-b-2 border-teal-400/50 pb-2">Operations</h3>
                         <ul className="space-y-3">
                           <li>
                             <Link to="/products/it" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
@@ -269,7 +269,7 @@ export const Header = ({
                   <div className="py-8 px-8">
                     <div className="grid grid-cols-3 gap-8 max-w-3xl">
                       <div>
-                        <h3 className="text-sm font-bold text-primary mb-6 border-b border-teal-400/50 pb-2">General</h3>
+                        <h3 className="text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent mb-6 border-b-2 border-teal-400/50 pb-2">General</h3>
                         <ul className="space-y-3">
                           <li>
                             <Link to="/faq/general" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
@@ -289,7 +289,7 @@ export const Header = ({
                         </ul>
                       </div>
                       <div>
-                        <h3 className="text-sm font-bold text-primary mb-6 border-b border-teal-400/50 pb-2">Technical</h3>
+                        <h3 className="text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent mb-6 border-b-2 border-teal-400/50 pb-2">Technical</h3>
                         <ul className="space-y-3">
                           <li>
                             <Link to="/faq/security" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
@@ -309,7 +309,7 @@ export const Header = ({
                         </ul>
                       </div>
                       <div>
-                        <h3 className="text-sm font-bold text-primary mb-6 border-b border-teal-400/50 pb-2">By Product</h3>
+                        <h3 className="text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent mb-6 border-b-2 border-teal-400/50 pb-2">By Product</h3>
                         <ul className="space-y-3">
                           <li>
                             <Link to="/faq/products/cloud" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
