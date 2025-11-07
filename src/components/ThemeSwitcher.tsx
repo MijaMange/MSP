@@ -58,14 +58,37 @@ export default function ThemeSwitcher() {
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState<{ key?: string; label: string }>(() => {
     const ov = loadOverride();
-    if (ov) return { label: "Custom" };
+    if (ov) {
+      // Check if it's a known theme
+      const matched = Object.entries(THEMES).find(([_, t]) => 
+        JSON.stringify(t.data) === JSON.stringify(ov.data)
+      );
+      if (matched) {
+        return { key: matched[0], label: matched[1].label };
+      }
+      return { label: "Custom" };
+    }
+    // Check for saved theme preference
+    const savedTheme = localStorage.getItem("themePreference");
+    if (savedTheme && THEMES[savedTheme]) {
+      return { key: savedTheme, label: THEMES[savedTheme].label };
+    }
     return { key: "light", label: THEMES.light.label };
   });
 
-  // Apply on mount: local override if exists, else light theme
+  // Apply on mount: local override if exists, else saved preference, else light theme
   useEffect(() => {
     const ov = loadOverride();
-    applyTheme(ov ? ov.data : THEMES.light.data);
+    if (ov) {
+      applyTheme(ov.data);
+    } else {
+      const savedTheme = localStorage.getItem("themePreference");
+      if (savedTheme && THEMES[savedTheme]) {
+        applyTheme(THEMES[savedTheme].data);
+      } else {
+        applyTheme(THEMES.light.data);
+      }
+    }
   }, []);
 
   const list = useMemo(
@@ -78,12 +101,14 @@ export default function ThemeSwitcher() {
     if (!t) return;
     applyTheme(t.data);
     localStorage.setItem("themeOverride", JSON.stringify(t.data));
+    localStorage.setItem("themePreference", key); // Save theme preference
     setCurrent({ key, label: t.label });
     setOpen(false);
   };
 
   const clearOverride = () => {
     localStorage.removeItem("themeOverride");
+    localStorage.removeItem("themePreference"); // Clear preference too
     applyTheme(THEMES.light.data);
     setCurrent({ key: "light", label: THEMES.light.label });
     setOpen(false);
