@@ -344,7 +344,7 @@ const Index = () => {
           <div className="relative h-[600px] md:h-[700px] lg:h-[800px] w-full overflow-hidden">
             {/* Content overlay */}
             <div className="relative z-20 h-full flex items-center justify-center">
-              <div className="container max-w-5xl px-6 md:px-12">
+              <div className="container max-w-6xl px-6 md:px-12">
                 {/* Top centered title */}
                 <div className="text-center mb-16 md:mb-20">
                   <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-[length:200%_auto] animate-[shimmer_3s_linear_infinite] bg-clip-text text-transparent">
