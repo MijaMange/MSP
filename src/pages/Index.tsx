@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import heroSoft3 from "@/assets/hero-soft-3.jpg";
 import enterpriseTechCenter from "@/assets/enterprise-tech-center.png";
+import { Particles3D } from "@/components/Particles3D";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Footer } from "@/components/Footer";
@@ -331,8 +332,14 @@ const Index = () => {
           />
         )}
 
+        {/* Smooth gradient transition from Trusted Partners to Enterprise Solutions */}
+        <div className="h-32 bg-gradient-to-b from-background to-gray-950" />
+
         {/* Full-width Image Section - AI Security Agents Style */}
         <section className="w-full relative overflow-hidden bg-gray-950">
+          {/* 3D Particles Background */}
+          <Particles3D />
+          
           <div className="relative h-[600px] md:h-[700px] lg:h-[800px] w-full overflow-hidden">
             {/* Dark background with image */}
             <div className="absolute inset-0">
