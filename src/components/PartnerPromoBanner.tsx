@@ -52,11 +52,11 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
       aria-label="Partner Promotions"
       className="relative w-full bg-black pt-16 md:pt-20 lg:pt-24 pb-4 md:pb-6 lg:pb-8 overflow-hidden">
       {/* 3D Particles Background */}
-      <div className="absolute inset-0 z-0 opacity-30">
+      <div className="absolute inset-0 z-[1] opacity-30 pointer-events-none">
         <Particles3D />
       </div>
       
-      <div className="container max-w-[1040px] mx-auto px-4 pb-8 md:pb-12 lg:pb-16 relative z-10">
+      <div className="container max-w-[1040px] mx-auto px-4 pb-8 md:pb-12 lg:pb-16 relative z-[2]">
         <Carousel
           opts={{ 
             align: "center", 
