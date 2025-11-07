@@ -382,7 +382,7 @@ const Index = () => {
                   {/* Center - enterprise tech illustration with connecting lines */}
                   <div className="hidden lg:flex items-center justify-center relative">
                     {/* Line down from center to Sales & Marketing */}
-                    <div className="absolute bottom-0 right-[calc(50%-1.5cm)] w-[2px] h-64 translate-y-full bg-gradient-to-b from-purple-500 via-pink-500 to-transparent bg-[length:100%_200%] animate-border-pulse" style={{ animationDelay: '0.66s' }} />
+                    <div className="absolute bottom-0 right-[calc(50%-1.5cm)] w-[2px] h-64 translate-y-full bg-gradient-to-b from-purple-500 via-pink-500 to-transparent animate-pulse" style={{ animationDelay: '0.66s', animationDuration: '3s' }} />
                     
                     <div className="relative group">
                       {/* Border around image */}
@@ -390,10 +390,10 @@ const Index = () => {
                       
                       {/* Connecting lines to products */}
                       {/* Line to left product (Technology & Infrastructure) */}
-                      <div className="absolute top-1/2 right-full w-32 h-[2px] bg-gradient-to-l from-pink-500 via-purple-500 to-transparent bg-[length:200%_100%] animate-border-pulse" />
+                      <div className="absolute top-1/2 right-full w-32 h-[2px] bg-gradient-to-l from-pink-500 via-purple-500 to-transparent animate-pulse" style={{ animationDuration: '3s' }} />
                       
                       {/* Line to right top product (Security & Compliance) */}
-                      <div className="absolute left-full w-32 h-[2px] bg-gradient-to-r from-pink-500 via-purple-500 to-transparent bg-[length:200%_100%] animate-border-pulse" style={{ top: 'calc(25% - 1cm)', animationDelay: '0.33s' }} />
+                      <div className="absolute left-full w-32 h-[2px] bg-gradient-to-r from-pink-500 via-purple-500 to-transparent animate-pulse" style={{ top: 'calc(25% - 1cm)', animationDelay: '0.33s', animationDuration: '3s' }} />
                       
                       <img 
                         src={enterpriseTechCenter} 
