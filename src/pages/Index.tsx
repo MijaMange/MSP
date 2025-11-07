@@ -333,30 +333,16 @@ const Index = () => {
         )}
 
         {/* Smooth gradient transition from Trusted Partners to Enterprise Solutions */}
-        <div className="h-32 bg-gradient-to-b from-background to-gray-950" />
+        <div className="h-32 bg-gradient-to-b from-background to-black" />
 
         {/* Full-width Image Section - AI Security Agents Style */}
-        <section className="w-full relative overflow-hidden bg-gray-950">
+        <section className="w-full relative overflow-hidden bg-black">
           {/* 3D Particles Background - higher z-index */}
           <div className="absolute inset-0 z-10 pointer-events-none">
             <Particles3D />
           </div>
           
           <div className="relative h-[600px] md:h-[700px] lg:h-[800px] w-full overflow-hidden">
-            {/* Dark background with image */}
-            <div className="absolute inset-0 z-0">
-              <div className="absolute inset-0 overflow-hidden">
-                <img
-                  src={heroSoft3}
-                  alt="Professional collaboration"
-                  className="absolute inset-0 h-full w-full object-cover brightness-[0.3] saturate-50"
-                />
-              </div>
-              
-              {/* Dark overlay */}
-              <div className="absolute inset-0 bg-black/60" />
-            </div>
-
             {/* Content overlay */}
             <div className="relative z-20 h-full flex items-center justify-center">
               <div className="container max-w-7xl px-6 md:px-12">
