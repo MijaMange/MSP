@@ -381,6 +381,9 @@ const Index = () => {
 
                   {/* Center - enterprise tech illustration with connecting lines */}
                   <div className="hidden lg:flex items-center justify-center relative">
+                    {/* Line down from center to Sales & Marketing */}
+                    <div className="absolute bottom-0 right-[calc(50%-1px)] w-[2px] h-64 translate-y-full bg-gradient-to-b from-purple-500 via-pink-500 to-transparent animate-border-pulse" style={{ animationDelay: '0.66s' }} />
+                    
                     <div className="relative group">
                       {/* Border around image */}
                       <div className="absolute inset-0 border-2 border-purple-500/50 animate-border-pulse" style={{ margin: '-1rem' }} />
@@ -391,9 +394,6 @@ const Index = () => {
                       
                       {/* Line to right top product (Security & Compliance) */}
                       <div className="absolute top-1/4 left-full w-32 h-[2px] bg-gradient-to-r from-pink-500 via-purple-500 to-transparent animate-border-pulse" style={{ animationDelay: '0.33s' }} />
-                      
-                      {/* Line down from bottom right to Sales & Marketing */}
-                      <div className="absolute bottom-0 right-0 w-[2px] h-48 bg-gradient-to-b from-purple-500 via-pink-500 to-transparent animate-border-pulse" style={{ animationDelay: '0.66s' }} />
                       
                       <img 
                         src={enterpriseTechCenter} 
