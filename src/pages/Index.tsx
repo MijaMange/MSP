@@ -379,14 +379,28 @@ const Index = () => {
                     </a>
                   </div>
 
-                  {/* Center - enterprise tech illustration */}
-                  <div className="hidden lg:flex items-center justify-center">
+                  {/* Center - enterprise tech illustration with connecting lines */}
+                  <div className="hidden lg:flex items-center justify-center relative">
                     <div className="relative group">
+                      {/* Border around image */}
+                      <div className="absolute inset-0 border-2 border-purple-500/50 animate-border-pulse" style={{ margin: '-1rem' }} />
+                      
+                      {/* Connecting lines to products */}
+                      {/* Line to left product (Technology & Infrastructure) */}
+                      <div className="absolute top-1/2 right-full w-32 h-[2px] bg-gradient-to-l from-pink-500 via-purple-500 to-transparent animate-border-pulse" />
+                      
+                      {/* Line to right top product (Security & Compliance) */}
+                      <div className="absolute top-1/4 left-full w-32 h-[2px] bg-gradient-to-r from-pink-500 via-purple-500 to-transparent animate-border-pulse" style={{ animationDelay: '0.33s' }} />
+                      
+                      {/* Line to right bottom product (Sales & Marketing) */}
+                      <div className="absolute bottom-1/4 left-full w-32 h-[2px] bg-gradient-to-r from-purple-500 via-pink-500 to-transparent animate-border-pulse" style={{ animationDelay: '0.66s' }} />
+                      
                       <img 
                         src={enterpriseTechCenter} 
                         alt="Enterprise Technology Infrastructure" 
                         className="w-64 h-64 object-contain transition-all duration-700 group-hover:scale-105"
                       />
+                      
                       {/* Animated glow effect on hover */}
                       <div className="absolute inset-0 bg-gradient-to-r from-purple-600/20 to-pink-600/20 opacity-0 group-hover:opacity-100 blur-2xl transition-opacity duration-500 -z-10" />
                     </div>
@@ -408,15 +422,11 @@ const Index = () => {
                     </a>
                   </div>
 
-                  {/* Bottom left - animated line to Sales & Marketing */}
-                  <div className="hidden lg:block relative h-48">
-                    <div className="absolute bottom-0 left-1/2 w-[2px] h-full bg-gradient-to-b from-transparent via-teal-400 to-teal-400 animate-border-pulse" />
-                  </div>
+                  {/* Bottom left - empty */}
+                  <div className="hidden lg:block" />
 
-                  {/* Bottom center - animated line to Sales & Marketing */}
-                  <div className="hidden lg:block relative h-48">
-                    <div className="absolute bottom-0 right-0 w-full h-[2px] bg-gradient-to-r from-transparent via-teal-400 to-teal-400 animate-border-pulse" style={{ animationDelay: '0.5s' }} />
-                  </div>
+                  {/* Bottom center - empty */}
+                  <div className="hidden lg:block" />
 
                   {/* Right bottom product */}
                   <div className="space-y-4">
