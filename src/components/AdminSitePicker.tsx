@@ -3,6 +3,7 @@ import { useMemo, useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Globe, X } from "lucide-react";
 import { supabase, isSupabaseConnected } from "@/lib/supabase";
+import { shouldShowDevTools } from "@/lib/domain";
 
 const DEFAULT_SITES = [
   "secure-texas.local",
@@ -10,7 +11,7 @@ const DEFAULT_SITES = [
 
 export default function AdminSitePicker({
   sites = DEFAULT_SITES,
-  alwaysShow = true,
+  alwaysShow = false,
 }: {
   sites?: string[];
   alwaysShow?: boolean;
@@ -18,13 +19,7 @@ export default function AdminSitePicker({
   const navigate = useNavigate();
   const [fetchedSites, setFetchedSites] = useState<string[] | null>(null);
   const isVisible = useMemo(() => {
-    if (alwaysShow) return true;
-    const host = window.location.hostname;
-    return (
-      host.includes("lovable.dev") ||
-      host.includes("localhost") ||
-      host.includes("vercel.app")
-    );
+    return alwaysShow && shouldShowDevTools();
   }, [alwaysShow]);
 
   if (!isVisible) return null;

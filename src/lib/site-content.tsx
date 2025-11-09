@@ -1,6 +1,7 @@
 // src/lib/site-content.tsx
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { loadContent, LoadedSite } from './content';
+import { getActiveDomain } from './domain';
 
 type Ctx = {
   data: LoadedSite | null;
@@ -16,10 +17,7 @@ export function SiteContentProvider({ children }: { children: React.ReactNode })
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    const domain =
-      typeof window !== 'undefined'
-        ? window.location.hostname
-        : 'secure-default.local'; // fallback för SSR/preview
+    const domain = getActiveDomain();
 
     loadContent(domain)
       .then((d) => {
@@ -41,7 +39,7 @@ export function SiteContentProvider({ children }: { children: React.ReactNode })
         }
       })
       .catch((e) => {
-        setError(e.message ?? 'failed to load');
+        setError(e.message ?? 'Site not found or inactive');
         setLoading(false);
       });
   }, []);
