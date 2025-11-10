@@ -304,27 +304,6 @@ const Index = () => {
           />
         )}
 
-        {/* Hero - fallback if no carousel or as main hero */}
-        {(!siteData?.site || !siteData.loading) && (
-          <Hero
-            title={siteData?.content?.hero && typeof siteData.content.hero === 'object' && 'headline' in siteData.content.hero 
-              ? String(siteData.content.hero.headline) 
-              : heroFromDb?.title ?? config.tagline}
-            subtitle={siteData?.content?.hero && typeof siteData.content.hero === 'object' && 'sub' in siteData.content.hero
-              ? String(siteData.content.hero.sub)
-              : heroFromDb?.subtitle ?? "Protect your business with comprehensive managed IT services and cybersecurity."}
-            image={heroFromDb?.image}
-            primaryCta={
-              heroFromDb?.ctaPrimary ?? { label: config.ctaText, href: config.ctaUrl }
-            }
-            secondaryCta={
-              heroFromDb?.ctaSecondary ?? { label: "View Our Services", href: "/services" }
-            }
-            showWatermark={false}
-            product={featuredProducts[0] || null}
-          />
-        )}
-
         {/* Direct transition - no gradient, pure black */}
 
         {/* Full-width Image Section - AI Security Agents Style */}
