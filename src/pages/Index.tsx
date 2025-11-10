@@ -21,7 +21,7 @@ import { applyTheme } from "@/lib/applyTheme";
 import { useContent } from "@/hooks/useContent";
 import PartnerPromoBanner from "@/components/PartnerPromoBanner";
 import { loadPromos, type PromoRow } from "@/integrations/supabase/promos";
-import FloatingTools from "@/components/FloatingTools";
+import CornerDock from "@/components/CornerDock";
 import { CategoryGrid } from "@/components/CategoryGrid";
 import { useSiteContent } from "@/lib/site-content";
 import { useProducts } from "@/hooks/useProducts";
@@ -434,7 +434,10 @@ const Index = () => {
       />
 
       {/* ➜ Allt staplat nere till höger */}
-      <FloatingTools api={API} domain={DOMAIN} />
+      <CornerDock 
+        api={`${import.meta.env.VITE_SUPABASE_URL}/rest/v1/sites`}
+        domain={window.location.hostname}
+      />
     </div>
   );
 };
