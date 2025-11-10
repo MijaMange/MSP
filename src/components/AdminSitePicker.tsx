@@ -16,11 +16,10 @@ export default function AdminSitePicker({
   sites?: string[];
   alwaysShow?: boolean;
 }) {
+  // Only show if dev tools are enabled AND we're on a dev domain
+  const isVisible = (alwaysShow || shouldShowDevTools()) && import.meta.env.VITE_ENABLE_SWITCHER === 'true';
   const navigate = useNavigate();
   const [fetchedSites, setFetchedSites] = useState<string[] | null>(null);
-  const isVisible = useMemo(() => {
-    return alwaysShow && shouldShowDevTools();
-  }, [alwaysShow]);
 
   if (!isVisible) return null;
 

@@ -39,11 +39,15 @@ export const Hero = ({
   const banners = useProductBanners(product || null, siteData?.site?.domain);
   const heroImage = image || (product && banners[0]) || undefined;
 
-  const heroTitle = title || config.tagline;
-  const heroSubtitle =
-    subtitle ||
-    "Protect your business with 24/7 managed cybersecurity, monitoring, and proactive defense against emerging threats.";
-  const primary = primaryCta || { label: config.ctaText, href: config.ctaUrl };
+  // Use hero content from Supabase if available
+  const heroData = siteData?.content?.hero;
+  const heroTitle = title || (heroData && typeof heroData === 'object' && 'headline' in heroData ? String(heroData.headline) : config.tagline);
+  const heroSubtitle = subtitle || (heroData && typeof heroData === 'object' && 'sub' in heroData ? String(heroData.sub) : "Protect your business with 24/7 managed cybersecurity, monitoring, and proactive defense against emerging threats.");
+  
+  const primary = primaryCta || (heroData && typeof heroData === 'object' && 'cta' in heroData && heroData.cta && typeof heroData.cta === 'object' && 'label' in heroData.cta && 'href' in heroData.cta
+    ? { label: String(heroData.cta.label), href: String(heroData.cta.href) }
+    : { label: config.ctaText, href: config.ctaUrl });
+  
   const secondary = secondaryCta || { label: "View Our Services", href: "/services" };
 
   const luma = useImageLuma(heroImage);

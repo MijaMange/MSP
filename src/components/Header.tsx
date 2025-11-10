@@ -46,32 +46,15 @@ export const Header = ({
     new Set(products.map(p => p.category).filter(Boolean))
   ).slice(0, 6); // Max 6 categories in dropdown
 
-  // Store tenant name and logo in localStorage
-  useEffect(() => {
-    if (tenantName) {
-      try {
-        localStorage.setItem('tenantName', tenantName);
-      } catch {}
-    }
-    if (logoUrl) {
-      try {
-        localStorage.setItem('logoUrl', logoUrl);
-      } catch {}
-    }
-  }, [tenantName, logoUrl]);
-
-  // Retrieve stored values from localStorage
-  let selectedDomain = '';
-  let storedTenantName = '';
-  let storedLogoUrl = '';
-  try {
-    selectedDomain = (localStorage.getItem('selectedDomain') || '').trim().toLowerCase();
-    storedTenantName = localStorage.getItem('tenantName') || '';
-    storedLogoUrl = localStorage.getItem('logoUrl') || '';
-  } catch {}
+  // Use content from Supabase, fallback to props
+  const brandName = siteData?.content?.header?.brandName 
+    || siteData?.content?.site?.brand_name 
+    || tenantName 
+    || config.tenantName;
   
-  const nameToShow = tenantName || storedTenantName || (selectedDomain === 'secure-texas.local' ? config.tenantName : undefined);
-  const logoToShow = logoUrl || storedLogoUrl;
+  const logoImage = siteData?.content?.header?.logoUrl 
+    || siteData?.content?.site?.logo_url 
+    || logoUrl;
 
   const navLinks: NavItem[] =
     nav ?? [
@@ -106,10 +89,10 @@ export const Header = ({
         <div className="absolute left-0 top-0 bottom-0 w-[1px] bg-gradient-to-b from-transparent via-teal-400 to-transparent bg-[length:100%_200%] animate-border-pulse" style={{ animationDelay: '1s' }} />
         
         <Link to="/" className="flex items-center gap-3 group animate-slide-in-right pl-6 pr-4 h-16" style={{ animationDelay: '0.1s' }}>
-          {logoToShow ? (
+          {logoImage ? (
             <img
-              src={logoToShow}
-              alt={`${nameToShow || ''} logo`}
+              src={logoImage}
+              alt={`${brandName || ''} logo`}
               className="h-12 w-12 transition-transform group-hover:scale-110"
               loading="lazy"
               decoding="async"
@@ -117,8 +100,8 @@ export const Header = ({
           ) : (
             <div className="h-12 w-12 rounded bg-primary transition-transform group-hover:scale-110" />
           )}
-          {nameToShow && (
-            <span className="text-2xl font-bold tracking-tight text-foreground">{nameToShow}</span>
+          {brandName && (
+            <span className="text-2xl font-bold tracking-tight text-foreground">{brandName}</span>
           )}
         </Link>
 

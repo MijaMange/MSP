@@ -6,6 +6,8 @@ export interface Site {
   id: string;
   domain: string;
   brand_name?: string;
+  logo_url?: string;
+  locale?: string;
 }
 
 export interface Entry {
@@ -36,7 +38,6 @@ export async function fetchCurrentSite(hostname: string): Promise<Site | null> {
     return {
       id: data.id,
       domain: data.domain,
-      brand_name: undefined
     };
   } catch (err) {
     console.error('Unexpected error fetching site:', err);
