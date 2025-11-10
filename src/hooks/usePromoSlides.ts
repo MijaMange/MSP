@@ -13,6 +13,7 @@ export interface PromoSlide {
     label: string;
   };
   order?: number;
+  slug?: string;
 }
 
 const DEFAULT_SLIDE: PromoSlide = {
@@ -46,14 +47,14 @@ function parsePromoData(data: Json): Partial<PromoSlide> {
  * Fetches entries where kind='promo' and slug starts with 'home-'.
  */
 export function usePromoSlides(siteId?: string) {
-  const [slides, setSlides] = useState<PromoSlide[]>([DEFAULT_SLIDE]);
+  const [slides, setSlides] = useState<PromoSlide[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     async function fetchSlides() {
       if (!siteId) {
-        setSlides([DEFAULT_SLIDE]);
+        setSlides([]);
         setLoading(false);
         return;
       }
@@ -66,7 +67,8 @@ export function usePromoSlides(siteId?: string) {
           .from('entries')
           .select('slug, data')
           .eq('site_id', siteId)
-          .eq('kind', 'promo' as any); // Type cast to avoid enum issues
+          .eq('kind', 'promo' as any)
+          .order('slug', { ascending: true });
 
         if (fetchError) {
           console.warn('Promo fetch error:', fetchError);
@@ -74,6 +76,8 @@ export function usePromoSlides(siteId?: string) {
         }
 
         if (data && data.length > 0) {
+          console.log(`📦 Loaded ${data.length} promo slides for site ${siteId}`);
+          
           // Parse slides
           const parsedSlides: PromoSlide[] = data.map((entry, index) => {
             const slideData = parsePromoData(entry.data);
@@ -90,22 +94,28 @@ export function usePromoSlides(siteId?: string) {
                 href: slideData.cta?.href || '/products',
                 label: ctaLabel
               },
-              order: slideData.order ?? index
+              order: slideData.order ?? index,
+              slug: entry.slug
             };
           });
 
-          // Sort by order (ensures home-stronglink with lower order comes first)
-          parsedSlides.sort((a, b) => (a.order || 0) - (b.order || 0));
+          // Sort: home-stronglink first, then by slug
+          parsedSlides.sort((a, b) => {
+            if (a.slug === 'home-stronglink') return -1;
+            if (b.slug === 'home-stronglink') return 1;
+            return (a.slug || '').localeCompare(b.slug || '');
+          });
+          
           setSlides(parsedSlides);
         } else {
-          // No slides found, use default
-          setSlides([DEFAULT_SLIDE]);
+          console.log(`ℹ️ No promo slides found for site ${siteId}`);
+          setSlides([]);
         }
         setError(null);
       } catch (err) {
         console.error('Error fetching promo slides:', err);
         setError(err instanceof Error ? err.message : 'Failed to fetch promo slides');
-        setSlides([DEFAULT_SLIDE]);
+        setSlides([]);
       } finally {
         setLoading(false);
       }

@@ -23,10 +23,21 @@ export const BannerCarousel = ({ siteId }: BannerCarouselProps) => {
 
   // Apply shuffle and limit from settings.carousel
   const displaySlides = useMemo(() => {
+    if (!slides || slides.length === 0) return [];
+    
     let processed = [...slides];
     
-    // Apply shuffle if enabled in settings.carousel.shuffle
-    if (settings.carousel?.shuffle && siteId) {
+    // Separate home-stronglink from the rest
+    const stronglinkIndex = processed.findIndex(s => s.slug === 'home-stronglink');
+    let stronglinkSlide: typeof processed[0] | null = null;
+    
+    if (stronglinkIndex !== -1) {
+      stronglinkSlide = processed[stronglinkIndex];
+      processed.splice(stronglinkIndex, 1);
+    }
+    
+    // Apply shuffle if enabled in settings.carousel.shuffle (only to non-stronglink slides)
+    if (settings.carousel?.shuffle && siteId && processed.length > 0) {
       // Deterministic shuffle based on siteId
       const seed = siteId.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
       const seededRandom = (index: number) => {
@@ -38,6 +49,11 @@ export const BannerCarousel = ({ siteId }: BannerCarouselProps) => {
         const j = Math.floor(seededRandom(i) * (i + 1));
         [processed[i], processed[j]] = [processed[j], processed[i]];
       }
+    }
+    
+    // Put stronglink back at the beginning
+    if (stronglinkSlide) {
+      processed.unshift(stronglinkSlide);
     }
     
     // Apply limit from settings.carousel.limit (default 6)
