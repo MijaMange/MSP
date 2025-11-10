@@ -245,8 +245,8 @@ const Index = () => {
             ? { href: headerFromDb.cta.href, label: headerFromDb.cta.label }
             : undefined
         }
-        logoUrl={headerFromDb?.logoUrl}
-        tenantName={data ? (headerFromDb?.brandName || settingsFromDb?.brandName || (DOMAIN === 'secure-texas.local' ? config.tenantName : undefined)) : undefined}
+        logoUrl={siteData?.content?.site?.logo_url || headerFromDb?.logoUrl}
+        tenantName={siteData?.content?.site?.brand_name || headerFromDb?.brandName || settingsFromDb?.brandName || (DOMAIN === 'secure-texas.local' ? config.tenantName : undefined)}
       />
 
       {/* Debug-rad (kan tas bort senare) */}
