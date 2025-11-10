@@ -1,39 +1,57 @@
 // src/lib/domain.ts
 /**
  * Domain resolver for single-domain production deployment.
- * Controls which domain is active and whether query-based switching is allowed.
+ * In preview: auto-maps to Denver Infra (site_id: 369ea937-2da2-4735-b32c-a09bd514a6da)
+ * In production: uses actual hostname
  */
 
 const ENABLE_SWITCHER = import.meta.env.VITE_ENABLE_SWITCHER === 'true';
 const ALLOW_QUERY_DOMAIN = import.meta.env.VITE_ALLOW_QUERY_DOMAIN === 'true';
-const DEFAULT_DOMAIN_DEV = import.meta.env.VITE_DEFAULT_DOMAIN_DEV || 'secure-texas.local';
+
+// Denver Infra site_id for preview environments
+export const DENVER_INFRA_SITE_ID = '369ea937-2da2-4735-b32c-a09bd514a6da';
+
+/**
+ * Check if we're on a preview/dev environment
+ */
+export function isPreviewEnvironment(): boolean {
+  if (typeof window === 'undefined') return false;
+  
+  const hostname = window.location.hostname;
+  return (
+    hostname.includes('localhost') ||
+    hostname.includes('lovable.app') ||
+    hostname.includes('lovable.dev') ||
+    hostname.includes('lovableproject.com') ||
+    hostname.includes('vercel.app')
+  );
+}
 
 /**
  * Returns the active domain for the current request.
  * In production: ALWAYS returns window.location.hostname
- * In dev/preview: Allows ?domain= override ONLY if on allowed hosts and flag is enabled
+ * In preview: Allows ?domain= override OR returns null (to use site_id directly)
  */
-export function getActiveDomain(): string {
+export function getActiveDomain(): string | null {
   if (typeof window === 'undefined') {
-    return DEFAULT_DOMAIN_DEV;
+    return null;
   }
 
   const hostname = window.location.hostname;
+  const isPreview = isPreviewEnvironment();
 
-  // Check if we're on a development/preview environment
-  const isDevEnvironment = 
-    hostname.includes('localhost') ||
-    hostname.includes('lovable.app') ||
-    hostname.includes('lovable.dev') ||
-    hostname.includes('vercel.app');
-
-  // Only allow query parameter override in dev environments with flag enabled
-  if (isDevEnvironment && ALLOW_QUERY_DOMAIN) {
+  // In preview: allow ?domain= override if flag is enabled
+  if (isPreview && ALLOW_QUERY_DOMAIN) {
     const params = new URLSearchParams(window.location.search);
     const queryDomain = params.get('domain');
     if (queryDomain) {
       return queryDomain;
     }
+  }
+
+  // In preview without ?domain=: return null (use site_id directly)
+  if (isPreview) {
+    return null;
   }
 
   // Production: always use actual hostname
@@ -42,22 +60,12 @@ export function getActiveDomain(): string {
 
 /**
  * Returns whether dev tools should be visible.
- * Only visible in dev environments with switcher enabled.
+ * Only visible in preview environments with switcher enabled.
  */
 export function shouldShowDevTools(): boolean {
-  if (typeof window === 'undefined') {
-    return false;
-  }
-
   if (!ENABLE_SWITCHER) {
     return false;
   }
 
-  const hostname = window.location.hostname;
-  return (
-    hostname.includes('localhost') ||
-    hostname.includes('lovable.app') ||
-    hostname.includes('lovable.dev') ||
-    hostname.includes('vercel.app')
-  );
+  return isPreviewEnvironment();
 }
