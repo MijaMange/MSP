@@ -10,16 +10,19 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
+import { useProducts } from "@/hooks/useProducts";
+import { useSiteContent } from "@/lib/site-content";
 
 type NavItem = { to: string; label: string };
 type Cta = { href: string; label: string };
 
 type HeaderProps = {
-  nav?: NavItem[];          // Från Supabase (header.nav)
-  cta?: Cta;                // Från Supabase (header.cta)
-  logoUrl?: string;         // Från Supabase (header.logoUrl)
-  tenantName?: string;      // Från Supabase (header.brandName)
+  nav?: NavItem[];
+  cta?: Cta;
+  logoUrl?: string;
+  tenantName?: string;
 };
+
 
 export const Header = ({
   nav,
@@ -31,6 +34,17 @@ export const Header = ({
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const location = useLocation();
   const panelId = useId();
+  
+  const { data: siteData } = useSiteContent();
+  const { products, loading: productsLoading } = useProducts({ 
+    siteId: siteData?.site?.id,
+    featured: true 
+  });
+
+  // Extract unique categories from featured products
+  const categories = Array.from(
+    new Set(products.map(p => p.category).filter(Boolean))
+  ).slice(0, 6); // Max 6 categories in dropdown
 
   // Store tenant name and logo in localStorage
   useEffect(() => {
@@ -59,7 +73,6 @@ export const Header = ({
   const nameToShow = tenantName || storedTenantName || (selectedDomain === 'secure-texas.local' ? config.tenantName : undefined);
   const logoToShow = logoUrl || storedLogoUrl;
 
-  // ✅ Fallbacks (om inget kommer från Supabase)
   const navLinks: NavItem[] =
     nav ?? [
       { to: "/", label: "Home" },
@@ -191,64 +204,41 @@ export const Header = ({
                 </NavigationMenuTrigger>
                 <NavigationMenuContent className="w-full border border-border bg-background shadow-lg z-[80]">
                   <div className="py-8 px-8">
-                    <div className="grid grid-cols-4 gap-8 max-w-4xl">
-                      <div>
-                        <h3 className="text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent mb-6 border-b-2 border-teal-400/50 pb-2">All Products</h3>
-                        <Link to="/products" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
-                          View all →
-                        </Link>
+                    {productsLoading ? (
+                      <p className="text-sm text-muted-foreground">Loading products...</p>
+                    ) : (
+                      <div className="grid grid-cols-4 gap-8 max-w-4xl">
+                        <div>
+                          <h3 className="text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent mb-6 border-b-2 border-teal-400/50 pb-2">All Products</h3>
+                          <Link to="/products" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
+                            View all →
+                          </Link>
+                        </div>
+                        
+                        {categories.slice(0, 3).map((category, idx) => (
+                          <div key={category}>
+                            <h3 className="text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent mb-6 border-b-2 border-teal-400/50 pb-2">
+                              {category}
+                            </h3>
+                            <ul className="space-y-3">
+                              {products
+                                .filter(p => p.category === category)
+                                .slice(0, 3)
+                                .map(product => (
+                                  <li key={product.id}>
+                                    <Link 
+                                      to={`/products/${product.slug}`} 
+                                      className="block text-sm text-muted-foreground hover:text-foreground transition-colors"
+                                    >
+                                      {product.name}
+                                    </Link>
+                                  </li>
+                                ))}
+                            </ul>
+                          </div>
+                        ))}
                       </div>
-                      <div>
-                        <h3 className="text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent mb-6 border-b-2 border-teal-400/50 pb-2">Cloud & Security</h3>
-                        <ul className="space-y-3">
-                          <li>
-                            <Link to="/products/cloud" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
-                              Cloud & Infrastructure
-                            </Link>
-                          </li>
-                          <li>
-                            <Link to="/products/security" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
-                              Security Solutions
-                            </Link>
-                          </li>
-                        </ul>
-                      </div>
-                      <div>
-                        <h3 className="text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent mb-6 border-b-2 border-teal-400/50 pb-2">Business</h3>
-                        <ul className="space-y-3">
-                          <li>
-                            <Link to="/products/finance" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
-                              Finance & Accounting
-                            </Link>
-                          </li>
-                          <li>
-                            <Link to="/products/crm" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
-                              CRM & Sales
-                            </Link>
-                          </li>
-                          <li>
-                            <Link to="/products/ecommerce" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
-                              E-commerce & Marketing
-                            </Link>
-                          </li>
-                        </ul>
-                      </div>
-                      <div>
-                        <h3 className="text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent mb-6 border-b-2 border-teal-400/50 pb-2">Operations</h3>
-                        <ul className="space-y-3">
-                          <li>
-                            <Link to="/products/it" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
-                              IT & Productivity
-                            </Link>
-                          </li>
-                          <li>
-                            <Link to="/products/hr" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
-                              HR & People
-                            </Link>
-                          </li>
-                        </ul>
-                      </div>
-                    </div>
+                    )}
                   </div>
                 </NavigationMenuContent>
               </NavigationMenuItem>

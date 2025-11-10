@@ -10,8 +10,9 @@ import Contact from "./pages/Contact";
 import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
 import Products from "./pages/Products";
+import ProductPage from "./pages/ProductPage";
 import NotFound from "./pages/NotFound";
-import { SiteContentProvider } from "@/lib/site-content"; // ⬅️ NEW
+import { SiteContentProvider } from "@/lib/site-content";
 
 const queryClient = new QueryClient();
 
@@ -20,12 +21,13 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <SiteContentProvider> {/* ⬅️ NEW: allt inuti har tillgång till content */}
+      <SiteContentProvider>
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/services" element={<Services />} />
             <Route path="/products" element={<Products />} />
+            <Route path="/products/:slug" element={<ProductPage />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />

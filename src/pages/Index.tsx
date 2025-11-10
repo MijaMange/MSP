@@ -7,9 +7,9 @@ import { Particles3D } from "@/components/Particles3D";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Footer } from "@/components/Footer";
-
 import { ServiceCard } from "@/components/ServiceCard";
 import { Testimonial } from "@/components/Testimonial";
+import { BannerCarousel } from "@/components/BannerCarousel";
 import {
   getServices,
   getTestimonials,
@@ -17,24 +17,15 @@ import {
   type Testimonial as TestimonialType,
 } from "@/lib/db";
 import { config } from "@/config";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
 import { applyTheme } from "@/lib/applyTheme";
 import { useContent } from "@/hooks/useContent";
-import PartnerLogo from "@/components/PartnerLogo";
 import PartnerPromoBanner from "@/components/PartnerPromoBanner";
 import { loadPromos, type PromoRow } from "@/integrations/supabase/promos";
-
-// 🧰 Vårt nya "verktygsställ" som staplar knapparna nere till höger
 import FloatingTools from "@/components/FloatingTools";
 import { CategoryGrid } from "@/components/CategoryGrid";
+import { useSiteContent } from "@/lib/site-content";
+import { useProducts } from "@/hooks/useProducts";
 
-// ✅ API måste sluta med /api/content
 const API = "https://express-js-on-vercel-lovat-nine.vercel.app/api/content";
 
 // 🔧 Lokala presets (Microsoft = default)
@@ -60,6 +51,12 @@ const Index = () => {
   const isPreviewHost = /(?:lovable|tenantflow|launchpad)/i.test(hostname);
   const [showDebug, setShowDebug] = useState(false);
 
+  const { data: siteData } = useSiteContent();
+  const { products: featuredProducts } = useProducts({ 
+    siteId: siteData?.site?.id,
+    featured: true 
+  });
+
   const DOMAIN = useMemo(() => {
     try {
       const persisted = (localStorage.getItem("selectedDomain") || "").trim().toLowerCase();
@@ -72,7 +69,6 @@ const Index = () => {
 
   const PROMO_DOMAIN = isPreviewHost ? "secure-texas.local" : DOMAIN;
 
-  // Persist the selected domain from query so reloads in preview keep working
   useEffect(() => {
     if (queryDomain) {
       try {
@@ -88,7 +84,6 @@ const Index = () => {
   const [promosLoading, setPromosLoading] = useState(true);
   const [promosError, setPromosError] = useState<string | null>(null);
 
-  // 📍 Log resolved domain
   console.log("🌐 Resolved domain:", DOMAIN);
 
 
@@ -289,30 +284,12 @@ const Index = () => {
           <div className="-mb-px">
             <PartnerPromoBanner items={promos} />
             
-            {/* Trusted Partners Section on black background */}
-            <section className="pt-2 pb-8 overflow-hidden bg-background dark:bg-black">
-              <div className="container">
-                <p className="mb-8 text-center text-sm font-medium uppercase tracking-wider text-muted-foreground">
-                  Trusted Partners
-                </p>
-              </div>
-              <div className="relative overflow-hidden">
-                <div className="flex animate-scroll-left">
-                  {/* First set of logos */}
-                  {config.partnerLogos.map((p) => (
-                    <div key={p.name} className="flex-shrink-0 mx-8">
-                      <PartnerLogo name={p.name} src={p.url} />
-                    </div>
-                  ))}
-                  {/* Duplicate set for seamless loop */}
-                  {config.partnerLogos.map((p) => (
-                    <div key={`${p.name}-dup`} className="flex-shrink-0 mx-8">
-                      <PartnerLogo name={p.name} src={p.url} />
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </section>
+            {/* Banner Carousel Section */}
+            <BannerCarousel 
+              siteId={siteData?.site?.id}
+              siteDomain={siteData?.site?.domain}
+              brandName={data ? (headerFromDb?.brandName || settingsFromDb?.brandName) : undefined}
+            />
           </div>
         ) : (
           <Hero
@@ -329,6 +306,7 @@ const Index = () => {
               heroFromDb?.ctaSecondary ?? { label: "View Our Services", href: "/services" }
             }
             showWatermark={false}
+            product={featuredProducts[0] || null}
           />
         )}
 
