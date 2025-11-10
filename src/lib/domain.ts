@@ -26,26 +26,28 @@ function isPreviewHost(): boolean {
 
 /**
  * Returns the active domain for the current request.
- * Preview: allows ?domain= override
+ * Preview: allows ?domain= override, defaults to denverinfra.com
  * Production: always uses window.location.hostname
  */
 export function getActiveDomain(): string {
   if (typeof window === 'undefined') {
-    return 'localhost';
+    return 'denverinfra.com';
   }
 
   const hostname = window.location.hostname;
   
-  // In preview: allow ?domain= override
+  // In preview: allow ?domain= override OR default to denverinfra.com
   if (isPreviewHost()) {
     const params = new URLSearchParams(window.location.search);
     const queryDomain = params.get('domain');
     if (queryDomain && queryDomain.trim()) {
       return queryDomain.trim();
     }
+    // Default to denverinfra.com in preview
+    return 'denverinfra.com';
   }
 
-  // Always return actual hostname
+  // Production: always return actual hostname
   return hostname;
 }
 
