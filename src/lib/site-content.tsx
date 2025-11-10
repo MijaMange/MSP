@@ -13,6 +13,7 @@ interface SiteContentData {
     header?: any;
     hero?: any;
     settings?: any;
+    theme?: any;
   };
   loading: boolean;
 }
@@ -42,18 +43,28 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
 
         console.log('✅ Site found:', site);
 
-        // Fetch header, hero, and settings entries
-        const [headerEntry, heroEntry, settingsEntry] = await Promise.all([
+        // Fetch header, hero, settings, and theme entries
+        const [headerEntry, heroEntry, settingsEntry, themeEntry] = await Promise.all([
           getEntry(site.id, 'header', 'default'),
           getEntry(site.id, 'hero', 'home'),
           getEntry(site.id, 'settings', 'default'),
+          getEntry(site.id, 'theme', 'default'),
         ]);
 
         console.log('📦 Loaded entries:', { 
           header: !!headerEntry, 
           hero: !!heroEntry, 
-          settings: !!settingsEntry 
+          settings: !!settingsEntry,
+          theme: !!themeEntry
         });
+
+        // Apply theme CSS variables if present
+        if (themeEntry?.data && typeof themeEntry.data === 'object' && 'colors' in themeEntry.data) {
+          const colors = themeEntry.data.colors as Record<string, string>;
+          Object.entries(colors).forEach(([key, value]) => {
+            document.documentElement.style.setProperty(`--${key}`, value);
+          });
+        }
 
         setData({
           site,
@@ -64,11 +75,14 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
                 : undefined,
               logo_url: settingsEntry?.data && typeof settingsEntry.data === 'object' && 'logoUrl' in settingsEntry.data
                 ? String(settingsEntry.data.logoUrl)
-                : undefined,
+                : (headerEntry?.data && typeof headerEntry.data === 'object' && 'logoUrl' in headerEntry.data
+                  ? String(headerEntry.data.logoUrl)
+                  : undefined),
             },
             header: headerEntry?.data,
             hero: heroEntry?.data,
             settings: settingsEntry?.data,
+            theme: themeEntry?.data,
           },
           loading: false,
         });

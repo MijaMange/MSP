@@ -7,6 +7,10 @@ export interface SiteSettings {
   brandName?: string;
   logoUrl?: string;
   shuffle?: boolean;
+  carousel?: {
+    limit?: number;
+    shuffle?: boolean;
+  };
   [key: string]: any;
 }
 

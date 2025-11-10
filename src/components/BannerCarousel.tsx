@@ -21,18 +21,33 @@ export const BannerCarousel = ({ siteId }: BannerCarouselProps) => {
   const { slides, loading, error } = usePromoSlides(siteId);
   const { settings } = useSiteSettings(siteId);
 
-  // Shuffle slides if settings.shuffle is true
+  // Apply shuffle and limit from settings.carousel
   const displaySlides = useMemo(() => {
-    if (!settings.shuffle) return slides;
+    let processed = [...slides];
     
-    // Fisher-Yates shuffle
-    const shuffled = [...slides];
-    for (let i = shuffled.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    // Apply shuffle if enabled in settings.carousel.shuffle
+    if (settings.carousel?.shuffle && siteId) {
+      // Deterministic shuffle based on siteId
+      const seed = siteId.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+      const seededRandom = (index: number) => {
+        const x = Math.sin(seed + index) * 10000;
+        return x - Math.floor(x);
+      };
+      
+      for (let i = processed.length - 1; i > 0; i--) {
+        const j = Math.floor(seededRandom(i) * (i + 1));
+        [processed[i], processed[j]] = [processed[j], processed[i]];
+      }
     }
-    return shuffled;
-  }, [slides, settings.shuffle]);
+    
+    // Apply limit from settings.carousel.limit (default 6)
+    const limit = settings.carousel?.limit ?? 6;
+    if (limit > 0) {
+      processed = processed.slice(0, limit);
+    }
+    
+    return processed;
+  }, [slides, settings.carousel?.shuffle, settings.carousel?.limit, siteId]);
 
   if (loading) {
     return (
