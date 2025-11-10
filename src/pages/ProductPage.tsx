@@ -1,38 +1,115 @@
-// src/pages/ProductPage.tsx
 import { useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Check, Star } from 'lucide-react';
-import { useProduct } from '@/hooks/useProducts';
-import { useProductBanners } from '@/hooks/useProductBanners';
+import { CTASection } from '@/components/CTASection';
 import { useSiteContent } from '@/lib/site-content';
-import { generateProductSchema, generateUniqueCopy } from '@/lib/contentGenerator';
+import { getEntry } from '@/lib/site';
+import { useState, useEffect } from 'react';
+import type { Json } from '@/integrations/supabase/types';
 import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from '@/components/ui/carousel';
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
-const ProductPage = () => {
+interface ProductData {
+  name: string;
+  hero_headline?: string;
+  hero_subheadline?: string;
+  intro?: string;
+  highlights?: string[];
+  specs?: Record<string, string>;
+  long_html?: string;
+  faq?: Array<{ q: string; a: string }>;
+  meta_title?: string;
+  meta_description?: string;
+  og_title?: string;
+  og_description?: string;
+  canonical?: string;
+}
+
+function parseProductData(data: Json): ProductData | null {
+  if (typeof data === 'object' && data !== null && !Array.isArray(data)) {
+    const obj = data as any;
+    return {
+      name: obj.name || 'Product',
+      hero_headline: obj.hero_headline,
+      hero_subheadline: obj.hero_subheadline,
+      intro: obj.intro,
+      highlights: Array.isArray(obj.highlights) ? obj.highlights : undefined,
+      specs: typeof obj.specs === 'object' ? obj.specs : undefined,
+      long_html: obj.long_html,
+      faq: Array.isArray(obj.faq) ? obj.faq : undefined,
+      meta_title: obj.meta_title,
+      meta_description: obj.meta_description,
+      og_title: obj.og_title,
+      og_description: obj.og_description,
+      canonical: obj.canonical,
+    };
+  }
+  return null;
+}
+
+// Generate JSON-LD structured data
+const generateProductSchema = (product: ProductData, siteName: string) => {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: product.meta_description || product.hero_subheadline || product.intro,
+    brand: {
+      "@type": "Brand",
+      name: siteName
+    },
+    offers: {
+      "@type": "Offer",
+      availability: "https://schema.org/InStock",
+      url: typeof window !== 'undefined' ? window.location.href : ''
+    }
+  };
+};
+
+export default function ProductPage() {
   const { slug } = useParams<{ slug: string }>();
   const { data: siteData } = useSiteContent();
-  const { product, loading, error } = useProduct(slug || '', siteData?.site?.id);
-  const banners = useProductBanners(product, siteData?.site?.domain);
+  const [product, setProduct] = useState<ProductData | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    async function fetchProduct() {
+      if (!siteData?.site?.id || !slug) {
+        setLoading(false);
+        return;
+      }
+
+      try {
+        setLoading(true);
+        const entry = await getEntry(siteData.site.id, 'product', slug);
+        
+        if (entry && entry.data) {
+          const parsed = parseProductData(entry.data);
+          setProduct(parsed);
+        } else {
+          setError('Product not found');
+        }
+      } catch (err) {
+        console.error('Error fetching product:', err);
+        setError(err instanceof Error ? err.message : 'Failed to fetch product');
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchProduct();
+  }, [siteData?.site?.id, slug]);
 
   if (loading) {
     return (
-      <div className="min-h-screen flex flex-col">
-        <Header />
-        <main className="flex-1 flex items-center justify-center">
-          <p className="text-muted-foreground">Loading product...</p>
-        </main>
-        <Footer />
+      <div className="min-h-screen flex items-center justify-center">
+        <p className="text-muted-foreground">Loading product...</p>
       </div>
     );
   }
@@ -41,134 +118,120 @@ const ProductPage = () => {
     return (
       <div className="min-h-screen flex flex-col">
         <Header />
-        <main className="flex-1 flex items-center justify-center">
+        <div className="flex-1 flex items-center justify-center">
           <div className="text-center">
             <h1 className="text-4xl font-bold mb-4">Product Not Found</h1>
-            <p className="text-muted-foreground mb-8">The product you're looking for doesn't exist.</p>
-            <Button asChild>
-              <a href="/products">Browse All Products</a>
-            </Button>
+            <p className="text-muted-foreground">
+              {error || 'The product you are looking for does not exist.'}
+            </p>
           </div>
-        </main>
+        </div>
         <Footer />
       </div>
     );
   }
 
-  // Generate unique copy and SEO data
-  const site = siteData?.site ? { domain: siteData.site.domain } : null;
-  const uniqueCopy = generateUniqueCopy(product, site || { domain: '' });
-  const schema = generateProductSchema(product, site || { domain: '' });
-
-  // SEO data with fallbacks
-  const metaTitle = product.meta_title || uniqueCopy.headline || product.name;
-  const metaDescription = product.meta_description || uniqueCopy.metaDescription || product.description;
-  const ogTitle = product.og_title || metaTitle;
-  const ogDescription = product.og_description || metaDescription;
-  const canonicalUrl = `https://${siteData?.site?.domain || ''}/products/${product.slug}`;
+  const siteName = siteData?.content?.site?.brand_name || 'Our Company';
+  const pageTitle = product.meta_title || product.hero_headline || product.name;
+  const pageDescription = product.meta_description || product.hero_subheadline || product.intro;
+  const ogTitle = product.og_title || pageTitle;
+  const ogDescription = product.og_description || pageDescription;
+  const canonicalUrl = product.canonical || (typeof window !== 'undefined' ? `https://${window.location.hostname}/products/${slug}` : '');
+  const productSchema = generateProductSchema(product, siteName);
 
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
-        <title>{metaTitle}</title>
-        <meta name="description" content={metaDescription} />
+        <title>{pageTitle} | {siteName}</title>
+        <meta name="description" content={pageDescription || ''} />
         <link rel="canonical" href={canonicalUrl} />
         
         {/* Open Graph */}
         <meta property="og:title" content={ogTitle} />
-        <meta property="og:description" content={ogDescription} />
+        <meta property="og:description" content={ogDescription || ''} />
         <meta property="og:type" content="product" />
         <meta property="og:url" content={canonicalUrl} />
         
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={ogTitle} />
-        <meta name="twitter:description" content={ogDescription} />
+        <meta name="twitter:description" content={ogDescription || ''} />
         
-        {/* JSON-LD Schema */}
+        {/* JSON-LD Structured Data */}
         <script type="application/ld+json">
-          {JSON.stringify(schema)}
+          {JSON.stringify(productSchema)}
         </script>
       </Helmet>
 
       <Header />
       
       <main className="flex-1">
-        {/* Hero Section with Banner */}
-        <section className="relative bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-20">
-          <div className="container mx-auto px-6 md:px-12 lg:px-16">
-            <div className="grid md:grid-cols-2 gap-12 items-center">
-              {/* Left: Product Info */}
-              <div>
-                <Badge variant="secondary" className="mb-4">{product.category}</Badge>
-                <h1 className="text-4xl md:text-5xl font-bold mb-4">{product.name}</h1>
-                <p className="text-lg text-muted-foreground mb-6">{product.description}</p>
-                
-                {/* Features */}
-                {product.features && product.features.length > 0 && (
-                  <ul className="space-y-3 mb-8">
-                    {product.features.slice(0, 4).map((feature, idx) => (
-                      <li key={idx} className="flex items-start gap-2">
-                        <Check className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-
-                <Button size="lg" asChild>
-                  <a href={product.cta_url || '/contact'}>
-                    {product.cta_text || 'Get Started'}
-                  </a>
-                </Button>
-              </div>
-
-              {/* Right: Banner Carousel */}
-              <div className="relative">
-                {banners.length > 1 ? (
-                  <Carousel
-                    opts={{
-                      align: 'start',
-                      loop: true,
-                    }}
-                  >
-                    <CarouselContent>
-                      {banners.map((banner, index) => (
-                        <CarouselItem key={index}>
-                          <div className="aspect-[16/9] bg-white rounded-lg overflow-hidden shadow-lg">
-                            <img
-                              src={banner}
-                              alt={`${product.name} banner ${index + 1}`}
-                              className="w-full h-full object-cover"
-                            />
-                          </div>
-                        </CarouselItem>
-                      ))}
-                    </CarouselContent>
-                    <CarouselPrevious />
-                    <CarouselNext />
-                  </Carousel>
-                ) : (
-                  <div className="aspect-[16/9] bg-white rounded-lg overflow-hidden shadow-lg">
-                    <img
-                      src={banners[0]}
-                      alt={`${product.name} banner`}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                )}
-              </div>
+        {/* Hero Section */}
+        <section className="relative py-20 bg-gradient-to-br from-primary/5 via-background to-secondary/5">
+          <div className="container">
+            <div className="max-w-3xl mx-auto text-center space-y-6">
+              <h1 className="text-4xl md:text-5xl font-bold tracking-tight">
+                {product.hero_headline || product.name}
+              </h1>
+              {product.hero_subheadline && (
+                <p className="text-xl text-muted-foreground">
+                  {product.hero_subheadline}
+                </p>
+              )}
             </div>
           </div>
         </section>
 
+        {/* Product Intro */}
+        {product.intro && (
+          <section className="py-12 bg-background">
+            <div className="container max-w-3xl">
+              <p className="text-lg leading-relaxed">{product.intro}</p>
+            </div>
+          </section>
+        )}
+
+        {/* Product Highlights */}
+        {product.highlights && product.highlights.length > 0 && (
+          <section className="py-12 bg-muted/30">
+            <div className="container max-w-3xl">
+              <h2 className="text-2xl font-bold mb-6">Key Features</h2>
+              <ul className="space-y-3">
+                {product.highlights.map((highlight, index) => (
+                  <li key={index} className="flex items-start gap-3">
+                    <span className="text-primary mt-1">✓</span>
+                    <span>{highlight}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
+
+        {/* Product Specs */}
+        {product.specs && Object.keys(product.specs).length > 0 && (
+          <section className="py-12 bg-background">
+            <div className="container max-w-3xl">
+              <h2 className="text-2xl font-bold mb-6">Specifications</h2>
+              <dl className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {Object.entries(product.specs).map(([key, value]) => (
+                  <div key={key} className="border-b pb-2">
+                    <dt className="font-semibold text-sm text-muted-foreground uppercase">{key}</dt>
+                    <dd className="mt-1">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </section>
+        )}
+
         {/* Long Description */}
-        {product.long_description && (
-          <section className="py-16 bg-background">
-            <div className="container mx-auto px-6 md:px-12 lg:px-16 max-w-4xl">
+        {product.long_html && (
+          <section className="py-16 bg-muted/30">
+            <div className="container max-w-3xl">
               <div 
-                className="prose prose-slate dark:prose-invert max-w-none"
-                dangerouslySetInnerHTML={{ __html: product.long_description }}
+                className="prose prose-lg dark:prose-invert max-w-none"
+                dangerouslySetInnerHTML={{ __html: product.long_html }}
               />
             </div>
           </section>
@@ -176,40 +239,35 @@ const ProductPage = () => {
 
         {/* FAQ Section */}
         {product.faq && product.faq.length > 0 && (
-          <section className="py-16 bg-muted/30">
-            <div className="container mx-auto px-6 md:px-12 lg:px-16 max-w-4xl">
+          <section className="py-16 bg-background">
+            <div className="container max-w-3xl">
               <h2 className="text-3xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
-              <div className="space-y-6">
-                {product.faq.map((item, idx) => (
-                  <Card key={idx}>
-                    <CardContent className="pt-6">
-                      <h3 className="text-lg font-semibold mb-2">{item.question}</h3>
-                      <p className="text-muted-foreground">{item.answer}</p>
-                    </CardContent>
-                  </Card>
+              <Accordion type="single" collapsible className="w-full">
+                {product.faq.map((item, index) => (
+                  <AccordionItem key={index} value={`item-${index}`}>
+                    <AccordionTrigger className="text-left">
+                      {item.q}
+                    </AccordionTrigger>
+                    <AccordionContent>
+                      {item.a}
+                    </AccordionContent>
+                  </AccordionItem>
                 ))}
-              </div>
+              </Accordion>
             </div>
           </section>
         )}
 
         {/* CTA Section */}
-        <section className="py-16 bg-primary/5">
-          <div className="container mx-auto px-6 md:px-12 lg:px-16 text-center">
-            <h2 className="text-3xl font-bold mb-4">Ready to get started with {product.name}?</h2>
-            <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
-              Contact us today to learn how {product.name} can transform your business.
-            </p>
-            <Button size="lg" asChild>
-              <a href="/contact">Contact Us</a>
-            </Button>
-          </div>
-        </section>
+        <CTASection 
+          title={`Ready to get started with ${product.name}?`}
+          text="Contact us today to learn more about how this solution can benefit your business."
+          buttonText="Contact Us"
+          buttonHref="/contact"
+        />
       </main>
 
       <Footer />
     </div>
   );
-};
-
-export default ProductPage;
+}

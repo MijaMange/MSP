@@ -18,8 +18,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       .from('sites')
       .select('id, domain')
       .eq('domain', host)
-      .eq('is_active', true)
-      .single();
+      .maybeSingle();
 
     if (!site) {
       // No active site found for this domain
@@ -35,12 +34,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return;
     }
 
-    // Fetch published products for this site
+    // Fetch published product entries for this site
     const { data: products } = await supabase
-      .from('products')
-      .select('slug, updated_at')
+      .from('entries')
+      .select('slug')
       .eq('site_id', site.id)
-      .eq('published', true)
+      .eq('kind', 'product')
       .order('slug');
 
     // Build sitemap XML

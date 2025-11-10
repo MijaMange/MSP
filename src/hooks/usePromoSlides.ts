@@ -61,13 +61,12 @@ export function usePromoSlides(siteId?: string) {
       try {
         setLoading(true);
         
-        // Note: 'promo' is not in the entry_kind enum yet
-        // This will need to be added to the database schema
+        // Fetch ALL entries where kind='promo' for this site
         const { data, error: fetchError } = await supabase
           .from('entries')
           .select('slug, data')
           .eq('site_id', siteId)
-          .like('slug', 'home-%');
+          .eq('kind', 'promo' as any); // Type cast to avoid enum issues
 
         if (fetchError) {
           console.warn('Promo fetch error:', fetchError);
@@ -75,7 +74,7 @@ export function usePromoSlides(siteId?: string) {
         }
 
         if (data && data.length > 0) {
-          // Parse and sort slides
+          // Parse slides
           const parsedSlides: PromoSlide[] = data.map((entry, index) => {
             const slideData = parsePromoData(entry.data);
 
@@ -95,7 +94,7 @@ export function usePromoSlides(siteId?: string) {
             };
           });
 
-          // Sort by order
+          // Sort by order (ensures home-stronglink with lower order comes first)
           parsedSlides.sort((a, b) => (a.order || 0) - (b.order || 0));
           setSlides(parsedSlides);
         } else {

@@ -7,7 +7,9 @@ import {
   CarouselPrevious,
 } from '@/components/ui/carousel';
 import { usePromoSlides } from '@/hooks/usePromoSlides';
+import { useSiteSettings } from '@/hooks/useSiteSettings';
 import { Button } from '@/components/ui/button';
+import { useMemo } from 'react';
 
 interface BannerCarouselProps {
   siteId?: string;
@@ -17,6 +19,20 @@ interface BannerCarouselProps {
 
 export const BannerCarousel = ({ siteId }: BannerCarouselProps) => {
   const { slides, loading } = usePromoSlides(siteId);
+  const { settings } = useSiteSettings(siteId);
+
+  // Shuffle slides if settings.shuffle is true
+  const displaySlides = useMemo(() => {
+    if (!settings.shuffle) return slides;
+    
+    // Fisher-Yates shuffle
+    const shuffled = [...slides];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled;
+  }, [slides, settings.shuffle]);
 
   if (loading) {
     return (
@@ -43,7 +59,7 @@ export const BannerCarousel = ({ siteId }: BannerCarouselProps) => {
           className="w-full max-w-5xl mx-auto"
         >
           <CarouselContent>
-            {slides.map((slide, index) => (
+            {displaySlides.map((slide, index) => (
               <CarouselItem key={`slide-${index}`} className="md:basis-1/2 lg:basis-1/3">
                 <div className="p-4 rounded-lg bg-card border hover:shadow-md transition-shadow">
                   <div className="aspect-[16/9] bg-white dark:bg-muted rounded-lg overflow-hidden mb-4">
