@@ -30,12 +30,17 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
     async function loadSiteContent() {
       try {
         const domain = getActiveDomain();
+        console.log('🌐 Loading site content for domain:', domain);
+        
         const site = await fetchCurrentSite(domain);
         
         if (!site) {
+          console.warn('⚠️ No site found for domain:', domain);
           setData({ site: null, content: { site: {} }, loading: false });
           return;
         }
+
+        console.log('✅ Site found:', site);
 
         // Fetch header, hero, and settings entries
         const [headerEntry, heroEntry, settingsEntry] = await Promise.all([
@@ -43,6 +48,12 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
           getEntry(site.id, 'hero', 'home'),
           getEntry(site.id, 'settings', 'default'),
         ]);
+
+        console.log('📦 Loaded entries:', { 
+          header: !!headerEntry, 
+          hero: !!heroEntry, 
+          settings: !!settingsEntry 
+        });
 
         setData({
           site,
@@ -62,7 +73,7 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
           loading: false,
         });
       } catch (err) {
-        console.error('Error loading site content:', err);
+        console.error('❌ Error loading site content:', err);
         setData({ site: null, content: { site: {} }, loading: false });
       }
     }

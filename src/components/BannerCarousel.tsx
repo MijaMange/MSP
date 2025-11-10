@@ -18,7 +18,7 @@ interface BannerCarouselProps {
 }
 
 export const BannerCarousel = ({ siteId }: BannerCarouselProps) => {
-  const { slides, loading } = usePromoSlides(siteId);
+  const { slides, loading, error } = usePromoSlides(siteId);
   const { settings } = useSiteSettings(siteId);
 
   // Shuffle slides if settings.shuffle is true
@@ -42,6 +42,11 @@ export const BannerCarousel = ({ siteId }: BannerCarouselProps) => {
         </div>
       </section>
     );
+  }
+
+  // Don't show anything if no slides
+  if (!displaySlides || displaySlides.length === 0) {
+    return null;
   }
 
   return (

@@ -10,6 +10,7 @@ import { Footer } from "@/components/Footer";
 import { ServiceCard } from "@/components/ServiceCard";
 import { Testimonial } from "@/components/Testimonial";
 import { BannerCarousel } from "@/components/BannerCarousel";
+import { SiteNotFound } from "@/components/SiteNotFound";
 import {
   getServices,
   getTestimonials,
@@ -25,6 +26,7 @@ import CornerDock from "@/components/CornerDock";
 import { CategoryGrid } from "@/components/CategoryGrid";
 import { useSiteContent } from "@/lib/site-content";
 import { useProducts } from "@/hooks/useProducts";
+import { getActiveDomain } from "@/lib/domain";
 
 const API = "https://express-js-on-vercel-lovat-nine.vercel.app/api/content";
 
@@ -57,7 +59,15 @@ const Index = () => {
     featured: true 
   });
 
+  // Show site not found page if no site is configured (and not loading)
+  if (!siteData?.loading && !siteData?.site) {
+    const activeDomain = getActiveDomain();
+    return <SiteNotFound domain={activeDomain} />;
+  }
+
   const DOMAIN = useMemo(() => {
+    // Use active domain from siteData or fallback to detection
+    if (siteData?.site?.domain) return siteData.site.domain;
     try {
       const persisted = (localStorage.getItem("selectedDomain") || "").trim().toLowerCase();
       if (queryDomain) return queryDomain;
@@ -280,24 +290,24 @@ const Index = () => {
       </div>
 
       <main className="flex-1">
-        {promosLoading ? null : promos.length > 0 ? (
-          <div className="-mb-px">
-            <PartnerPromoBanner items={promos} />
-            
-            {/* Banner Carousel Section */}
-            <BannerCarousel 
-              siteId={siteData?.site?.id}
-              siteDomain={siteData?.site?.domain}
-              brandName={data ? (headerFromDb?.brandName || settingsFromDb?.brandName) : undefined}
-            />
-          </div>
-        ) : (
+        {/* Banner Carousel - shows if we have slides from Supabase */}
+        {siteData?.site && (
+          <BannerCarousel 
+            siteId={siteData.site.id}
+            siteDomain={siteData.site.domain}
+            brandName={siteData.content?.site?.brand_name}
+          />
+        )}
+
+        {/* Hero - fallback if no carousel or as main hero */}
+        {(!siteData?.site || !siteData.loading) && (
           <Hero
-            title={heroFromDb?.title ?? config.tagline}
-            subtitle={
-              heroFromDb?.subtitle ??
-              "Protect your business with comprehensive managed IT services and cybersecurity."
-            }
+            title={siteData?.content?.hero && typeof siteData.content.hero === 'object' && 'headline' in siteData.content.hero 
+              ? String(siteData.content.hero.headline) 
+              : heroFromDb?.title ?? config.tagline}
+            subtitle={siteData?.content?.hero && typeof siteData.content.hero === 'object' && 'sub' in siteData.content.hero
+              ? String(siteData.content.hero.sub)
+              : heroFromDb?.subtitle ?? "Protect your business with comprehensive managed IT services and cybersecurity."}
             image={heroFromDb?.image}
             primaryCta={
               heroFromDb?.ctaPrimary ?? { label: config.ctaText, href: config.ctaUrl }
