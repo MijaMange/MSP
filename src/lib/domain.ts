@@ -15,7 +15,7 @@ export const DENVER_INFRA_SITE_ID = '369ea937-2da2-4735-b32c-a09bd514a6da';
  * Check if we're on a preview/dev environment
  */
 export function isPreviewEnvironment(): boolean {
-  if (typeof window === 'undefined') return false;
+  if (typeof window === 'undefined') return true; // SSR default to preview
   
   const hostname = window.location.hostname;
   return (
@@ -23,7 +23,8 @@ export function isPreviewEnvironment(): boolean {
     hostname.includes('lovable.app') ||
     hostname.includes('lovable.dev') ||
     hostname.includes('lovableproject.com') ||
-    hostname.includes('vercel.app')
+    hostname.includes('vercel.app') ||
+    hostname.includes('127.0.0.1')
   );
 }
 
