@@ -91,13 +91,14 @@ export const BannerCarousel = ({ siteId }: BannerCarouselProps) => {
           <CarouselContent>
             {displayBanners.map((banner, index) => (
               <CarouselItem key={`banner-${index}`}>
-                <div className="w-full aspect-[21/9] bg-white dark:bg-muted rounded-lg overflow-hidden">
-                  <img
-                    src={`/${banner.filename}`}
-                    alt={banner.alt}
-                    className="w-full h-full object-contain"
-                    loading="lazy"
-                  />
+                <div className="w-full aspect-[21/9] bg-gradient-to-r from-primary/10 to-secondary/10 rounded-lg overflow-hidden flex items-center justify-center">
+                  <div className="text-center p-8">
+                    <h3 className="text-2xl font-bold text-foreground mb-2">{banner.company}</h3>
+                    <p className="text-sm text-muted-foreground">{banner.alt}</p>
+                    <p className="text-xs text-muted-foreground mt-4">
+                      Image: /{banner.filename}
+                    </p>
+                  </div>
                 </div>
               </CarouselItem>
             ))}
