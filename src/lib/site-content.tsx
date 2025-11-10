@@ -43,20 +43,28 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
 
         console.log('✅ Site found:', site);
 
-        // Fetch header, hero, settings, and theme entries
-        const [headerEntry, heroEntry, settingsEntry, themeEntry] = await Promise.all([
+        // Fetch entries using actual schema: kind + slug
+        const [settingsEntry, headerEntry, heroEntry, themeEntry] = await Promise.all([
+          getEntry(site.id, 'settings', 'default'),
           getEntry(site.id, 'header', 'default'),
           getEntry(site.id, 'hero', 'home'),
-          getEntry(site.id, 'settings', 'default'),
           getEntry(site.id, 'theme', 'default'),
         ]);
 
         console.log('📦 Loaded entries:', { 
+          settings: !!settingsEntry, 
           header: !!headerEntry, 
-          hero: !!heroEntry, 
-          settings: !!settingsEntry,
+          hero: !!heroEntry,
           theme: !!themeEntry
         });
+
+        // Extract settings data (brandName, logoUrl)
+        const settingsData = settingsEntry?.data && typeof settingsEntry.data === 'object' 
+          ? settingsEntry.data as Record<string, any>
+          : {};
+        
+        const brandName = settingsData.brandName ? String(settingsData.brandName) : undefined;
+        const logoUrl = settingsData.logoUrl ? String(settingsData.logoUrl) : undefined;
 
         // Apply theme CSS variables if present
         if (themeEntry?.data && typeof themeEntry.data === 'object' && 'colors' in themeEntry.data) {
@@ -70,14 +78,8 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
           site,
           content: {
             site: {
-              brand_name: settingsEntry?.data && typeof settingsEntry.data === 'object' && 'brandName' in settingsEntry.data
-                ? String(settingsEntry.data.brandName)
-                : undefined,
-              logo_url: settingsEntry?.data && typeof settingsEntry.data === 'object' && 'logoUrl' in settingsEntry.data
-                ? String(settingsEntry.data.logoUrl)
-                : (headerEntry?.data && typeof headerEntry.data === 'object' && 'logoUrl' in headerEntry.data
-                  ? String(headerEntry.data.logoUrl)
-                  : undefined),
+              brand_name: brandName,
+              logo_url: logoUrl,
             },
             header: headerEntry?.data,
             hero: heroEntry?.data,

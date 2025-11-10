@@ -1,13 +1,11 @@
 // src/lib/site.ts
 import { supabase } from '@/integrations/supabase/client';
 import type { Json } from '@/integrations/supabase/types';
-import { DENVER_INFRA_SITE_ID, isPreviewEnvironment } from './domain';
 
 export interface Site {
   id: string;
   domain: string;
-  brand_name?: string;
-  logo_url?: string;
+  product?: string;
   locale?: string;
 }
 
@@ -17,62 +15,37 @@ export interface Entry {
 }
 
 /**
- * Fetch the active site for the current hostname.
- * In preview: auto-returns Denver Infra site
- * In production: looks up by domain
+ * Fetch site by domain from actual schema: public.sites(id, domain, product, locale)
  */
-export async function fetchCurrentSite(hostname: string | null): Promise<Site | null> {
+export async function fetchCurrentSite(domain: string): Promise<Site | null> {
   try {
-    // In preview environment: always return Denver Infra site
-    if (isPreviewEnvironment()) {
-      console.log('🔧 Preview environment detected, using Denver Infra site');
-      const { data, error } = await supabase
-        .from('sites')
-        .select('id, domain, locale')
-        .eq('id', DENVER_INFRA_SITE_ID)
-        .maybeSingle();
-
-      if (error) {
-        console.error('Error fetching Denver Infra site:', error);
-        return null;
-      }
-
-      return data ? {
-        id: data.id,
-        domain: data.domain,
-        locale: data.locale || undefined,
-      } : null;
-    }
-
-    // Production: lookup by hostname
-    if (!hostname) {
-      console.warn('⚠️ No hostname provided for site lookup');
-      return null;
-    }
-
+    console.log('🔍 Looking up site for domain:', domain);
+    
     const { data, error } = await supabase
       .from('sites')
-      .select('id, domain, locale')
-      .eq('domain', hostname)
+      .select('id, domain, product, locale')
+      .eq('domain', domain)
       .maybeSingle();
 
     if (error) {
-      console.error('Error fetching site:', error);
+      console.error('❌ Error fetching site:', error);
       return null;
     }
 
     if (!data) {
-      console.warn(`⚠️ No site found for domain: ${hostname}`);
+      console.warn(`⚠️ No site found for domain: ${domain}`);
       return null;
     }
 
+    console.log('✅ Site found:', data);
     return {
       id: data.id,
       domain: data.domain,
+      product: data.product || undefined,
       locale: data.locale || undefined,
     };
   } catch (err) {
-    console.error('Unexpected error fetching site:', err);
+    console.error('❌ Unexpected error fetching site:', err);
     return null;
   }
 }

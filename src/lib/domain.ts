@@ -1,21 +1,17 @@
 // src/lib/domain.ts
 /**
- * Domain resolver for single-domain production deployment.
- * In preview: auto-maps to Denver Infra (site_id: 369ea937-2da2-4735-b32c-a09bd514a6da)
- * In production: uses actual hostname
+ * Domain resolver respecting actual Supabase schema.
+ * Preview: allows ?domain= override
+ * Production: uses actual hostname
  */
 
 const ENABLE_SWITCHER = import.meta.env.VITE_ENABLE_SWITCHER === 'true';
-const ALLOW_QUERY_DOMAIN = import.meta.env.VITE_ALLOW_QUERY_DOMAIN === 'true';
-
-// Denver Infra site_id for preview environments
-export const DENVER_INFRA_SITE_ID = '369ea937-2da2-4735-b32c-a09bd514a6da';
 
 /**
  * Check if we're on a preview/dev environment
  */
-export function isPreviewEnvironment(): boolean {
-  if (typeof window === 'undefined') return true; // SSR default to preview
+function isPreviewHost(): boolean {
+  if (typeof window === 'undefined') return false;
   
   const hostname = window.location.hostname;
   return (
@@ -30,32 +26,26 @@ export function isPreviewEnvironment(): boolean {
 
 /**
  * Returns the active domain for the current request.
- * In production: ALWAYS returns window.location.hostname
- * In preview: Allows ?domain= override OR returns null (to use site_id directly)
+ * Preview: allows ?domain= override
+ * Production: always uses window.location.hostname
  */
-export function getActiveDomain(): string | null {
+export function getActiveDomain(): string {
   if (typeof window === 'undefined') {
-    return null;
+    return 'localhost';
   }
 
   const hostname = window.location.hostname;
-  const isPreview = isPreviewEnvironment();
-
-  // In preview: allow ?domain= override if flag is enabled
-  if (isPreview && ALLOW_QUERY_DOMAIN) {
+  
+  // In preview: allow ?domain= override
+  if (isPreviewHost()) {
     const params = new URLSearchParams(window.location.search);
     const queryDomain = params.get('domain');
-    if (queryDomain) {
-      return queryDomain;
+    if (queryDomain && queryDomain.trim()) {
+      return queryDomain.trim();
     }
   }
 
-  // In preview without ?domain=: return null (use site_id directly)
-  if (isPreview) {
-    return null;
-  }
-
-  // Production: always use actual hostname
+  // Always return actual hostname
   return hostname;
 }
 
@@ -68,5 +58,5 @@ export function shouldShowDevTools(): boolean {
     return false;
   }
 
-  return isPreviewEnvironment();
+  return isPreviewHost();
 }

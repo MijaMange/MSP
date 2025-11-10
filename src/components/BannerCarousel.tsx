@@ -7,10 +7,19 @@ import {
   CarouselPrevious,
 } from '@/components/ui/carousel';
 import { useSiteSettings } from '@/hooks/useSiteSettings';
-import { useMemo, useState, useEffect } from 'react';
-import { selectPartnerBanners, type PartnerBanner } from '@/lib/partnerBanners';
-import { getEntry } from '@/lib/site';
+import { useState, useEffect, useMemo } from 'react';
+import { getEntries } from '@/lib/site';
 import Autoplay from 'embla-carousel-autoplay';
+
+interface PromoSlide {
+  slug: string;
+  image: string;
+  alt?: string;
+  cta?: {
+    href: string;
+    label: string;
+  };
+}
 
 interface BannerCarouselProps {
   siteId?: string;
@@ -20,55 +29,78 @@ interface BannerCarouselProps {
 
 export const BannerCarousel = ({ siteId }: BannerCarouselProps) => {
   const { settings } = useSiteSettings(siteId);
-  const [preferredBanners, setPreferredBanners] = useState<string[]>([]);
+  const [slides, setSlides] = useState<PromoSlide[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // Fetch preferred banners from entries (kind='partners')
+  // Fetch promo entries (kind='promo') ordered by slug
   useEffect(() => {
-    async function fetchPartnerPrefs() {
+    async function fetchPromos() {
       if (!siteId) {
         setLoading(false);
         return;
       }
 
       try {
-        const entry = await getEntry(siteId, 'partners', 'default');
-        if (entry?.data && typeof entry.data === 'object' && 'banners' in entry.data) {
-          const banners = entry.data.banners;
-          if (Array.isArray(banners)) {
-            setPreferredBanners(banners as string[]);
-          }
-        }
+        const entries = await getEntries(siteId, 'promo');
+        console.log(`📦 Loaded ${entries.length} promo slides for site ${siteId}`);
+        
+        const parsed = entries.map(entry => {
+          const data = entry.data && typeof entry.data === 'object' ? entry.data as any : {};
+          return {
+            slug: entry.slug,
+            image: data.image || '',
+            alt: data.alt || '',
+            cta: data.cta || undefined,
+          };
+        }).filter(s => s.image); // Only slides with images
+
+        setSlides(parsed);
       } catch (err) {
-        console.error('Error fetching partner preferences:', err);
+        console.error('Error fetching promo slides:', err);
       } finally {
         setLoading(false);
       }
     }
 
-    fetchPartnerPrefs();
+    fetchPromos();
   }, [siteId]);
 
-  // Select banners using /public images
-  const displayBanners = useMemo(() => {
-    if (!siteId) return [];
+  // Apply limit and shuffle from settings.carousel
+  const displaySlides = useMemo(() => {
+    if (!slides || slides.length === 0) return [];
     
-    return selectPartnerBanners(
-      siteId,
-      preferredBanners.length > 0 ? preferredBanners : undefined,
-      {
-        limit: settings.carousel?.limit ?? 6,
-        shuffle: settings.carousel?.shuffle ?? false,
+    let processed = [...slides];
+    
+    // Stronglink always first
+    const stronglinkIndex = processed.findIndex(s => s.slug === 'home-stronglink');
+    let stronglink: PromoSlide | null = null;
+    
+    if (stronglinkIndex !== -1) {
+      stronglink = processed[stronglinkIndex];
+      processed.splice(stronglinkIndex, 1);
+    }
+    
+    // Apply shuffle if enabled
+    if (settings.carousel?.shuffle && siteId) {
+      const seed = siteId.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+      for (let i = processed.length - 1; i > 0; i--) {
+        const x = Math.sin(seed + i) * 10000;
+        const j = Math.floor((x - Math.floor(x)) * (i + 1));
+        [processed[i], processed[j]] = [processed[j], processed[i]];
       }
-    );
-  }, [siteId, preferredBanners, settings.carousel?.limit, settings.carousel?.shuffle]);
+    }
+    
+    // Put stronglink back at beginning
+    if (stronglink) {
+      processed.unshift(stronglink);
+    }
+    
+    // Apply limit
+    const limit = settings.carousel?.limit ?? 6;
+    return limit > 0 ? processed.slice(0, limit) : processed;
+  }, [slides, settings.carousel?.shuffle, settings.carousel?.limit, siteId]);
 
-  if (loading) {
-    return null;
-  }
-
-  // Don't show if no site
-  if (!siteId || displayBanners.length === 0) {
+  if (loading || displaySlides.length === 0) {
     return null;
   }
 
@@ -89,15 +121,18 @@ export const BannerCarousel = ({ siteId }: BannerCarouselProps) => {
           className="w-full max-w-4xl mx-auto"
         >
           <CarouselContent>
-            {displayBanners.map((banner, index) => (
-              <CarouselItem key={`banner-${index}`}>
+            {displaySlides.map((slide, index) => (
+              <CarouselItem key={`slide-${index}`}>
                 <div className="w-full aspect-[21/9] bg-white dark:bg-muted rounded-lg overflow-hidden">
                   <img
-                    src={`/${banner.filename}`}
-                    alt={banner.alt || banner.company}
+                    src={slide.image.startsWith('/') ? slide.image : slide.image}
+                    alt={slide.alt || 'Partner banner'}
                     className="w-full h-full object-contain"
                     loading="lazy"
-                    onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
+                    onError={(e) => {
+                      console.error('Failed to load banner:', slide.image);
+                      e.currentTarget.src = '/placeholder.svg';
+                    }}
                   />
                 </div>
               </CarouselItem>

@@ -218,21 +218,9 @@ const Index = () => {
     setIsLoading(false);
   }, []);
 
-  // Show site not found page if no site is configured (only in production, not preview)
+  // Show site not found if no site is configured
   if (!siteData?.loading && !siteData?.site) {
     const activeDomain = getActiveDomain();
-    // In preview (when activeDomain is null), show loading instead of error
-    if (activeDomain === null) {
-      return (
-        <div className="min-h-screen flex items-center justify-center bg-background">
-          <div className="text-center space-y-4">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto"></div>
-            <p className="text-muted-foreground">Loading Denver Infrastructure...</p>
-            <p className="text-sm text-muted-foreground">Connecting to database...</p>
-          </div>
-        </div>
-      );
-    }
     return <SiteNotFound domain={activeDomain} />;
   }
 
@@ -245,8 +233,8 @@ const Index = () => {
             ? { href: headerFromDb.cta.href, label: headerFromDb.cta.label }
             : undefined
         }
-        logoUrl={siteData?.content?.site?.logo_url || headerFromDb?.logoUrl}
-        tenantName={siteData?.content?.site?.brand_name || headerFromDb?.brandName || settingsFromDb?.brandName || (DOMAIN === 'secure-texas.local' ? config.tenantName : undefined)}
+        logoUrl={siteData?.content?.site?.logo_url || '/stronglink-logo.svg'}
+        tenantName={siteData?.content?.site?.brand_name || 'Denver Infrastructure'}
       />
 
       {/* Debug-rad (kan tas bort senare) */}
