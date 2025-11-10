@@ -59,12 +59,6 @@ const Index = () => {
     featured: true 
   });
 
-  // Show site not found page if no site is configured (and not loading)
-  if (!siteData?.loading && !siteData?.site) {
-    const activeDomain = getActiveDomain();
-    return <SiteNotFound domain={activeDomain} />;
-  }
-
   const DOMAIN = useMemo(() => {
     // Use active domain from siteData or fallback to detection
     if (siteData?.site?.domain) return siteData.site.domain;
@@ -75,7 +69,7 @@ const Index = () => {
       if (isPreviewHost) return "secure-texas.local";
     } catch {}
     return hostname || "secure-default.local";
-  }, [queryDomain, isPreviewHost, hostname]);
+  }, [siteData?.site?.domain, queryDomain, isPreviewHost, hostname]);
 
   const PROMO_DOMAIN = isPreviewHost ? "secure-texas.local" : DOMAIN;
 
@@ -230,6 +224,12 @@ const Index = () => {
     };
     loadData();
   }, []);
+
+  // Show site not found page if no site is configured (and not loading)
+  if (!siteData?.loading && !siteData?.site) {
+    const activeDomain = getActiveDomain();
+    return <SiteNotFound domain={activeDomain} />;
+  }
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground transition-colors duration-500 pt-4">
