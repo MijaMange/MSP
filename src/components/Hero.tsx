@@ -5,6 +5,9 @@ import { config } from "@/config";
 import { ArrowRight, Shield } from "lucide-react";
 import { useImageLuma } from "@/hooks/useImageLuma";
 import { useEffect } from "react";
+import { useProductBanners } from "@/hooks/useProductBanners";
+import { useSiteContent } from "@/lib/site-content";
+import type { Product } from "@/hooks/useProducts";
 
 type Cta = { label: string; href: string };
 
@@ -15,7 +18,8 @@ type HeroProps = {
   primaryCta?: Cta;
   secondaryCta?: Cta;
   showWatermark?: boolean;
-  dark?: boolean; // mörk variant av hero-bakgrund
+  dark?: boolean;
+  product?: Product | null;
 };
 
 export const Hero = ({
@@ -26,9 +30,14 @@ export const Hero = ({
   secondaryCta,
   showWatermark = true,
   dark = false,
+  product,
 }: HeroProps) => {
-  // ===== DEBUG-SWITCH: sätt till true en minut för att bekräfta renderingen
   const WATERMARK_DEBUG = false;
+  const { data: siteData } = useSiteContent();
+  
+  // Get banners for product if provided
+  const banners = useProductBanners(product || null, siteData?.site?.domain);
+  const heroImage = image || (product && banners[0]) || undefined;
 
   const heroTitle = title || config.tagline;
   const heroSubtitle =
@@ -37,24 +46,18 @@ export const Hero = ({
   const primary = primaryCta || { label: config.ctaText, href: config.ctaUrl };
   const secondary = secondaryCta || { label: "View Our Services", href: "/services" };
 
-  // Mät bildljushet
-  const luma = useImageLuma(image);
+  const luma = useImageLuma(heroImage);
   
-  // Bestäm om bakgrunden är mörk:
-  // - Om bild finns och luma mätt: använd luma < 0.5
-  // - Om bild finns men luma === null (CORS-fel): fallback till true
-  // - Om ingen bild: använd dark-prop
-  const isDarkBg = image 
+  const isDarkBg = heroImage 
     ? (luma !== null ? luma < 0.5 : true)
     : dark;
 
   useEffect(() => {
-    if (image) {
-      console.log({ luma, isDarkBg, src: image });
+    if (heroImage) {
+      console.log({ luma, isDarkBg, src: heroImage });
     }
-  }, [luma, isDarkBg, image]);
+  }, [luma, isDarkBg, heroImage]);
 
-  // Ljus bakgrund => mörk watermark. Mörk bakgrund => ljus outline.
   const watermarkSrc = isDarkBg
     ? "/partners/stronglink-logo-outline.svg"
     : "/partners/stronglink-logo-min-dark.svg";
@@ -65,9 +68,9 @@ export const Hero = ({
         isDarkBg ? "text-white" : "text-slate-900"
       }`}
       style={
-        image
+        heroImage
           ? {
-              backgroundImage: `url(${image})`,
+              backgroundImage: `url(${heroImage})`,
               backgroundSize: "cover",
               backgroundPosition: "center",
             }
@@ -80,8 +83,7 @@ export const Hero = ({
             }
       }
     >
-      {/* Dynamisk scrim-overlay baserat på bildljushet */}
-      {image && (
+      {heroImage && (
         <div 
           className="absolute inset-0 z-0"
           style={{
@@ -92,8 +94,7 @@ export const Hero = ({
         />
       )}
 
-      {/* Nedtonade dekor-blobbar långt bak (endast om ingen bild) */}
-      {!image && (
+      {!heroImage && (
         <div className="absolute inset-0 -z-10 overflow-hidden">
           <div className="absolute left-1/2 top-0 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-primary/10 blur-3xl opacity-25" />
           <div className="absolute right-[-12%] bottom-[-12%] h-[340px] w-[340px] rounded-full bg-accent/10 blur-3xl opacity-20" />
@@ -101,11 +102,9 @@ export const Hero = ({
         </div>
       )}
 
-      {/* WATERMARK */}
       {showWatermark && (
         <>
           {WATERMARK_DEBUG ? (
-            // 🔴 DEBUG-LÄGE: SYNLIG, MED RAM — ändra till true ovan i 1 minut
             <div
               className="absolute left-1/2 top-[60%] -translate-x-1/2 -translate-y-1/2 z-0 border-2 border-red-500/70 bg-white/20"
               style={{ width: 900, height: 900 }}
@@ -118,13 +117,12 @@ export const Hero = ({
                   width: "100%",
                   height: "100%",
                   objectFit: "contain",
-                  opacity: 0.35, // kraftigt så du SER den
+                  opacity: 0.35,
                   filter: "none",
                 }}
               />
             </div>
           ) : (
-            // ✅ PRODUKTIONSLÄGE: subtil & stor (avhuggen justerat snyggt)
             <img
               src={watermarkSrc}
               alt=""
@@ -136,17 +134,14 @@ export const Hero = ({
                 z-0
               "
               style={{
-                // kör inline style för att garantera opacitet genereras
-                opacity: isDarkBg ? 0.04 : 0.06, // tunare för mörk, lite mer för ljus
+                opacity: isDarkBg ? 0.04 : 0.06,
                 filter: "blur(1px)",
-                // ingen mask/blend: enklast & mest förutsägbart
               }}
             />
           )}
         </>
       )}
 
-      {/* Innehåll */}
       <div className="container relative z-10">
         <div className="mx-auto max-w-3xl text-center">
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 backdrop-blur-sm px-4 py-2 text-sm font-medium shadow-sm text-white">
