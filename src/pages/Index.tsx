@@ -225,9 +225,21 @@ const Index = () => {
     loadData();
   }, []);
 
-  // Show site not found page if no site is configured (and not loading)
+  // Show site not found page if no site is configured (only in production, not preview)
   if (!siteData?.loading && !siteData?.site) {
     const activeDomain = getActiveDomain();
+    // In preview (when activeDomain is null), show loading instead of error
+    if (activeDomain === null) {
+      return (
+        <div className="min-h-screen flex items-center justify-center bg-background">
+          <div className="text-center space-y-4">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto"></div>
+            <p className="text-muted-foreground">Loading Denver Infrastructure...</p>
+            <p className="text-sm text-muted-foreground">Connecting to database...</p>
+          </div>
+        </div>
+      );
+    }
     return <SiteNotFound domain={activeDomain} />;
   }
 

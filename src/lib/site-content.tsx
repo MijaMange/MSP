@@ -104,7 +104,7 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
 
 export function useSiteContent() {
   const context = useContext(SiteContentContext);
-  if (!context) {
+  if (context === null) {
     throw new Error('useSiteContent must be used within SiteContentProvider');
   }
   return { data: context };
