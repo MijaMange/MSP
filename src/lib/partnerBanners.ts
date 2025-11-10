@@ -14,16 +14,19 @@ export interface PartnerBanner {
 export const AVAILABLE_BANNERS: PartnerBanner[] = [
   { filename: 'stronglink-banner-medium.png', alt: 'Stronglink AI email security', company: 'Stronglink' },
   { filename: 'aws-banner-medium.png', alt: 'Amazon Web Services cloud infrastructure', company: 'AWS' },
-  { filename: 'azure-banner-medium.png', alt: 'Microsoft Azure cloud platform', company: 'Azure' },
+  { filename: 'microsoft-365-banner-medium.png', alt: 'Microsoft 365 business solutions', company: 'Microsoft 365' },
+  { filename: 'microsoft-azure-banner-medium.png', alt: 'Microsoft Azure cloud platform', company: 'Microsoft Azure' },
   { filename: 'google-cloud-banner-medium.png', alt: 'Google Cloud Platform services', company: 'Google Cloud' },
   { filename: 'google-workspace-banner-medium.png', alt: 'Google Workspace productivity suite', company: 'Google Workspace' },
   { filename: 'hubspot-banner-medium.png', alt: 'HubSpot CRM and marketing platform', company: 'HubSpot' },
-  { filename: 'mailchimp-banner-medium.png', alt: 'Mailchimp email marketing platform', company: 'Mailchimp' },
-  { filename: 'microsoft-365-banner-medium.png', alt: 'Microsoft 365 business solutions', company: 'Microsoft 365' },
   { filename: 'salesforce-banner-medium.png', alt: 'Salesforce CRM platform', company: 'Salesforce' },
   { filename: 'shopify-banner-medium.png', alt: 'Shopify e-commerce platform', company: 'Shopify' },
   { filename: 'slack-banner-medium.png', alt: 'Slack team collaboration tool', company: 'Slack' },
-  { filename: 'workday-banner-medium.png', alt: 'Workday enterprise HR solution', company: 'Workday' },
+  { filename: 'mailchimp-banner-medium.png', alt: 'Mailchimp email marketing platform', company: 'Mailchimp' },
+  { filename: 'dropbox-banner-medium.png', alt: 'Dropbox cloud storage', company: 'Dropbox' },
+  { filename: 'expensify-banner-medium.png', alt: 'Expensify expense management', company: 'Expensify' },
+  { filename: 'monday-banner-medium.png', alt: 'Monday.com work management', company: 'Monday.com' },
+  { filename: 'bamboohr-banner-medium.png', alt: 'BambooHR human resources platform', company: 'BambooHR' },
   { filename: 'zoho-banner-medium.png', alt: 'Zoho business software suite', company: 'Zoho' },
 ];
 

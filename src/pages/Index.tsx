@@ -211,18 +211,11 @@ const Index = () => {
     }
   }, [themeFromDb]);
 
-  // Lokala fallback-data (mockar)
+  // Lokala fallback-data: undvik 404 mot icke-existerande tabeller (services/testimonials)
   useEffect(() => {
-    const loadData = async () => {
-      const [servicesData, testimonialsData] = await Promise.all([
-        getServices(config.tenantId),
-        getTestimonials(config.tenantId),
-      ]);
-      setServices(servicesData.slice(0, 6));
-      setTestimonials(testimonialsData);
-      setIsLoading(false);
-    };
-    loadData();
+    setServices([]);
+    setTestimonials([]);
+    setIsLoading(false);
   }, []);
 
   // Show site not found page if no site is configured (only in production, not preview)
