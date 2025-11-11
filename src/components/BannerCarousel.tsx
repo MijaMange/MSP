@@ -106,7 +106,7 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
 
   return (
     <section className="w-full bg-white dark:bg-background pt-12 md:pt-16 pb-4 md:pb-6">
-      <div className="w-[90vw] md:w-[80vw] lg:w-[75vw] mx-auto">
+      <div className="w-[92vw] md:w-[86vw] lg:w-[82vw] mx-auto">
         <Carousel
           opts={{
             align: 'center',

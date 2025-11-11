@@ -291,113 +291,16 @@ const Index = () => {
         {/* Direct transition - no gradient, pure black */}
 
         {/* Full-width Image Section - AI Security Agents Style */}
+        {/* DISABLED: Enterprise Solutions section
         <section className="w-full relative overflow-hidden bg-background">
-          {/* 3D Particles Background - higher z-index */}
-          <div className="absolute inset-0 z-10 pointer-events-none">
-            <Particles3D />
-          </div>
-          
-          <div className="relative h-[600px] md:h-[700px] lg:h-[800px] w-full overflow-hidden">
-            {/* Content overlay */}
-            <div className="relative z-20 h-full flex items-center justify-center">
-              <div className="container max-w-6xl px-6 md:px-12">
-                {/* Top centered title */}
-                <div className="text-center mb-16 md:mb-20">
-                  <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-[length:200%_auto] animate-[shimmer_3s_linear_infinite] bg-clip-text text-transparent">
-                    Enterprise Solutions
-                  </h2>
-                  <p className="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto">
-                    Comprehensive software solutions built to streamline your business operations.
-                  </p>
-                </div>
-
-                {/* Grid layout for products */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12 items-center">
-                  {/* Left product */}
-                  <div className="text-left md:text-right lg:text-left space-y-4">
-                    <h3 className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent transition-all duration-300 hover:scale-105 hover:tracking-wide cursor-pointer">
-                      Technology & Infrastructure
-                    </h3>
-                    <p className="text-gray-300 text-sm md:text-base">
-                      Cloud platforms, IT systems, and productivity tools for modern operations.
-                    </p>
-                    <a
-                      href="/products"
-                      className="inline-flex items-center justify-center px-6 py-2.5 border-2 border-white/80 bg-transparent text-white font-semibold text-sm hover:bg-white/10 transition-all duration-200"
-                    >
-                      Learn More →
-                    </a>
-                  </div>
-
-                  {/* Center - enterprise tech illustration with connecting lines */}
-                  <div className="hidden lg:flex items-center justify-center relative">
-                    {/* Line down from center to Sales & Marketing */}
-                    <div className="absolute bottom-0 right-[calc(50%-1.5cm)] w-[2px] h-64 translate-y-full bg-gradient-to-b from-purple-500 via-pink-500 to-transparent animate-pulse" style={{ animationDelay: '0.66s', animationDuration: '3s' }} />
-                    
-                    <div className="relative group">
-                      {/* Border around image */}
-                      <div className="absolute inset-0 border-2 border-purple-500/50 animate-border-pulse" style={{ margin: '-1rem' }} />
-                      
-                      {/* Connecting lines to products */}
-                      {/* Line to left product (Technology & Infrastructure) */}
-                      <div className="absolute top-1/2 right-full w-32 h-[2px] bg-gradient-to-l from-pink-500 via-purple-500 to-transparent animate-pulse" style={{ animationDuration: '3s' }} />
-                      
-                      {/* Line to right top product (Security & Compliance) */}
-                      <div className="absolute left-full w-32 h-[2px] bg-gradient-to-r from-pink-500 via-purple-500 to-transparent animate-pulse" style={{ top: 'calc(25% - 1cm)', animationDelay: '0.33s', animationDuration: '3s' }} />
-                      
-                      <img 
-                        src={enterpriseTechCenter} 
-                        alt="Enterprise Technology Infrastructure" 
-                        className="w-64 h-64 object-contain transition-all duration-700 group-hover:scale-105"
-                      />
-                      
-                      {/* Animated glow effect on hover */}
-                      <div className="absolute inset-0 bg-gradient-to-r from-purple-600/20 to-pink-600/20 opacity-0 group-hover:opacity-100 blur-2xl transition-opacity duration-500 -z-10" />
-                    </div>
-                  </div>
-
-                  {/* Right top product */}
-                  <div className="space-y-4">
-                    <h3 className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent transition-all duration-300 hover:scale-105 hover:tracking-wide cursor-pointer">
-                      Security & Compliance
-                    </h3>
-                    <p className="text-gray-300 text-sm md:text-base">
-                      Enterprise-grade security solutions to protect your business from evolving threats.
-                    </p>
-                    <a
-                      href="/products?category=security"
-                      className="inline-flex items-center justify-center px-6 py-2.5 border-2 border-white/80 bg-transparent text-white font-semibold text-sm hover:bg-white/10 transition-all duration-200"
-                    >
-                      Learn More →
-                    </a>
-                  </div>
-
-                  {/* Bottom left - empty */}
-                  <div className="hidden lg:block" />
-
-                  {/* Bottom center - empty */}
-                  <div className="hidden lg:block" />
-
-                  {/* Right bottom product */}
-                   <div className="space-y-4 mt-8 lg:mt-12">
-                    <h3 className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent transition-all duration-300 hover:scale-105 hover:tracking-wide cursor-pointer">
-                      Sales & Marketing
-                    </h3>
-                    <p className="text-gray-300 text-sm md:text-base">
-                      CRM systems, marketing automation, and e-commerce platforms to drive growth.
-                    </p>
-                    <a
-                      href="/products?category=crm"
-                      className="inline-flex items-center justify-center px-6 py-2.5 border-2 border-white/80 bg-transparent text-white font-semibold text-sm hover:bg-white/10 transition-all duration-200"
-                    >
-                      Learn More →
-                    </a>
+...
                   </div>
                 </div>
               </div>
             </div>
           </div>
         </section>
+        */}
 
         {/* Category Grid */}
         <CategoryGrid />
