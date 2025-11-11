@@ -125,13 +125,13 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
           {slides.filter(s => !invalidSlugs.has(s.slug)).map((slide) => (
             <CarouselItem key={slide.slug} className="basis-full">
               <div 
-                className="relative w-full overflow-hidden bg-transparent cursor-pointer"
+                className="relative w-full overflow-hidden bg-transparent cursor-pointer border-0 ring-0 shadow-none"
                 onClick={() => slide.href && navigate(slide.href)}
               >
                 <img
                   src={slide.image}
                   alt="Partner banner"
-                  className="w-full h-auto object-contain"
+                  className="block w-full h-auto object-contain [clip-path:inset(40px)] md:[clip-path:inset(56px)] lg:[clip-path:inset(72px)] outline-none ring-0 shadow-none"
                   loading="eager"
                   onError={(e) => {
                     e.currentTarget.style.display = 'none';
