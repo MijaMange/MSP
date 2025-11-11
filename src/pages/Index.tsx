@@ -285,8 +285,6 @@ const Index = () => {
         {siteData?.site && (
           <BannerCarousel 
             siteId={siteData.site.id}
-            siteDomain={siteData.site.domain}
-            brandName={siteData.content?.site?.brand_name}
           />
         )}
 
