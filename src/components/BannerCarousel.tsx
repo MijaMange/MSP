@@ -256,35 +256,37 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
                   const mobil = `${base}-mobil.png${cache}`;
                   const ipad = `${base}-ipad.png${cache}`;
                   const large = `${base}-large.png${cache}`;
-                  const src = band === 'large' ? large : band === 'medium' ? ipad : mobil;
 
                   return (
-                    <img
-                      key={`${slide.slug}-${band}`}
-                      src={src}
-                      alt={`Partner banner: ${slide.slug}`}
-                      className="block w-full h-auto"
-                      loading="lazy"
-                      sizes="100vw"
-                      onLoad={(e) => {
-                        const el = e.currentTarget as HTMLImageElement;
-                        const url = el.currentSrc || el.src;
-                        let variant: 'small' | 'medium' | 'large' = 'small';
-                        if (url.includes('-large')) variant = 'large';
-                        else if (url.includes('-ipad') || url.includes('-medium')) variant = 'medium';
-                        else if (url.includes('-mobil') || url.includes('-small')) variant = 'small';
-                        setLoadedVariant(prev => ({ ...prev, [slide.slug]: variant }));
-                        if (isPreview) {
-                          console.log(`🧩 Banner loaded: ${slide.slug} -> ${variant} (${url}) @ ${window.innerWidth}px, cw:${containerWidth}px`);
-                        }
-                      }}
-                      onError={(e) => {
-                        const isPreview = window.location.hostname.includes('localhost') || window.location.hostname.includes('lovable');
-                        if (isPreview) console.warn(`⚠️ Banner 404: ${slide.slug} -> ${e.currentTarget.src}`);
-                        setInvalidSlugs(prev => new Set(prev).add(slide.slug));
-                        api?.scrollNext();
-                      }}
-                    />
+                    <picture key={`${slide.slug}-${imgBuster}`}>
+                      <source media="(min-width: 1024px)" srcSet={large} />
+                      <source media="(min-width: 768px)" srcSet={ipad} />
+                      <img
+                        src={mobil}
+                        alt={`Partner banner: ${slide.slug}`}
+                        className="block w-full h-auto"
+                        loading="lazy"
+                        sizes="100vw"
+                        onLoad={(e) => {
+                          const el = e.currentTarget as HTMLImageElement;
+                          const url = el.currentSrc || el.src;
+                          let variant: 'small' | 'medium' | 'large' = 'small';
+                          if (url.includes('-large')) variant = 'large';
+                          else if (url.includes('-ipad') || url.includes('-medium')) variant = 'medium';
+                          else if (url.includes('-mobil') || url.includes('-small')) variant = 'small';
+                          setLoadedVariant(prev => ({ ...prev, [slide.slug]: variant }));
+                          if (isPreview) {
+                            console.log(`🧩 Banner loaded: ${slide.slug} -> ${variant} (${url}) @ ${window.innerWidth}px, cw:${containerWidth}px`);
+                          }
+                        }}
+                        onError={(e) => {
+                          const isPreview = window.location.hostname.includes('localhost') || window.location.hostname.includes('lovable');
+                          if (isPreview) console.warn(`⚠️ Banner 404: ${slide.slug} -> ${e.currentTarget.src}`);
+                          setInvalidSlugs(prev => new Set(prev).add(slide.slug));
+                          api?.scrollNext();
+                        }}
+                      />
+                    </picture>
                   );
                 })()}
               </div>
