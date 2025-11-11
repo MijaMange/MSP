@@ -16,7 +16,7 @@ import Autoplay from 'embla-carousel-autoplay';
 // Map banner filenames to product slugs for proper linking
 const BANNER_TO_SLUG: Record<string, string> = {
   'stronglink-banner': 'stronglink-email-security',
-  'aws-banner': 'amazon-web-services',
+  'aws-banner': 'aws-cloud-solutions',
   'hubspot-banner': 'hubspot-crm',
   'salesforce-banner': 'salesforce',
   'google-cloud-banner': 'google-cloud-platform',
@@ -24,7 +24,7 @@ const BANNER_TO_SLUG: Record<string, string> = {
   'zoho-banner': 'zoho-crm',
   'monday-banner': 'monday',
   'dropbox-banner': 'dropbox-business',
-  'microsoft-azure-banner': 'microsoft-azure',
+  'microsoft-azure-banner': 'microsoft-azure-security',
   'google-workspace-banner': 'google-workspace',
   'microsoft-365-banner': 'microsoft-365',
   'slack-banner': 'slack',
@@ -37,7 +37,7 @@ const BANNER_TO_SLUG: Record<string, string> = {
 // Map product slug to banner base path (without size suffix)
 const SLUG_TO_BASE: Record<string, string> = {
   'stronglink-email-security': '/stronglink-banner',
-  'amazon-web-services': '/aws-banner',
+  'aws-cloud-solutions': '/aws-banner',
   'hubspot-crm': '/hubspot-banner',
   'salesforce': '/salesforce-banner',
   'google-cloud-platform': '/google-cloud-banner',
@@ -45,7 +45,7 @@ const SLUG_TO_BASE: Record<string, string> = {
   'zoho-crm': '/zoho-banner',
   'monday': '/monday-banner',
   'dropbox-business': '/dropbox-banner',
-  'microsoft-azure': '/microsoft-azure-banner',
+  'microsoft-azure-security': '/microsoft-azure-banner',
   'google-workspace': '/google-workspace-banner',
   'microsoft-365': '/microsoft-365-banner',
   'slack': '/slack-banner',
@@ -173,8 +173,8 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
         
         // Alias mapping för att matcha korta slugs mot riktiga produkt-slugs
         const aliasMap: Record<string, string> = {
-          'aws': 'amazon-web-services',
-          'azure': 'microsoft-azure', 
+          'aws': 'aws-cloud-solutions',
+          'azure': 'microsoft-azure-security', 
           'dropbox': 'dropbox-business',
           'stronglink': 'stronglink-email-security',
         };
