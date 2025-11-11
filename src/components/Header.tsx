@@ -46,15 +46,17 @@ export const Header = ({
     new Set(products.map(p => p.category).filter(Boolean))
   ).slice(0, 6); // Max 6 categories in dropdown
 
-  // Use content from Supabase, fallback to props
-  const brandName = siteData?.content?.header?.brandName 
+  // Use content from Supabase header entry, fallback to props
+  const headerData = siteData?.content?.header as any;
+  const brandName = headerData?.brandName 
     || siteData?.content?.site?.brand_name 
     || tenantName 
     || config.tenantName;
   
-  const logoImage = siteData?.content?.header?.logoUrl 
+  const logoImage = headerData?.logoUrl 
     || siteData?.content?.site?.logo_url 
-    || logoUrl;
+    || logoUrl 
+    || '/stronglink-logo.svg';
 
   const navLinks: NavItem[] =
     nav ?? [
@@ -89,17 +91,16 @@ export const Header = ({
         <div className="absolute left-0 top-0 bottom-0 w-[1px] bg-gradient-to-b from-transparent via-teal-400 to-transparent bg-[length:100%_200%] animate-border-pulse" style={{ animationDelay: '1s' }} />
         
         <Link to="/" className="flex items-center gap-3 group animate-slide-in-right pl-6 pr-4 h-16" style={{ animationDelay: '0.1s' }}>
-          {logoImage ? (
-            <img
-              src={logoImage}
-              alt={`${brandName || ''} logo`}
-              className="h-12 w-12 transition-transform group-hover:scale-110"
-              loading="lazy"
-              decoding="async"
-            />
-          ) : (
-            <div className="h-12 w-12 rounded bg-primary transition-transform group-hover:scale-110" />
-          )}
+          <img
+            src={logoImage}
+            alt={`${brandName || ''} logo`}
+            className="h-12 w-12 transition-transform group-hover:scale-110"
+            loading="lazy"
+            decoding="async"
+            onError={(e) => {
+              e.currentTarget.src = '/stronglink-logo.svg';
+            }}
+          />
           {brandName && (
             <span className="text-2xl font-bold tracking-tight text-foreground">{brandName}</span>
           )}

@@ -1,11 +1,12 @@
 // src/lib/domain.ts
 /**
  * Domain resolver respecting actual Supabase schema.
- * Preview: allows ?domain= override
+ * Preview: allows ?domain= override, defaults to denverinfra.com
  * Production: uses actual hostname
  */
 
 const ENABLE_SWITCHER = import.meta.env.VITE_ENABLE_SWITCHER === 'true';
+const ALLOW_QUERY_DOMAIN = import.meta.env.VITE_ALLOW_QUERY_DOMAIN !== 'false';
 
 /**
  * Check if we're on a preview/dev environment
@@ -35,9 +36,10 @@ export function getActiveDomain(): string {
   }
 
   const hostname = window.location.hostname;
+  const isPreview = isPreviewHost();
   
-  // In preview: allow ?domain= override OR default to denverinfra.com
-  if (isPreviewHost()) {
+  // In preview with query domain support
+  if (isPreview && ALLOW_QUERY_DOMAIN) {
     const params = new URLSearchParams(window.location.search);
     const queryDomain = params.get('domain');
     if (queryDomain && queryDomain.trim()) {

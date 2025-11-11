@@ -16,6 +16,7 @@ export interface Entry {
 
 /**
  * Fetch site by domain from actual schema: public.sites(id, domain, product, locale)
+ * Fallback to Denver Infra in preview if no site found
  */
 export async function fetchCurrentSite(domain: string): Promise<Site | null> {
   try {
@@ -29,11 +30,45 @@ export async function fetchCurrentSite(domain: string): Promise<Site | null> {
 
     if (error) {
       console.error('❌ Error fetching site:', error);
+      // Fallback to Denver Infra in preview
+      const isPreview = typeof window !== 'undefined' && (
+        window.location.hostname.includes('localhost') ||
+        window.location.hostname.includes('lovable.app') ||
+        window.location.hostname.includes('lovable.dev') ||
+        window.location.hostname.includes('lovableproject.com') ||
+        window.location.hostname.includes('vercel.app')
+      );
+      if (isPreview) {
+        console.log('🔄 Fallback to Denver Infra in preview');
+        return {
+          id: '369ea937-2da2-4735-b32c-a09bd514a6da',
+          domain: 'denverinfra.com',
+          product: 'STRONGLINK',
+          locale: 'en',
+        };
+      }
       return null;
     }
 
     if (!data) {
       console.warn(`⚠️ No site found for domain: ${domain}`);
+      // Fallback to Denver Infra in preview
+      const isPreview = typeof window !== 'undefined' && (
+        window.location.hostname.includes('localhost') ||
+        window.location.hostname.includes('lovable.app') ||
+        window.location.hostname.includes('lovable.dev') ||
+        window.location.hostname.includes('lovableproject.com') ||
+        window.location.hostname.includes('vercel.app')
+      );
+      if (isPreview) {
+        console.log('🔄 Fallback to Denver Infra in preview');
+        return {
+          id: '369ea937-2da2-4735-b32c-a09bd514a6da',
+          domain: 'denverinfra.com',
+          product: 'STRONGLINK',
+          locale: 'en',
+        };
+      }
       return null;
     }
 

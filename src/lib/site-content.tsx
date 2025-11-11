@@ -58,13 +58,13 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
           theme: !!themeEntry
         });
 
-        // Extract settings data (brandName, logoUrl)
-        const settingsData = settingsEntry?.data && typeof settingsEntry.data === 'object' 
-          ? settingsEntry.data as Record<string, any>
+        // Extract header data (logoUrl, brandName)
+        const headerData = headerEntry?.data && typeof headerEntry.data === 'object' 
+          ? headerEntry.data as Record<string, any>
           : {};
         
-        const brandName = settingsData.brandName ? String(settingsData.brandName) : undefined;
-        const logoUrl = settingsData.logoUrl ? String(settingsData.logoUrl) : undefined;
+        const brandName = headerData.brandName ? String(headerData.brandName) : undefined;
+        const logoUrl = headerData.logoUrl ? String(headerData.logoUrl) : undefined;
 
         // Apply theme CSS variables if present
         if (themeEntry?.data && typeof themeEntry.data === 'object' && 'colors' in themeEntry.data) {

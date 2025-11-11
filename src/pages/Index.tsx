@@ -233,8 +233,6 @@ const Index = () => {
             ? { href: headerFromDb.cta.href, label: headerFromDb.cta.label }
             : undefined
         }
-        logoUrl={siteData?.content?.site?.logo_url || '/stronglink-logo.svg'}
-        tenantName={siteData?.content?.site?.brand_name || 'Denver Infrastructure'}
       />
 
       {/* Debug-rad (kan tas bort senare) */}
