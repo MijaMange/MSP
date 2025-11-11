@@ -190,13 +190,16 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
                 onClick={() => slide.href && navigate(slide.href)}
               >
                 {(() => {
-                  const small = slide.image.replace('-medium', '-small');
-                  const medium = slide.image;
-                  const large = slide.image.replace('-medium', '-large');
+                  // Extrahera basnamn utan storlek-suffix
+                  const baseImage = slide.image.replace(/-(?:small|medium|large)(\.png)$/, '$1');
+                  const small = baseImage.replace('.png', '-small.png');
+                  const medium = baseImage.replace('.png', '-medium.png');
+                  const large = baseImage.replace('.png', '-large.png');
 
                   return (
                     <picture>
-                      <source media="(max-width: 640px)" srcSet={small} />
+                      <source media="(max-width: 767px)" srcSet={small} />
+                      <source media="(min-width: 768px) and (max-width: 1023px)" srcSet={medium} />
                       <source media="(min-width: 1024px)" srcSet={large} />
                       <img
                         src={medium}

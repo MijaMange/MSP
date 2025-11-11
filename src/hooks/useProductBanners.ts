@@ -2,16 +2,31 @@
 import { useMemo } from 'react';
 import type { Product } from './useProducts';
 
-const BANNER_FALLBACK = '/partners/stronglink-banner-medium.png';
+const BANNER_FALLBACK = '/stronglink-banner.png';
 
-// Banners mappning (expandera när fler banners finns)
+// Banners mappning (basnamn utan storlek-suffix, picture-element hanterar responsivitet)
 const BANNER_MAP: Record<string, string> = {
-  'hubspot': '/hubspot-banner-medium.png',
-  'hubspot-crm': '/hubspot-banner-medium.png',
-  'hubspot-marketing': '/hubspot-banner-medium.png',
-  'aws': '/aws-banner-medium.png',
-  'stronglink': '/stronglink-banner-medium.png',
-  // Lägg till fler här när du har banners
+  'hubspot': '/hubspot-banner.png',
+  'hubspot-crm': '/hubspot-banner.png',
+  'hubspot-marketing': '/hubspot-banner.png',
+  'amazon-web-services': '/aws-banner.png',
+  'aws': '/aws-banner.png',
+  'stronglink': '/stronglink-banner.png',
+  'stronglink-email-security': '/stronglink-banner.png',
+  'salesforce': '/salesforce-banner.png',
+  'google-cloud-platform': '/google-cloud-banner.png',
+  'shopify': '/shopify-banner.png',
+  'zoho-crm': '/zoho-banner.png',
+  'monday': '/monday-banner.png',
+  'dropbox-business': '/dropbox-banner.png',
+  'microsoft-azure': '/microsoft-azure-banner.png',
+  'google-workspace': '/google-workspace-banner.png',
+  'microsoft-365': '/microsoft-365-banner.png',
+  'slack': '/slack-banner.png',
+  'expensify': '/expensify-banner.png',
+  'bamboohr': '/bamboohr-banner.png',
+  'workday': '/workday-banner.png',
+  'mailchimp': '/mailchimp-banner.png'
 };
 
 /**
