@@ -15,16 +15,23 @@ import Autoplay from 'embla-carousel-autoplay';
 
 // Map banner filenames to product slugs for proper linking
 const BANNER_TO_SLUG: Record<string, string> = {
-  'stronglink-banner': 'stronglink',
-  'aws-banner': 'aws',
+  'stronglink-banner': 'stronglink-email-security',
+  'aws-banner': 'amazon-web-services',
   'hubspot-banner': 'hubspot-crm',
   'salesforce-banner': 'salesforce',
   'google-cloud-banner': 'google-cloud-platform',
   'shopify-banner': 'shopify',
   'zoho-banner': 'zoho-crm',
   'monday-banner': 'monday',
-  'dropbox-banner': 'dropbox',
-  'microsoft-azure-banner': 'azure'
+  'dropbox-banner': 'dropbox-business',
+  'microsoft-azure-banner': 'microsoft-azure',
+  'google-workspace-banner': 'google-workspace',
+  'microsoft-365-banner': 'microsoft-365',
+  'slack-banner': 'slack',
+  'expensify-banner': 'expensify',
+  'bamboohr-banner': 'bamboohr',
+  'workday-banner': 'workday',
+  'mailchimp-banner': 'mailchimp'
 };
 
 // Extract base filename without size suffix
