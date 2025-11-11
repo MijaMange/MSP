@@ -18,7 +18,13 @@ interface SiteContentData {
   loading: boolean;
 }
 
-const SiteContentContext = createContext<SiteContentData | null>(null);
+const defaultValue: SiteContentData = {
+  site: null,
+  content: { site: {} },
+  loading: true,
+};
+
+const SiteContentContext = createContext<SiteContentData>(defaultValue);
 
 export function SiteContentProvider({ children }: { children: ReactNode }) {
   const [data, setData] = useState<SiteContentData>({
@@ -106,8 +112,5 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
 
 export function useSiteContent() {
   const context = useContext(SiteContentContext);
-  if (context === null) {
-    throw new Error('useSiteContent must be used within SiteContentProvider');
-  }
   return { data: context };
 }
