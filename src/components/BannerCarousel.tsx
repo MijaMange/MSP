@@ -153,7 +153,12 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
           }
           href = mappedSlug ? `/product/${mappedSlug}` : (data?.href || '');
 
-          return { slug: entry.slug, image: normalized, href, weight: entry.weight ?? null };
+          // Force kända banners att använda våra lokala varianter (-small/-medium/-large)
+          const imageForKnown = mappedSlug && SLUG_TO_BASE[mappedSlug]
+            ? `${SLUG_TO_BASE[mappedSlug]}-medium.png`
+            : normalized;
+
+          return { slug: entry.slug, image: imageForKnown, href, weight: entry.weight ?? null };
         });
 
         // Fetch product slugs and match against normalized hrefs
