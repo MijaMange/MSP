@@ -249,10 +249,10 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
         <CarouselContent>
           {effectiveSlides.filter(s => !invalidSlugs.has(s.slug)).map((slide) => (
             <CarouselItem key={slide.slug} className="basis-full">
-              <div 
-                ref={containerRef}
-                className="relative w-full cursor-pointer"
-                onClick={() => slide.href && navigate(slide.href)}
+                <div 
+                  ref={containerRef}
+                  className="relative w-full cursor-pointer overflow-hidden"
+                  onClick={() => slide.href && navigate(slide.href)}
               >
                 {isPreview && (
                   <div className="hidden absolute left-2 top-2 z-10 rounded px-2 py-1 text-xs bg-background/80 text-foreground">
@@ -282,7 +282,7 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
                         key={`${slide.slug}`}
                         src={small}
                         alt={`Partner banner: ${slide.slug}`}
-                        className="block w-full h-auto"
+                        className="block w-full h-auto transform scale-[1.02] md:scale-[1.03]"
                         loading="lazy"
                         onLoad={(e) => {
                           const url = (e.currentTarget as HTMLImageElement).currentSrc || (e.currentTarget as HTMLImageElement).src;
