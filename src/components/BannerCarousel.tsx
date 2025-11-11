@@ -86,13 +86,29 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
             ? imageRaw
             : `/${imageRaw}`;
           
-          let href = data?.href || '';
-          if (!href) {
-            const baseName = getBaseBannerName(normalized);
-            if (baseName && BANNER_TO_SLUG[baseName]) {
-              href = `/product/${BANNER_TO_SLUG[baseName]}`;
-            }
+          let href = (data?.href || '').toString();
+          const baseName = getBaseBannerName(normalized);
+
+          // Normalize href to canonical product slug so filtering matches existing products
+          const aliasMap: Record<string, string> = {
+            aws: 'amazon-web-services',
+            azure: 'microsoft-azure',
+            dropbox: 'dropbox-business',
+            stronglink: 'stronglink-email-security',
+          };
+
+          const hrefMatch = href.match(/^\/?product\/(.+)$/i);
+          let slugFromHref = hrefMatch ? hrefMatch[1] : '';
+
+          if (!slugFromHref && baseName && BANNER_TO_SLUG[baseName]) {
+            slugFromHref = BANNER_TO_SLUG[baseName];
           }
+
+          if (slugFromHref && aliasMap[slugFromHref]) {
+            slugFromHref = aliasMap[slugFromHref];
+          }
+
+          href = slugFromHref ? `/product/${slugFromHref}` : href;
           
           return { slug: entry.slug, image: normalized, href, weight: entry.weight ?? null };
         });
