@@ -79,7 +79,7 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
                 aria-roledescription="slide"
                 aria-label={`${index + 1} of ${count}`}
               >
-                <article className="relative overflow-hidden rounded-xl bg-white dark:bg-card transition-all duration-500 ease-out max-h-[320px]">
+                <article className="relative overflow-hidden rounded-xl bg-white dark:bg-card transition-all duration-500 ease-out">
                   <div className="flex flex-col lg:flex-row items-stretch gap-0 h-full">
                     {/* Left copy */}
                     <div className="flex-1 flex flex-col justify-center p-4 md:p-5 lg:p-6 space-y-2.5 lg:space-y-3">
@@ -149,25 +149,19 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
 
                     {/* Right logo card */}
                     {p.data?.imageUrl && (
-                      <div className="flex-shrink-0 w-full lg:w-[240px] flex items-center justify-center p-4 lg:p-5">
-                        <div className="w-full h-full min-h-[140px] lg:min-h-[160px] flex items-center justify-center">
-                          <img
-                            src={
-                              p.data.imageUrl.includes("aws-logo") ? awsLogo :
-                              p.data.imageUrl.includes("hubspot-logo") ? hubspotLogo :
-                              p.data.imageUrl.includes("stronglink-logo") ? stronglinkLogo :
-                              p.data.imageUrl
-                            }
-                            alt={`${p.data?.highlight || p.slug} logo`}
-                            className={`w-full h-auto object-contain opacity-90 ${
-                              p.data.imageUrl.includes("aws-logo") || p.data.imageUrl.includes("hubspot-logo")
-                                ? "max-h-[140px] lg:max-h-[160px]"
-                                : "max-h-[100px] lg:max-h-[120px]"
-                            }`}
-                            loading="lazy"
-                            decoding="async"
-                          />
-                        </div>
+                      <div className="flex-shrink-0 w-full lg:w-auto flex items-center justify-center p-4 lg:p-5">
+                        <img
+                          src={
+                            p.data.imageUrl.includes("aws-logo") ? awsLogo :
+                            p.data.imageUrl.includes("hubspot-logo") ? hubspotLogo :
+                            p.data.imageUrl.includes("stronglink-logo") ? stronglinkLogo :
+                            p.data.imageUrl
+                          }
+                          alt={`${p.data?.highlight || p.slug} logo`}
+                          className="w-auto h-auto opacity-90"
+                          loading="lazy"
+                          decoding="async"
+                        />
                       </div>
                     )}
                   </div>
