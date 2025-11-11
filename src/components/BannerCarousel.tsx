@@ -165,33 +165,23 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
                 className="relative w-full overflow-hidden cursor-pointer"
                 onClick={() => slide.href && navigate(slide.href)}
               >
-                <picture>
-                  <source 
-                    media="(max-width: 640px)" 
-                    srcSet={slide.image.replace('-medium', '-small')} 
-                  />
-                  <source 
-                    media="(min-width: 1024px)" 
-                    srcSet={slide.image.replace('-medium', '-large')} 
-                  />
-                  <img
-                    src={slide.image}
-                    alt="Partner banner"
-                    className="block w-full h-auto"
-                    loading="lazy"
-                    onError={(e) => {
-                      e.currentTarget.style.display = 'none';
-                      setInvalidSlugs(prev => new Set(prev).add(slide.slug));
-                      api?.scrollNext();
-                      
-                      const isPreview = window.location.hostname.includes('localhost') 
-                        || window.location.hostname.includes('lovable');
-                      if (isPreview) {
-                        console.warn(`⚠️ Skip slide (404): ${slide.slug} -> ${slide.image}`);
-                      }
-                    }}
-                  />
-                </picture>
+                <img
+                  src={slide.image}
+                  alt="Partner banner"
+                  className="block w-full h-auto"
+                  loading="lazy"
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none';
+                    setInvalidSlugs(prev => new Set(prev).add(slide.slug));
+                    api?.scrollNext();
+                    
+                    const isPreview = window.location.hostname.includes('localhost') 
+                      || window.location.hostname.includes('lovable');
+                    if (isPreview) {
+                      console.warn(`⚠️ Skip slide (404): ${slide.slug} -> ${slide.image}`);
+                    }
+                  }}
+                />
               </div>
             </CarouselItem>
           ))}
