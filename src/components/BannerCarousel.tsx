@@ -84,7 +84,7 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
   const isPreview = typeof window !== 'undefined' && (window.location.hostname.includes('localhost') || window.location.hostname.includes('lovable'));
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [containerWidth, setContainerWidth] = useState<number>(viewportWidth);
-  const band: 'small' | 'medium' | 'large' = viewportWidth >= 1280 ? 'large' : viewportWidth >= 768 ? 'medium' : 'small';
+  const band: 'small' | 'medium' | 'large' = viewportWidth >= 1024 ? 'large' : viewportWidth >= 768 ? 'medium' : 'small';
 
   useEffect(() => {
     const onResize = () => setViewportWidth(window.innerWidth);
@@ -242,12 +242,19 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
                   </div>
                 )}
                 {(() => {
-                  const cacheParam = imgBuster ? (slide.image.includes('?') ? `&${imgBuster}` : `?${imgBuster}`) : '';
-                  const src = `${slide.image}${cacheParam}`;
+                  // Utgå från filnamnet i data.image och bygg small/medium/large-varianter
+                  const base = slide.image
+                    .replace(/-(?:small|medium|large)\.png$/, '')
+                    .replace(/\.png$/, '');
+                  const cache = imgBuster ? `?${imgBuster}` : '';
+                  const small = `${base}-small.png${cache}`;
+                  const medium = `${base}-medium.png${cache}`;
+                  const large = `${base}-large.png${cache}`;
+                  const src = band === 'large' ? large : band === 'medium' ? medium : small;
 
                   return (
                     <img
-                      key={slide.slug}
+                      key={`${slide.slug}-${band}`}
                       src={src}
                       alt={`Partner banner: ${slide.slug}`}
                       className="block w-full h-auto"
