@@ -84,7 +84,7 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
   const isPreview = typeof window !== 'undefined' && (window.location.hostname.includes('localhost') || window.location.hostname.includes('lovable'));
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [containerWidth, setContainerWidth] = useState<number>(viewportWidth);
-  const band: 'small' | 'medium' | 'large' = containerWidth >= 1280 ? 'large' : containerWidth >= 768 ? 'medium' : 'small';
+  const band: 'small' | 'medium' | 'large' = viewportWidth >= 1280 ? 'large' : viewportWidth >= 768 ? 'medium' : 'small';
 
   useEffect(() => {
     const onResize = () => setViewportWidth(window.innerWidth);
