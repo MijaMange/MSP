@@ -31,7 +31,8 @@ export function useProducts(options: UseProductsOptions = {}) {
         setLoading(true);
         let query = supabase
           .from('products' as any)
-          .select('id,site_id,slug,name,category,description,features,is_featured,sort_order')
+          .select('id,site_id,slug,name,category,description,features,is_featured,sort_order,published')
+          .eq('published', true)
           .order('sort_order', { ascending: true });
 
         if (options.siteId) {
@@ -77,8 +78,9 @@ export function useProduct(slug: string, siteId?: string) {
         setLoading(true);
         let query = supabase
           .from('products' as any)
-          .select('id,site_id,slug,name,category,description,features,is_featured,sort_order')
-          .eq('slug', slug);
+          .select('id,site_id,slug,name,category,description,features,is_featured,sort_order,published')
+          .eq('slug', slug)
+          .eq('published', true);
 
         if (siteId) {
           query = query.eq('site_id', siteId);

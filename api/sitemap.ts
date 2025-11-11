@@ -36,7 +36,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const { data: products } = await supabase
       .from('products')
       .select('slug')
-      .eq('site_id', site.id);
+      .eq('site_id', site.id)
+      .eq('published', true);
 
     const productSlugs = products || [];
 

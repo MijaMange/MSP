@@ -48,6 +48,7 @@ const ProductPage = () => {
       <div className="min-h-screen flex flex-col">
         <Helmet>
           <title>Product Not Found | {brandName}</title>
+          <meta name="robots" content="noindex" />
         </Helmet>
         <Header />
         <main className="flex-1 flex items-center justify-center">
