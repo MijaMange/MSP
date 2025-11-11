@@ -56,7 +56,7 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
         <Particles3D />
       </div>
       
-      <div className="container max-w-5xl mx-auto px-4 pb-4 md:pb-6 relative z-[2]">
+      <div className="w-[90vw] md:w-[70vw] lg:w-[60vw] mx-auto px-4 pb-4 md:pb-6 relative z-[2]">
         <Carousel
           opts={{ 
             align: "center", 
