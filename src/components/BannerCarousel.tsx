@@ -40,29 +40,11 @@ function getBaseBannerName(filename: string): string {
   return match ? match[1] + '-banner' : '';
 }
 
-// Preload to measure intrinsic aspect ratio
-async function getImageRatio(url: string): Promise<number | null> {
-  return new Promise((resolve) => {
-    const img = new Image();
-    img.onload = () => {
-      resolve(img.naturalHeight ? img.naturalWidth / img.naturalHeight : null);
-    };
-    img.onerror = () => resolve(null);
-    img.src = url;
-  });
-}
-
 interface PromoSlide {
   slug: string;
   image: string;
   href?: string;
   weight: number | null;
-  ratioSmall?: number | null;
-  ratioMedium?: number | null;
-  ratioLarge?: number | null;
-  mobileSrc?: string;
-  tabletSrc?: string;
-  desktopSrc?: string;
 }
 
 interface BannerCarouselProps {
@@ -154,39 +136,7 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
           console.log('✅ Slides after product-filter:', filtered.length);
         }
 
-        // Compute intrinsic ratios for small/medium/large per slide
-        const withRatios = await Promise.all(
-          filtered.map(async (s) => {
-            const smallUrl = s.image.replace('-medium', '-small');
-            const mediumUrl = s.image;
-            const largeUrl = s.image.replace('-medium', '-large');
-            const [rS, rM, rL] = await Promise.all([
-              getImageRatio(smallUrl),
-              getImageRatio(mediumUrl),
-              getImageRatio(largeUrl),
-            ]);
-            return { ...s, ratioSmall: rS, ratioMedium: rM, ratioLarge: rL };
-          })
-        );
-
-        if (withRatios.length === 0) {
-          const allWithRatios = await Promise.all(
-            mapped.map(async (s) => {
-              const smallUrl = s.image.replace('-medium', '-small');
-              const mediumUrl = s.image;
-              const largeUrl = s.image.replace('-medium', '-large');
-              const [rS, rM, rL] = await Promise.all([
-                getImageRatio(smallUrl),
-                getImageRatio(mediumUrl),
-                getImageRatio(largeUrl),
-              ]);
-              return { ...s, ratioSmall: rS, ratioMedium: rM, ratioLarge: rL };
-            })
-          );
-          setSlides(allWithRatios);
-        } else {
-          setSlides(withRatios);
-        }
+        setSlides(filtered);
       } catch (err) {
         console.error('❌ Error loading promo slides:', err);
         setSlides([]);
@@ -244,34 +194,17 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
                   const medium = slide.image;
                   const large = slide.image.replace('-medium', '-large');
 
-                  const rS = slide.ratioSmall ?? null;
-                  const rM = slide.ratioMedium ?? null;
-                  const rL = slide.ratioLarge ?? null;
-
-                  const mobileSrc = (rS ?? rM ?? 0) < 1.6 ? small : medium;
-                  const desktopSrc = (rL ?? rM ?? 0) >= 1.8 ? large : medium;
-
-                  const isPreview = window.location.hostname.includes('localhost') || window.location.hostname.includes('lovable');
-                  if (isPreview) {
-                    console.log(`📐 ${slide.slug}: rS=${rS?.toFixed?.(2) ?? 'n/a'} rM=${rM?.toFixed?.(2) ?? 'n/a'} rL=${rL?.toFixed?.(2) ?? 'n/a'}`);
-                  }
-
                   return (
                     <picture>
-                      <source media="(max-width: 640px)" srcSet={mobileSrc} />
-                      <source media="(min-width: 1024px)" srcSet={desktopSrc} />
+                      <source media="(max-width: 640px)" srcSet={small} />
+                      <source media="(min-width: 1024px)" srcSet={large} />
                       <img
                         src={medium}
-                        alt={`Promo banner: ${slide.slug}`}
+                        alt={`Partner banner: ${slide.slug}`}
                         className="block w-full h-auto"
                         loading="lazy"
-                        onLoad={(e) => {
-                          if (isPreview) {
-                            const img = e.currentTarget as HTMLImageElement;
-                            console.log(`🖼️ ${slide.slug} currentSrc=${img.currentSrc} vw=${window.innerWidth} dpr=${window.devicePixelRatio}`);
-                          }
-                        }}
                         onError={(e) => {
+                          const isPreview = window.location.hostname.includes('localhost') || window.location.hostname.includes('lovable');
                           if (isPreview) console.warn(`⚠️ Banner 404: ${slide.slug} -> ${e.currentTarget.src}`);
                           setInvalidSlugs(prev => new Set(prev).add(slide.slug));
                           api?.scrollNext();
