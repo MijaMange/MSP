@@ -50,13 +50,13 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
       role="region" 
       aria-roledescription="carousel"
       aria-label="Partner Promotions"
-      className="relative w-full bg-background pt-16 md:pt-20 lg:pt-24 pb-4 md:pb-6 lg:pb-8 overflow-hidden">
+      className="relative w-full bg-white dark:bg-background pt-12 md:pt-16 pb-3 md:pb-4 overflow-hidden">
       {/* 3D Particles Background */}
       <div className="absolute inset-0 z-[1] opacity-30 pointer-events-none">
         <Particles3D />
       </div>
       
-      <div className="container max-w-[900px] mx-auto px-4 pb-6 md:pb-8 lg:pb-10 relative z-[2]">
+      <div className="container max-w-5xl mx-auto px-4 pb-4 md:pb-6 relative z-[2]">
         <Carousel
           opts={{ 
             align: "center", 
@@ -79,11 +79,11 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
                 aria-roledescription="slide"
                 aria-label={`${index + 1} of ${count}`}
               >
-                <article className="relative overflow-hidden rounded-2xl bg-background transition-all duration-500 ease-out max-h-[480px] lg:max-h-[400px]">
+                <article className="relative overflow-hidden rounded-xl bg-white dark:bg-card transition-all duration-500 ease-out max-h-[320px]">
                   <div className="flex flex-col lg:flex-row items-stretch gap-0 h-full">
                     {/* Left copy */}
-                    <div className="flex-1 flex flex-col justify-center p-5 md:p-6 lg:p-8 space-y-3 lg:space-y-4">
-                      <h2 className="text-xl md:text-2xl lg:text-3xl font-semibold text-foreground leading-[1.15] tracking-tight animate-fade-in">
+                    <div className="flex-1 flex flex-col justify-center p-4 md:p-5 lg:p-6 space-y-2.5 lg:space-y-3">
+                      <h2 className="text-lg md:text-xl lg:text-2xl font-semibold text-foreground leading-[1.15] tracking-tight animate-fade-in">
                         {(() => {
                           const title = p.data?.title ?? p.slug;
                           const companyName = p.data?.highlight;
@@ -112,33 +112,33 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
                         })()}
                       </h2>
                       {p.data?.body && (
-                        <p className="text-sm md:text-base text-muted-foreground max-w-xl leading-relaxed animate-fade-in">
+                        <p className="text-xs md:text-sm text-muted-foreground max-w-xl leading-relaxed animate-fade-in">
                           {p.data.body}
                         </p>
                       )}
                       {Array.isArray(p.data?.bullets) && p.data!.bullets.length > 0 && (
-                        <ul className="grid gap-2 sm:gap-3 animate-fade-in">
-                          {p.data!.bullets.slice(0, 4).map((bullet: string, i: number) => (
-                            <li key={i} className="flex items-start gap-3 text-foreground">
-                              <span className="flex-shrink-0 w-1 h-1 mt-2 rounded-full bg-muted-foreground">
+                        <ul className="grid gap-1.5 sm:gap-2 animate-fade-in">
+                          {p.data!.bullets.slice(0, 3).map((bullet: string, i: number) => (
+                            <li key={i} className="flex items-start gap-2 text-foreground">
+                              <span className="flex-shrink-0 w-1 h-1 mt-1.5 rounded-full bg-muted-foreground">
                               </span>
-                              <span className="text-sm md:text-base leading-relaxed">{bullet}</span>
+                              <span className="text-xs md:text-sm leading-relaxed">{bullet}</span>
                             </li>
                           ))}
                         </ul>
                       )}
                       {p.data?.cta && (
-                        <div className="pt-2 animate-fade-in flex flex-wrap gap-4">
+                        <div className="pt-1 animate-fade-in flex flex-wrap gap-3">
                           <a
                             href={p.data.cta.href}
-                            className="inline-flex items-center justify-center px-6 py-2.5 bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-[length:200%_100%] text-gray-900 font-semibold text-sm hover:bg-[position:100%_0] transition-all duration-500 shadow-lg hover:shadow-teal-400/50 active:scale-[0.97]"
+                            className="inline-flex items-center justify-center px-5 py-2 bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-[length:200%_100%] text-gray-900 font-semibold text-xs hover:bg-[position:100%_0] transition-all duration-500 shadow-lg hover:shadow-teal-400/50 active:scale-[0.97]"
                             aria-label={p.data.cta.label}
                           >
                             {p.data.cta.label}
                           </a>
                           <a
                             href="/products"
-                            className="inline-flex items-center justify-center px-6 py-2.5 border-2 border-foreground bg-transparent text-foreground font-semibold text-sm hover:bg-foreground/10 transition-all duration-200 active:scale-[0.97]"
+                            className="inline-flex items-center justify-center px-5 py-2 border-2 border-foreground bg-transparent text-foreground font-semibold text-xs hover:bg-foreground/10 transition-all duration-200 active:scale-[0.97]"
                             aria-label="See Our Products"
                           >
                             See Our Products
@@ -149,8 +149,8 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
 
                     {/* Right logo card */}
                     {p.data?.imageUrl && (
-                      <div className="flex-shrink-0 w-full lg:w-[280px] flex items-center justify-center p-5 lg:p-6">
-                        <div className="w-full h-full min-h-[180px] lg:min-h-[200px] flex items-center justify-center">
+                      <div className="flex-shrink-0 w-full lg:w-[240px] flex items-center justify-center p-4 lg:p-5">
+                        <div className="w-full h-full min-h-[140px] lg:min-h-[160px] flex items-center justify-center">
                           <img
                             src={
                               p.data.imageUrl.includes("aws-logo") ? awsLogo :
@@ -161,8 +161,8 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
                             alt={`${p.data?.highlight || p.slug} logo`}
                             className={`w-full h-auto object-contain opacity-90 ${
                               p.data.imageUrl.includes("aws-logo") || p.data.imageUrl.includes("hubspot-logo")
-                                ? "max-h-[180px] lg:max-h-[200px]"
-                                : "max-h-[140px] lg:max-h-[160px]"
+                                ? "max-h-[140px] lg:max-h-[160px]"
+                                : "max-h-[100px] lg:max-h-[120px]"
                             }`}
                             loading="lazy"
                             decoding="async"
@@ -180,7 +180,7 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
         {/* Pill Dots */}
         {count > 1 && (
           <div 
-            className="mt-8 flex items-center justify-center gap-1.5 opacity-20"
+            className="mt-5 flex items-center justify-center gap-1.5 opacity-20"
             role="tablist"
             aria-label="Carousel navigation"
           >
