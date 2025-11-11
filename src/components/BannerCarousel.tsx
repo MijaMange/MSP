@@ -269,35 +269,41 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
                     .replace(/\.png$/, '');
                   const addCache = (p: string) => (imgBuster ? `${p}?${imgBuster}` : p);
 
-                  // Deterministiskt val baserat på faktisk containerbredd (ignorerar DPR och UA-heuristik)
-                  let variant: 'small' | 'medium' | 'large' = 'small';
-                  if (containerWidth >= 1024) variant = 'large';
-                  else if (containerWidth >= 768) variant = 'medium';
-
-                  const src = addCache(`${base}-${variant}.png`);
+                  const small = addCache(`${base}-small.png`);
+                  const medium = addCache(`${base}-medium.png`);
+                  const large = addCache(`${base}-large.png`);
                   const fallback = addCache(slide.image.replace(/^\/?/, '/'));
 
                   return (
-                    <img
-                      key={`${slide.slug}-${variant}-${containerWidth}`}
-                      src={src}
-                      alt={`Partner banner: ${slide.slug}`}
-                      className="block w-full h-auto"
-                      loading="lazy"
-                      onLoad={(e) => {
-                        setLoadedVariant(prev => ({ ...prev, [slide.slug]: variant }));
-                        if (isPreview) console.log(`🧩 Banner loaded (deterministic): ${slide.slug} -> ${variant} (cw:${containerWidth}) url:${(e.currentTarget as HTMLImageElement).src}`);
-                      }}
-                      onError={(e) => {
-                        const img = e.currentTarget as HTMLImageElement;
-                        if (img.src !== fallback) {
-                          img.src = fallback;
-                          return;
-                        }
-                        setInvalidSlugs(prev => new Set(prev).add(slide.slug));
-                        api?.scrollNext();
-                      }}
-                    />
+                    <picture>
+                      <source media="(min-width: 1024px)" srcSet={large} />
+                      <source media="(min-width: 768px)" srcSet={medium} />
+                      <img
+                        key={`${slide.slug}`}
+                        src={small}
+                        alt={`Partner banner: ${slide.slug}`}
+                        className="block w-full h-auto"
+                        loading="lazy"
+                        onLoad={(e) => {
+                          const url = (e.currentTarget as HTMLImageElement).currentSrc || (e.currentTarget as HTMLImageElement).src;
+                          let variant: 'small' | 'medium' | 'large' = 'small';
+                          if (url.includes('-large')) variant = 'large';
+                          else if (url.includes('-medium') || url.includes('-ipad')) variant = 'medium';
+                          else if (url.includes('-small') || url.includes('-mobil')) variant = 'small';
+                          setLoadedVariant(prev => ({ ...prev, [slide.slug]: variant }));
+                          if (isPreview) console.log(`🧩 Banner loaded (picture): ${slide.slug} -> ${variant} (${url})`);
+                        }}
+                        onError={(e) => {
+                          const img = e.currentTarget as HTMLImageElement;
+                          if (img.src !== fallback) {
+                            img.src = fallback;
+                            return;
+                          }
+                          setInvalidSlugs(prev => new Set(prev).add(slide.slug));
+                          api?.scrollNext();
+                        }}
+                      />
+                    </picture>
                   );
                 })()}
               </div>
