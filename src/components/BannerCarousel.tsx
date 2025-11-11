@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getEntries } from '@/lib/site';
+import { supabase } from '@/integrations/supabase/client';
 import {
   Carousel,
   CarouselContent,
@@ -79,14 +80,33 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
           return { slug: entry.slug, image: normalized, href, weight: entry.weight ?? null };
         });
 
+        // Fetch product slugs for this site and filter slides to only those with matching products
+        const { data: products, error: prodErr } = await supabase
+          .from('products' as any)
+          .select('slug')
+          .eq('site_id', siteId);
+        if (prodErr) {
+          console.warn('⚠️ Failed to load products for banner filtering:', prodErr.message);
+        }
+        const allowed = new Set((products || []).map((p: any) => String(p.slug)));
+
+        const filtered = mapped.filter((s) => {
+          if (!s.href) return false;
+          const m = s.href.match(/^\/?product\/(.+)$/i);
+          const target = m ? m[1] : '';
+          return target && allowed.has(target);
+        });
+
         // Debug log only in preview
         const isPreview = window.location.hostname.includes('localhost') 
           || window.location.hostname.includes('lovable');
         if (isPreview) {
           console.log('🎞️ Promo entries fetched:', entries.length);
-          console.table(mapped.map(m => ({ slug: m.slug, image: m.image, weight: m.weight })));
+          console.table(mapped.map(m => ({ slug: m.slug, image: m.image, weight: m.weight, href: m.href })));
+          console.log('✅ Allowed product slugs:', [...allowed]);
+          console.log('✅ Slides after product-filter:', filtered.length);
         }
-        setSlides(mapped);
+        setSlides(filtered);
       } catch (err) {
         console.error('❌ Error loading promo slides:', err);
         setSlides([]);
