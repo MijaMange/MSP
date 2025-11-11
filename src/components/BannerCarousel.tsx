@@ -125,8 +125,8 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
   }
 
   return (
-    <section className="w-full bg-gradient-to-b from-[#f7f8fa] via-[#eff1f4] to-white dark:from-gray-900 dark:via-gray-800/50 dark:to-background pt-12 md:pt-16 pb-8 md:pb-12">
-      <div className="w-[92vw] md:w-[86vw] lg:w-[82vw] mx-auto shadow-xl rounded-lg overflow-hidden">
+    <section className="w-full bg-white dark:bg-background pt-8 md:pt-12 pb-8 md:pb-12">
+      <div className="w-[92vw] md:w-[86vw] lg:w-[82vw] mx-auto">
         <Carousel
           opts={{
             align: 'center',
@@ -145,7 +145,7 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
           {slides.filter(s => !invalidSlugs.has(s.slug)).map((slide) => (
             <CarouselItem key={slide.slug} className="basis-full">
               <div 
-                className="relative w-full overflow-hidden bg-transparent cursor-pointer border-0 ring-0 shadow-none"
+                className="relative w-full overflow-hidden cursor-pointer"
                 onClick={() => slide.href && navigate(slide.href)}
               >
                 <img
