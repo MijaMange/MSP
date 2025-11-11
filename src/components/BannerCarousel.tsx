@@ -81,6 +81,7 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
   const [api, setApi] = useState<CarouselApi | undefined>(undefined);
   const [invalidSlugs, setInvalidSlugs] = useState<Set<string>>(new Set());
   const [loadedVariant, setLoadedVariant] = useState<Record<string, 'small' | 'medium' | 'large'>>({});
+  const [variantIndex, setVariantIndex] = useState<Record<string, number>>({});
   const [viewportWidth, setViewportWidth] = useState<number>(typeof window !== 'undefined' ? window.innerWidth : 0);
   const [imgBuster] = useState<string>(() => `v=${Math.floor(Date.now()/60000)}`);
   const isPreview = typeof window !== 'undefined' && (window.location.hostname.includes('localhost') || window.location.hostname.includes('lovable'));
@@ -257,36 +258,41 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
                   const ipad = `${base}-ipad.png${cache}`;
                   const large = `${base}-large.png${cache}`;
 
+                  const priority = band === 'large' ? [large, ipad, mobil] : band === 'medium' ? [ipad, large, mobil] : [mobil, ipad, large];
+                  const idx = variantIndex[slide.slug] ?? 0;
+                  const src = priority[Math.min(idx, priority.length - 1)];
+
                   return (
-                    <picture key={`${slide.slug}-${imgBuster}`}>
-                      <source media="(min-width: 1024px)" srcSet={large} />
-                      <source media="(min-width: 768px)" srcSet={ipad} />
-                      <img
-                        src={mobil}
-                        alt={`Partner banner: ${slide.slug}`}
-                        className="block w-full h-auto"
-                        loading="lazy"
-                        sizes="100vw"
-                        onLoad={(e) => {
-                          const el = e.currentTarget as HTMLImageElement;
-                          const url = el.currentSrc || el.src;
-                          let variant: 'small' | 'medium' | 'large' = 'small';
-                          if (url.includes('-large')) variant = 'large';
-                          else if (url.includes('-ipad') || url.includes('-medium')) variant = 'medium';
-                          else if (url.includes('-mobil') || url.includes('-small')) variant = 'small';
-                          setLoadedVariant(prev => ({ ...prev, [slide.slug]: variant }));
-                          if (isPreview) {
-                            console.log(`🧩 Banner loaded: ${slide.slug} -> ${variant} (${url}) @ ${window.innerWidth}px, cw:${containerWidth}px`);
-                          }
-                        }}
-                        onError={(e) => {
-                          const isPreview = window.location.hostname.includes('localhost') || window.location.hostname.includes('lovable');
-                          if (isPreview) console.warn(`⚠️ Banner 404: ${slide.slug} -> ${e.currentTarget.src}`);
+                    <img
+                      key={`${slide.slug}-${band}-${idx}`}
+                      src={src}
+                      alt={`Partner banner: ${slide.slug}`}
+                      className="block w-full h-auto"
+                      loading="lazy"
+                      sizes="100vw"
+                      onLoad={(e) => {
+                        const el = e.currentTarget as HTMLImageElement;
+                        const url = el.currentSrc || el.src;
+                        let variant: 'small' | 'medium' | 'large' = 'small';
+                        if (url.includes('-large')) variant = 'large';
+                        else if (url.includes('-ipad') || url.includes('-medium')) variant = 'medium';
+                        else if (url.includes('-mobil') || url.includes('-small')) variant = 'small';
+                        setLoadedVariant(prev => ({ ...prev, [slide.slug]: variant }));
+                        if (isPreview) {
+                          console.log(`🧩 Banner loaded: ${slide.slug} -> ${variant} (${url}) @ ${window.innerWidth}px, cw:${containerWidth}px`);
+                        }
+                      }}
+                      onError={() => {
+                        const current = variantIndex[slide.slug] ?? 0;
+                        if (current + 1 < priority.length) {
+                          setVariantIndex(prev => ({ ...prev, [slide.slug]: current + 1 }));
+                        } else {
+                          if (isPreview) console.warn(`⚠️ Banner all variants failed: ${slide.slug} -> [${priority.join(', ')}]`);
                           setInvalidSlugs(prev => new Set(prev).add(slide.slug));
                           api?.scrollNext();
-                        }}
-                      />
-                    </picture>
+                        }
+                      }}
+                    />
                   );
                 })()}
               </div>
