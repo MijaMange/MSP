@@ -151,7 +151,7 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
                 <img
                   src={slide.image}
                   alt="Partner banner"
-                  className="block w-full h-auto object-contain [clip-path:inset(40px)] md:[clip-path:inset(56px)] lg:[clip-path:inset(72px)] outline-none ring-0 shadow-none"
+                  className="block w-full h-auto object-cover"
                   loading="eager"
                   onError={(e) => {
                     e.currentTarget.style.display = 'none';
