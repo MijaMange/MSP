@@ -41,15 +41,21 @@ export const Header = ({
     featured: true 
   });
 
-  // Fallbacks from localStorage (align with Footer)
-  const [storedLogoUrl, setStoredLogoUrl] = useState('');
-  const [storedTenantName, setStoredTenantName] = useState('');
+  // Logo from Supabase entries
+  const [logoFromEntries, setLogoFromEntries] = useState('');
   useEffect(() => {
-    try {
-      setStoredLogoUrl(localStorage.getItem('logoUrl') || '');
-      setStoredTenantName(localStorage.getItem('tenantName') || '');
-    } catch {}
-  }, []);
+    if (!siteData?.site?.id) return;
+    
+    // Fetch logo from entries where kind='header' AND slug='default'
+    import('@/lib/site').then(({ getEntry }) => {
+      getEntry(siteData.site.id, 'settings', 'default').then((entry) => {
+        if (entry?.data && typeof entry.data === 'object' && 'logoUrl' in entry.data) {
+          const url = String((entry.data as any).logoUrl || '');
+          setLogoFromEntries(url);
+        }
+      });
+    });
+  }, [siteData?.site?.id]);
 
   const normalize = (p?: string) => {
     if (!p) return p;
@@ -61,18 +67,17 @@ export const Header = ({
     new Set(products.map(p => p.category).filter(Boolean))
   ).slice(0, 6); // Max 6 categories in dropdown
 
-  // Use content from Supabase header entry, fallback to props
+  // Use content from Supabase
   const headerData = siteData?.content?.header as any;
   const brandName = headerData?.brandName 
     || siteData?.content?.site?.brand_name 
-    || storedTenantName
     || tenantName 
     || config.tenantName;
   
   const logoImage = normalize(
-    headerData?.logoUrl 
+    logoFromEntries
+      || headerData?.logoUrl 
       || siteData?.content?.site?.logo_url 
-      || storedLogoUrl 
       || logoUrl
   ) || '/stronglink-logo.svg';
 

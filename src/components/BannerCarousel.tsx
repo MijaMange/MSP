@@ -57,8 +57,13 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
           return { slug: entry.slug, image: normalized, weight: entry.weight ?? null };
         });
 
-        console.log('🎞️ Promo entries fetched:', entries.length);
-        console.log('🎞️ Image URLs:', mapped.map(m => m.image));
+        // Debug log only in preview
+        const isPreview = window.location.hostname.includes('localhost') 
+          || window.location.hostname.includes('lovable');
+        if (isPreview) {
+          console.log('🎞️ Promo entries fetched:', entries.length);
+          console.table(mapped.map(m => ({ slug: m.slug, image: m.image, weight: m.weight })));
+        }
         setSlides(mapped);
       } catch (err) {
         console.error('❌ Error loading promo slides:', err);
@@ -103,11 +108,16 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
                   className="w-full h-full object-cover"
                   loading="eager"
                   onError={(e) => {
-                    // Dölj brutna bilder och hoppa vidare till nästa slide
                     e.currentTarget.style.display = 'none';
                     setInvalidSlugs(prev => new Set(prev).add(slide.slug));
                     api?.scrollNext();
-                    console.warn(`Skip slide (404): ${slide.slug} -> ${slide.image}`);
+                    
+                    // Log only in preview
+                    const isPreview = window.location.hostname.includes('localhost') 
+                      || window.location.hostname.includes('lovable');
+                    if (isPreview) {
+                      console.warn(`⚠️ Skip slide (404): ${slide.slug} -> ${slide.image}`);
+                    }
                   }}
                 />
               </div>
