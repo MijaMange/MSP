@@ -86,34 +86,18 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
             ? imageRaw
             : `/${imageRaw}`;
           
-          let href = (data?.href || '').toString();
-          const baseName = getBaseBannerName(normalized);
-
-          // Normalize href to canonical product slug so filtering matches existing products
-          const aliasMap: Record<string, string> = {
-            aws: 'amazon-web-services',
-            azure: 'microsoft-azure',
-            dropbox: 'dropbox-business',
-            stronglink: 'stronglink-email-security',
-          };
-
-          const hrefMatch = href.match(/^\/?product\/(.+)$/i);
-          let slugFromHref = hrefMatch ? hrefMatch[1] : '';
-
-          if (!slugFromHref && baseName && BANNER_TO_SLUG[baseName]) {
-            slugFromHref = BANNER_TO_SLUG[baseName];
+          let href = data?.href || '';
+          if (!href) {
+            const baseName = getBaseBannerName(normalized);
+            if (baseName && BANNER_TO_SLUG[baseName]) {
+              href = `/product/${BANNER_TO_SLUG[baseName]}`;
+            }
           }
-
-          if (slugFromHref && aliasMap[slugFromHref]) {
-            slugFromHref = aliasMap[slugFromHref];
-          }
-
-          href = slugFromHref ? `/product/${slugFromHref}` : href;
           
           return { slug: entry.slug, image: normalized, href, weight: entry.weight ?? null };
         });
 
-        // Fetch product slugs for this site and filter slides to only those with matching products
+        // Fetch product slugs and match against normalized hrefs
         const { data: products, error: prodErr } = await supabase
           .from('products' as any)
           .select('slug')
@@ -121,13 +105,25 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
         if (prodErr) {
           console.warn('⚠️ Failed to load products for banner filtering:', prodErr.message);
         }
-        const allowed = new Set((products || []).map((p: any) => String(p.slug)));
+        const productSlugs = new Set((products || []).map((p: any) => String(p.slug)));
+        
+        // Alias mapping för att matcha korta slugs mot riktiga produkt-slugs
+        const aliasMap: Record<string, string> = {
+          'aws': 'amazon-web-services',
+          'azure': 'microsoft-azure', 
+          'dropbox': 'dropbox-business',
+          'stronglink': 'stronglink-email-security',
+        };
 
         const filtered = mapped.filter((s) => {
           if (!s.href) return false;
           const m = s.href.match(/^\/?product\/(.+)$/i);
-          const target = m ? m[1] : '';
-          return target && allowed.has(target);
+          let slug = m ? m[1] : '';
+          // Normalisera via alias om den finns
+          if (slug && aliasMap[slug]) {
+            slug = aliasMap[slug];
+          }
+          return slug && productSlugs.has(slug);
         });
 
         // Debug log only in preview
@@ -136,7 +132,7 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
         if (isPreview) {
           console.log('🎞️ Promo entries fetched:', entries.length);
           console.table(mapped.map(m => ({ slug: m.slug, image: m.image, weight: m.weight, href: m.href })));
-          console.log('✅ Allowed product slugs:', [...allowed]);
+          console.log('✅ Allowed product slugs:', [...productSlugs]);
           console.log('✅ Slides after product-filter:', filtered.length);
         }
         setSlides(filtered);
@@ -181,21 +177,28 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
                 className="relative w-full overflow-hidden cursor-pointer"
                 onClick={() => slide.href && navigate(slide.href)}
               >
-                <img
-                  srcSet={`${slide.image.replace('-medium', '-small')} 640w, ${slide.image} 1024w, ${slide.image.replace('-medium', '-large')} 1920w`}
-                  sizes="(max-width: 640px) 95vw, (max-width: 1024px) 90vw, 82vw"
-                  src={slide.image}
-                  alt="Partner banner"
-                  className="block w-full h-auto"
-                  loading="lazy"
-                  onError={(e) => {
-                    e.currentTarget.src = slide.image;
-                    setInvalidSlugs(prev => new Set(prev).add(slide.slug));
-                    api?.scrollNext();
-                    const isPreview = window.location.hostname.includes('localhost') || window.location.hostname.includes('lovable');
-                    if (isPreview) console.warn(`⚠️ Skip slide (404): ${slide.slug} -> ${slide.image}`);
-                  }}
-                />
+                <picture>
+                  <source 
+                    media="(max-width: 640px)" 
+                    srcSet={slide.image.replace('-medium', '-small')} 
+                  />
+                  <source 
+                    media="(min-width: 1024px)" 
+                    srcSet={slide.image.replace('-medium', '-large')} 
+                  />
+                  <img
+                    src={slide.image}
+                    alt="Partner banner"
+                    className="block w-full h-auto"
+                    loading="lazy"
+                    onError={(e) => {
+                      const isPreview = window.location.hostname.includes('localhost') || window.location.hostname.includes('lovable');
+                      if (isPreview) console.warn(`⚠️ Banner 404: ${slide.slug} -> ${e.currentTarget.src}`);
+                      setInvalidSlugs(prev => new Set(prev).add(slide.slug));
+                      api?.scrollNext();
+                    }}
+                  />
+                </picture>
               </div>
             </CarouselItem>
           ))}
