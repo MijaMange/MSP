@@ -255,7 +255,7 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
                 onClick={() => slide.href && navigate(slide.href)}
               >
                 {isPreview && (
-                  <div className="absolute left-2 top-2 z-10 rounded px-2 py-1 text-xs bg-background/80 text-foreground border border-border/50">
+                  <div className="hidden absolute left-2 top-2 z-10 rounded px-2 py-1 text-xs bg-background/80 text-foreground">
                     {(() => {
                       const v = loadedVariant[slide.slug];
                       const label = v === 'large' ? 'large' : v === 'medium' ? 'ipad' : v === 'small' ? 'mobil' : 'loading';
