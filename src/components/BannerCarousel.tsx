@@ -37,7 +37,7 @@ const BANNER_TO_SLUG: Record<string, string> = {
 // Extract base filename without size suffix
 function getBaseBannerName(filename: string): string {
   const match = filename.match(/\/([^/]+)-(?:small|medium|large)\.png$/);
-  return match ? match[1] + '-banner' : '';
+  return match ? match[1] : '';
 }
 
 interface PromoSlide {
