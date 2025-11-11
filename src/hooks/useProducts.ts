@@ -38,60 +38,49 @@ export function useProducts(options: UseProductsOptions = {}) {
     async function fetchProducts() {
       try {
         setLoading(true);
-        let query = supabase
-          .from('entries')
-          .select('*')
-          .eq('kind', 'product');
+        let query = (supabase as any)
+          .from('products')
+          .select('*');
 
         if (options.siteId) {
           query = query.eq('site_id', options.siteId);
         }
 
-        const { data, error: fetchError } = await query;
+        if (options.category) {
+          query = query.eq('category', options.category);
+        }
+
+        if (options.featured !== undefined) {
+          query = query.eq('is_featured', options.featured);
+        }
+
+        const { data, error: fetchError } = await query.order('sort_order', { ascending: true });
 
         if (fetchError) throw fetchError;
 
-        // Parse data from JSON entries
-        const parsedProducts = (data || []).map((entry: any) => {
-          const productData = typeof entry.data === 'string' 
-            ? JSON.parse(entry.data) 
-            : entry.data || {};
-          
-          return {
-            id: entry.id,
-            site_id: entry.site_id,
-            slug: entry.slug,
-            category: productData.category || '',
-            name: productData.name || productData.title || '',
-            description: productData.description || '',
-            long_description: productData.long_description || productData.product_long_description,
-            features: productData.features || [],
-            bullet_points: productData.bullet_points || productData.product_highlights || [],
-            faq: productData.faq || productData.product_faq || [],
-            is_featured: productData.is_featured || false,
-            sort_order: productData.sort_order || 0,
-            meta_title: productData.meta_title || productData.product_meta_title,
-            meta_description: productData.meta_description || productData.product_meta_description,
-            og_title: productData.og_title || productData.product_og_title,
-            og_description: productData.og_description || productData.product_og_description,
-            cta_text: productData.cta_text,
-            cta_url: productData.cta_url,
-          } as Product;
-        });
+        // Map database columns to Product interface
+        const mappedProducts = (data || []).map((row: any) => ({
+          id: row.id,
+          site_id: row.site_id,
+          slug: row.slug,
+          category: row.category || '',
+          name: row.product_name || '',
+          description: row.description || '',
+          long_description: row.product_long_description,
+          features: row.product_features || [],
+          bullet_points: row.product_highlights || [],
+          faq: row.product_faq || [],
+          is_featured: row.is_featured || false,
+          sort_order: row.sort_order || 0,
+          meta_title: row.product_meta_title,
+          meta_description: row.product_meta_description,
+          og_title: row.product_og_title,
+          og_description: row.product_og_description,
+          cta_text: row.cta_text,
+          cta_url: row.cta_url,
+        } as Product));
 
-        // Apply filters
-        let filtered = parsedProducts;
-        if (options.category) {
-          filtered = filtered.filter(p => p.category === options.category);
-        }
-        if (options.featured !== undefined) {
-          filtered = filtered.filter(p => p.is_featured === options.featured);
-        }
-
-        // Sort by sort_order
-        filtered.sort((a, b) => a.sort_order - b.sort_order);
-
-        setProducts(filtered);
+        setProducts(mappedProducts);
         setError(null);
       } catch (err) {
         console.error('Error fetching products:', err);
@@ -116,10 +105,9 @@ export function useProduct(slug: string, siteId?: string) {
     async function fetchProduct() {
       try {
         setLoading(true);
-        let query = supabase
-          .from('entries')
+        let query = (supabase as any)
+          .from('products')
           .select('*')
-          .eq('kind', 'product')
           .eq('slug', slug);
 
         if (siteId) {
@@ -131,29 +119,25 @@ export function useProduct(slug: string, siteId?: string) {
         if (fetchError) throw fetchError;
 
         if (data) {
-          const productData = typeof data.data === 'string' 
-            ? JSON.parse(data.data) 
-            : data.data || {};
-
           setProduct({
             id: data.id,
             site_id: data.site_id,
             slug: data.slug,
-            category: productData.category || '',
-            name: productData.name || productData.title || '',
-            description: productData.description || '',
-            long_description: productData.long_description || productData.product_long_description,
-            features: productData.features || [],
-            bullet_points: productData.bullet_points || productData.product_highlights || [],
-            faq: productData.faq || productData.product_faq || [],
-            is_featured: productData.is_featured || false,
-            sort_order: productData.sort_order || 0,
-            meta_title: productData.meta_title || productData.product_meta_title,
-            meta_description: productData.meta_description || productData.product_meta_description,
-            og_title: productData.og_title || productData.product_og_title,
-            og_description: productData.og_description || productData.product_og_description,
-            cta_text: productData.cta_text,
-            cta_url: productData.cta_url,
+            category: data.category || '',
+            name: data.product_name || '',
+            description: data.description || '',
+            long_description: data.product_long_description,
+            features: data.product_features || [],
+            bullet_points: data.product_highlights || [],
+            faq: data.product_faq || [],
+            is_featured: data.is_featured || false,
+            sort_order: data.sort_order || 0,
+            meta_title: data.product_meta_title,
+            meta_description: data.product_meta_description,
+            og_title: data.product_og_title,
+            og_description: data.product_og_description,
+            cta_text: data.cta_text,
+            cta_url: data.cta_url,
           });
         } else {
           setProduct(null);
