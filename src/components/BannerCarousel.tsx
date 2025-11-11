@@ -57,8 +57,10 @@ const SLUG_TO_BASE: Record<string, string> = {
 
 // Extract base filename without size suffix
 function getBaseBannerName(filename: string): string {
-  const match = filename.match(/\/([^/]+)-(?:small|medium|large)\.png$/);
-  return match ? match[1] : '';
+  const withSuffix = filename.match(/\/([^/]+?)-(?:mobil|ipad|large|small|medium)\.png$/);
+  if (withSuffix) return withSuffix[1];
+  const withoutSuffix = filename.match(/\/([^/]+)\.png$/);
+  return withoutSuffix ? withoutSuffix[1] : '';
 }
 
 interface PromoSlide {
@@ -238,19 +240,23 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
               >
                 {isPreview && (
                   <div className="absolute left-2 top-2 z-10 rounded px-2 py-1 text-xs bg-background/80 text-foreground border border-border/50">
-                    {(loadedVariant[slide.slug] ?? 'loading')} • vw:{viewportWidth}px • cw:{containerWidth}px
+                    {(() => {
+                      const v = loadedVariant[slide.slug];
+                      const label = v === 'large' ? 'large' : v === 'medium' ? 'ipad' : v === 'small' ? 'mobil' : 'loading';
+                      return `${label} • vw:${viewportWidth}px • cw:${containerWidth}px`;
+                    })()}
                   </div>
                 )}
                 {(() => {
-                  // Utgå från filnamnet i data.image och bygg small/medium/large-varianter
+                  // Bygg varianter enligt suffix: -mobil, -ipad, -large
                   const base = slide.image
-                    .replace(/-(?:small|medium|large)\.png$/, '')
+                    .replace(/-(?:mobil|ipad|large|small|medium)\.png$/, '')
                     .replace(/\.png$/, '');
                   const cache = imgBuster ? `?${imgBuster}` : '';
-                  const small = `${base}-small.png${cache}`;
-                  const medium = `${base}-medium.png${cache}`;
+                  const mobil = `${base}-mobil.png${cache}`;
+                  const ipad = `${base}-ipad.png${cache}`;
                   const large = `${base}-large.png${cache}`;
-                  const src = band === 'large' ? large : band === 'medium' ? medium : small;
+                  const src = band === 'large' ? large : band === 'medium' ? ipad : mobil;
 
                   return (
                     <img
@@ -265,7 +271,8 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
                         const url = el.currentSrc || el.src;
                         let variant: 'small' | 'medium' | 'large' = 'small';
                         if (url.includes('-large')) variant = 'large';
-                        else if (url.includes('-medium')) variant = 'medium';
+                        else if (url.includes('-ipad') || url.includes('-medium')) variant = 'medium';
+                        else if (url.includes('-mobil') || url.includes('-small')) variant = 'small';
                         setLoadedVariant(prev => ({ ...prev, [slide.slug]: variant }));
                         if (isPreview) {
                           console.log(`🧩 Banner loaded: ${slide.slug} -> ${variant} (${url}) @ ${window.innerWidth}px, cw:${containerWidth}px`);
