@@ -5,16 +5,21 @@ import { supabase } from '@/integrations/supabase/client';
 export interface Product {
   id: string;
   site_id: string;
-  category: string;
+  category_id?: string;
+  brand?: string;
   name: string;
   slug: string;
-  description: string;
-  long_description?: string;
-  features: string[];
+  status?: string;
+  product_h1?: string;
+  product_subheading?: string;
+  description: string; // Mapped from product_subheading
+  long_description?: string; // Mapped from product_long_description
+  features: string[]; // Mapped from product_highlights
   bullet_points?: string[];
   faq?: Array<{ question: string; answer: string }>;
-  is_featured: boolean;
-  sort_order: number;
+  category: string; // Will need to join or use a default
+  is_featured: boolean; // Derived from status or default
+  sort_order: number; // Default ordering
   meta_title?: string;
   meta_description?: string;
   og_title?: string;
@@ -59,25 +64,31 @@ export function useProducts(options: UseProductsOptions = {}) {
         if (fetchError) throw fetchError;
 
         // Map database columns to Product interface
-        const mappedProducts = (data || []).map((row: any) => ({
+        const mappedProducts = (data || []).map((row: any, index: number) => ({
           id: row.id,
           site_id: row.site_id,
+          category_id: row.category_id,
+          brand: row.brand,
           slug: row.slug,
-          category: row.category || '',
-          name: row.product_name || '',
-          description: row.description || '',
+          status: row.status,
+          product_h1: row.product_h1,
+          product_subheading: row.product_subheading,
+          // Map to expected interface fields
+          name: row.name || '',
+          category: row.brand || 'General', // Use brand as category for now
+          description: row.product_subheading || '',
           long_description: row.product_long_description,
-          features: row.product_features || [],
-          bullet_points: row.product_highlights || [],
-          faq: row.product_faq || [],
-          is_featured: row.is_featured || false,
-          sort_order: row.sort_order || 0,
-          meta_title: row.product_meta_title,
-          meta_description: row.product_meta_description,
-          og_title: row.product_og_title,
-          og_description: row.product_og_description,
-          cta_text: row.cta_text,
-          cta_url: row.cta_url,
+          features: Array.isArray(row.product_highlights) ? row.product_highlights : [],
+          bullet_points: Array.isArray(row.product_highlights) ? row.product_highlights : [],
+          faq: Array.isArray(row.product_faq) ? row.product_faq : [],
+          is_featured: row.status === 'active', // Consider active products as featured
+          sort_order: index, // Use array index as sort order
+          meta_title: row.meta_title,
+          meta_description: row.meta_description,
+          og_title: row.og_title,
+          og_description: row.og_description,
+          cta_text: undefined,
+          cta_url: undefined,
         } as Product));
 
         setProducts(mappedProducts);
@@ -122,22 +133,28 @@ export function useProduct(slug: string, siteId?: string) {
           setProduct({
             id: data.id,
             site_id: data.site_id,
+            category_id: data.category_id,
+            brand: data.brand,
             slug: data.slug,
-            category: data.category || '',
-            name: data.product_name || '',
-            description: data.description || '',
+            status: data.status,
+            product_h1: data.product_h1,
+            product_subheading: data.product_subheading,
+            // Map to expected interface
+            name: data.name || '',
+            category: data.brand || 'General',
+            description: data.product_subheading || '',
             long_description: data.product_long_description,
-            features: data.product_features || [],
-            bullet_points: data.product_highlights || [],
-            faq: data.product_faq || [],
-            is_featured: data.is_featured || false,
-            sort_order: data.sort_order || 0,
-            meta_title: data.product_meta_title,
-            meta_description: data.product_meta_description,
-            og_title: data.product_og_title,
-            og_description: data.product_og_description,
-            cta_text: data.cta_text,
-            cta_url: data.cta_url,
+            features: Array.isArray(data.product_highlights) ? data.product_highlights : [],
+            bullet_points: Array.isArray(data.product_highlights) ? data.product_highlights : [],
+            faq: Array.isArray(data.product_faq) ? data.product_faq : [],
+            is_featured: data.status === 'active',
+            sort_order: 0,
+            meta_title: data.meta_title,
+            meta_description: data.meta_description,
+            og_title: data.og_title,
+            og_description: data.og_description,
+            cta_text: undefined,
+            cta_url: undefined,
           });
         } else {
           setProduct(null);
