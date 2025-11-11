@@ -56,7 +56,7 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
         <Particles3D />
       </div>
       
-      <div className="container max-w-[1040px] mx-auto px-4 pb-8 md:pb-12 lg:pb-16 relative z-[2]">
+      <div className="container max-w-[900px] mx-auto px-4 pb-6 md:pb-8 lg:pb-10 relative z-[2]">
         <Carousel
           opts={{ 
             align: "center", 
@@ -79,11 +79,11 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
                 aria-roledescription="slide"
                 aria-label={`${index + 1} of ${count}`}
               >
-                <article className="relative overflow-hidden rounded-2xl bg-background transition-all duration-500 ease-out">
+                <article className="relative overflow-hidden rounded-2xl bg-background transition-all duration-500 ease-out max-h-[480px] lg:max-h-[400px]">
                   <div className="flex flex-col lg:flex-row items-stretch gap-0 h-full">
                     {/* Left copy */}
-                    <div className="flex-1 flex flex-col justify-center p-6 md:p-8 lg:p-12 space-y-4 lg:space-y-5">
-                      <h2 className="text-2xl md:text-3xl lg:text-4xl font-semibold text-foreground leading-[1.15] tracking-tight animate-fade-in">
+                    <div className="flex-1 flex flex-col justify-center p-5 md:p-6 lg:p-8 space-y-3 lg:space-y-4">
+                      <h2 className="text-xl md:text-2xl lg:text-3xl font-semibold text-foreground leading-[1.15] tracking-tight animate-fade-in">
                         {(() => {
                           const title = p.data?.title ?? p.slug;
                           const companyName = p.data?.highlight;
@@ -149,8 +149,8 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
 
                     {/* Right logo card */}
                     {p.data?.imageUrl && (
-                      <div className="flex-shrink-0 w-full lg:w-[320px] flex items-center justify-center p-6 lg:p-10">
-                        <div className="w-full h-full min-h-[220px] lg:min-h-[260px] flex items-center justify-center">
+                      <div className="flex-shrink-0 w-full lg:w-[280px] flex items-center justify-center p-5 lg:p-6">
+                        <div className="w-full h-full min-h-[180px] lg:min-h-[200px] flex items-center justify-center">
                           <img
                             src={
                               p.data.imageUrl.includes("aws-logo") ? awsLogo :
@@ -161,8 +161,8 @@ export default function PartnerPromoBanner({ items }: PartnerPromoBannerProps) {
                             alt={`${p.data?.highlight || p.slug} logo`}
                             className={`w-full h-auto object-contain opacity-90 ${
                               p.data.imageUrl.includes("aws-logo") || p.data.imageUrl.includes("hubspot-logo")
-                                ? "max-h-[220px] lg:max-h-[280px]"
-                                : "max-h-[180px] lg:max-h-[220px]"
+                                ? "max-h-[180px] lg:max-h-[200px]"
+                                : "max-h-[140px] lg:max-h-[160px]"
                             }`}
                             loading="lazy"
                             decoding="async"
