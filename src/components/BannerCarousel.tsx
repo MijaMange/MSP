@@ -242,41 +242,36 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
                   </div>
                 )}
                 {(() => {
-                  const base = slide.image
-                    .replace(/-(?:small|medium|large)\.png$/, '')
-                    .replace(/\.png$/, '');
-                  const cache = imgBuster ? `?${imgBuster}` : '';
-                  const small = `${base}-small.png${cache}`;
-                  const medium = `${base}-medium.png${cache}`;
-                  const large = `${base}-large.png${cache}`;
+                  const cacheParam = imgBuster ? (slide.image.includes('?') ? `&${imgBuster}` : `?${imgBuster}`) : '';
+                  const src = `${slide.image}${cacheParam}`;
 
-                    return (
-                      <img
-                        key={`${slide.slug}-${band}`}
-                        src={band === 'large' ? large : band === 'medium' ? medium : small}
-                        alt={`Partner banner: ${slide.slug}`}
-                        className="block w-full h-auto"
-                        loading="lazy"
-                        sizes="100vw"
-                        onLoad={(e) => {
-                          const el = e.currentTarget as HTMLImageElement;
-                          const url = el.currentSrc || el.src;
-                          let variant: 'small' | 'medium' | 'large' = 'small';
-                          if (url.includes('-large')) variant = 'large';
-                          else if (url.includes('-medium')) variant = 'medium';
-                          setLoadedVariant(prev => ({ ...prev, [slide.slug]: variant }));
-                          if (isPreview) {
-                            console.log(`🧩 Banner loaded: ${slide.slug} -> ${variant} (${url}) @ ${window.innerWidth}px, cw:${containerWidth}px`);
-                          }
-                        }}
-                        onError={(e) => {
-                          const isPreview = window.location.hostname.includes('localhost') || window.location.hostname.includes('lovable');
-                          if (isPreview) console.warn(`⚠️ Banner 404: ${slide.slug} -> ${e.currentTarget.src}`);
-                          setInvalidSlugs(prev => new Set(prev).add(slide.slug));
-                          api?.scrollNext();
-                        }}
-                      />
-                    );
+                  return (
+                    <img
+                      key={slide.slug}
+                      src={src}
+                      alt={`Partner banner: ${slide.slug}`}
+                      className="block w-full h-auto"
+                      loading="lazy"
+                      sizes="100vw"
+                      onLoad={(e) => {
+                        const el = e.currentTarget as HTMLImageElement;
+                        const url = el.currentSrc || el.src;
+                        let variant: 'small' | 'medium' | 'large' = 'small';
+                        if (url.includes('-large')) variant = 'large';
+                        else if (url.includes('-medium')) variant = 'medium';
+                        setLoadedVariant(prev => ({ ...prev, [slide.slug]: variant }));
+                        if (isPreview) {
+                          console.log(`🧩 Banner loaded: ${slide.slug} -> ${variant} (${url}) @ ${window.innerWidth}px, cw:${containerWidth}px`);
+                        }
+                      }}
+                      onError={(e) => {
+                        const isPreview = window.location.hostname.includes('localhost') || window.location.hostname.includes('lovable');
+                        if (isPreview) console.warn(`⚠️ Banner 404: ${slide.slug} -> ${e.currentTarget.src}`);
+                        setInvalidSlugs(prev => new Set(prev).add(slide.slug));
+                        api?.scrollNext();
+                      }}
+                    />
+                  );
                 })()}
               </div>
             </CarouselItem>
