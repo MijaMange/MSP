@@ -148,7 +148,21 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
           console.log('✅ Allowed product slugs:', [...productSlugs]);
           console.log('✅ Slides after product-filter:', filtered.length);
         }
-        setSlides(filtered);
+
+        // Compute intrinsic ratio per slide (based on medium asset)
+        const withRatios = await Promise.all(
+          filtered.map(async (s) => ({ ...s, ratio: await getImageRatio(s.image) }))
+        );
+
+        if (withRatios.length === 0) {
+          // Fallback in preview: avoid empty carousel if filtering mismatches
+          const allWithRatios = await Promise.all(
+            mapped.map(async (s) => ({ ...s, ratio: await getImageRatio(s.image) }))
+          );
+          setSlides(allWithRatios);
+        } else {
+          setSlides(withRatios);
+        }
       } catch (err) {
         console.error('❌ Error loading promo slides:', err);
         setSlides([]);
@@ -162,9 +176,20 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
     }
   }, [siteId]);
 
-  if (loading || slides.length === 0 || slides.every(s => invalidSlugs.has(s.slug))) {
+  if (loading) {
     return null;
   }
+
+  const fallbackSlide: PromoSlide = {
+    slug: 'fallback-stronglink',
+    image: '/stronglink-banner-medium.png',
+    href: '/product/stronglink-email-security',
+    weight: 0,
+  };
+
+  const effectiveSlides = (slides.length === 0 || slides.every(s => invalidSlugs.has(s.slug)))
+    ? [fallbackSlide]
+    : slides;
 
   return (
     <section className="w-full bg-background pt-8 md:pt-12 pb-8 md:pb-12">
@@ -190,28 +215,39 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
                 className="relative w-full overflow-hidden cursor-pointer"
                 onClick={() => slide.href && navigate(slide.href)}
               >
-                <picture>
-                  <source 
-                    media="(max-width: 640px)" 
-                    srcSet={slide.image.replace('-medium', '-small')} 
-                  />
-                  <source 
-                    media="(min-width: 1024px)" 
-                    srcSet={slide.image.replace('-medium', '-large')} 
-                  />
-                  <img
-                    src={slide.image}
-                    alt="Partner banner"
-                    className="block w-full h-auto"
-                    loading="lazy"
-                    onError={(e) => {
-                      const isPreview = window.location.hostname.includes('localhost') || window.location.hostname.includes('lovable');
-                      if (isPreview) console.warn(`⚠️ Banner 404: ${slide.slug} -> ${e.currentTarget.src}`);
-                      setInvalidSlugs(prev => new Set(prev).add(slide.slug));
-                      api?.scrollNext();
-                    }}
-                  />
-                </picture>
+                {(() => {
+                  const small = slide.image.replace('-medium', '-small');
+                  const medium = slide.image;
+                  const large = slide.image.replace('-medium', '-large');
+                  return (
+                    <picture>
+                      <source 
+                        media="(max-width: 640px)" 
+                        srcSet={`${small} 640w`} 
+                        sizes="95vw"
+                      />
+                      <source 
+                        media="(min-width: 1024px)" 
+                        srcSet={`${large} 1920w`} 
+                        sizes="82vw"
+                      />
+                      <img
+                        src={medium}
+                        srcSet={`${small} 640w, ${medium} 1024w`}
+                        sizes="(max-width: 640px) 95vw, (min-width: 1024px) 82vw, 90vw"
+                        alt={`Promo banner: ${slide.slug}`}
+                        className="block w-full h-auto"
+                        loading="lazy"
+                        onError={(e) => {
+                          const isPreview = window.location.hostname.includes('localhost') || window.location.hostname.includes('lovable');
+                          if (isPreview) console.warn(`⚠️ Banner 404: ${slide.slug} -> ${e.currentTarget.src}`);
+                          setInvalidSlugs(prev => new Set(prev).add(slide.slug));
+                          api?.scrollNext();
+                        }}
+                      />
+                    </picture>
+                  );
+                })()}
               </div>
             </CarouselItem>
           ))}
