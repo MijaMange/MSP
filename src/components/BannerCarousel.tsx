@@ -22,6 +22,16 @@ interface BannerCarouselProps {
   brandName?: string;
 }
 
+const fallbackFor = (slug: string): string => {
+  const s = slug.toLowerCase();
+  if (s.includes('aws')) return '/aws-logo.png';
+  if (s.includes('hubspot')) return '/hubspot-logo.png';
+  if (s.includes('stronglink')) return '/stronglink-logo.png';
+  if (s.includes('microsoft')) return '/partners/microsoft.svg';
+  return '/placeholder.svg';
+};
+
+
 export function BannerCarousel({ siteId }: BannerCarouselProps) {
   const [slides, setSlides] = useState<PromoSlide[]>([]);
   const [loading, setLoading] = useState(true);
@@ -99,8 +109,9 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
                       alt={slide.slug}
                       className="w-full h-full object-cover"
                       onError={(e) => {
-                        e.currentTarget.src = '/placeholder.svg';
-                        console.error(`Failed to load banner: ${slide.image}`);
+                        const fb = fallbackFor(slide.slug);
+                        e.currentTarget.src = fb;
+                        console.warn(`Banner missing: ${slide.image} -> fallback ${fb}`);
                       }}
                     />
                   </a>
@@ -109,10 +120,11 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
                     src={slide.image}
                     alt={slide.slug}
                     className="w-full h-full object-cover"
-                    onError={(e) => {
-                      e.currentTarget.src = '/placeholder.svg';
-                      console.error(`Failed to load banner: ${slide.image}`);
-                    }}
+                      onError={(e) => {
+                        const fb = fallbackFor(slide.slug);
+                        e.currentTarget.src = fb;
+                        console.warn(`Banner missing: ${slide.image} -> fallback ${fb}`);
+                      }}
                   />
                 )}
               </div>
