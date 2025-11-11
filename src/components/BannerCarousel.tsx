@@ -26,6 +26,12 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
   const [slides, setSlides] = useState<PromoSlide[]>([]);
   const [loading, setLoading] = useState(true);
 
+  const normalize = (p?: string) => {
+    if (!p) return '';
+    if (p.startsWith('http')) return p;
+    return p.startsWith('/') ? p : `/${p}`;
+  };
+
   useEffect(() => {
     async function loadPromos() {
       try {
@@ -37,7 +43,7 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
             const data = entry.data as any;
             return {
               slug: entry.slug,
-              image: data?.image || '',
+              image: normalize(data?.image),
               href: data?.cta?.href || data?.href,
             };
           })

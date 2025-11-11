@@ -41,6 +41,21 @@ export const Header = ({
     featured: true 
   });
 
+  // Fallbacks from localStorage (align with Footer)
+  const [storedLogoUrl, setStoredLogoUrl] = useState('');
+  const [storedTenantName, setStoredTenantName] = useState('');
+  useEffect(() => {
+    try {
+      setStoredLogoUrl(localStorage.getItem('logoUrl') || '');
+      setStoredTenantName(localStorage.getItem('tenantName') || '');
+    } catch {}
+  }, []);
+
+  const normalize = (p?: string) => {
+    if (!p) return p;
+    if (p.startsWith('http')) return p;
+    return p.startsWith('/') ? p : `/${p}`;
+  };
   // Extract unique categories from featured products
   const categories = Array.from(
     new Set(products.map(p => p.category).filter(Boolean))
@@ -50,13 +65,16 @@ export const Header = ({
   const headerData = siteData?.content?.header as any;
   const brandName = headerData?.brandName 
     || siteData?.content?.site?.brand_name 
+    || storedTenantName
     || tenantName 
     || config.tenantName;
   
-  const logoImage = headerData?.logoUrl 
-    || siteData?.content?.site?.logo_url 
-    || logoUrl 
-    || '/stronglink-logo.svg';
+  const logoImage = normalize(
+    headerData?.logoUrl 
+      || siteData?.content?.site?.logo_url 
+      || storedLogoUrl 
+      || logoUrl
+  ) || '/stronglink-logo.svg';
 
   const navLinks: NavItem[] =
     nav ?? [

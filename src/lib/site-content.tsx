@@ -70,7 +70,15 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
           : {};
         
         const brandName = headerData.brandName ? String(headerData.brandName) : undefined;
-        const logoUrl = headerData.logoUrl ? String(headerData.logoUrl) : undefined;
+        const rawLogoUrl = headerData.logoUrl ? String(headerData.logoUrl) : undefined;
+
+        const normalizePath = (p?: string) => {
+          if (!p) return p;
+          if (p.startsWith('http')) return p;
+          return p.startsWith('/') ? p : `/${p}`;
+        };
+
+        const logoUrl = normalizePath(rawLogoUrl);
 
         // Apply theme CSS variables if present
         if (themeEntry?.data && typeof themeEntry.data === 'object' && 'colors' in themeEntry.data) {
@@ -79,6 +87,12 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
             document.documentElement.style.setProperty(`--${key}`, value);
           });
         }
+
+        // Persist for Footer fallback and consistency
+        try {
+          if (brandName) localStorage.setItem('tenantName', brandName);
+          if (logoUrl) localStorage.setItem('logoUrl', logoUrl);
+        } catch {}
 
         setData({
           site,
