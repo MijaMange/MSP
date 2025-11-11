@@ -40,11 +40,24 @@ function getBaseBannerName(filename: string): string {
   return match ? match[1] + '-banner' : '';
 }
 
+// Preload to measure intrinsic aspect ratio
+async function getImageRatio(url: string): Promise<number | null> {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      resolve(img.naturalHeight ? img.naturalWidth / img.naturalHeight : null);
+    };
+    img.onerror = () => resolve(null);
+    img.src = url;
+  });
+}
+
 interface PromoSlide {
   slug: string;
   image: string;
   href?: string;
   weight: number | null;
+  ratio?: number | null;
 }
 
 interface BannerCarouselProps {
