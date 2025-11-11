@@ -1,5 +1,6 @@
 // src/components/BannerCarousel.tsx
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { getEntries } from '@/lib/site';
 import {
   Carousel,
@@ -11,9 +12,23 @@ import {
 } from '@/components/ui/carousel';
 import Autoplay from 'embla-carousel-autoplay';
 
+const BANNER_TO_SLUG: Record<string, string> = {
+  '/stronglink-banner-medium.png': 'stronglink',
+  '/aws-banner-medium.png': 'aws',
+  '/hubspot-banner-medium.png': 'hubspot-crm',
+  '/salesforce-banner-medium.png': 'salesforce',
+  '/google-cloud-banner-medium.png': 'google-cloud-platform',
+  '/shopify-banner-medium.png': 'shopify',
+  '/zoho-banner-medium.png': 'zoho-crm',
+  '/monday-banner-medium.png': 'monday',
+  '/dropbox-banner-medium.png': 'dropbox',
+  '/microsoft-azure-banner-medium.png': 'azure'
+};
+
 interface PromoSlide {
   slug: string;
   image: string;
+  href?: string;
   weight: number | null;
 }
 
@@ -22,6 +37,7 @@ interface BannerCarouselProps {
 }
 
 export function BannerCarousel({ siteId }: BannerCarouselProps) {
+  const navigate = useNavigate();
   const [slides, setSlides] = useState<PromoSlide[]>([]);
   const [loading, setLoading] = useState(true);
   const [api, setApi] = useState<CarouselApi | undefined>(undefined);
@@ -54,7 +70,13 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
             : imageRaw.startsWith('/')
             ? imageRaw
             : `/${imageRaw}`;
-          return { slug: entry.slug, image: normalized, weight: entry.weight ?? null };
+          
+          let href = data?.href || '';
+          if (!href && BANNER_TO_SLUG[normalized]) {
+            href = `/product/${BANNER_TO_SLUG[normalized]}`;
+          }
+          
+          return { slug: entry.slug, image: normalized, href, weight: entry.weight ?? null };
         });
 
         // Debug log only in preview
@@ -101,7 +123,10 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
         <CarouselContent>
           {slides.filter(s => !invalidSlugs.has(s.slug)).map((slide) => (
             <CarouselItem key={slide.slug} className="basis-full">
-              <div className="relative w-full h-[400px] md:h-[500px] lg:h-[600px] overflow-hidden bg-muted">
+              <div 
+                className="relative w-full h-[400px] md:h-[500px] lg:h-[600px] overflow-hidden bg-muted cursor-pointer"
+                onClick={() => slide.href && navigate(slide.href)}
+              >
                 <img
                   src={slide.image}
                   alt="Partner banner"

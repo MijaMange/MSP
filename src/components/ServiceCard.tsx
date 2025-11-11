@@ -21,8 +21,8 @@ export const ServiceCard = ({ service, product }: ServiceCardProps) => {
   const title = product?.name || (service as any)?.title || '';
   const category = product?.category || (service as any)?.category || '';
   const description = product?.description || (service as any)?.description || '';
-  const ctaText = product?.cta_text || 'Learn more';
-  const ctaUrl = product?.cta_url || (product ? `/products/${product.slug}` : '#');
+  const ctaText = 'Learn more';
+  const ctaUrl = product ? `/product/${product.slug}` : '#';
 
   return (
     <Card className="transition-all hover:shadow-lg hover:-translate-y-1">

@@ -1,69 +1,76 @@
-import { useState } from 'react';
-import { Header } from '@/components/Header';
-import { Footer } from '@/components/Footer';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Check } from 'lucide-react';
-import { useProducts } from '@/hooks/useProducts';
-import { useSiteContent } from '@/lib/site-content';
+import { useState } from "react";
+import { Helmet } from "react-helmet";
+import { Link } from "react-router-dom";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { useSiteContent } from "@/lib/site-content";
+import { useProducts } from "@/hooks/useProducts";
 
 const Products = () => {
-  const [selectedCategory, setSelectedCategory] = useState<string>('All');
-  const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
-  
-  const { data: siteData } = useSiteContent();
-  const { products, loading } = useProducts({ 
-    siteId: siteData?.site?.id 
-  });
+  const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
+  const { data } = useSiteContent();
+  const { products, loading } = useProducts({ siteId: data.site?.id });
+
+  const brandName = data.content?.site?.brand_name || 'Denver Infra';
+  const pageTitle = `Products | ${brandName}`;
+  const pageDescription = `Browse our complete catalog of enterprise software solutions and cloud services at ${brandName}.`;
 
   // Extract unique categories from products
   const categories = Array.from(
     new Set(products.map(p => p.category).filter(Boolean))
   ).sort();
 
-  const filteredProducts = selectedCategory === 'All' 
+  const filteredProducts = selectedCategory === "All" 
     ? products 
     : products.filter(p => p.category === selectedCategory);
 
   const sortedProducts = [...filteredProducts].sort((a, b) => {
-    return sortOrder === 'asc' 
+    return sortOrder === "asc" 
       ? a.name.localeCompare(b.name)
       : b.name.localeCompare(a.name);
   });
 
   return (
     <div className="min-h-screen flex flex-col">
+      <Helmet>
+        <title>{pageTitle}</title>
+        <meta name="description" content={pageDescription} />
+        <link rel="canonical" href={`${window.location.origin}/products`} />
+      </Helmet>
       <Header />
-      
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-20">
-          <div className="container mx-auto px-6 md:px-12 lg:px-16">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">Our Products</h1>
-            <p className="text-lg text-muted-foreground max-w-2xl">
-              Explore our comprehensive range of professional software solutions. 
-              Browse categories and find the right tools for your business needs.
-            </p>
+        <section className="bg-gradient-to-br from-primary/10 via-background to-background py-20">
+          <div className="container mx-auto px-4">
+            <div className="max-w-4xl mx-auto text-center">
+              <h1 className="text-4xl md:text-5xl font-bold mb-6">Our Products</h1>
+              <p className="text-xl text-muted-foreground">
+                Explore our comprehensive range of professional software solutions.
+              </p>
+            </div>
           </div>
         </section>
 
-        {/* Filters */}
+        {/* Filter Section */}
         <section className="border-b bg-card">
-          <div className="container mx-auto px-6 md:px-12 lg:px-16 py-8">
+          <div className="container mx-auto px-4 py-8">
             <div className="flex flex-col md:flex-row gap-4 md:items-center md:justify-between">
               <div className="flex flex-wrap gap-2">
                 <Badge
-                  variant={selectedCategory === 'All' ? 'default' : 'outline'}
+                  variant={selectedCategory === "All" ? "default" : "outline"}
                   className="cursor-pointer px-4 py-2"
-                  onClick={() => setSelectedCategory('All')}
+                  onClick={() => setSelectedCategory("All")}
                 >
-                  All categories
+                  All Products
                 </Badge>
                 {categories.map(cat => (
                   <Badge
                     key={cat}
-                    variant={selectedCategory === cat ? 'default' : 'outline'}
+                    variant={selectedCategory === cat ? "default" : "outline"}
                     className="cursor-pointer px-4 py-2"
                     onClick={() => setSelectedCategory(cat)}
                   >
@@ -74,15 +81,15 @@ const Products = () => {
               
               <div className="flex gap-2">
                 <Button
-                  variant={sortOrder === 'asc' ? 'default' : 'outline'}
-                  onClick={() => setSortOrder('asc')}
+                  variant={sortOrder === "asc" ? "default" : "outline"}
+                  onClick={() => setSortOrder("asc")}
                   size="sm"
                 >
                   A-Z
                 </Button>
                 <Button
-                  variant={sortOrder === 'desc' ? 'default' : 'outline'}
-                  onClick={() => setSortOrder('desc')}
+                  variant={sortOrder === "desc" ? "default" : "outline"}
+                  onClick={() => setSortOrder("desc")}
                   size="sm"
                 >
                   Z-A
@@ -93,14 +100,18 @@ const Products = () => {
         </section>
 
         {/* Products Grid */}
-        <section className="py-20">
-          <div className="container mx-auto px-6 md:px-12 lg:px-16">
+        <section className="py-16">
+          <div className="container mx-auto px-4">
             {loading ? (
               <div className="text-center py-12">
                 <p className="text-muted-foreground">Loading products...</p>
               </div>
+            ) : sortedProducts.length === 0 ? (
+              <div className="text-center py-12">
+                <p className="text-muted-foreground">No products found.</p>
+              </div>
             ) : (
-              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {sortedProducts.map((product) => (
                   <Card key={product.id} className="flex flex-col hover:shadow-lg transition-shadow">
                     <CardHeader>
@@ -108,31 +119,27 @@ const Products = () => {
                         <Badge variant="secondary">{product.category}</Badge>
                       </div>
                       <CardTitle className="text-xl">{product.name}</CardTitle>
-                      <CardDescription>{product.description}</CardDescription>
+                      <CardDescription className="line-clamp-2">
+                        {product.description.slice(0, 120)}
+                      </CardDescription>
                     </CardHeader>
-                    <CardContent className="flex-1 flex flex-col">
-                      <div className="flex-1 mb-4">
-                        <ul className="space-y-2">
-                          {product.features.slice(0, 4).map((feature, idx) => (
-                            <li key={idx} className="flex items-start gap-2">
-                              <Check className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                              <span className="text-sm">{feature}</span>
+                    <CardContent>
+                      {Array.isArray(product.features) && product.features.length > 0 && (
+                        <ul className="space-y-2 mb-4">
+                          {product.features.slice(0, 3).map((feature: string, idx: number) => (
+                            <li key={idx} className="flex items-start">
+                              <span className="text-primary mr-2">•</span>
+                              <span className="text-sm text-muted-foreground">{feature}</span>
                             </li>
                           ))}
                         </ul>
-                      </div>
-                      <Button asChild className="w-full">
-                        <a href={`/products/${product.slug}`}>Learn more</a>
+                      )}
+                      <Button asChild className="w-full mt-4">
+                        <Link to={`/product/${product.slug}`}>Learn More</Link>
                       </Button>
                     </CardContent>
                   </Card>
                 ))}
-              </div>
-            )}
-
-            {!loading && sortedProducts.length === 0 && (
-              <div className="text-center py-12">
-                <p className="text-muted-foreground">No products found in this category.</p>
               </div>
             )}
           </div>
@@ -140,18 +147,17 @@ const Products = () => {
 
         {/* SEO Section */}
         <section className="bg-muted/30 py-16">
-          <div className="container mx-auto px-6 md:px-12 lg:px-16">
-            <div className="max-w-4xl mx-auto prose prose-slate dark:prose-invert">
+          <div className="container mx-auto px-4">
+            <div className="max-w-4xl mx-auto">
               <h2 className="text-2xl font-bold mb-4">Professional Software Solutions for Modern Businesses</h2>
-              <p className="text-muted-foreground">
+              <p className="text-muted-foreground mb-4">
                 We offer a comprehensive range of industry-leading software solutions covering all aspects 
                 of modern business operations. From cloud infrastructure and security solutions to financial 
                 systems and HR platforms – our portfolio helps businesses digitalize and streamline their processes.
               </p>
               <p className="text-muted-foreground">
                 Every product in our portfolio is carefully selected to meet high standards of functionality, 
-                security, and user-friendliness. Whether you run a small business or a large organization, 
-                you'll find tools that fit your specific needs and help you grow.
+                security, and user-friendliness.
               </p>
             </div>
           </div>

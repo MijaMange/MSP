@@ -17,14 +17,14 @@ export const CTASection = ({
   buttonHref,
   product,
 }: CTAProps) => {
-  // Use product CTA if provided, otherwise use defaults
-  const _title = title ?? product?.cta_text ?? "Ready to strengthen your security?";
+  // Use product description if provided
+  const _title = title ?? "Ready to strengthen your security?";
   const _text =
     text ??
     product?.description ??
     "Get a free assessment and discover how we can reduce risk and improve uptime.";
-  const _btnText = buttonText ?? product?.cta_text ?? "Explore our solutions";
-  const _btnHref = buttonHref ?? product?.cta_url ?? "/contact";
+  const _btnText = buttonText ?? "Explore our solutions";
+  const _btnHref = buttonHref ?? "/contact";
 
   return (
     <section className="bg-muted/30 py-16 animate-fade-in">
