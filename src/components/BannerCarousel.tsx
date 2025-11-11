@@ -196,7 +196,9 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
                   const medium = `${base}-medium.png`;
                   const large = `${base}-large.png`;
                   const w = typeof window !== 'undefined' ? window.innerWidth : 1024;
-                  const selected = w < 768 ? small : w >= 1024 ? large : medium;
+                  const isTablet = w >= 768 && w < 1024;
+                  const needsLargeOnTablet = /\/(microsoft-azure-banner|dropbox-banner)$/.test(base);
+                  const selected = w < 768 ? small : w >= 1024 ? large : (needsLargeOnTablet ? large : medium);
 
                   return (
                     <img
