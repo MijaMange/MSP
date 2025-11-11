@@ -14,6 +14,7 @@ import Autoplay from 'embla-carousel-autoplay';
 interface PromoSlide {
   slug: string;
   image: string;
+  weight: number | null;
 }
 
 interface BannerCarouselProps {
@@ -24,6 +25,7 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
   const [slides, setSlides] = useState<PromoSlide[]>([]);
   const [loading, setLoading] = useState(true);
   const [api, setApi] = useState<CarouselApi | undefined>(undefined);
+  const [invalidSlugs, setInvalidSlugs] = useState<Set<string>>(new Set());
 
   useEffect(() => {
     async function loadPromos() {
@@ -35,21 +37,28 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
           console.warn('No promo entries for site', siteId);
         }
 
-        const mapped: PromoSlide[] = entries.map((entry) => {
-          const data = entry.data as any;
-          const image = (data?.image || '').toString();
-          const normalized = image.startsWith('http') ? image : image.startsWith('/') ? image : `/${image}`;
-          return { slug: entry.slug, image: normalized };
-        }).filter(s => !!s.image);
-
-        // Sort: Stronglink först, därefter alfabetiskt
-        mapped.sort((a, b) => {
-          if (a.slug === 'home-stronglink') return -1;
-          if (b.slug === 'home-stronglink') return 1;
-          return a.slug.localeCompare(b.slug);
+        // Filter to active=true, sort by weight ASC then slug ASC
+        const activeEntries = entries.filter((e: any) => e.active !== false);
+        const sorted = activeEntries.sort((a: any, b: any) => {
+          const wa = a.weight ?? Number.MAX_SAFE_INTEGER;
+          const wb = b.weight ?? Number.MAX_SAFE_INTEGER;
+          if (wa !== wb) return wa - wb;
+          return String(a.slug).localeCompare(String(b.slug));
         });
 
-        console.log('🎞️ Promo slides (mapped):', mapped.map(m => ({ slug: m.slug, image: m.image })));
+        const mapped: PromoSlide[] = sorted.map((entry: any) => {
+          const data = entry.data as any;
+          const imageRaw = (data?.image ?? '').toString();
+          const normalized = imageRaw.startsWith('http')
+            ? imageRaw
+            : imageRaw.startsWith('/')
+            ? imageRaw
+            : `/${imageRaw}`;
+          return { slug: entry.slug, image: normalized, weight: entry.weight ?? null };
+        });
+
+        console.log('🎞️ Promo entries fetched:', entries.length);
+        console.log('🎞️ Image URLs:', mapped.map(m => m.image));
         setSlides(mapped);
       } catch (err) {
         console.error('❌ Error loading promo slides:', err);
@@ -64,7 +73,7 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
     }
   }, [siteId]);
 
-  if (loading || slides.length === 0) {
+  if (loading || slides.length === 0 || slides.every(s => invalidSlugs.has(s.slug))) {
     return null;
   }
 
@@ -85,7 +94,7 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
         className="w-full"
       >
         <CarouselContent>
-          {slides.map((slide) => (
+          {slides.filter(s => !invalidSlugs.has(s.slug)).map((slide) => (
             <CarouselItem key={slide.slug} className="basis-full">
               <div className="relative w-full h-[400px] md:h-[500px] lg:h-[600px] overflow-hidden bg-muted">
                 <img
@@ -96,8 +105,9 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
                   onError={(e) => {
                     // Dölj brutna bilder och hoppa vidare till nästa slide
                     e.currentTarget.style.display = 'none';
+                    setInvalidSlugs(prev => new Set(prev).add(slide.slug));
                     api?.scrollNext();
-                    console.warn(`Banner 404: ${slide.image}`);
+                    console.warn(`Skip slide (404): ${slide.slug} -> ${slide.image}`);
                   }}
                 />
               </div>
