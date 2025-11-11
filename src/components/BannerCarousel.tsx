@@ -34,6 +34,27 @@ const BANNER_TO_SLUG: Record<string, string> = {
   'mailchimp-banner': 'mailchimp'
 };
 
+// Map product slug to banner base path (without size suffix)
+const SLUG_TO_BASE: Record<string, string> = {
+  'stronglink-email-security': '/stronglink-banner',
+  'amazon-web-services': '/aws-banner',
+  'hubspot-crm': '/hubspot-banner',
+  'salesforce': '/salesforce-banner',
+  'google-cloud-platform': '/google-cloud-banner',
+  'shopify': '/shopify-banner',
+  'zoho-crm': '/zoho-banner',
+  'monday': '/monday-banner',
+  'dropbox-business': '/dropbox-banner',
+  'microsoft-azure': '/microsoft-azure-banner',
+  'google-workspace': '/google-workspace-banner',
+  'microsoft-365': '/microsoft-365-banner',
+  'slack': '/slack-banner',
+  'expensify': '/expensify-banner',
+  'bamboohr': '/bamboohr-banner',
+  'workday': '/workday-banner',
+  'mailchimp': '/mailchimp-banner',
+};
+
 // Extract base filename without size suffix
 function getBaseBannerName(filename: string): string {
   const match = filename.match(/\/([^/]+)-(?:small|medium|large)\.png$/);
