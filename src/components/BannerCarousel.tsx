@@ -215,7 +215,7 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
     : slides;
 
   return (
-    <section className="w-full bg-background pt-8 md:pt-12 pb-8 md:pb-12">
+    <section className="w-full bg-background py-6">
       <div className="w-[95vw] sm:w-[90vw] md:w-[86vw] lg:w-[82vw] mx-auto rounded-lg overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.12)] bg-muted">
         <Carousel
           opts={{
@@ -236,7 +236,7 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
             <CarouselItem key={slide.slug} className="basis-full">
               <div 
                 ref={containerRef}
-                className="relative w-full overflow-hidden cursor-pointer"
+                className="relative w-full cursor-pointer"
                 onClick={() => slide.href && navigate(slide.href)}
               >
                 {isPreview && (
