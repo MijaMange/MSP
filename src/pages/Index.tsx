@@ -288,20 +288,6 @@ const Index = () => {
           />
         )}
 
-        {/* Direct transition - no gradient, pure black */}
-
-        {/* Full-width Image Section - AI Security Agents Style */}
-        {/* DISABLED: Enterprise Solutions section
-        <section className="w-full relative overflow-hidden bg-background">
-...
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-        */}
-
         {/* Category Grid */}
         <CategoryGrid />
       </main>
