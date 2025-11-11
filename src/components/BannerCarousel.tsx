@@ -125,8 +125,8 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
   }
 
   return (
-    <section className="w-full bg-gradient-to-b from-gray-50 via-gray-100/50 to-white dark:from-gray-900 dark:via-gray-800/50 dark:to-background pt-12 md:pt-16 pb-8 md:pb-12">
-      <div className="w-[92vw] md:w-[86vw] lg:w-[82vw] mx-auto">
+    <section className="w-full bg-gradient-to-b from-[#f7f8fa] via-[#eff1f4] to-white dark:from-gray-900 dark:via-gray-800/50 dark:to-background pt-12 md:pt-16 pb-8 md:pb-12">
+      <div className="w-[92vw] md:w-[86vw] lg:w-[82vw] mx-auto shadow-xl rounded-lg overflow-hidden">
         <Carousel
           opts={{
             align: 'center',
