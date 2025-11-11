@@ -28,9 +28,15 @@ set data = excluded.data,
     weight = excluded.weight,
     active = true;
 
+-- Cleanup broken/legacy slugs that point to missing files
+DELETE FROM public.entries
+WHERE site_id = '369ea937-2da2-4735-b32c-a09bd514a6da'
+  AND kind = 'promo'
+  AND slug IN ('home-google-workspace','home-microsoft-365','home-microsoft365');
+
 -- Verifiera
-select slug, data->>'image' as image, weight
-from public.entries
-where site_id = '369ea937-2da2-4735-b32c-a09bd514a6da'
-  and kind = 'promo'
-order by weight nulls last, slug asc;
+SELECT slug, data->>'image' AS image, weight
+FROM public.entries
+WHERE site_id = '369ea937-2da2-4735-b32c-a09bd514a6da'
+  AND kind = 'promo'
+ORDER BY weight NULLS LAST, slug ASC;
