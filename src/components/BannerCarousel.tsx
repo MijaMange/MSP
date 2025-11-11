@@ -80,6 +80,7 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
   const [invalidSlugs, setInvalidSlugs] = useState<Set<string>>(new Set());
   const [loadedVariant, setLoadedVariant] = useState<Record<string, 'small' | 'medium' | 'large'>>({});
   const [viewportWidth, setViewportWidth] = useState<number>(typeof window !== 'undefined' ? window.innerWidth : 0);
+  const [imgBuster] = useState<string>(() => `v=${Math.floor(Date.now()/60000)}`);
   const isPreview = typeof window !== 'undefined' && (window.location.hostname.includes('localhost') || window.location.hostname.includes('lovable'));
 
   useEffect(() => {
@@ -225,13 +226,13 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
                   </div>
                 )}
                 {(() => {
-                  // Basnamn utan storlek, bygg alla varianter
                   const base = slide.image
                     .replace(/-(?:small|medium|large)\.png$/, '')
                     .replace(/\.png$/, '');
-                  const small = `${base}-small.png`;
-                  const medium = `${base}-medium.png`;
-                  const large = `${base}-large.png`;
+                  const cache = imgBuster ? `?${imgBuster}` : '';
+                  const small = `${base}-small.png${cache}`;
+                  const medium = `${base}-medium.png${cache}`;
+                  const large = `${base}-large.png${cache}`;
 
                   return (
                     <picture>
