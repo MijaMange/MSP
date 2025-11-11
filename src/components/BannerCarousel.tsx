@@ -145,7 +145,7 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
           {slides.filter(s => !invalidSlugs.has(s.slug)).map((slide) => (
             <CarouselItem key={slide.slug} className="basis-full">
               <div 
-                className="relative w-full overflow-hidden cursor-pointer"
+                className="relative w-full overflow-hidden cursor-pointer -mb-3"
                 onClick={() => slide.href && navigate(slide.href)}
               >
                 <img
