@@ -105,32 +105,33 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
   }
 
   return (
-    <section className="w-full bg-background">
-      <Carousel
-        opts={{
-          align: 'center',
-          loop: true,
-        }}
-        setApi={setApi}
-        plugins={[
-          Autoplay({
-            delay: 4000,
-            stopOnInteraction: false,
-          }),
-        ]}
-        className="w-full"
-      >
+    <section className="w-full bg-white dark:bg-background pt-12 md:pt-16 pb-4 md:pb-6">
+      <div className="w-[90vw] md:w-[70vw] lg:w-[60vw] mx-auto">
+        <Carousel
+          opts={{
+            align: 'center',
+            loop: true,
+          }}
+          setApi={setApi}
+          plugins={[
+            Autoplay({
+              delay: 4000,
+              stopOnInteraction: false,
+            }),
+          ]}
+          className="w-full"
+        >
         <CarouselContent>
           {slides.filter(s => !invalidSlugs.has(s.slug)).map((slide) => (
             <CarouselItem key={slide.slug} className="basis-full">
               <div 
-                className="relative w-full h-[400px] md:h-[500px] lg:h-[600px] overflow-hidden bg-muted cursor-pointer"
+                className="relative w-full overflow-hidden bg-white dark:bg-muted cursor-pointer rounded-xl"
                 onClick={() => slide.href && navigate(slide.href)}
               >
                 <img
                   src={slide.image}
                   alt="Partner banner"
-                  className="w-full h-full object-cover"
+                  className="w-full h-auto object-contain"
                   loading="eager"
                   onError={(e) => {
                     e.currentTarget.style.display = 'none';
@@ -152,6 +153,7 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
         <CarouselPrevious className="left-4 hidden md:flex" />
         <CarouselNext className="right-4 hidden md:flex" />
       </Carousel>
+      </div>
     </section>
   );
 }
