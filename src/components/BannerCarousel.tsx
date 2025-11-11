@@ -209,37 +209,82 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
           className="w-full"
         >
         <CarouselContent>
-          {slides.filter(s => !invalidSlugs.has(s.slug)).map((slide) => (
+          {effectiveSlides.filter(s => !invalidSlugs.has(s.slug)).map((slide) => (
             <CarouselItem key={slide.slug} className="basis-full">
               <div 
                 className="relative w-full overflow-hidden cursor-pointer"
                 onClick={() => slide.href && navigate(slide.href)}
               >
                 {(() => {
+                  const ratio = slide.ratio ?? 2.0; // default fallback
                   const small = slide.image.replace('-medium', '-small');
                   const medium = slide.image;
                   const large = slide.image.replace('-medium', '-large');
+
+                  // Ratio-based logic:
+                  // - ratio < 1.5: tall/portrait → use small for mobile, medium for tablet+
+                  // - ratio > 2.5: very wide/landscape → use large for desktop, medium for smaller
+                  // - 1.5 ≤ ratio ≤ 2.5: balanced → use all three variants
+
+                  const isTall = ratio < 1.5;
+                  const isVeryWide = ratio > 2.5;
+
+                  const isPreview = window.location.hostname.includes('localhost') || window.location.hostname.includes('lovable');
+                  if (isPreview && slide.ratio) {
+                    console.log(`📐 ${slide.slug}: ratio=${ratio.toFixed(2)} → ${isTall ? 'TALL' : isVeryWide ? 'WIDE' : 'BALANCED'}`);
+                  }
+
+                  if (isTall) {
+                    // Tall banners: small on mobile, medium on tablet+
+                    return (
+                      <picture>
+                        <source media="(max-width: 640px)" srcSet={small} />
+                        <img
+                          src={medium}
+                          alt={`Promo banner: ${slide.slug}`}
+                          className="block w-full h-auto"
+                          loading="lazy"
+                          onError={(e) => {
+                            if (isPreview) console.warn(`⚠️ Banner 404: ${slide.slug} -> ${e.currentTarget.src}`);
+                            setInvalidSlugs(prev => new Set(prev).add(slide.slug));
+                            api?.scrollNext();
+                          }}
+                        />
+                      </picture>
+                    );
+                  }
+
+                  if (isVeryWide) {
+                    // Very wide banners: medium on mobile/tablet, large on desktop
+                    return (
+                      <picture>
+                        <source media="(min-width: 1024px)" srcSet={large} />
+                        <img
+                          src={medium}
+                          alt={`Promo banner: ${slide.slug}`}
+                          className="block w-full h-auto"
+                          loading="lazy"
+                          onError={(e) => {
+                            if (isPreview) console.warn(`⚠️ Banner 404: ${slide.slug} -> ${e.currentTarget.src}`);
+                            setInvalidSlugs(prev => new Set(prev).add(slide.slug));
+                            api?.scrollNext();
+                          }}
+                        />
+                      </picture>
+                    );
+                  }
+
+                  // Balanced banners: use all three variants
                   return (
                     <picture>
-                      <source 
-                        media="(max-width: 640px)" 
-                        srcSet={`${small} 640w`} 
-                        sizes="95vw"
-                      />
-                      <source 
-                        media="(min-width: 1024px)" 
-                        srcSet={`${large} 1920w`} 
-                        sizes="82vw"
-                      />
+                      <source media="(max-width: 640px)" srcSet={small} />
+                      <source media="(min-width: 1024px)" srcSet={large} />
                       <img
                         src={medium}
-                        srcSet={`${small} 640w, ${medium} 1024w`}
-                        sizes="(max-width: 640px) 95vw, (min-width: 1024px) 82vw, 90vw"
                         alt={`Promo banner: ${slide.slug}`}
                         className="block w-full h-auto"
                         loading="lazy"
                         onError={(e) => {
-                          const isPreview = window.location.hostname.includes('localhost') || window.location.hostname.includes('lovable');
                           if (isPreview) console.warn(`⚠️ Banner 404: ${slide.slug} -> ${e.currentTarget.src}`);
                           setInvalidSlugs(prev => new Set(prev).add(slide.slug));
                           api?.scrollNext();
