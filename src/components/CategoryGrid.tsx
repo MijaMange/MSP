@@ -63,13 +63,13 @@ const categories = [
 
 export const CategoryGrid = () => {
   return (
-    <section className="py-24 bg-background transition-colors duration-500 relative overflow-hidden">
+    <section className="py-10 md:py-14 bg-background transition-colors duration-500 relative overflow-hidden">
       {/* 3D Particles Background */}
       <Particles3D />
       
       <div className="container relative z-10">
         {/* Section Intro */}
-        <div className="max-w-2xl mx-auto mb-16 text-center">
+        <div className="max-w-2xl mx-auto mb-8 md:mb-10 text-center">
           <h2 className="text-4xl font-bold mb-4 bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-[length:200%_auto] animate-[shimmer_3s_linear_infinite] bg-clip-text text-transparent">
             Explore Solution Areas
           </h2>
