@@ -288,8 +288,11 @@ const Index = () => {
           />
         )}
 
-        {/* Category Grid */}
-        <CategoryGrid />
+        {/* Category Grid - temporarily hidden but kept in DOM for SEO */}
+        {/* To re-enable: remove the 'hidden' class below */}
+        <div className="hidden">
+          <CategoryGrid />
+        </div>
       </main>
 
       <Footer
