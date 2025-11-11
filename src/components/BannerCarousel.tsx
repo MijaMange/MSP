@@ -136,13 +136,23 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
             : `/${imageRaw}`;
           
           let href = '';
-          const baseName = getBaseBannerName(normalized);
-          if (baseName && BANNER_TO_SLUG[baseName]) {
-            href = `/product/${BANNER_TO_SLUG[baseName]}`;
-          } else {
-            href = data?.href || '';
+          // Robust mapping: detect known banner keys anywhere in the path first
+          let mappedSlug = '';
+          for (const key of Object.keys(BANNER_TO_SLUG)) {
+            if (normalized.includes(key)) {
+              mappedSlug = BANNER_TO_SLUG[key];
+              break;
+            }
           }
-          
+          // Fallback to base-name extraction
+          if (!mappedSlug) {
+            const baseName = getBaseBannerName(normalized);
+            if (baseName && BANNER_TO_SLUG[baseName]) {
+              mappedSlug = BANNER_TO_SLUG[baseName];
+            }
+          }
+          href = mappedSlug ? `/product/${mappedSlug}` : (data?.href || '');
+
           return { slug: entry.slug, image: normalized, href, weight: entry.weight ?? null };
         });
 
