@@ -190,31 +190,31 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
                 onClick={() => slide.href && navigate(slide.href)}
               >
                 {(() => {
-                  // Bygg basnamn och alla storlekar
-                  const base = slide.image.replace(/-(?:small|medium|large)(\.png)$/, '$1').replace(/\.png$/, '');
+                  // Basnamn utan storlek, bygg alla varianter
+                  const base = slide.image
+                    .replace(/-(?:small|medium|large)\.png$/, '')
+                    .replace(/\.png$/, '');
                   const small = `${base}-small.png`;
                   const medium = `${base}-medium.png`;
                   const large = `${base}-large.png`;
-                  const w = typeof window !== 'undefined' ? window.innerWidth : 1024;
-                  const isTablet = w >= 768 && w < 1024;
-                  const needsLargeOnTablet = /\/(microsoft-azure-banner|dropbox-banner)$/.test(base);
-                  const selected = w < 768 ? small : w >= 1024 ? large : (needsLargeOnTablet ? large : medium);
 
                   return (
-                    <img
-                      src={selected}
-                      srcSet={`${small} 640w, ${medium} 1024w, ${large} 1440w`}
-                      sizes="100vw"
-                      alt={`Partner banner: ${slide.slug}`}
-                      className="block w-full h-auto"
-                      loading="lazy"
-                      onError={(e) => {
-                        const isPreview = window.location.hostname.includes('localhost') || window.location.hostname.includes('lovable');
-                        if (isPreview) console.warn(`⚠️ Banner 404: ${slide.slug} -> ${e.currentTarget.src}`);
-                        setInvalidSlugs(prev => new Set(prev).add(slide.slug));
-                        api?.scrollNext();
-                      }}
-                    />
+                    <picture>
+                      <source media="(min-width: 1024px)" srcSet={large} />
+                      <source media="(min-width: 768px)" srcSet={medium} />
+                      <img
+                        src={small}
+                        alt={`Partner banner: ${slide.slug}`}
+                        className="block w-full h-auto"
+                        loading="lazy"
+                        onError={(e) => {
+                          const isPreview = window.location.hostname.includes('localhost') || window.location.hostname.includes('lovable');
+                          if (isPreview) console.warn(`⚠️ Banner 404: ${slide.slug} -> ${e.currentTarget.src}`);
+                          setInvalidSlugs(prev => new Set(prev).add(slide.slug));
+                          api?.scrollNext();
+                        }}
+                      />
+                    </picture>
                   );
                 })()}
               </div>
