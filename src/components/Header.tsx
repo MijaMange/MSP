@@ -41,12 +41,22 @@ export const Header = ({
     featured: true 
   });
 
-  // Logo from Supabase entries
+  // Logo from Supabase entries + localStorage fallbacks (match Footer)
   const [logoFromEntries, setLogoFromEntries] = useState('');
+  const [storedLogoUrl, setStoredLogoUrl] = useState('');
+  const [storedTenantName, setStoredTenantName] = useState('');
+
+  useEffect(() => {
+    try {
+      setStoredLogoUrl(localStorage.getItem('logoUrl') || '');
+      setStoredTenantName(localStorage.getItem('tenantName') || '');
+    } catch {}
+  }, []);
+
   useEffect(() => {
     if (!siteData?.site?.id) return;
     
-    // Fetch logo from entries where kind='header' AND slug='default'
+    // Fetch logo from entries where kind='settings' AND slug='default'
     import('@/lib/site').then(({ getEntry }) => {
       getEntry(siteData.site.id, 'settings', 'default').then((entry) => {
         if (entry?.data && typeof entry.data === 'object' && 'logoUrl' in entry.data) {
@@ -71,6 +81,7 @@ export const Header = ({
   const headerData = siteData?.content?.header as any;
   const brandName = headerData?.brandName 
     || siteData?.content?.site?.brand_name 
+    || storedTenantName
     || tenantName 
     || config.tenantName;
   
@@ -78,6 +89,7 @@ export const Header = ({
     logoFromEntries
       || headerData?.logoUrl 
       || siteData?.content?.site?.logo_url 
+      || storedLogoUrl 
       || logoUrl
   ) || '/stronglink-logo.svg';
 

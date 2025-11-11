@@ -12,6 +12,8 @@ export interface Site {
 export interface Entry {
   slug: string;
   data: Json;
+  weight?: number | null;
+  active?: boolean | null;
 }
 
 /**

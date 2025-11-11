@@ -51,15 +51,8 @@ export function useProducts(options: UseProductsOptions = {}) {
           query = query.eq('site_id', options.siteId);
         }
 
-        if (options.category) {
-          query = query.eq('category', options.category);
-        }
-
-        if (options.featured !== undefined) {
-          query = query.eq('is_featured', options.featured);
-        }
-
-        const { data, error: fetchError } = await query.order('sort_order', { ascending: true });
+        // Do not DB-filter on category/featured since columns may not exist or be derived
+        const { data, error: fetchError } = await query.order('updated_at', { ascending: false });
 
         if (fetchError) throw fetchError;
 
