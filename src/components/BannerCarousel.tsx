@@ -244,6 +244,13 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
                           alt={`Promo banner: ${slide.slug}`}
                           className="block w-full h-auto"
                           loading="lazy"
+                          onLoad={(e) => {
+                            const isPreview = window.location.hostname.includes('localhost') || window.location.hostname.includes('lovable');
+                            if (isPreview) {
+                              const img = e.currentTarget as HTMLImageElement;
+                              console.log(`🖼️ ${slide.slug} (tall) currentSrc=${img.currentSrc} vw=${window.innerWidth} dpr=${window.devicePixelRatio} ratio=${slide.ratio?.toFixed?.(2) ?? 'n/a'}`);
+                            }
+                          }}
                           onError={(e) => {
                             if (isPreview) console.warn(`⚠️ Banner 404: ${slide.slug} -> ${e.currentTarget.src}`);
                             setInvalidSlugs(prev => new Set(prev).add(slide.slug));
@@ -264,6 +271,13 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
                           alt={`Promo banner: ${slide.slug}`}
                           className="block w-full h-auto"
                           loading="lazy"
+                          onLoad={(e) => {
+                            const isPreview = window.location.hostname.includes('localhost') || window.location.hostname.includes('lovable');
+                            if (isPreview) {
+                              const img = e.currentTarget as HTMLImageElement;
+                              console.log(`🖼️ ${slide.slug} (wide) currentSrc=${img.currentSrc} vw=${window.innerWidth} dpr=${window.devicePixelRatio} ratio=${slide.ratio?.toFixed?.(2) ?? 'n/a'}`);
+                            }
+                          }}
                           onError={(e) => {
                             if (isPreview) console.warn(`⚠️ Banner 404: ${slide.slug} -> ${e.currentTarget.src}`);
                             setInvalidSlugs(prev => new Set(prev).add(slide.slug));
@@ -284,6 +298,13 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
                         alt={`Promo banner: ${slide.slug}`}
                         className="block w-full h-auto"
                         loading="lazy"
+                        onLoad={(e) => {
+                          const isPreview = window.location.hostname.includes('localhost') || window.location.hostname.includes('lovable');
+                          if (isPreview) {
+                            const img = e.currentTarget as HTMLImageElement;
+                            console.log(`🖼️ ${slide.slug} (balanced) currentSrc=${img.currentSrc} vw=${window.innerWidth} dpr=${window.devicePixelRatio} ratio=${slide.ratio?.toFixed?.(2) ?? 'n/a'}`);
+                          }
+                        }}
                         onError={(e) => {
                           if (isPreview) console.warn(`⚠️ Banner 404: ${slide.slug} -> ${e.currentTarget.src}`);
                           setInvalidSlugs(prev => new Set(prev).add(slide.slug));
