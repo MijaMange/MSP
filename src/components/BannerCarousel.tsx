@@ -150,8 +150,6 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious className="left-4 hidden md:flex" />
-        <CarouselNext className="right-4 hidden md:flex" />
       </Carousel>
       </div>
     </section>
