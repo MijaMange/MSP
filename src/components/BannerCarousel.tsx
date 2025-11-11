@@ -236,7 +236,7 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
             <CarouselItem key={slide.slug} className="basis-full">
               <div 
                 ref={containerRef}
-                className="relative w-full cursor-pointer"
+                className="relative w-full cursor-pointer aspect-[16/9] md:aspect-[21/7]"
                 onClick={() => slide.href && navigate(slide.href)}
               >
                 {isPreview && (
@@ -259,26 +259,16 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
                   const candidatesByBand: Record<'large'|'medium'|'small', string[]> = {
                     large: [
                       `${base}-large.png`,
-                      `${base}-ipad.png`, // alternativt namn för tablet, funkar ofta på desktop också
-                      `${base}-medium.png`,
-                      `${base}-mobil.png`,
-                      `${base}-small.png`,
-                      slide.image.replace(/^\/?/, '/'), // original
+                      slide.image.replace(/^\/?/, '/'),
                     ],
                     medium: [
                       `${base}-ipad.png`,
                       `${base}-medium.png`,
-                      `${base}-large.png`,
-                      `${base}-mobil.png`,
-                      `${base}-small.png`,
                       slide.image.replace(/^\/?/, '/'),
                     ],
                     small: [
                       `${base}-mobil.png`,
                       `${base}-small.png`,
-                      `${base}-ipad.png`,
-                      `${base}-medium.png`,
-                      `${base}-large.png`,
                       slide.image.replace(/^\/?/, '/'),
                     ],
                   };
@@ -293,7 +283,7 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
                       key={`${slide.slug}-${band}-${idx}`}
                       src={src}
                       alt={`Partner banner: ${slide.slug}`}
-                      className="block w-full h-auto"
+                      className="block w-full h-full object-cover"
                       loading="lazy"
                       sizes="100vw"
                       onLoad={(e) => {
