@@ -190,30 +190,29 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
                 onClick={() => slide.href && navigate(slide.href)}
               >
                 {(() => {
-                  // Extrahera basnamn utan storlek-suffix
-                  const baseImage = slide.image.replace(/-(?:small|medium|large)(\.png)$/, '$1');
-                  const small = baseImage.replace('.png', '-small.png');
-                  const medium = baseImage.replace('.png', '-medium.png');
-                  const large = baseImage.replace('.png', '-large.png');
+                  // Bygg basnamn och alla storlekar
+                  const base = slide.image.replace(/-(?:small|medium|large)(\.png)$/, '$1').replace(/\.png$/, '');
+                  const small = `${base}-small.png`;
+                  const medium = `${base}-medium.png`;
+                  const large = `${base}-large.png`;
+                  const w = typeof window !== 'undefined' ? window.innerWidth : 1024;
+                  const selected = w < 768 ? small : w >= 1024 ? large : medium;
 
                   return (
-                    <picture>
-                      <source media="(max-width: 767px)" srcSet={small} />
-                      <source media="(min-width: 768px) and (max-width: 1023px)" srcSet={medium} />
-                      <source media="(min-width: 1024px)" srcSet={large} />
-                      <img
-                        src={medium}
-                        alt={`Partner banner: ${slide.slug}`}
-                        className="block w-full h-auto"
-                        loading="lazy"
-                        onError={(e) => {
-                          const isPreview = window.location.hostname.includes('localhost') || window.location.hostname.includes('lovable');
-                          if (isPreview) console.warn(`⚠️ Banner 404: ${slide.slug} -> ${e.currentTarget.src}`);
-                          setInvalidSlugs(prev => new Set(prev).add(slide.slug));
-                          api?.scrollNext();
-                        }}
-                      />
-                    </picture>
+                    <img
+                      src={selected}
+                      srcSet={`${small} 640w, ${medium} 1024w, ${large} 1440w`}
+                      sizes="100vw"
+                      alt={`Partner banner: ${slide.slug}`}
+                      className="block w-full h-auto"
+                      loading="lazy"
+                      onError={(e) => {
+                        const isPreview = window.location.hostname.includes('localhost') || window.location.hostname.includes('lovable');
+                        if (isPreview) console.warn(`⚠️ Banner 404: ${slide.slug} -> ${e.currentTarget.src}`);
+                        setInvalidSlugs(prev => new Set(prev).add(slide.slug));
+                        api?.scrollNext();
+                      }}
+                    />
                   );
                 })()}
               </div>
