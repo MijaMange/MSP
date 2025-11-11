@@ -25,15 +25,6 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
   const [loading, setLoading] = useState(true);
   const [api, setApi] = useState<CarouselApi | undefined>(undefined);
 
-  // Validate image exists (200) before rendering
-  const validateImage = (src: string) =>
-    new Promise<boolean>((resolve) => {
-      const img = new Image();
-      img.onload = () => resolve(true);
-      img.onerror = () => resolve(false);
-      img.src = src;
-    });
-
   useEffect(() => {
     async function loadPromos() {
       try {
@@ -49,24 +40,17 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
           const image = (data?.image || '').toString();
           const normalized = image.startsWith('http') ? image : image.startsWith('/') ? image : `/${image}`;
           return { slug: entry.slug, image: normalized };
-        });
+        }).filter(s => !!s.image);
 
-        // Sort: Stronglink first, then by slug
+        // Sort: Stronglink först, därefter alfabetiskt
         mapped.sort((a, b) => {
           if (a.slug === 'home-stronglink') return -1;
           if (b.slug === 'home-stronglink') return 1;
           return a.slug.localeCompare(b.slug);
         });
 
-        // Prefilter to only valid images (avoid broken slides entirely)
-        const checks = await Promise.all(mapped.map((m) => validateImage(m.image)));
-        const valid = mapped.filter((_, i) => checks[i]);
-        const invalid = mapped.filter((_, i) => !checks[i]);
-        if (invalid.length) {
-          console.warn('Skipping broken promo images:', invalid.map((v) => v.image));
-        }
-
-        setSlides(valid);
+        console.log('🎞️ Promo slides (mapped):', mapped.map(m => ({ slug: m.slug, image: m.image })));
+        setSlides(mapped);
       } catch (err) {
         console.error('❌ Error loading promo slides:', err);
         setSlides([]);
@@ -110,7 +94,7 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
                   className="w-full h-full object-cover"
                   loading="eager"
                   onError={(e) => {
-                    // Hide broken image and advance to next slide
+                    // Dölj brutna bilder och hoppa vidare till nästa slide
                     e.currentTarget.style.display = 'none';
                     api?.scrollNext();
                     console.warn(`Banner 404: ${slide.image}`);
