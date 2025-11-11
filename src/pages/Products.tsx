@@ -116,11 +116,11 @@ const Products = () => {
                   <Card key={product.id} className="flex flex-col hover:shadow-lg transition-shadow">
                     <CardHeader>
                       <div className="mb-2">
-                        <Badge variant="secondary">{product.category}</Badge>
+                        <Badge variant="secondary">{product.category || 'Uncategorized'}</Badge>
                       </div>
                       <CardTitle className="text-xl">{product.name}</CardTitle>
                       <CardDescription className="line-clamp-2">
-                        {product.description.slice(0, 120)}
+                        {(product.description || '').slice(0, 120)}
                       </CardDescription>
                     </CardHeader>
                     <CardContent>
