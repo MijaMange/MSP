@@ -132,12 +132,12 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
             ? imageRaw
             : `/${imageRaw}`;
           
-          let href = data?.href || '';
-          if (!href) {
-            const baseName = getBaseBannerName(normalized);
-            if (baseName && BANNER_TO_SLUG[baseName]) {
-              href = `/product/${BANNER_TO_SLUG[baseName]}`;
-            }
+          let href = '';
+          const baseName = getBaseBannerName(normalized);
+          if (baseName && BANNER_TO_SLUG[baseName]) {
+            href = `/product/${BANNER_TO_SLUG[baseName]}`;
+          } else {
+            href = data?.href || '';
           }
           
           return { slug: entry.slug, image: normalized, href, weight: entry.weight ?? null };
