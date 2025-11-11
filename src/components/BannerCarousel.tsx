@@ -13,18 +13,25 @@ import {
 } from '@/components/ui/carousel';
 import Autoplay from 'embla-carousel-autoplay';
 
+// Map banner filenames to product slugs for proper linking
 const BANNER_TO_SLUG: Record<string, string> = {
-  '/stronglink-banner-medium.png': 'stronglink',
-  '/aws-banner-medium.png': 'aws',
-  '/hubspot-banner-medium.png': 'hubspot-crm',
-  '/salesforce-banner-medium.png': 'salesforce',
-  '/google-cloud-banner-medium.png': 'google-cloud-platform',
-  '/shopify-banner-medium.png': 'shopify',
-  '/zoho-banner-medium.png': 'zoho-crm',
-  '/monday-banner-medium.png': 'monday',
-  '/dropbox-banner-medium.png': 'dropbox',
-  '/microsoft-azure-banner-medium.png': 'azure'
+  'stronglink-banner': 'stronglink',
+  'aws-banner': 'aws',
+  'hubspot-banner': 'hubspot-crm',
+  'salesforce-banner': 'salesforce',
+  'google-cloud-banner': 'google-cloud-platform',
+  'shopify-banner': 'shopify',
+  'zoho-banner': 'zoho-crm',
+  'monday-banner': 'monday',
+  'dropbox-banner': 'dropbox',
+  'microsoft-azure-banner': 'azure'
 };
+
+// Extract base filename without size suffix
+function getBaseBannerName(filename: string): string {
+  const match = filename.match(/\/([^/]+)-(?:small|medium|large)\.png$/);
+  return match ? match[1] + '-banner' : '';
+}
 
 interface PromoSlide {
   slug: string;
@@ -73,8 +80,11 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
             : `/${imageRaw}`;
           
           let href = data?.href || '';
-          if (!href && BANNER_TO_SLUG[normalized]) {
-            href = `/product/${BANNER_TO_SLUG[normalized]}`;
+          if (!href) {
+            const baseName = getBaseBannerName(normalized);
+            if (baseName && BANNER_TO_SLUG[baseName]) {
+              href = `/product/${BANNER_TO_SLUG[baseName]}`;
+            }
           }
           
           return { slug: entry.slug, image: normalized, href, weight: entry.weight ?? null };
@@ -126,7 +136,7 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
 
   return (
     <section className="w-full bg-white dark:bg-background pt-8 md:pt-12 pb-8 md:pb-12">
-      <div className="w-[92vw] md:w-[86vw] lg:w-[82vw] mx-auto rounded-lg overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.12)]">
+      <div className="w-[95vw] sm:w-[90vw] md:w-[86vw] lg:w-[82vw] mx-auto rounded-lg overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.12)]">
         <Carousel
           opts={{
             align: 'center',
@@ -148,24 +158,34 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
                 className="relative w-full overflow-hidden cursor-pointer -mb-3"
                 onClick={() => slide.href && navigate(slide.href)}
               >
-                <img
-                  src={slide.image}
-                  alt="Partner banner"
-                  className="block w-full h-auto object-cover"
-                  loading="eager"
-                  onError={(e) => {
-                    e.currentTarget.style.display = 'none';
-                    setInvalidSlugs(prev => new Set(prev).add(slide.slug));
-                    api?.scrollNext();
-                    
-                    // Log only in preview
-                    const isPreview = window.location.hostname.includes('localhost') 
-                      || window.location.hostname.includes('lovable');
-                    if (isPreview) {
-                      console.warn(`⚠️ Skip slide (404): ${slide.slug} -> ${slide.image}`);
-                    }
-                  }}
-                />
+                <picture>
+                  <source 
+                    media="(max-width: 640px)" 
+                    srcSet={slide.image.replace('-medium', '-small')} 
+                  />
+                  <source 
+                    media="(min-width: 1024px)" 
+                    srcSet={slide.image.replace('-medium', '-large')} 
+                  />
+                  <img
+                    src={slide.image}
+                    alt="Partner banner"
+                    className="block w-full h-auto object-cover"
+                    loading="eager"
+                    onError={(e) => {
+                      e.currentTarget.style.display = 'none';
+                      setInvalidSlugs(prev => new Set(prev).add(slide.slug));
+                      api?.scrollNext();
+                      
+                      // Log only in preview
+                      const isPreview = window.location.hostname.includes('localhost') 
+                        || window.location.hostname.includes('lovable');
+                      if (isPreview) {
+                        console.warn(`⚠️ Skip slide (404): ${slide.slug} -> ${slide.image}`);
+                      }
+                    }}
+                  />
+                </picture>
               </div>
             </CarouselItem>
           ))}
