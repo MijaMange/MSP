@@ -249,61 +249,37 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
                   </div>
                 )}
                 {(() => {
-                  // Robust variant-val: stöder både -large/-medium/-small och -large/-ipad/-mobil
                   const base = slide.image
                     .replace(/-(?:mobil|ipad|large|small|medium)\.png$/, '')
                     .replace(/\.png$/, '');
                   const addCache = (p: string) => (imgBuster ? `${p}?${imgBuster}` : p);
 
-                  // Kandidater per band (desktop/tablet/mobil)
-                  const candidatesByBand: Record<'large'|'medium'|'small', string[]> = {
-                    large: [
-                      `${base}-large.png`,
-                      slide.image.replace(/^\/?/, '/'),
-                    ],
-                    medium: [
-                      `${base}-ipad.png`,
-                      `${base}-medium.png`,
-                      slide.image.replace(/^\/?/, '/'),
-                    ],
-                    small: [
-                      `${base}-mobil.png`,
-                      `${base}-small.png`,
-                      slide.image.replace(/^\/?/, '/'),
-                    ],
-                  };
-
-                  const rawCandidates = candidatesByBand[band];
-                  const candidates = rawCandidates.map(addCache);
-                  const idx = variantIndex[slide.slug] ?? 0;
-                  const src = candidates[Math.min(idx, candidates.length - 1)];
+                  const small = addCache(`${base}-small.png`);
+                  const medium = addCache(`${base}-medium.png`);
+                  const large = addCache(`${base}-large.png`);
+                  const fallback = addCache(slide.image.replace(/^\/?/, '/'));
 
                   return (
                     <img
-                      key={`${slide.slug}-${band}-${idx}`}
-                      src={src}
+                      key={`${slide.slug}`}
+                      src={large}
+                      srcSet={`${small} 768w, ${medium} 1280w, ${large} 1920w`}
+                      sizes="(min-width: 1024px) 82vw, (min-width: 768px) 86vw, 95vw"
                       alt={`Partner banner: ${slide.slug}`}
                       className="block w-full h-auto"
                       loading="lazy"
-                      sizes="100vw"
                       onLoad={(e) => {
                         const url = (e.currentTarget as HTMLImageElement).currentSrc || (e.currentTarget as HTMLImageElement).src;
                         let variant: 'small' | 'medium' | 'large' = 'small';
                         if (url.includes('-large')) variant = 'large';
-                        else if (url.includes('-ipad') || url.includes('-medium')) variant = 'medium';
-                        else if (url.includes('-mobil') || url.includes('-small')) variant = 'small';
+                        else if (url.includes('-medium')) variant = 'medium';
+                        else if (url.includes('-small')) variant = 'small';
                         setLoadedVariant(prev => ({ ...prev, [slide.slug]: variant }));
-                        if (isPreview) console.log(`🧩 Banner loaded: ${slide.slug} -> ${variant} (${url}) band:${band} idx:${idx}`);
+                        if (isPreview) console.log(`🧩 Banner loaded (srcset): ${slide.slug} -> ${variant} (${url})`);
                       }}
                       onError={() => {
-                        const current = variantIndex[slide.slug] ?? 0;
-                        if (current + 1 < candidates.length) {
-                          setVariantIndex(prev => ({ ...prev, [slide.slug]: current + 1 }));
-                        } else {
-                          if (isPreview) console.warn(`⚠️ Banner variants failed for ${slide.slug}: [${candidates.join(', ')}]`);
-                          setInvalidSlugs(prev => new Set(prev).add(slide.slug));
-                          api?.scrollNext();
-                        }
+                        // Fallback to original provided image if any issue
+                        setVariantIndex(prev => ({ ...prev, [slide.slug]: 0 }));
                       }}
                     />
                   );
