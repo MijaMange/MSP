@@ -215,8 +215,8 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
     : slides;
 
   return (
-    <section className="w-full bg-background py-6">
-      <div className="w-[95vw] sm:w-[90vw] md:w-[86vw] lg:w-[82vw] mx-auto rounded-lg overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.12)] bg-muted">
+    <section className="w-full bg-background py-4">
+      <div className="w-[95vw] sm:w-[90vw] md:w-[86vw] lg:w-[82vw] mx-auto">
         <Carousel
           opts={{
             align: 'center',
@@ -249,18 +249,44 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
                   </div>
                 )}
                 {(() => {
-                  // Bygg varianter enligt suffix: -mobil, -ipad, -large
+                  // Robust variant-val: stöder både -large/-medium/-small och -large/-ipad/-mobil
                   const base = slide.image
                     .replace(/-(?:mobil|ipad|large|small|medium)\.png$/, '')
                     .replace(/\.png$/, '');
-                  const cache = imgBuster ? `?${imgBuster}` : '';
-                  const mobil = `${base}-mobil.png${cache}`;
-                  const ipad = `${base}-ipad.png${cache}`;
-                  const large = `${base}-large.png${cache}`;
+                  const addCache = (p: string) => (imgBuster ? `${p}?${imgBuster}` : p);
 
-                  const priority = band === 'large' ? [large, ipad, mobil] : band === 'medium' ? [ipad, large, mobil] : [mobil, ipad, large];
+                  // Kandidater per band (desktop/tablet/mobil)
+                  const candidatesByBand: Record<'large'|'medium'|'small', string[]> = {
+                    large: [
+                      `${base}-large.png`,
+                      `${base}-ipad.png`, // alternativt namn för tablet, funkar ofta på desktop också
+                      `${base}-medium.png`,
+                      `${base}-mobil.png`,
+                      `${base}-small.png`,
+                      slide.image.replace(/^\/?/, '/'), // original
+                    ],
+                    medium: [
+                      `${base}-ipad.png`,
+                      `${base}-medium.png`,
+                      `${base}-large.png`,
+                      `${base}-mobil.png`,
+                      `${base}-small.png`,
+                      slide.image.replace(/^\/?/, '/'),
+                    ],
+                    small: [
+                      `${base}-mobil.png`,
+                      `${base}-small.png`,
+                      `${base}-ipad.png`,
+                      `${base}-medium.png`,
+                      `${base}-large.png`,
+                      slide.image.replace(/^\/?/, '/'),
+                    ],
+                  };
+
+                  const rawCandidates = candidatesByBand[band];
+                  const candidates = rawCandidates.map(addCache);
                   const idx = variantIndex[slide.slug] ?? 0;
-                  const src = priority[Math.min(idx, priority.length - 1)];
+                  const src = candidates[Math.min(idx, candidates.length - 1)];
 
                   return (
                     <img
@@ -271,23 +297,20 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
                       loading="lazy"
                       sizes="100vw"
                       onLoad={(e) => {
-                        const el = e.currentTarget as HTMLImageElement;
-                        const url = el.currentSrc || el.src;
+                        const url = (e.currentTarget as HTMLImageElement).currentSrc || (e.currentTarget as HTMLImageElement).src;
                         let variant: 'small' | 'medium' | 'large' = 'small';
                         if (url.includes('-large')) variant = 'large';
                         else if (url.includes('-ipad') || url.includes('-medium')) variant = 'medium';
                         else if (url.includes('-mobil') || url.includes('-small')) variant = 'small';
                         setLoadedVariant(prev => ({ ...prev, [slide.slug]: variant }));
-                        if (isPreview) {
-                          console.log(`🧩 Banner loaded: ${slide.slug} -> ${variant} (${url}) @ ${window.innerWidth}px, cw:${containerWidth}px`);
-                        }
+                        if (isPreview) console.log(`🧩 Banner loaded: ${slide.slug} -> ${variant} (${url}) band:${band} idx:${idx}`);
                       }}
                       onError={() => {
                         const current = variantIndex[slide.slug] ?? 0;
-                        if (current + 1 < priority.length) {
+                        if (current + 1 < candidates.length) {
                           setVariantIndex(prev => ({ ...prev, [slide.slug]: current + 1 }));
                         } else {
-                          if (isPreview) console.warn(`⚠️ Banner all variants failed: ${slide.slug} -> [${priority.join(', ')}]`);
+                          if (isPreview) console.warn(`⚠️ Banner variants failed for ${slide.slug}: [${candidates.join(', ')}]`);
                           setInvalidSlugs(prev => new Set(prev).add(slide.slug));
                           api?.scrollNext();
                         }
