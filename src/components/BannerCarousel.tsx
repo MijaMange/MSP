@@ -7,6 +7,7 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
+  type CarouselApi,
 } from '@/components/ui/carousel';
 import Autoplay from 'embla-carousel-autoplay';
 
@@ -22,6 +23,16 @@ interface BannerCarouselProps {
 export function BannerCarousel({ siteId }: BannerCarouselProps) {
   const [slides, setSlides] = useState<PromoSlide[]>([]);
   const [loading, setLoading] = useState(true);
+  const [api, setApi] = useState<CarouselApi | undefined>(undefined);
+
+  // Validate image exists (200) before rendering
+  const validateImage = (src: string) =>
+    new Promise<boolean>((resolve) => {
+      const img = new Image();
+      img.onload = () => resolve(true);
+      img.onerror = () => resolve(false);
+      img.src = src;
+    });
 
   useEffect(() => {
     async function loadPromos() {
@@ -33,32 +44,29 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
           console.warn('No promo entries for site', siteId);
         }
 
-        const promoSlides: PromoSlide[] = entries
-          .map((entry) => {
-            const data = entry.data as any;
-            const image = data?.image || '';
-            // Normalize path
-            const normalizedImage = image.startsWith('http') 
-              ? image 
-              : image.startsWith('/') 
-                ? image 
-                : `/${image}`;
-            
-            return {
-              slug: entry.slug,
-              image: normalizedImage,
-            };
-          })
-          .filter((slide) => slide.image);
+        const mapped: PromoSlide[] = entries.map((entry) => {
+          const data = entry.data as any;
+          const image = (data?.image || '').toString();
+          const normalized = image.startsWith('http') ? image : image.startsWith('/') ? image : `/${image}`;
+          return { slug: entry.slug, image: normalized };
+        });
 
-        // Sort: home-stronglink first, then by weight/slug
-        promoSlides.sort((a, b) => {
+        // Sort: Stronglink first, then by slug
+        mapped.sort((a, b) => {
           if (a.slug === 'home-stronglink') return -1;
           if (b.slug === 'home-stronglink') return 1;
           return a.slug.localeCompare(b.slug);
         });
 
-        setSlides(promoSlides);
+        // Prefilter to only valid images (avoid broken slides entirely)
+        const checks = await Promise.all(mapped.map((m) => validateImage(m.image)));
+        const valid = mapped.filter((_, i) => checks[i]);
+        const invalid = mapped.filter((_, i) => !checks[i]);
+        if (invalid.length) {
+          console.warn('Skipping broken promo images:', invalid.map((v) => v.image));
+        }
+
+        setSlides(valid);
       } catch (err) {
         console.error('❌ Error loading promo slides:', err);
         setSlides([]);
@@ -83,6 +91,7 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
           align: 'center',
           loop: true,
         }}
+        setApi={setApi}
         plugins={[
           Autoplay({
             delay: 4000,
@@ -101,8 +110,9 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
                   className="w-full h-full object-cover"
                   loading="eager"
                   onError={(e) => {
-                    // Hide broken images instead of showing placeholder
+                    // Hide broken image and advance to next slide
                     e.currentTarget.style.display = 'none';
+                    api?.scrollNext();
                     console.warn(`Banner 404: ${slide.image}`);
                   }}
                 />
