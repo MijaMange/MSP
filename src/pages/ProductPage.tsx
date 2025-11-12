@@ -176,18 +176,18 @@ const ProductPage = () => {
                       <div className="space-y-4">
                         {product.product_specs.split('\n').filter(Boolean).map((spec: string, index: number) => {
                           const colors = [
-                            'from-teal-500 to-cyan-500',
-                            'from-cyan-500 to-blue-500',
-                            'from-blue-500 to-purple-500',
-                            'from-purple-500 to-pink-500',
+                            'bg-gradient-to-r from-primary to-accent text-transparent bg-clip-text',
+                            'bg-gradient-to-r from-accent to-primary text-transparent bg-clip-text',
+                            'bg-gradient-to-r from-primary/80 to-accent/80 text-transparent bg-clip-text',
+                            'bg-gradient-to-r from-accent/80 to-primary/80 text-transparent bg-clip-text',
                           ];
                           const colorClass = colors[index % colors.length];
                           return (
-                            <div key={index} className="flex items-start gap-4">
-                              <span className={`text-xl font-bold bg-gradient-to-r ${colorClass} bg-clip-text text-transparent`}>
+                            <div key={index} className="flex items-start gap-4 p-3 rounded-lg hover:bg-primary/5 transition-colors">
+                              <span className={`text-2xl font-bold ${colorClass} flex-shrink-0`}>
                                 {index + 1}
                               </span>
-                              <p className="text-lg text-foreground font-medium flex-1">{spec.trim()}</p>
+                              <p className="text-lg text-foreground font-medium flex-1 leading-relaxed">{spec.trim()}</p>
                             </div>
                           );
                         })}
