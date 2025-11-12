@@ -105,23 +105,9 @@ const ProductPage = () => {
               <h1 className="text-4xl md:text-5xl font-bold mb-4">
                 {product.product_h1 || product.name}
               </h1>
-              <p className="text-xl text-muted-foreground mb-2">
+              <p className="text-xl text-muted-foreground">
                 {product.product_subheading || product.description}
               </p>
-              {product.product_setup && (
-                <div className="mt-6 p-6 bg-gradient-to-r from-primary/10 via-accent/10 to-primary/10 rounded-xl border border-primary/20 shadow-lg">
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 justify-items-center">
-                    {product.product_setup.split(/\d+\./).filter(Boolean).map((item: string, idx: number) => (
-                      <div key={idx} className="flex flex-col items-center text-center gap-2 p-3">
-                        <span className="bg-gradient-to-r from-yellow to-turquoise text-transparent bg-clip-text font-bold text-2xl">
-                          {idx + 1}
-                        </span>
-                        <span className="text-sm text-foreground font-medium">{item.trim()}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
             </div>
           </div>
         </section>
