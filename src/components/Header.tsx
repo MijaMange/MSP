@@ -99,7 +99,7 @@ export const Header = ({
       { to: "/contact", label: "Contact" },
     ];
 
-  const primaryCta: Cta = cta ?? { href: config.ctaUrl, label: "Explore our solutions" };
+  const primaryCta: Cta = cta ?? { href: "/products", label: "Explore our solutions" };
 
   const isActive = (path: string) => location.pathname === path;
 
