@@ -295,13 +295,7 @@ const Index = () => {
         </div>
       </main>
 
-      <Footer
-        text={footerFromDb?.text}
-        quickLinks={footerFromDb?.quickLinks}
-        legalLinks={footerFromDb?.legalLinks}
-        contact={footerFromDb?.contact}
-        social={footerFromDb?.social}
-      />
+      <Footer />
 
       {/* ➜ Allt staplat nere till höger */}
       <CornerDock 
