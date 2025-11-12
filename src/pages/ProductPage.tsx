@@ -127,114 +127,105 @@ const ProductPage = () => {
           </section>
         )}
 
-        {/* Highlights Section */}
-        {Array.isArray(product.product_highlights) && product.product_highlights.length > 0 && (
-          <section className="py-12 bg-muted/30">
-            <div className="container mx-auto px-4">
-              <div className="max-w-6xl mx-auto">
-                <h2 className="text-3xl font-bold mb-8 text-center">Product Highlights</h2>
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {product.product_highlights.map((highlight: any, index: number) => {
-                    const title = typeof highlight === 'object' ? highlight.title : highlight;
-                    const description = typeof highlight === 'object' ? highlight.description : '';
-                    return (
-                      <Card key={index} className="hover:shadow-lg transition-shadow">
-                        <CardHeader>
-                          <div className="flex items-start gap-3">
-                            <span className="text-primary text-2xl">✓</span>
-                            <CardTitle className="text-lg">{title}</CardTitle>
+        {/* Content Grid - All Information Cards */}
+        <section className="py-12">
+          <div className="container mx-auto px-4">
+            <div className="max-w-7xl mx-auto">
+              <div className="grid lg:grid-cols-2 gap-8">
+                
+                {/* Product Highlights Card */}
+                {Array.isArray(product.product_highlights) && product.product_highlights.length > 0 && (
+                  <Card className="bg-gradient-to-br from-primary/5 to-background hover:shadow-lg transition-shadow">
+                    <CardHeader>
+                      <CardTitle className="text-2xl">Product Highlights</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        {product.product_highlights.map((highlight: any, index: number) => {
+                          const title = typeof highlight === 'object' ? highlight.title : highlight;
+                          const description = typeof highlight === 'object' ? highlight.description : '';
+                          return (
+                            <div key={index} className="flex gap-3">
+                              <span className="text-primary text-xl flex-shrink-0">✓</span>
+                              <div>
+                                <h3 className="font-semibold text-foreground">{title}</h3>
+                                {description && <p className="text-sm text-muted-foreground mt-1">{description}</p>}
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </CardContent>
+                  </Card>
+                )}
+
+                {/* Specifications Card */}
+                {product.product_specs && (
+                  <Card className="bg-gradient-to-br from-secondary/20 to-background hover:shadow-lg transition-shadow">
+                    <CardHeader>
+                      <CardTitle className="text-2xl">Specifications</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-foreground whitespace-pre-line leading-relaxed">{product.product_specs}</p>
+                    </CardContent>
+                  </Card>
+                )}
+
+                {/* FAQ Card */}
+                {Array.isArray(product.product_faq) && product.product_faq.length > 0 && (
+                  <Card className="bg-gradient-to-br from-accent/10 to-background hover:shadow-lg transition-shadow">
+                    <CardHeader>
+                      <CardTitle className="text-2xl">Frequently Asked Questions</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-6">
+                        {product.product_faq.map((faq: any, index: number) => {
+                          const question = typeof faq === 'object' ? faq.question : faq.split(' A: ')[0]?.replace('Q: ', '');
+                          const answer = typeof faq === 'object' ? faq.answer : faq.split(' A: ')[1];
+                          return (
+                            <div key={index}>
+                              <h3 className="font-semibold text-foreground mb-2">{question}</h3>
+                              <p className="text-muted-foreground text-sm">{answer}</p>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </CardContent>
+                  </Card>
+                )}
+
+                {/* Customer Reviews Card */}
+                {(product.product_reviews_1 || product.product_reviews_2 || product.product_reviews_3) && (
+                  <Card className="bg-gradient-to-br from-muted/50 to-background hover:shadow-lg transition-shadow">
+                    <CardHeader>
+                      <CardTitle className="text-2xl">Customer Reviews</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        {product.product_reviews_1 && (
+                          <div className="border-l-2 border-primary pl-4">
+                            <p className="text-foreground italic">"{product.product_reviews_1}"</p>
                           </div>
-                        </CardHeader>
-                        {description && (
-                          <CardContent>
-                            <CardDescription>{description}</CardDescription>
-                          </CardContent>
                         )}
-                      </Card>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-          </section>
-        )}
+                        {product.product_reviews_2 && (
+                          <div className="border-l-2 border-primary pl-4">
+                            <p className="text-foreground italic">"{product.product_reviews_2}"</p>
+                          </div>
+                        )}
+                        {product.product_reviews_3 && (
+                          <div className="border-l-2 border-primary pl-4">
+                            <p className="text-foreground italic">"{product.product_reviews_3}"</p>
+                          </div>
+                        )}
+                      </div>
+                    </CardContent>
+                  </Card>
+                )}
 
-        {/* Specs Section */}
-        {product.product_specs && (
-          <section className="py-12">
-            <div className="container mx-auto px-4">
-              <div className="max-w-6xl mx-auto">
-                <h2 className="text-3xl font-bold mb-8 text-center">Specifications</h2>
-                <Card>
-                  <CardContent className="pt-6">
-                    <p className="text-foreground whitespace-pre-line leading-relaxed">{product.product_specs}</p>
-                  </CardContent>
-                </Card>
               </div>
             </div>
-          </section>
-        )}
-
-        {/* FAQ Section */}
-        {Array.isArray(product.product_faq) && product.product_faq.length > 0 && (
-          <section className="py-12 bg-muted/30">
-            <div className="container mx-auto px-4">
-              <div className="max-w-6xl mx-auto">
-                <h2 className="text-3xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
-                <div className="grid md:grid-cols-2 gap-6">
-                  {product.product_faq.map((faq: any, index: number) => {
-                    const question = typeof faq === 'object' ? faq.question : faq.split(' A: ')[0]?.replace('Q: ', '');
-                    const answer = typeof faq === 'object' ? faq.answer : faq.split(' A: ')[1];
-                    return (
-                      <Card key={index} className="hover:shadow-lg transition-shadow">
-                        <CardHeader>
-                          <CardTitle className="text-lg">{question}</CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                          <CardDescription className="text-base">{answer}</CardDescription>
-                        </CardContent>
-                      </Card>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-          </section>
-        )}
-
-        {/* Reviews Section */}
-        {(product.product_reviews_1 || product.product_reviews_2 || product.product_reviews_3) && (
-          <section className="py-12">
-            <div className="container mx-auto px-4">
-              <div className="max-w-6xl mx-auto">
-                <h2 className="text-3xl font-bold mb-8 text-center">Customer Reviews</h2>
-                <div className="grid md:grid-cols-3 gap-6">
-                  {product.product_reviews_1 && (
-                    <Card className="hover:shadow-lg transition-shadow">
-                      <CardContent className="pt-6">
-                        <p className="text-foreground italic">"{product.product_reviews_1}"</p>
-                      </CardContent>
-                    </Card>
-                  )}
-                  {product.product_reviews_2 && (
-                    <Card className="hover:shadow-lg transition-shadow">
-                      <CardContent className="pt-6">
-                        <p className="text-foreground italic">"{product.product_reviews_2}"</p>
-                      </CardContent>
-                    </Card>
-                  )}
-                  {product.product_reviews_3 && (
-                    <Card className="hover:shadow-lg transition-shadow">
-                      <CardContent className="pt-6">
-                        <p className="text-foreground italic">"{product.product_reviews_3}"</p>
-                      </CardContent>
-                    </Card>
-                  )}
-                </div>
-              </div>
-            </div>
-          </section>
-        )}
+          </div>
+        </section>
 
         {/* Trust Section */}
         {(product.product_geo_delivery || product.product_policy_trust) && (
