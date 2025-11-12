@@ -58,7 +58,21 @@ export const Footer = ({
   const footerData = data.content.footer as any;
   
   const tenant = data.content.site.brand_name || storedTenantName || footerData?.companyName || config.tenantName;
-  const logo = logoFromEntries || data.content.site.logo_url || footerData?.logoUrl || storedLogoUrl || config.logoUrl;
+
+  const normalize = (p?: string) => {
+    if (!p) return p;
+    const s = String(p).trim().replace(/^"|"$/g, '');
+    if (s.startsWith('http')) return s;
+    return s.startsWith('/') ? s : `/${s}`;
+  };
+
+  const logoCandidates = [
+    footerData?.logoUrl,
+    data.content.site.logo_url,
+    storedLogoUrl,
+    config.logoUrl,
+  ];
+  const logo = normalize(logoFromEntries || logoCandidates.find((v) => v && String(v).trim() && String(v).trim() !== '""') || '/stronglink-logo.svg');
 
   const desc =
     companyInfo?.description ??
@@ -104,7 +118,14 @@ export const Footer = ({
           <div>
             <div className="mb-4 flex items-center gap-2">
               {logo ? (
-                <img src={logo} alt={`${tenant} logo`} className="h-8 w-8" />
+                <img
+                  src={logo}
+                  alt={`${tenant} logo`}
+                  className="h-8 w-8"
+                  loading="lazy"
+                  decoding="async"
+                  onError={(e) => { e.currentTarget.src = '/stronglink-logo.svg'; }}
+                />
               ) : (
                 <div className="h-8 w-8 rounded bg-primary" />
               )}

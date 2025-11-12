@@ -82,13 +82,15 @@ export const Header = ({
     || tenantName 
     || config.tenantName;
   
-  const logoImage = normalize(
-    logoFromEntries
-      || siteData?.content?.site?.logo_url 
-      || headerData?.logoUrl 
-      || storedLogoUrl 
-      || logoUrl
-  ) || '/stronglink-logo.svg';
+  const rawLogo = [
+    logoFromEntries,
+    siteData?.content?.site?.logo_url,
+    headerData?.logoUrl,
+    storedLogoUrl,
+    logoUrl,
+  ].find((v) => v && String(v).trim() && String(v).trim() !== '""');
+
+  const logoImage = normalize(rawLogo) || '/stronglink-logo.svg';
 
   const navLinks: NavItem[] =
     nav ?? [
