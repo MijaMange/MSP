@@ -128,35 +128,39 @@ const Products = () => {
             ) : (
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {sortedProducts.map((product) => (
-                  <Card key={product.id} className="flex flex-col hover:shadow-lg transition-shadow">
-                    <CardHeader>
-                      <div className="mb-2">
-                        <Badge variant="secondary">{product.category || 'Uncategorized'}</Badge>
-                      </div>
-                      <CardTitle className="text-xl">{product.name}</CardTitle>
-                      <CardDescription className="line-clamp-2">
-                        {(product.description || '').slice(0, 120)}
-                      </CardDescription>
-                    </CardHeader>
-                    <CardContent className="flex flex-col flex-1">
-                      {Array.isArray(product.product_highlights) && product.product_highlights.length > 0 && (
-                        <ul className="space-y-2 mb-4">
-                          {product.product_highlights.slice(0, 3).map((highlight: any, idx: number) => {
-                            const title = typeof highlight === 'object' ? highlight.title : highlight;
-                            return (
-                              <li key={idx} className="flex items-start">
-                                <span className="text-primary mr-2">•</span>
-                                <span className="text-sm text-muted-foreground">{title}</span>
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      )}
-                      <Button asChild className="w-full mt-auto bg-gradient-to-r from-teal-400 to-cyan-400 text-gray-900 hover:opacity-90 transition-opacity">
-                        <Link to={`/product/${product.slug}`}>Learn More</Link>
-                      </Button>
-                    </CardContent>
-                  </Card>
+                  <Link key={product.id} to={`/product/${product.slug}`} className="block group">
+                    <Card className="h-full flex flex-col hover:shadow-lg transition-all hover:-translate-y-1 cursor-pointer">
+                      <CardHeader>
+                        <div className="mb-2">
+                          <Badge variant="secondary">{product.category || 'Uncategorized'}</Badge>
+                        </div>
+                        <CardTitle className="text-xl group-hover:text-primary transition-colors">{product.name}</CardTitle>
+                        <CardDescription className="line-clamp-2">
+                          {(product.description || '').slice(0, 120)}
+                        </CardDescription>
+                      </CardHeader>
+                      <CardContent className="flex flex-col flex-1">
+                        {Array.isArray(product.product_highlights) && product.product_highlights.length > 0 && (
+                          <ul className="space-y-2 mb-4">
+                            {product.product_highlights.slice(0, 3).map((highlight: any, idx: number) => {
+                              const title = typeof highlight === 'object' ? highlight.title : highlight;
+                              return (
+                                <li key={idx} className="flex items-start">
+                                  <span className="text-primary mr-2">•</span>
+                                  <span className="text-sm text-muted-foreground">{title}</span>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        )}
+                        <div className="w-full mt-auto pt-4 text-center">
+                          <span className="text-sm font-medium bg-gradient-to-r from-teal-400 to-cyan-400 text-gray-900 px-6 py-2 rounded-lg inline-block group-hover:opacity-90 transition-opacity">
+                            Learn More →
+                          </span>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </Link>
                 ))}
               </div>
             )}

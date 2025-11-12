@@ -113,8 +113,8 @@ const ProductPage = () => {
                   <div className="flex flex-wrap gap-x-8 gap-y-2 justify-center text-sm font-medium">
                     {product.product_setup.split(/\d+\./).filter(Boolean).map((item: string, idx: number) => (
                       <div key={idx} className="flex items-center gap-2">
-                        <span className="bg-gradient-to-r from-primary to-accent text-transparent bg-clip-text font-bold">
-                          {idx + 1}.
+                        <span className="bg-gradient-to-r from-primary to-accent text-transparent bg-clip-text font-bold text-lg">
+                          •
                         </span>
                         <span className="text-foreground">{item.trim()}</span>
                       </div>
