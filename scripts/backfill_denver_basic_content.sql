@@ -45,7 +45,7 @@ SET
     WHEN category LIKE '%E-commerce%' OR category LIKE '%Marketing%' THEN 
       '[{"question":"How do you help with setup?","answer":"Full implementation support including design, configuration, and launch assistance."},{"question":"What ongoing support is available?","answer":"Dedicated support team plus regular optimization reviews."},{"question":"Can you help us grow?","answer":"Yes, we provide ongoing strategy and optimization to maximize results."}]'::jsonb
     ELSE 
-      '[{"question":"What services do you provide?","answer":"Complete implementation, training, and ongoing support for ' || name || '."},{"question":"How long does setup take?","answer":"Typical implementations are completed within 2-4 weeks."},{"question":"What support is included?","answer":"Comprehensive technical support and dedicated account management."}]'::jsonb
+      '[{"question":"What services do you provide?","answer":"Complete implementation, training, and ongoing support."},{"question":"How long does setup take?","answer":"Typical implementations are completed within 2-4 weeks."},{"question":"What support is included?","answer":"Comprehensive technical support and dedicated account management."}]'::jsonb
   END,
   
   -- Add basic specs
