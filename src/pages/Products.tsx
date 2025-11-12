@@ -124,14 +124,17 @@ const Products = () => {
                       </CardDescription>
                     </CardHeader>
                     <CardContent>
-                      {Array.isArray(product.features) && product.features.length > 0 && (
+                      {Array.isArray(product.product_highlights) && product.product_highlights.length > 0 && (
                         <ul className="space-y-2 mb-4">
-                          {product.features.slice(0, 3).map((feature: string, idx: number) => (
-                            <li key={idx} className="flex items-start">
-                              <span className="text-primary mr-2">•</span>
-                              <span className="text-sm text-muted-foreground">{feature}</span>
-                            </li>
-                          ))}
+                          {product.product_highlights.slice(0, 3).map((highlight: any, idx: number) => {
+                            const title = typeof highlight === 'object' ? highlight.title : highlight;
+                            return (
+                              <li key={idx} className="flex items-start">
+                                <span className="text-primary mr-2">•</span>
+                                <span className="text-sm text-muted-foreground">{title}</span>
+                              </li>
+                            );
+                          })}
                         </ul>
                       )}
                       <Button asChild className="w-full mt-4">
