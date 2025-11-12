@@ -55,6 +55,11 @@ SET
     'Custom configuration to match your business needs' || E'\n' ||
     'Comprehensive training for your team',
   
+  -- Add customer reviews
+  product_reviews_1 = 'The implementation was smooth and the support team was incredibly helpful. We were up and running faster than expected.',
+  product_reviews_2 = 'Great value for the service provided. The ongoing support has been excellent and responsive to our needs.',
+  product_reviews_3 = 'Professional service from start to finish. They really understood our business requirements and delivered accordingly.',
+  
   -- Set meta fields based on name and subheading
   product_meta_title = name || ' – ' || category || ' | Denver Infra',
   product_meta_description = SUBSTRING(product_subheading || ' Professional ' || name || ' solutions and support from Denver Infra.', 1, 160),
