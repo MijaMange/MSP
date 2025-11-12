@@ -58,7 +58,7 @@ const Products = () => {
         {/* Filter Section */}
         <section className="border-b bg-card py-6">
           <div className="container mx-auto px-4">
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-4 items-center">
               {/* Categories */}
               <div>
                 <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-3">Filter by Category</p>
@@ -90,7 +90,7 @@ const Products = () => {
               </div>
               
               {/* Sort */}
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 justify-center flex-wrap">
                 <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Sort</p>
                 <div className="flex gap-2">
                   <button

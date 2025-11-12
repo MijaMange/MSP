@@ -212,7 +212,7 @@ export const Header = ({
           <span className="text-muted-foreground px-1">/</span>
           
           {/* Products Link + Dropdown */}
-          <div className="flex items-center">
+          <div className="flex items-center gap-1">
             <Link
               to="/products"
               className={`text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 relative group ${
@@ -274,9 +274,6 @@ export const Header = ({
             </NavigationMenu>
           </div>
 
-          <span className="text-muted-foreground px-1">/</span>
-
-          {/* Contact Dropdown */}
           <NavigationMenu>
             <NavigationMenuList>
               <NavigationMenuItem>
