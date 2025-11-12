@@ -150,9 +150,8 @@ AND site_id = (SELECT id FROM sites WHERE domain = '{site_domain}' LIMIT 1);
 def main():
     """Main function to generate SQL from CSV files"""
     
-    # File paths - adjust these to match your actual file locations  
-    product_csv = 'Make_MSP_Content_databas_-_Productlevel_-_Correct_structure_2-2.csv'
-    
+    # File paths - adjust these to match your actual file locations
+    product_csv = 'products.csv'
     output_file = 'generated_denver_products.sql'
     
     print(f"Reading product data from: {product_csv}")
