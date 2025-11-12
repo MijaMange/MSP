@@ -4,6 +4,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CTASection } from "@/components/CTASection";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { CheckCircle2, Settings, MessageCircle, Star } from "lucide-react";
 import { useSiteContent } from "@/lib/site-content";
 import { useProduct } from "@/hooks/useProducts";
 
@@ -137,7 +138,10 @@ const ProductPage = () => {
                 {Array.isArray(product.product_highlights) && product.product_highlights.length > 0 && (
                   <Card className="bg-gradient-to-br from-primary/5 to-background hover:shadow-lg transition-shadow">
                     <CardHeader>
-                      <CardTitle className="text-2xl">Product Highlights</CardTitle>
+                      <div className="flex items-center gap-2 mb-2">
+                        <CheckCircle2 className="h-6 w-6 text-primary" />
+                        <CardTitle className="text-2xl">Product Highlights</CardTitle>
+                      </div>
                     </CardHeader>
                     <CardContent>
                       <div className="space-y-4">
@@ -161,12 +165,22 @@ const ProductPage = () => {
 
                 {/* Specifications Card */}
                 {product.product_specs && (
-                  <Card className="bg-gradient-to-br from-secondary/20 to-background hover:shadow-lg transition-shadow">
+                  <Card className="bg-gradient-to-br from-cyan-500/10 via-teal-500/10 to-background hover:shadow-xl transition-all border-2 border-primary/20">
                     <CardHeader>
-                      <CardTitle className="text-2xl">Specifications</CardTitle>
+                      <div className="flex items-center gap-2 mb-2">
+                        <Settings className="h-6 w-6 text-primary animate-pulse" />
+                        <CardTitle className="text-2xl bg-gradient-to-r from-teal-400 to-cyan-400 bg-clip-text text-transparent">Specifications</CardTitle>
+                      </div>
                     </CardHeader>
                     <CardContent>
-                      <p className="text-foreground whitespace-pre-line leading-relaxed">{product.product_specs}</p>
+                      <div className="space-y-3">
+                        {product.product_specs.split('\n').filter(Boolean).map((spec: string, index: number) => (
+                          <div key={index} className="flex items-start gap-3 p-3 rounded-lg bg-gradient-to-r from-primary/5 to-transparent hover:from-primary/10 transition-colors">
+                            <span className="text-primary mt-1">▸</span>
+                            <p className="text-foreground flex-1">{spec.trim()}</p>
+                          </div>
+                        ))}
+                      </div>
                     </CardContent>
                   </Card>
                 )}
@@ -175,7 +189,10 @@ const ProductPage = () => {
                 {Array.isArray(product.product_faq) && product.product_faq.length > 0 && (
                   <Card className="bg-gradient-to-br from-accent/10 to-background hover:shadow-lg transition-shadow">
                     <CardHeader>
-                      <CardTitle className="text-2xl">Frequently Asked Questions</CardTitle>
+                      <div className="flex items-center gap-2 mb-2">
+                        <MessageCircle className="h-6 w-6 text-primary" />
+                        <CardTitle className="text-2xl">Frequently Asked Questions</CardTitle>
+                      </div>
                     </CardHeader>
                     <CardContent>
                       <div className="space-y-6">
@@ -198,7 +215,10 @@ const ProductPage = () => {
                 {(product.product_reviews_1 || product.product_reviews_2 || product.product_reviews_3) && (
                   <Card className="bg-gradient-to-br from-muted/50 to-background hover:shadow-lg transition-shadow">
                     <CardHeader>
-                      <CardTitle className="text-2xl">Customer Reviews</CardTitle>
+                      <div className="flex items-center gap-2 mb-2">
+                        <Star className="h-6 w-6 text-primary fill-primary" />
+                        <CardTitle className="text-2xl">Customer Reviews</CardTitle>
+                      </div>
                     </CardHeader>
                     <CardContent>
                       <div className="space-y-4">
