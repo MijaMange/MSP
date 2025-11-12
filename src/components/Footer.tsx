@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Mail, Phone, MapPin, Linkedin, Twitter } from "lucide-react";
 import { config } from "@/config";
 import { useEffect, useState } from "react";
+import { useSiteContent } from "@/lib/site-content";
 
 type FooterProps = {
   companyInfo?: {
@@ -29,7 +30,7 @@ export const Footer = ({
   social,
   text,
 }: FooterProps) => {
-  // Get logo and tenant name from localStorage (same as Header)
+  const { data } = useSiteContent();
   const [storedLogoUrl, setStoredLogoUrl] = useState('');
   const [storedTenantName, setStoredTenantName] = useState('');
 
@@ -40,15 +41,20 @@ export const Footer = ({
     } catch {}
   }, []);
 
-  const tenant = storedTenantName || config.tenantName;
-  const logo = storedLogoUrl || config.logoUrl;
+  // Get footer data from database
+  const footerData = data.content.footer as any;
+  
+  const tenant = data.content.site.brand_name || storedTenantName || footerData?.companyName || config.tenantName;
+  const logo = data.content.site.logo_url || storedLogoUrl || config.logoUrl;
 
   const desc =
     companyInfo?.description ??
+    footerData?.description ??
     "Enterprise-grade IT and cybersecurity solutions for modern businesses.";
 
   const quick =
     quickLinks ??
+    footerData?.quickLinks ??
     [
       { label: "Home", href: "/" },
       { label: "Services", href: "/services" },
@@ -57,24 +63,25 @@ export const Footer = ({
 
   const legal =
     legalLinks ??
+    footerData?.legalLinks ??
     [
       { label: "Privacy Policy", href: "/privacy" },
       { label: "Terms of Service", href: "/terms" },
     ];
 
   const contactInfo = {
-    phone: contact?.phone ?? config.phone,
-    email: contact?.email ?? config.email,
-    address: contact?.address ?? config.address,
+    phone: contact?.phone ?? footerData?.contactInfo?.phone ?? config.phone,
+    email: contact?.email ?? footerData?.contactInfo?.email ?? config.email,
+    address: contact?.address ?? footerData?.contactInfo?.address ?? config.address,
   };
 
   const socialLinks = {
-    linkedin: social?.linkedin ?? config.social.linkedin,
-    twitter: social?.twitter ?? config.social.twitter,
+    linkedin: social?.linkedin ?? footerData?.socialLinks?.linkedin ?? config.social.linkedin,
+    twitter: social?.twitter ?? footerData?.socialLinks?.twitter ?? config.social.twitter,
   };
 
   const copyright =
-    text ?? `© ${new Date().getFullYear()} ${tenant}. All rights reserved.`;
+    text ?? footerData?.copyright ?? `© ${new Date().getFullYear()} ${tenant}. All rights reserved.`;
 
   return (
     <footer className="relative border-t-0 bg-muted/30 before:absolute before:top-0 before:left-0 before:right-0 before:h-[1px] before:bg-gradient-to-r before:from-transparent before:via-teal-400 before:to-transparent before:bg-[length:200%_100%] before:animate-border-pulse">

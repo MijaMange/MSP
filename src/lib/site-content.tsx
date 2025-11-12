@@ -12,6 +12,7 @@ interface SiteContentData {
     };
     header?: any;
     hero?: any;
+    footer?: any;
     settings?: any;
     theme?: any;
   };
@@ -50,10 +51,11 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
         console.log('✅ Site found:', site);
 
         // Fetch entries using actual schema: kind + slug
-        const [settingsEntry, headerEntry, heroEntry, themeEntry] = await Promise.all([
+        const [settingsEntry, headerEntry, heroEntry, footerEntry, themeEntry] = await Promise.all([
           getEntry(site.id, 'settings', 'default'),
           getEntry(site.id, 'header', 'default'),
           getEntry(site.id, 'hero', 'home'),
+          getEntry(site.id, 'footer', 'default'),
           getEntry(site.id, 'theme', 'default'),
         ]);
 
@@ -61,6 +63,7 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
           settings: !!settingsEntry, 
           header: !!headerEntry, 
           hero: !!heroEntry,
+          footer: !!footerEntry,
           theme: !!themeEntry
         });
 
@@ -103,6 +106,7 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
             },
             header: headerEntry?.data,
             hero: heroEntry?.data,
+            footer: footerEntry?.data,
             settings: settingsEntry?.data,
             theme: themeEntry?.data,
           },
