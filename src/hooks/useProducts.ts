@@ -7,11 +7,34 @@ export interface Product {
   site_id: string;
   slug: string;
   name: string;
+  brand?: string;
   category: string;
   description: string;
   features: any; // jsonb
   is_featured: boolean;
   sort_order: number;
+  
+  // Extended fields from CSV structure
+  product_h1?: string;
+  product_subheading?: string;
+  product_setup?: string;
+  product_icons?: string;
+  product_alt_texts?: string;
+  product_video?: string;
+  product_highlights?: string[];
+  product_specs?: string;
+  product_long_description?: string;
+  product_faq?: string[];
+  product_reviews_1?: string;
+  product_reviews_2?: string;
+  product_reviews_3?: string;
+  product_related?: string;
+  product_geo_delivery?: string;
+  product_policy_trust?: string;
+  meta_title?: string;
+  meta_description?: string;
+  og_title?: string;
+  og_description?: string;
 }
 
 export interface UseProductsOptions {
@@ -31,7 +54,7 @@ export function useProducts(options: UseProductsOptions = {}) {
         setLoading(true);
         let query = supabase
           .from('products' as any)
-          .select('id,site_id,slug,name,category,description,features,is_featured,sort_order')
+          .select('*')
           .order('sort_order', { ascending: true });
 
         if (options.siteId) {
@@ -77,7 +100,7 @@ export function useProduct(slug: string, siteId?: string) {
         setLoading(true);
         let query = supabase
           .from('products' as any)
-          .select('id,site_id,slug,name,category,description,features,is_featured,sort_order')
+          .select('*')
           .eq('slug', slug);
 
         if (siteId) {

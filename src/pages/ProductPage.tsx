@@ -26,8 +26,13 @@ const ProductPage = () => {
   const { product, loading, error } = useProduct(slug || '', data.site?.id);
 
   const brandName = data.content?.site?.brand_name || 'Denver Infra';
-  const metaTitle = product ? `${product.name} | ${brandName}` : brandName;
-  const metaDescription = product?.description?.slice(0, 160) || '';
+  
+  // Meta tags from product data
+  const metaTitle = product?.meta_title || (product ? `${product.name} | ${brandName}` : brandName);
+  const metaDescription = product?.meta_description || product?.description?.slice(0, 160) || '';
+  const ogTitle = product?.og_title || metaTitle;
+  const ogDescription = product?.og_description || metaDescription;
+  
   const productSchema = product ? generateProductSchema(product, brandName) : null;
   const canonicalUrl = `${window.location.origin}/product/${slug}`;
 
@@ -68,13 +73,13 @@ const ProductPage = () => {
         <title>{metaTitle}</title>
         <meta name="description" content={metaDescription} />
         <link rel="canonical" href={canonicalUrl} />
-        <meta property="og:title" content={metaTitle} />
-        <meta property="og:description" content={metaDescription} />
+        <meta property="og:title" content={ogTitle} />
+        <meta property="og:description" content={ogDescription} />
         <meta property="og:type" content="product" />
         <meta property="og:url" content={canonicalUrl} />
         <meta name="twitter:card" content="summary" />
-        <meta name="twitter:title" content={metaTitle} />
-        <meta name="twitter:description" content={metaDescription} />
+        <meta name="twitter:title" content={ogTitle} />
+        <meta name="twitter:description" content={ogDescription} />
         {productSchema && (
           <script type="application/ld+json">
             {JSON.stringify(productSchema)}
@@ -88,26 +93,127 @@ const ProductPage = () => {
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto text-center">
               <p className="text-primary font-semibold mb-4">{product.category}</p>
-              <h1 className="text-4xl md:text-5xl font-bold mb-6">{product.name}</h1>
-              <p className="text-xl text-muted-foreground">{product.description}</p>
+              <h1 className="text-4xl md:text-5xl font-bold mb-6">
+                {product.product_h1 || product.name}
+              </h1>
+              <p className="text-xl text-muted-foreground mb-4">
+                {product.product_subheading || product.description}
+              </p>
+              {product.product_setup && (
+                <p className="text-sm text-muted-foreground">{product.product_setup}</p>
+              )}
             </div>
           </div>
         </section>
 
-        {/* Features Section */}
-        {Array.isArray(product.features) && product.features.length > 0 && (
+        {/* Long Description */}
+        {product.product_long_description && (
+          <section className="py-16">
+            <div className="container mx-auto px-4">
+              <div className="max-w-4xl mx-auto">
+                <p className="text-lg text-foreground leading-relaxed">
+                  {product.product_long_description}
+                </p>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Highlights Section */}
+        {Array.isArray(product.product_highlights) && product.product_highlights.length > 0 && (
           <section className="py-16 bg-muted/30">
             <div className="container mx-auto px-4">
               <div className="max-w-4xl mx-auto">
-                <h2 className="text-3xl font-bold mb-8 text-center">Key Features</h2>
+                <h2 className="text-3xl font-bold mb-8 text-center">Product Highlights</h2>
                 <div className="grid md:grid-cols-2 gap-6">
-                  {product.features.map((feature: string, index: number) => (
+                  {product.product_highlights.map((highlight: string, index: number) => (
                     <div key={index} className="flex items-start gap-3 p-4 bg-background rounded-lg border">
                       <span className="text-primary text-xl">✓</span>
-                      <p className="text-foreground">{feature}</p>
+                      <p className="text-foreground">{highlight}</p>
                     </div>
                   ))}
                 </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Specs Section */}
+        {product.product_specs && (
+          <section className="py-16">
+            <div className="container mx-auto px-4">
+              <div className="max-w-4xl mx-auto">
+                <h2 className="text-3xl font-bold mb-8 text-center">Specifications</h2>
+                <div className="bg-background rounded-lg border p-6">
+                  <p className="text-foreground whitespace-pre-line">{product.product_specs}</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* FAQ Section */}
+        {Array.isArray(product.product_faq) && product.product_faq.length > 0 && (
+          <section className="py-16 bg-muted/30">
+            <div className="container mx-auto px-4">
+              <div className="max-w-4xl mx-auto">
+                <h2 className="text-3xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
+                <div className="space-y-6">
+                  {product.product_faq.map((faq: string, index: number) => {
+                    const [question, answer] = faq.split(' A: ');
+                    const q = question?.replace('Q: ', '');
+                    return (
+                      <div key={index} className="bg-background rounded-lg border p-6">
+                        <h3 className="font-semibold text-lg mb-2">{q}</h3>
+                        <p className="text-muted-foreground">{answer}</p>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Reviews Section */}
+        {(product.product_reviews_1 || product.product_reviews_2 || product.product_reviews_3) && (
+          <section className="py-16">
+            <div className="container mx-auto px-4">
+              <div className="max-w-4xl mx-auto">
+                <h2 className="text-3xl font-bold mb-8 text-center">Customer Reviews</h2>
+                <div className="grid md:grid-cols-3 gap-6">
+                  {product.product_reviews_1 && (
+                    <div className="bg-muted/50 rounded-lg p-6">
+                      <p className="text-foreground italic">"{product.product_reviews_1}"</p>
+                    </div>
+                  )}
+                  {product.product_reviews_2 && (
+                    <div className="bg-muted/50 rounded-lg p-6">
+                      <p className="text-foreground italic">"{product.product_reviews_2}"</p>
+                    </div>
+                  )}
+                  {product.product_reviews_3 && (
+                    <div className="bg-muted/50 rounded-lg p-6">
+                      <p className="text-foreground italic">"{product.product_reviews_3}"</p>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Trust Section */}
+        {(product.product_geo_delivery || product.product_policy_trust) && (
+          <section className="py-16 bg-muted/30">
+            <div className="container mx-auto px-4">
+              <div className="max-w-4xl mx-auto text-center">
+                {product.product_geo_delivery && (
+                  <p className="text-muted-foreground mb-2">{product.product_geo_delivery}</p>
+                )}
+                {product.product_policy_trust && (
+                  <p className="text-sm text-muted-foreground">{product.product_policy_trust}</p>
+                )}
               </div>
             </div>
           </section>
