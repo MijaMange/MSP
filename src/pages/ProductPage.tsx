@@ -126,12 +126,19 @@ const ProductPage = () => {
               <div className="max-w-4xl mx-auto">
                 <h2 className="text-3xl font-bold mb-8 text-center">Product Highlights</h2>
                 <div className="grid md:grid-cols-2 gap-6">
-                  {product.product_highlights.map((highlight: string, index: number) => (
-                    <div key={index} className="flex items-start gap-3 p-4 bg-background rounded-lg border">
-                      <span className="text-primary text-xl">✓</span>
-                      <p className="text-foreground">{highlight}</p>
-                    </div>
-                  ))}
+                  {product.product_highlights.map((highlight: any, index: number) => {
+                    const title = typeof highlight === 'object' ? highlight.title : highlight;
+                    const description = typeof highlight === 'object' ? highlight.description : '';
+                    return (
+                      <div key={index} className="flex flex-col gap-2 p-4 bg-background rounded-lg border">
+                        <div className="flex items-start gap-3">
+                          <span className="text-primary text-xl">✓</span>
+                          <h3 className="font-semibold text-foreground">{title}</h3>
+                        </div>
+                        {description && <p className="text-sm text-muted-foreground ml-8">{description}</p>}
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             </div>
@@ -159,12 +166,12 @@ const ProductPage = () => {
               <div className="max-w-4xl mx-auto">
                 <h2 className="text-3xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
                 <div className="space-y-6">
-                  {product.product_faq.map((faq: string, index: number) => {
-                    const [question, answer] = faq.split(' A: ');
-                    const q = question?.replace('Q: ', '');
+                  {product.product_faq.map((faq: any, index: number) => {
+                    const question = typeof faq === 'object' ? faq.question : faq.split(' A: ')[0]?.replace('Q: ', '');
+                    const answer = typeof faq === 'object' ? faq.answer : faq.split(' A: ')[1];
                     return (
                       <div key={index} className="bg-background rounded-lg border p-6">
-                        <h3 className="font-semibold text-lg mb-2">{q}</h3>
+                        <h3 className="font-semibold text-lg mb-2">{question}</h3>
                         <p className="text-muted-foreground">{answer}</p>
                       </div>
                     );
