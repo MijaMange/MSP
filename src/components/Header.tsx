@@ -227,7 +227,9 @@ export const Header = ({
             <NavigationMenu>
               <NavigationMenuList>
                 <NavigationMenuItem>
-                  <NavigationMenuTrigger className="h-auto w-auto p-0 text-sm font-medium text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200" />
+                  <NavigationMenuTrigger className="h-auto w-auto p-1 ml-1 text-sm font-medium text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200" aria-label="Open products menu">
+                    <ChevronDown className="h-4 w-4" />
+                  </NavigationMenuTrigger>
                   <NavigationMenuContent className="w-full border border-border bg-background shadow-lg z-[80]">
                     <div className="py-8 px-8">
                       {productsLoading ? (

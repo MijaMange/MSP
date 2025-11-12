@@ -62,7 +62,7 @@ const Products = () => {
               {/* Categories */}
               <div>
                 <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-3">Filter by Category</p>
-                <div className="flex flex-wrap gap-2 max-w-5xl">
+                <div className="flex flex-wrap gap-2 max-w-4xl mx-auto">
                   <button
                     onClick={() => setSelectedCategory("All")}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
