@@ -219,8 +219,8 @@ updated AS (
     updated_at = NOW()
   FROM best_source src
   JOIN brand_map bm ON bm.slug = src.target_slug
-  JOIN site s ON tgt.site_id = s.id
   WHERE tgt.slug = src.target_slug
+    AND tgt.site_id = (SELECT id FROM site)
   RETURNING tgt.slug AS to_slug, src.slug AS from_slug, bm.canonical_name AS applied_name
 )
 SELECT * FROM updated ORDER BY to_slug;
