@@ -102,11 +102,10 @@ JOIN brand_map bm ON bm.slug = src.target_slug
 ORDER BY to_slug;
 
 -- ==========================
--- STEP 5 (OPTIONAL): APPLY
--- Uncomment the UPDATE block below to copy content to the correct slugs.
--- Review the PREVIEW result above first!
+-- STEP 5: APPLY (ACTIVE)
+-- This will copy content to the correct slugs.
 -- ==========================
-/*
+
 WITH site AS (
   SELECT id FROM public.sites WHERE domain = 'denverinfra.com' LIMIT 1
 ),
@@ -225,4 +224,4 @@ updated AS (
   RETURNING tgt.slug AS to_slug, src.slug AS from_slug, bm.canonical_name AS applied_name
 )
 SELECT * FROM updated ORDER BY to_slug;
-*/
+
