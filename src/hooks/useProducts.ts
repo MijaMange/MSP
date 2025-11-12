@@ -52,19 +52,24 @@ export function useProducts(options: UseProductsOptions = {}) {
     async function fetchProducts() {
       try {
         setLoading(true);
+        // Base query: fetch all columns and order by sort_order (NULLS LAST), then name
         let query = supabase
           .from('products' as any)
           .select('*')
-          .order('sort_order', { ascending: true });
+          .order('sort_order', { ascending: true, nullsFirst: false })
+          .order('name', { ascending: true });
 
+        // Filter by site_id if provided
         if (options.siteId) {
           query = query.eq('site_id', options.siteId);
         }
 
+        // Filter by category if provided
         if (options.category) {
           query = query.eq('category', options.category);
         }
 
+        // Filter by is_featured if provided
         if (options.featured !== undefined) {
           query = query.eq('is_featured', options.featured);
         }
