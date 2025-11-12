@@ -80,10 +80,10 @@ def generate_product_sql(product_data: Dict, site_domain: str) -> str:
     faq = parse_faq(product_data.get('product_faq', ''))
     
     # Build JSONB for highlights
-highlights_json = json.dumps(highlights, ensure_ascii=False)
-faq_json = json.dumps(faq, ensure_ascii=False)
-highlights_json_str = escape_sql_string(highlights_json)
-faq_json_str = escape_sql_string(faq_json)
+    highlights_json = json.dumps(highlights, ensure_ascii=False)
+    faq_json = json.dumps(faq, ensure_ascii=False)
+    highlights_json_str = escape_sql_string(highlights_json)
+    faq_json_str = escape_sql_string(faq_json)
 
     # Generate meta fields (override CSV to ensure consistency)
     subheading = get_first_nonempty(product_data, ['product_subheading', 'subheading'])
