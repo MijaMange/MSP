@@ -122,6 +122,7 @@ const Products = () => {
         {/* Products Grid */}
         <section className="py-10">
           <div className="container mx-auto px-4">
+            <div className="max-w-7xl mx-auto">
             {loading ? (
               <div className="text-center py-12">
                 <p className="text-muted-foreground">Loading products...</p>
@@ -165,6 +166,7 @@ const Products = () => {
                 ))}
               </div>
             )}
+            </div>
           </div>
         </section>
 
