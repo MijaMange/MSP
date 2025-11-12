@@ -227,7 +227,7 @@ export const Header = ({
             <NavigationMenu>
               <NavigationMenuList>
                 <NavigationMenuItem>
-                  <NavigationMenuTrigger className="h-6 w-6 p-0 -ml-1 text-sm font-medium text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200" />
+                  <NavigationMenuTrigger className="h-auto w-auto p-0 text-sm font-medium text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200" />
                   <NavigationMenuContent className="w-full border border-border bg-background shadow-lg z-[80]">
                     <div className="py-8 px-8">
                       {productsLoading ? (
