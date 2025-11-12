@@ -123,7 +123,7 @@ const Products = () => {
                         {(product.description || '').slice(0, 120)}
                       </CardDescription>
                     </CardHeader>
-                    <CardContent>
+                    <CardContent className="flex flex-col flex-1">
                       {Array.isArray(product.product_highlights) && product.product_highlights.length > 0 && (
                         <ul className="space-y-2 mb-4">
                           {product.product_highlights.slice(0, 3).map((highlight: any, idx: number) => {
@@ -137,7 +137,7 @@ const Products = () => {
                           })}
                         </ul>
                       )}
-                      <Button asChild className="w-full mt-4">
+                      <Button asChild className="w-full mt-auto">
                         <Link to={`/product/${product.slug}`}>Learn More</Link>
                       </Button>
                     </CardContent>
