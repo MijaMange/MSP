@@ -216,9 +216,7 @@ export const Header = ({
             <NavigationMenuList>
               <NavigationMenuItem>
                 <NavigationMenuTrigger className="text-sm font-medium text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200 hover:-translate-y-0.5 relative group">
-                  <Link to="/products" className="flex items-center">
-                    Products
-                  </Link>
+                  Products
                   <span className="absolute top-[-1px] left-1/2 -translate-x-1/2 w-[60%] h-[1px] bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
                 </NavigationMenuTrigger>
                 <NavigationMenuContent className="w-full border border-border bg-background shadow-lg z-[80]">
@@ -246,7 +244,7 @@ export const Header = ({
                                 .map(product => (
                                   <li key={product.id}>
                                     <Link 
-                                      to={`/products/${product.slug}`} 
+                                      to={`/product/${product.slug}`} 
                                       className="block text-sm text-muted-foreground hover:text-foreground transition-colors"
                                     >
                                       {product.name}
