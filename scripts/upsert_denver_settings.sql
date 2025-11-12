@@ -15,7 +15,7 @@ VALUES (
   true
 )
 ON CONFLICT (site_id, kind, slug) DO UPDATE
-SET data = jsonb_strip_nulls(public.entries.data || EXCLUDED.data),
+SET data = EXCLUDED.data,
     active = true;
 
 -- Verify
