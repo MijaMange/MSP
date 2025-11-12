@@ -59,9 +59,13 @@ export const Header = ({
     // Fetch logo from entries where kind='settings' AND slug='default'
     import('@/lib/site').then(({ getEntry }) => {
       getEntry(siteData.site.id, 'settings', 'default').then((entry) => {
+        console.log('🔍 Settings entry:', entry);
         if (entry?.data && typeof entry.data === 'object' && 'logoUrl' in entry.data) {
           const url = String((entry.data as any).logoUrl || '');
+          console.log('✅ Logo from settings entry:', url);
           setLogoFromEntries(url);
+        } else {
+          console.warn('⚠️ No logoUrl found in settings entry');
         }
       });
     });
@@ -92,6 +96,15 @@ export const Header = ({
       || storedLogoUrl 
       || logoUrl
   ) || '/stronglink-logo.svg';
+
+  console.log('🎨 Logo sources:', {
+    logoFromEntries,
+    headerDataLogoUrl: headerData?.logoUrl,
+    siteContentLogoUrl: siteData?.content?.site?.logo_url,
+    storedLogoUrl,
+    logoUrlProp: logoUrl,
+    finalLogoImage: logoImage
+  });
 
   const navLinks: NavItem[] =
     nav ?? [
