@@ -41,8 +41,7 @@ export const Header = ({
     featured: true 
   });
 
-  // Logo from Supabase entries + localStorage fallbacks (match Footer)
-  const [logoFromEntries, setLogoFromEntries] = useState('');
+  // Logo from localStorage fallbacks (match Footer)
   const [storedLogoUrl, setStoredLogoUrl] = useState('');
   const [storedTenantName, setStoredTenantName] = useState('');
 
@@ -52,24 +51,6 @@ export const Header = ({
       setStoredTenantName(localStorage.getItem('tenantName') || '');
     } catch {}
   }, []);
-
-  useEffect(() => {
-    if (!siteData?.site?.id) return;
-    
-    // Fetch logo from entries where kind='settings' AND slug='default'
-    import('@/lib/site').then(({ getEntry }) => {
-      getEntry(siteData.site.id, 'settings', 'default').then((entry) => {
-        console.log('🔍 Settings entry:', entry);
-        if (entry?.data && typeof entry.data === 'object' && 'logoUrl' in entry.data) {
-          const url = String((entry.data as any).logoUrl || '');
-          console.log('✅ Logo from settings entry:', url);
-          setLogoFromEntries(url);
-        } else {
-          console.warn('⚠️ No logoUrl found in settings entry');
-        }
-      });
-    });
-  }, [siteData?.site?.id]);
 
   const normalize = (p?: string) => {
     if (!p) return p;
@@ -90,21 +71,11 @@ export const Header = ({
     || config.tenantName;
   
   const logoImage = normalize(
-    logoFromEntries
+    siteData?.content?.site?.logo_url 
       || headerData?.logoUrl 
-      || siteData?.content?.site?.logo_url 
       || storedLogoUrl 
       || logoUrl
   ) || '/stronglink-logo.svg';
-
-  console.log('🎨 Logo sources:', {
-    logoFromEntries,
-    headerDataLogoUrl: headerData?.logoUrl,
-    siteContentLogoUrl: siteData?.content?.site?.logo_url,
-    storedLogoUrl,
-    logoUrlProp: logoUrl,
-    finalLogoImage: logoImage
-  });
 
   const navLinks: NavItem[] =
     nav ?? [
