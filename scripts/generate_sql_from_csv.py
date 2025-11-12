@@ -71,6 +71,25 @@ def generate_product_sql(product_data: Dict, site_domain: str) -> str:
     highlights_json = json.dumps(highlights, ensure_ascii=False)
     faq_json = json.dumps(faq, ensure_ascii=False)
     
+    # Auto-generate missing meta fields
+    meta_title = product_data.get('product_meta_title', '').strip()
+    if not meta_title:
+        meta_title = f"{product_name} – {category} | {site_domain}"
+    
+    meta_description = product_data.get('product_meta_description', '').strip()
+    if not meta_description:
+        subheading = product_data.get('product_subheading', '').strip()
+        setup = product_data.get('product_setup', '').strip()
+        meta_description = f"{category}: {subheading} {setup}"[:160]
+    
+    og_title = product_data.get('product_og_title', '').strip()
+    if not og_title:
+        og_title = f"{product_name} @ {site_domain}"
+    
+    og_description = product_data.get('product_og_description', '').strip()
+    if not og_description:
+        og_description = f"{category}. {product_data.get('product_subheading', '').strip()}"
+    
     # Escape all text fields
     fields = {
         'product_subheading': escape_sql_string(product_data.get('product_subheading', '')),
@@ -82,10 +101,10 @@ def generate_product_sql(product_data: Dict, site_domain: str) -> str:
         'product_reviews_3': escape_sql_string(product_data.get('product_reviews 3', '')),
         'product_geo_delivery': escape_sql_string(product_data.get('product_geo_delivery', '')),
         'product_policy_trust': escape_sql_string(product_data.get('product_policy_trust', '')),
-        'product_meta_title': escape_sql_string(product_data.get('product_meta_title', '')),
-        'product_meta_description': escape_sql_string(product_data.get('product_meta_description', '')),
-        'product_og_title': escape_sql_string(product_data.get('product_og_title', '')),
-        'product_og_description': escape_sql_string(product_data.get('product_og_description', '')),
+        'product_meta_title': escape_sql_string(meta_title),
+        'product_meta_description': escape_sql_string(meta_description),
+        'product_og_title': escape_sql_string(og_title),
+        'product_og_description': escape_sql_string(og_description),
     }
     
     sql = f"""
