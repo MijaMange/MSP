@@ -46,6 +46,15 @@ def parse_highlights(text: str) -> List[Dict[str, str]]:
     items = parse_pipe_list(text)
     return [{'title': item} for item in items]
 
+
+def get_first_nonempty(d: Dict, keys: List[str]) -> str:
+    """Return first non-empty value from given keys in dict as string"""
+    for k in keys:
+        v = d.get(k)
+        if v is not None and str(v).strip() != '':
+            return str(v).strip()
+    return ''
+
 def escape_sql_string(text: str) -> str:
     """Escape single quotes for SQL"""
     if text is None:
@@ -55,40 +64,45 @@ def escape_sql_string(text: str) -> str:
 def generate_product_sql(product_data: Dict, site_domain: str) -> str:
     """Generate SQL UPDATE statement for a single product"""
     
-    # Extract product name from Box column (the actual product name)
-    product_name = product_data.get('Box', '').strip()
+    # Resolve identifiers from CSV (support multiple possible column names)
+    product_name = get_first_nonempty(product_data, ['name', 'product_name', 'Product', 'Box'])
     if not product_name:
         return ''
-    
-    slug = slugify(product_name)
-    category = product_data.get('category_key', '').strip()
+
+    slug = get_first_nonempty(product_data, ['slug', 'Slug'])
+    if not slug:
+        slug = slugify(product_name)
+
+    category = get_first_nonempty(product_data, ['category', 'category_key', 'Category'])
     
     # Parse complex fields
     highlights = parse_highlights(product_data.get('product_highlights', ''))
     faq = parse_faq(product_data.get('product_faq', ''))
     
     # Build JSONB for highlights
-    highlights_json = json.dumps(highlights, ensure_ascii=False)
-    faq_json = json.dumps(faq, ensure_ascii=False)
-    
-    # Auto-generate missing meta fields
-    meta_title = product_data.get('product_meta_title', '').strip()
-    if not meta_title:
-        meta_title = f"{product_name} – {category} | {site_domain}"
-    
-    meta_description = product_data.get('product_meta_description', '').strip()
-    if not meta_description:
-        subheading = product_data.get('product_subheading', '').strip()
-        setup = product_data.get('product_setup', '').strip()
-        meta_description = f"{category}: {subheading} {setup}"[:160]
-    
-    og_title = product_data.get('product_og_title', '').strip()
-    if not og_title:
-        og_title = f"{product_name} @ {site_domain}"
-    
-    og_description = product_data.get('product_og_description', '').strip()
+highlights_json = json.dumps(highlights, ensure_ascii=False)
+faq_json = json.dumps(faq, ensure_ascii=False)
+highlights_json_str = escape_sql_string(highlights_json)
+faq_json_str = escape_sql_string(faq_json)
+
+    # Generate meta fields (override CSV to ensure consistency)
+    subheading = get_first_nonempty(product_data, ['product_subheading', 'subheading'])
+    setup = get_first_nonempty(product_data, ['product_setup', 'setup'])
+    long_desc = product_data.get('product_long_description', '') or product_data.get('description', '') or ''
+
+    meta_title = f"{product_name} – {category or 'Solutions'} | {site_domain}"
+    if len(meta_title) > 60:
+        meta_title = meta_title[:57].rstrip() + '...'
+
+    base_desc = (f"{category}: {subheading} {setup}" if (category or subheading or setup) else long_desc)
+    meta_description = (base_desc or '').strip()
+    if len(meta_description) > 160:
+        meta_description = meta_description[:157].rstrip() + '...'
+
+    og_title = f"{product_name} @ {site_domain}"
+    og_description = f"{category}. {subheading}".strip('. ')
     if not og_description:
-        og_description = f"{category}. {product_data.get('product_subheading', '').strip()}"
+        og_description = (long_desc[:140] + '...') if long_desc else meta_description
     
     # Escape all text fields
     fields = {
@@ -113,10 +127,10 @@ UPDATE products
 SET
   product_subheading = '{fields['product_subheading']}',
   product_setup = '{fields['product_setup']}',
-  product_highlights = '{highlights_json}'::jsonb,
+  product_highlights = '{highlights_json_str}'::jsonb,
   product_specs = '{fields['product_specs']}',
   product_long_description = '{fields['product_long_description']}',
-  product_faq = '{faq_json}'::jsonb,
+  product_faq = '{faq_json_str}'::jsonb,
   product_reviews_1 = '{fields['product_reviews_1']}',
   product_reviews_2 = '{fields['product_reviews_2']}',
   product_reviews_3 = '{fields['product_reviews_3']}',
