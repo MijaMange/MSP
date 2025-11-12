@@ -165,21 +165,32 @@ const ProductPage = () => {
 
                 {/* Specifications Card */}
                 {product.product_specs && (
-                  <Card className="bg-gradient-to-br from-cyan-500/10 via-teal-500/10 to-background hover:shadow-xl transition-all border-2 border-primary/20">
+                  <Card className="bg-gradient-to-br from-secondary/20 to-background hover:shadow-lg transition-shadow">
                     <CardHeader>
                       <div className="flex items-center gap-2 mb-2">
-                        <Settings className="h-6 w-6 text-primary animate-pulse" />
-                        <CardTitle className="text-2xl bg-gradient-to-r from-teal-400 to-cyan-400 bg-clip-text text-transparent">Specifications</CardTitle>
+                        <Settings className="h-6 w-6 text-primary" />
+                        <CardTitle className="text-2xl">Specifications</CardTitle>
                       </div>
                     </CardHeader>
                     <CardContent>
-                      <div className="space-y-3">
-                        {product.product_specs.split('\n').filter(Boolean).map((spec: string, index: number) => (
-                          <div key={index} className="flex items-start gap-3 p-3 rounded-lg bg-gradient-to-r from-primary/5 to-transparent hover:from-primary/10 transition-colors">
-                            <span className="text-primary mt-1">▸</span>
-                            <p className="text-foreground flex-1">{spec.trim()}</p>
-                          </div>
-                        ))}
+                      <div className="space-y-4">
+                        {product.product_specs.split('\n').filter(Boolean).map((spec: string, index: number) => {
+                          const colors = [
+                            'from-teal-500 to-cyan-500',
+                            'from-cyan-500 to-blue-500',
+                            'from-blue-500 to-purple-500',
+                            'from-purple-500 to-pink-500',
+                          ];
+                          const colorClass = colors[index % colors.length];
+                          return (
+                            <div key={index} className="flex items-start gap-4">
+                              <span className={`text-xl font-bold bg-gradient-to-r ${colorClass} bg-clip-text text-transparent`}>
+                                {index + 1}
+                              </span>
+                              <p className="text-lg text-foreground font-medium flex-1">{spec.trim()}</p>
+                            </div>
+                          );
+                        })}
                       </div>
                     </CardContent>
                   </Card>
