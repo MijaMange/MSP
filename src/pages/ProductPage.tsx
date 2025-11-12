@@ -95,7 +95,7 @@ const ProductPage = () => {
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto text-center">
               <div className="inline-flex items-center gap-3 mb-4">
-                <span className="text-xs font-semibold text-gray-900 dark:text-gray-900 uppercase tracking-wider bg-gradient-to-r from-yellow to-primary px-4 py-1.5 rounded-full shadow-md">
+                <span className="text-xs font-semibold text-gray-900 dark:text-gray-900 uppercase tracking-wider bg-gradient-to-r from-yellow to-turquoise px-4 py-1.5 rounded-full shadow-md">
                   {product.name}
                 </span>
                 <span className="text-xs font-semibold text-gray-900 dark:text-gray-900 uppercase tracking-wider bg-gradient-to-r from-cyan-400 to-teal-400 px-4 py-1.5 rounded-full shadow-md">

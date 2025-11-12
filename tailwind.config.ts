@@ -64,6 +64,7 @@ export default {
         orange: "hsl(25 95% 53%)",
         pink: "hsl(330 81% 60%)",
         yellow: "hsl(45 93% 58%)",
+        turquoise: "hsl(180 65% 55%)",
       },
       borderRadius: {
         lg: "var(--radius)",
