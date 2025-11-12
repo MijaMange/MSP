@@ -211,56 +211,68 @@ export const Header = ({
           
           <span className="text-muted-foreground px-1">/</span>
           
-          {/* Products Dropdown */}
-          <NavigationMenu>
-            <NavigationMenuList>
-              <NavigationMenuItem>
-                <NavigationMenuTrigger className="text-sm font-medium text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200 hover:-translate-y-0.5 relative group">
-                  Products
-                  <span className="absolute top-[-1px] left-1/2 -translate-x-1/2 w-[60%] h-[1px] bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
-                </NavigationMenuTrigger>
-                <NavigationMenuContent className="w-full border border-border bg-background shadow-lg z-[80]">
-                  <div className="py-8 px-8">
-                    {productsLoading ? (
-                      <p className="text-sm text-muted-foreground">Loading products...</p>
-                    ) : (
-                      <div className="grid grid-cols-4 gap-8 max-w-4xl">
-                        <div>
-                          <h3 className="text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent mb-6 border-b-2 border-teal-400/50 pb-2">All Products</h3>
-                          <Link to="/products" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
-                            View all →
-                          </Link>
-                        </div>
-                        
-                        {categories.slice(0, 3).map((category, idx) => (
-                          <div key={category}>
-                            <h3 className="text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent mb-6 border-b-2 border-teal-400/50 pb-2">
-                              {category}
-                            </h3>
-                            <ul className="space-y-3">
-                              {products
-                                .filter(p => p.category === category)
-                                .slice(0, 3)
-                                .map(product => (
-                                  <li key={product.id}>
-                                    <Link 
-                                      to={`/product/${product.slug}`} 
-                                      className="block text-sm text-muted-foreground hover:text-foreground transition-colors"
-                                    >
-                                      {product.name}
-                                    </Link>
-                                  </li>
-                                ))}
-                            </ul>
+          {/* Products Link + Dropdown */}
+          <div className="flex items-center gap-1">
+            <Link
+              to="/products"
+              className={`text-sm font-medium transition-all duration-200 px-4 hover:-translate-y-0.5 relative group ${
+                isActive('/products') ? 'text-foreground font-semibold' : 'text-muted-foreground hover:text-foreground'
+              }`}
+              aria-current={isActive('/products') ? 'page' : undefined}
+            >
+              Products
+              <span className="absolute top-[-1px] left-1/2 -translate-x-1/2 w-[60%] h-[1px] bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
+            </Link>
+
+            <NavigationMenu>
+              <NavigationMenuList>
+                <NavigationMenuItem>
+                  <NavigationMenuTrigger className="text-sm font-medium text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200">
+                    <ChevronDown className="h-4 w-4" />
+                  </NavigationMenuTrigger>
+                  <NavigationMenuContent className="w-full border border-border bg-background shadow-lg z-[80]">
+                    <div className="py-8 px-8">
+                      {productsLoading ? (
+                        <p className="text-sm text-muted-foreground">Loading products...</p>
+                      ) : (
+                        <div className="grid grid-cols-4 gap-8 max-w-4xl">
+                          <div>
+                            <h3 className="text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent mb-6 border-b-2 border-teal-400/50 pb-2">All Products</h3>
+                            <Link to="/products" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
+                              View all →
+                            </Link>
                           </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                </NavigationMenuContent>
-              </NavigationMenuItem>
-            </NavigationMenuList>
-          </NavigationMenu>
+                          
+                          {categories.slice(0, 3).map((category) => (
+                            <div key={category}>
+                              <h3 className="text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent mb-6 border-b-2 border-teal-400/50 pb-2">
+                                {category}
+                              </h3>
+                              <ul className="space-y-3">
+                                {products
+                                  .filter(p => p.category === category)
+                                  .slice(0, 3)
+                                  .map(product => (
+                                    <li key={product.id}>
+                                      <Link 
+                                        to={`/product/${product.slug}`} 
+                                        className="block text-sm text-muted-foreground hover:text-foreground transition-colors"
+                                      >
+                                        {product.name}
+                                      </Link>
+                                    </li>
+                                  ))}
+                              </ul>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </NavigationMenuContent>
+                </NavigationMenuItem>
+              </NavigationMenuList>
+            </NavigationMenu>
+          </div>
 
           <span className="text-muted-foreground px-1">/</span>
 
