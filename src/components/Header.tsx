@@ -212,24 +212,15 @@ export const Header = ({
           <span className="text-muted-foreground px-1">/</span>
           
           {/* Products Link + Dropdown */}
-          <div className="flex items-center gap-1">
-            <Link
-              to="/products"
-              className={`text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 relative group ${
-                isActive('/products') ? 'text-foreground font-semibold' : 'text-muted-foreground hover:text-foreground'
-              }`}
-              aria-current={isActive('/products') ? 'page' : undefined}
-            >
-              Products
-              <span className="absolute top-[-1px] left-1/2 -translate-x-1/2 w-[60%] h-[1px] bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
-            </Link>
-
-            <NavigationMenu>
-              <NavigationMenuList>
-                <NavigationMenuItem>
-                  <NavigationMenuTrigger className="h-auto w-auto p-1 ml-1 text-sm font-medium text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200" aria-label="Open products menu">
-                    <ChevronDown className="h-4 w-4" />
-                  </NavigationMenuTrigger>
+          <NavigationMenu>
+            <NavigationMenuList>
+              <NavigationMenuItem>
+                <NavigationMenuTrigger className="text-sm font-medium text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200 hover:-translate-y-0.5 relative group px-4">
+                  <Link to="/products" className="flex items-center gap-1">
+                    Products
+                  </Link>
+                  <span className="absolute top-[-1px] left-1/2 -translate-x-1/2 w-[60%] h-[1px] bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
+                </NavigationMenuTrigger>
                   <NavigationMenuContent className="w-full border border-border bg-background shadow-lg z-[80]">
                     <div className="py-8 px-8">
                       {productsLoading ? (
@@ -272,7 +263,8 @@ export const Header = ({
                 </NavigationMenuItem>
               </NavigationMenuList>
             </NavigationMenu>
-          </div>
+
+          <span className="text-muted-foreground px-1">/</span>
 
           <NavigationMenu>
             <NavigationMenuList>
