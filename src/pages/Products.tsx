@@ -59,59 +59,62 @@ const Products = () => {
         <section className="border-b bg-card py-8">
           <div className="container mx-auto px-4">
             <div className="max-w-5xl mx-auto">
-              <div className="text-center mb-6">
-                <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-4">Filter by Category</p>
-                <div className="flex flex-wrap gap-2 justify-center">
-                  <button
-                    onClick={() => setSelectedCategory("All")}
-                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-                      selectedCategory === "All" 
-                        ? "bg-gradient-to-r from-teal-400 to-cyan-400 text-gray-900 shadow-md" 
-                        : "bg-muted text-muted-foreground hover:bg-muted/80"
-                    }`}
-                  >
-                    All Products
-                  </button>
-                  {categories.map(cat => (
+              <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                {/* Categories */}
+                <div className="flex-1">
+                  <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-3">Filter by Category</p>
+                  <div className="flex flex-wrap gap-2">
                     <button
-                      key={cat}
-                      onClick={() => setSelectedCategory(cat)}
+                      onClick={() => setSelectedCategory("All")}
                       className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-                        selectedCategory === cat 
+                        selectedCategory === "All" 
                           ? "bg-gradient-to-r from-teal-400 to-cyan-400 text-gray-900 shadow-md" 
                           : "bg-muted text-muted-foreground hover:bg-muted/80"
                       }`}
                     >
-                      {cat}
+                      All Products
                     </button>
-                  ))}
+                    {categories.map(cat => (
+                      <button
+                        key={cat}
+                        onClick={() => setSelectedCategory(cat)}
+                        className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+                          selectedCategory === cat 
+                            ? "bg-gradient-to-r from-teal-400 to-cyan-400 text-gray-900 shadow-md" 
+                            : "bg-muted text-muted-foreground hover:bg-muted/80"
+                        }`}
+                      >
+                        {cat}
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              </div>
-              
-              {/* Sort */}
-              <div className="flex items-center gap-3 justify-center">
-                <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Sort</p>
-                <div className="flex gap-2">
-                  <button
-                    onClick={() => setSortOrder("asc")}
-                    className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all ${
-                      sortOrder === "asc" 
-                        ? "bg-gradient-to-r from-teal-400 to-cyan-400 text-gray-900 shadow-md" 
-                        : "bg-muted text-muted-foreground hover:bg-muted/80"
-                    }`}
-                  >
-                    A-Z
-                  </button>
-                  <button
-                    onClick={() => setSortOrder("desc")}
-                    className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all ${
-                      sortOrder === "desc" 
-                        ? "bg-gradient-to-r from-teal-400 to-cyan-400 text-gray-900 shadow-md" 
-                        : "bg-muted text-muted-foreground hover:bg-muted/80"
-                    }`}
-                  >
-                    Z-A
-                  </button>
+                
+                {/* Sort */}
+                <div className="flex flex-col items-start lg:items-end">
+                  <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-3">Sort</p>
+                  <div className="flex gap-2">
+                    <button
+                      onClick={() => setSortOrder("asc")}
+                      className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+                        sortOrder === "asc" 
+                          ? "bg-gradient-to-r from-teal-400 to-cyan-400 text-gray-900 shadow-md" 
+                          : "bg-muted text-muted-foreground hover:bg-muted/80"
+                      }`}
+                    >
+                      A-Z
+                    </button>
+                    <button
+                      onClick={() => setSortOrder("desc")}
+                      className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+                        sortOrder === "desc" 
+                          ? "bg-gradient-to-r from-teal-400 to-cyan-400 text-gray-900 shadow-md" 
+                          : "bg-muted text-muted-foreground hover:bg-muted/80"
+                      }`}
+                    >
+                      Z-A
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
