@@ -109,7 +109,18 @@ const ProductPage = () => {
                 {product.product_subheading || product.description}
               </p>
               {product.product_setup && (
-                <p className="text-sm text-muted-foreground">{product.product_setup}</p>
+                <div className="mt-6 p-6 bg-gradient-to-r from-primary/10 via-accent/10 to-primary/10 rounded-xl border border-primary/20">
+                  <div className="flex flex-wrap gap-x-8 gap-y-2 justify-center text-sm font-medium">
+                    {product.product_setup.split(/\d+\./).filter(Boolean).map((item: string, idx: number) => (
+                      <div key={idx} className="flex items-center gap-2">
+                        <span className="bg-gradient-to-r from-primary to-accent text-transparent bg-clip-text font-bold">
+                          {idx + 1}.
+                        </span>
+                        <span className="text-foreground">{item.trim()}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               )}
             </div>
           </div>
@@ -175,16 +186,16 @@ const ProductPage = () => {
                     <CardContent>
                       <div className="space-y-4">
                         {product.product_specs.split('\n').filter(Boolean).map((spec: string, index: number) => {
-                          const colors = [
-                            'bg-gradient-to-r from-primary to-accent text-transparent bg-clip-text',
-                            'bg-gradient-to-r from-accent to-primary text-transparent bg-clip-text',
-                            'bg-gradient-to-r from-primary/80 to-accent/80 text-transparent bg-clip-text',
-                            'bg-gradient-to-r from-accent/80 to-primary/80 text-transparent bg-clip-text',
+                          const gradients = [
+                            'bg-gradient-to-r from-primary via-accent to-primary',
+                            'bg-gradient-to-r from-accent via-primary to-accent',
+                            'bg-gradient-to-br from-primary to-accent',
+                            'bg-gradient-to-bl from-accent to-primary',
                           ];
-                          const colorClass = colors[index % colors.length];
+                          const gradientClass = gradients[index % gradients.length];
                           return (
                             <div key={index} className="flex items-start gap-4 p-3 rounded-lg hover:bg-primary/5 transition-colors">
-                              <span className={`text-2xl font-bold ${colorClass} flex-shrink-0`}>
+                              <span className={`text-2xl font-bold ${gradientClass} text-transparent bg-clip-text flex-shrink-0`}>
                                 {index + 1}
                               </span>
                               <p className="text-lg text-foreground font-medium flex-1 leading-relaxed">{spec.trim()}</p>
