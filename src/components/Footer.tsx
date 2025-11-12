@@ -67,12 +67,13 @@ export const Footer = ({
   };
 
   const logoCandidates = [
-    footerData?.logoUrl,
     data.content.site.logo_url,
+    footerData?.logoUrl,
+    logoFromEntries,
     storedLogoUrl,
     config.logoUrl,
   ];
-  const logo = normalize(logoFromEntries || logoCandidates.find((v) => v && String(v).trim() && String(v).trim() !== '""') || '/stronglink-logo.svg');
+  const logo = normalize(logoCandidates.find((v) => v && String(v).trim() && String(v).trim() !== '""') || '/stronglink-logo.svg');
 
   const desc =
     companyInfo?.description ??

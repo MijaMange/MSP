@@ -57,9 +57,14 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
           const brandName = (loaded.content?.settings?.brandName
             || loaded.content?.header?.brandName
             || loaded.content?.site?.brand_name) as string | undefined;
-          const rawLogoUrl = (loaded.content?.settings?.logoUrl
+
+          const rawLogoUrlInput = (loaded.content?.settings?.logoUrl
             || loaded.content?.header?.logoUrl
             || loaded.content?.site?.logo_url) as string | undefined;
+
+          const rawLogoUrl = rawLogoUrlInput && /stronglink-logo\.svg$/i.test(String(rawLogoUrlInput).trim())
+            ? undefined
+            : rawLogoUrlInput;
 
           let logoUrl = isStoragePath(rawLogoUrl)
             ? toPublicUrl(rawLogoUrl)
