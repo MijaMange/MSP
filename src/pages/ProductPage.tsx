@@ -92,12 +92,13 @@ const ProductPage = () => {
         <section className="bg-gradient-to-br from-primary/10 via-background to-background py-20">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto text-center">
-              <div className="inline-flex items-center gap-2 mb-4">
+              <div className="inline-flex items-center gap-3 mb-4">
                 <span className="text-xs font-semibold text-gray-900 dark:text-gray-900 uppercase tracking-wider bg-gradient-to-r from-teal-400 to-cyan-400 px-4 py-1.5 rounded-full shadow-md">
                   {product.name}
                 </span>
-                <span className="text-muted-foreground">•</span>
-                <p className="text-primary font-semibold">{product.category}</p>
+                <span className="text-xs font-semibold text-gray-900 dark:text-gray-900 uppercase tracking-wider bg-gradient-to-r from-cyan-400 to-teal-400 px-4 py-1.5 rounded-full shadow-md">
+                  {product.category}
+                </span>
               </div>
               <h1 className="text-4xl md:text-5xl font-bold mb-6">
                 {product.product_h1 || product.name}
