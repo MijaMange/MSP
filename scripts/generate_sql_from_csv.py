@@ -117,8 +117,8 @@ AND site_id = (SELECT id FROM sites WHERE domain = '{site_domain}' LIMIT 1);
 def main():
     """Main function to generate SQL from CSV files"""
     
-    # File paths - adjust these to match your actual file locations
-    product_csv = 'Make_MSP_Content_databas_-_Productlevel_-_Correct_structure_2.csv'
+    # File paths - adjust these to match your actual file locations  
+    product_csv = 'Make_MSP_Content_databas_-_Productlevel_-_Correct_structure_2-2.csv'
     
     output_file = 'generated_denver_products.sql'
     
