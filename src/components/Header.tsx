@@ -41,7 +41,8 @@ export const Header = ({
     featured: true 
   });
 
-  // Logo from localStorage fallbacks (match Footer)
+  // Logo from Supabase entries + localStorage fallbacks (match Footer)
+  const [logoFromEntries, setLogoFromEntries] = useState('');
   const [storedLogoUrl, setStoredLogoUrl] = useState('');
   const [storedTenantName, setStoredTenantName] = useState('');
 
@@ -51,6 +52,17 @@ export const Header = ({
       setStoredTenantName(localStorage.getItem('tenantName') || '');
     } catch {}
   }, []);
+
+  useEffect(() => {
+    if (!siteData?.site?.id) return;
+    import('@/lib/site').then(({ getEntry }) => {
+      getEntry(siteData.site.id, 'settings', 'default').then((entry) => {
+        if (entry?.data && typeof entry.data === 'object' && 'logoUrl' in entry.data) {
+          setLogoFromEntries(String((entry.data as any).logoUrl || ''));
+        }
+      });
+    });
+  }, [siteData?.site?.id]);
 
   const normalize = (p?: string) => {
     if (!p) return p;
@@ -71,7 +83,8 @@ export const Header = ({
     || config.tenantName;
   
   const logoImage = normalize(
-    siteData?.content?.site?.logo_url 
+    logoFromEntries
+      || siteData?.content?.site?.logo_url 
       || headerData?.logoUrl 
       || storedLogoUrl 
       || logoUrl

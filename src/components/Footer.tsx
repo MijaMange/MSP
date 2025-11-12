@@ -41,11 +41,24 @@ export const Footer = ({
     } catch {}
   }, []);
 
+  // Prefer Supabase settings entry for logo
+  const [logoFromEntries, setLogoFromEntries] = useState('');
+  useEffect(() => {
+    if (!data?.site?.id) return;
+    import('@/lib/site').then(({ getEntry }) => {
+      getEntry(data.site!.id, 'settings', 'default').then((entry) => {
+        if (entry?.data && typeof entry.data === 'object' && 'logoUrl' in entry.data) {
+          setLogoFromEntries(String((entry.data as any).logoUrl || ''));
+        }
+      });
+    });
+  }, [data?.site?.id]);
+
   // Get footer data from database
   const footerData = data.content.footer as any;
   
   const tenant = data.content.site.brand_name || storedTenantName || footerData?.companyName || config.tenantName;
-  const logo = data.content.site.logo_url || footerData?.logoUrl || storedLogoUrl || config.logoUrl;
+  const logo = logoFromEntries || data.content.site.logo_url || footerData?.logoUrl || storedLogoUrl || config.logoUrl;
 
   const desc =
     companyInfo?.description ??

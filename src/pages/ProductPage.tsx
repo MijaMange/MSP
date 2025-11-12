@@ -128,8 +128,8 @@ const ProductPage = () => {
         {/* Content Grid - All Information Cards */}
         <section className="py-12">
           <div className="container mx-auto px-4">
-            <div className="max-w-7xl mx-auto">
-              <div className="grid lg:grid-cols-2 gap-8">
+              <div className="max-w-7xl mx-auto">
+                <div className="grid md:grid-cols-2 gap-8">
                 
                 {/* Product Highlights Card */}
                 {Array.isArray(product.product_highlights) && product.product_highlights.length > 0 && (
