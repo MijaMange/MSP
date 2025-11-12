@@ -83,8 +83,8 @@ export const Header = ({
     || config.tenantName;
   
   const rawLogo = [
-    logoFromEntries,
     siteData?.content?.site?.logo_url,
+    logoFromEntries,
     headerData?.logoUrl,
     storedLogoUrl,
     logoUrl,

@@ -3,6 +3,7 @@ import { createContext, useContext, useState, useEffect, ReactNode } from 'react
 import { getActiveDomain } from './domain';
 import { fetchCurrentSite, getEntry, type Site, type Entry } from './site';
 import { loadContent } from './content';
+import { isStoragePath, toPublicUrl } from './storage';
 
 interface SiteContentData {
   site: Site | null;
@@ -40,6 +41,7 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
       try {
         const domain = getActiveDomain();
         console.log('🌐 Loading site content for domain:', domain);
+        const defaultStoragePath = `brand-assets/${domain}/logo.svg`;
 
         // Try API first
         try {
@@ -58,7 +60,14 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
           const rawLogoUrl = (loaded.content?.settings?.logoUrl
             || loaded.content?.header?.logoUrl
             || loaded.content?.site?.logo_url) as string | undefined;
-          const logoUrl = normalizePath(rawLogoUrl);
+
+          let logoUrl = isStoragePath(rawLogoUrl)
+            ? toPublicUrl(rawLogoUrl)
+            : normalizePath(rawLogoUrl);
+
+          if (!logoUrl) {
+            logoUrl = toPublicUrl(defaultStoragePath);
+          }
 
           // Apply theme if present
           const colors = loaded.content?.theme?.colors as Record<string, string> | undefined;
@@ -109,12 +118,16 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
           getEntry(site.id, 'theme', 'default'),
         ]);
 
-        const headerData = headerEntry?.data && typeof headerEntry.data === 'object' 
-          ? headerEntry.data as Record<string, any>
+        const settingsData = settingsEntry?.data && typeof settingsEntry.data === 'object'
+          ? (settingsEntry.data as Record<string, any>)
           : {};
 
-        const brandName = headerData.brandName ? String(headerData.brandName) : undefined;
-        const rawLogoUrl = headerData.logoUrl ? String(headerData.logoUrl) : undefined;
+        const headerData = headerEntry?.data && typeof headerEntry.data === 'object' 
+          ? (headerEntry.data as Record<string, any>)
+          : {};
+
+        const brandName = (settingsData.brandName ?? headerData.brandName) ? String(settingsData.brandName ?? headerData.brandName) : undefined;
+        const rawLogoUrl = (settingsData.logoUrl ?? headerData.logoUrl) ? String(settingsData.logoUrl ?? headerData.logoUrl) : undefined;
 
         const normalizePath = (p?: string) => {
           if (!p) return p;
@@ -122,7 +135,13 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
           return p.startsWith('/') ? p : `/${p}`;
         };
 
-        const logoUrl = normalizePath(rawLogoUrl);
+        let logoUrl = isStoragePath(rawLogoUrl)
+          ? toPublicUrl(rawLogoUrl)
+          : normalizePath(rawLogoUrl);
+
+        if (!logoUrl) {
+          logoUrl = toPublicUrl(defaultStoragePath);
+        }
 
         if (themeEntry?.data && typeof themeEntry.data === 'object' && 'colors' in themeEntry.data) {
           const colors = themeEntry.data.colors as Record<string, string>;
