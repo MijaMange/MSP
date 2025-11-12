@@ -89,7 +89,7 @@ const ProductPage = () => {
       <Header />
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="bg-gradient-to-br from-primary/10 via-background to-background py-20">
+        <section className="bg-gradient-to-br from-primary/10 via-background to-background py-12">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto text-center">
               <div className="inline-flex items-center gap-3 mb-4">
@@ -100,10 +100,10 @@ const ProductPage = () => {
                   {product.category}
                 </span>
               </div>
-              <h1 className="text-4xl md:text-5xl font-bold mb-6">
+              <h1 className="text-4xl md:text-5xl font-bold mb-4">
                 {product.product_h1 || product.name}
               </h1>
-              <p className="text-xl text-muted-foreground mb-4">
+              <p className="text-xl text-muted-foreground mb-2">
                 {product.product_subheading || product.description}
               </p>
               {product.product_setup && (
@@ -115,7 +115,7 @@ const ProductPage = () => {
 
         {/* Long Description */}
         {product.product_long_description && (
-          <section className="py-16">
+          <section className="py-8">
             <div className="container mx-auto px-4">
               <div className="max-w-4xl mx-auto">
                 <p className="text-lg text-foreground leading-relaxed">
@@ -128,10 +128,10 @@ const ProductPage = () => {
 
         {/* Highlights Section */}
         {Array.isArray(product.product_highlights) && product.product_highlights.length > 0 && (
-          <section className="py-16 bg-muted/30">
+          <section className="py-8 bg-muted/30">
             <div className="container mx-auto px-4">
               <div className="max-w-4xl mx-auto">
-                <h2 className="text-3xl font-bold mb-8 text-center">Product Highlights</h2>
+                <h2 className="text-2xl font-bold mb-6">Product Highlights</h2>
                 <div className="grid md:grid-cols-2 gap-6">
                   {product.product_highlights.map((highlight: any, index: number) => {
                     const title = typeof highlight === 'object' ? highlight.title : highlight;
@@ -154,10 +154,10 @@ const ProductPage = () => {
 
         {/* Specs Section */}
         {product.product_specs && (
-          <section className="py-16">
+          <section className="py-8">
             <div className="container mx-auto px-4">
               <div className="max-w-4xl mx-auto">
-                <h2 className="text-3xl font-bold mb-8 text-center">Specifications</h2>
+                <h2 className="text-2xl font-bold mb-6">Specifications</h2>
                 <div className="bg-background rounded-lg border p-6">
                   <p className="text-foreground whitespace-pre-line">{product.product_specs}</p>
                 </div>
@@ -168,10 +168,10 @@ const ProductPage = () => {
 
         {/* FAQ Section */}
         {Array.isArray(product.product_faq) && product.product_faq.length > 0 && (
-          <section className="py-16 bg-muted/30">
+          <section className="py-8 bg-muted/30">
             <div className="container mx-auto px-4">
               <div className="max-w-4xl mx-auto">
-                <h2 className="text-3xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
+                <h2 className="text-2xl font-bold mb-6">Frequently Asked Questions</h2>
                 <div className="space-y-6">
                   {product.product_faq.map((faq: any, index: number) => {
                     const question = typeof faq === 'object' ? faq.question : faq.split(' A: ')[0]?.replace('Q: ', '');
@@ -191,10 +191,10 @@ const ProductPage = () => {
 
         {/* Reviews Section */}
         {(product.product_reviews_1 || product.product_reviews_2 || product.product_reviews_3) && (
-          <section className="py-16">
+          <section className="py-8">
             <div className="container mx-auto px-4">
               <div className="max-w-4xl mx-auto">
-                <h2 className="text-3xl font-bold mb-8 text-center">Customer Reviews</h2>
+                <h2 className="text-2xl font-bold mb-6">Customer Reviews</h2>
                 <div className="grid md:grid-cols-3 gap-6">
                   {product.product_reviews_1 && (
                     <div className="bg-muted/50 rounded-lg p-6">
@@ -219,7 +219,7 @@ const ProductPage = () => {
 
         {/* Trust Section */}
         {(product.product_geo_delivery || product.product_policy_trust) && (
-          <section className="py-16 bg-muted/30">
+          <section className="py-8 bg-muted/30">
             <div className="container mx-auto px-4">
               <div className="max-w-4xl mx-auto text-center">
                 {product.product_geo_delivery && (
