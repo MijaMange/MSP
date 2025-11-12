@@ -137,7 +137,7 @@ const Products = () => {
                           })}
                         </ul>
                       )}
-                      <Button asChild className="w-full mt-auto">
+                      <Button asChild className="w-full mt-auto bg-gradient-to-r from-teal-400 to-cyan-400 text-gray-900 hover:opacity-90 transition-opacity">
                         <Link to={`/product/${product.slug}`}>Learn More</Link>
                       </Button>
                     </CardContent>
