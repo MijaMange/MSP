@@ -2,6 +2,7 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { getActiveDomain } from './domain';
 import { fetchCurrentSite, getEntry, type Site, type Entry } from './site';
+import { loadContent } from './content';
 
 interface SiteContentData {
   site: Site | null;
@@ -39,18 +40,67 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
       try {
         const domain = getActiveDomain();
         console.log('🌐 Loading site content for domain:', domain);
-        
+
+        // Try API first
+        try {
+          const loaded = await loadContent(domain);
+          console.log('✅ Loaded content from API');
+
+          const normalizePath = (p?: string) => {
+            if (!p) return p;
+            if (p.startsWith('http')) return p;
+            return p.startsWith('/') ? p : `/${p}`;
+          };
+
+          const brandName = (loaded.content?.settings?.brandName
+            || loaded.content?.header?.brandName
+            || loaded.content?.site?.brand_name) as string | undefined;
+          const rawLogoUrl = (loaded.content?.settings?.logoUrl
+            || loaded.content?.header?.logoUrl
+            || loaded.content?.site?.logo_url) as string | undefined;
+          const logoUrl = normalizePath(rawLogoUrl);
+
+          // Apply theme if present
+          const colors = loaded.content?.theme?.colors as Record<string, string> | undefined;
+          if (colors) {
+            Object.entries(colors).forEach(([key, value]) => {
+              document.documentElement.style.setProperty(`--${key}`, value);
+            });
+          }
+
+          try {
+            if (brandName) localStorage.setItem('tenantName', brandName);
+            if (logoUrl) localStorage.setItem('logoUrl', logoUrl);
+          } catch {}
+
+          setData({
+            site: loaded.site as Site,
+            content: {
+              site: {
+                brand_name: brandName,
+                logo_url: logoUrl,
+              },
+              header: loaded.content?.header,
+              hero: loaded.content?.hero,
+              footer: loaded.content?.footer,
+              settings: loaded.content?.settings,
+              theme: loaded.content?.theme,
+            },
+            loading: false,
+          });
+          return; // done
+        } catch (apiErr) {
+          console.warn('⚠️ API content load failed, falling back to DB:', apiErr);
+        }
+
+        // Fallback: DB (existing behavior)
         const site = await fetchCurrentSite(domain);
-        
         if (!site) {
           console.warn('⚠️ No site found for domain:', domain);
           setData({ site: null, content: { site: {} }, loading: false });
           return;
         }
 
-        console.log('✅ Site found:', site);
-
-        // Fetch entries using actual schema: kind + slug
         const [settingsEntry, headerEntry, heroEntry, footerEntry, themeEntry] = await Promise.all([
           getEntry(site.id, 'settings', 'default'),
           getEntry(site.id, 'header', 'default'),
@@ -59,19 +109,10 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
           getEntry(site.id, 'theme', 'default'),
         ]);
 
-        console.log('📦 Loaded entries:', { 
-          settings: !!settingsEntry, 
-          header: !!headerEntry, 
-          hero: !!heroEntry,
-          footer: !!footerEntry,
-          theme: !!themeEntry
-        });
-
-        // Extract header data (logoUrl, brandName)
         const headerData = headerEntry?.data && typeof headerEntry.data === 'object' 
           ? headerEntry.data as Record<string, any>
           : {};
-        
+
         const brandName = headerData.brandName ? String(headerData.brandName) : undefined;
         const rawLogoUrl = headerData.logoUrl ? String(headerData.logoUrl) : undefined;
 
@@ -83,7 +124,6 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
 
         const logoUrl = normalizePath(rawLogoUrl);
 
-        // Apply theme CSS variables if present
         if (themeEntry?.data && typeof themeEntry.data === 'object' && 'colors' in themeEntry.data) {
           const colors = themeEntry.data.colors as Record<string, string>;
           Object.entries(colors).forEach(([key, value]) => {
@@ -91,7 +131,6 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
           });
         }
 
-        // Persist for Footer fallback and consistency
         try {
           if (brandName) localStorage.setItem('tenantName', brandName);
           if (logoUrl) localStorage.setItem('logoUrl', logoUrl);

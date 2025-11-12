@@ -45,14 +45,7 @@ export const Footer = ({
   const footerData = data.content.footer as any;
   
   const tenant = data.content.site.brand_name || storedTenantName || footerData?.companyName || config.tenantName;
-  const logo = data.content.site.logo_url || storedLogoUrl || config.logoUrl;
-
-  console.log('🦶 Footer logo sources:', {
-    siteContentLogoUrl: data.content.site.logo_url,
-    storedLogoUrl,
-    configLogoUrl: config.logoUrl,
-    finalLogo: logo
-  });
+  const logo = data.content.site.logo_url || footerData?.logoUrl || storedLogoUrl || config.logoUrl;
 
   const desc =
     companyInfo?.description ??
