@@ -75,6 +75,7 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
           }
 
 
+          console.log('🧪 Logo resolve (API)', { domain, rawLogoUrlInput, rawLogoUrl, logoUrl, defaultStoragePath });
           // Apply theme if present
           const colors = loaded.content?.theme?.colors as Record<string, string> | undefined;
           if (colors) {
@@ -147,6 +148,7 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
         if (!logoUrl) {
           logoUrl = toPublicUrl(defaultStoragePath);
         }
+        console.log('🧪 Logo resolve (DB)', { domain, rawLogoUrl, logoUrl, defaultStoragePath });
 
 
         if (themeEntry?.data && typeof themeEntry.data === 'object' && 'colors' in themeEntry.data) {

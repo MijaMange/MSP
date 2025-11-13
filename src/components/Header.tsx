@@ -91,6 +91,7 @@ export const Header = ({
   ].find((v) => v && String(v).trim() && String(v).trim() !== '""');
 
   const logoImage = normalize(rawLogo) || '';
+  console.log('🧪 Header logo', { rawLogo, logoImage, siteLogo: siteData?.content?.site?.logo_url, fromEntries: logoFromEntries, headerLogo: headerData?.logoUrl, storedLogoUrl, propLogo: logoUrl });
 
   const navLinks: NavItem[] =
     nav ?? [

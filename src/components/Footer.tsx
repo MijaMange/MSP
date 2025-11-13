@@ -76,6 +76,7 @@ export const Footer = ({
     config.logoUrl,
   ];
   const logo = normalize(logoCandidates.find((v) => v && String(v).trim() && String(v).trim() !== '""'));
+  console.log('🧪 Footer logo', { logoCandidates, logo });
 
   const desc =
     companyInfo?.description ??
