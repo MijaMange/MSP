@@ -280,7 +280,7 @@ export const Header = ({
 
           <span className="text-muted-foreground px-1">/</span>
 
-          <NavigationMenu>
+          <NavigationMenu className="relative">
             <NavigationMenuList>
               <NavigationMenuItem>
                 <NavigationMenuTrigger className="text-sm font-medium text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200 hover:-translate-y-0.5 relative group px-4 [&>svg]:hidden">
@@ -296,7 +296,7 @@ export const Header = ({
                     <span className="absolute top-[-1px] left-1/2 -translate-x-1/2 w-[60%] h-[1px] bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
                   </a>
                 </NavigationMenuTrigger>
-                <NavigationMenuContent className="left-0 top-0 w-auto border border-border bg-background shadow-lg z-[80]">
+                <NavigationMenuContent className="absolute left-1/2 -translate-x-1/2 mt-2 w-auto border border-border bg-background shadow-lg z-[80]">
                    <div className="py-6 px-6">
                      <div className="w-48">
                        <h3 className="text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent mb-4 border-b-2 border-teal-400/50 pb-2">Get in Touch</h3>
