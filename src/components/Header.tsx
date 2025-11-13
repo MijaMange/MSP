@@ -139,8 +139,6 @@ export const Header = ({
         <div className="absolute top-0 right-1/3 w-80 h-80 bg-pink-500/35 rounded-full blur-3xl animate-[aurora-drift_25s_ease-in-out_infinite_reverse]" style={{ animationDelay: '-8s' }} />
       </div>
       <nav className="container flex h-20 items-center justify-between animate-fade-in relative z-10">
-        {/* Vertical animated line on the left */}
-        <div className="absolute left-0 top-0 bottom-0 w-[1px] bg-gradient-to-b from-transparent via-teal-400 to-transparent bg-[length:100%_200%] animate-border-pulse" style={{ animationDelay: '1s' }} />
         
         <Link to="/" className="flex items-center gap-3 group animate-slide-in-right pl-6 pr-4 h-20" style={{ animationDelay: '0.1s' }}>
           <img
