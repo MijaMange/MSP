@@ -125,7 +125,7 @@ const ProductPage = () => {
             <div className="container mx-auto px-4">
               <div className="max-w-5xl mx-auto">
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                  {JSON.parse(product.product_icons).map((icon: string, index: number) => (
+                  {(Array.isArray(product.product_icons) ? product.product_icons : JSON.parse(product.product_icons)).map((icon: string, index: number) => (
                     <div key={index} className="text-center">
                       <p className="text-sm font-semibold text-foreground">{icon}</p>
                     </div>
