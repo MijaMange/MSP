@@ -165,32 +165,20 @@ export const Header = ({
           {isSearchFocused && (
             <div className="absolute top-full left-0 right-0 mt-2 bg-card border border-border rounded-2xl shadow-lg p-6 z-50 animate-fade-in">
               <div className="space-y-4">
-                <h3 className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Quick Links</h3>
+                <h3 className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Categories</h3>
                 <ul className="space-y-3">
-                  <li>
-                    <Link to="/products/cloud" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors group">
-                      <span className="text-muted-foreground group-hover:text-foreground transition-colors">→</span>
-                      Cloud & Infrastructure
-                    </Link>
-                  </li>
-                  <li>
-                    <Link to="/products/security" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors group">
-                      <span className="text-muted-foreground group-hover:text-foreground transition-colors">→</span>
-                      Security Solutions
-                    </Link>
-                  </li>
-                  <li>
-                    <Link to="/faq/general" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors group">
-                      <span className="text-muted-foreground group-hover:text-foreground transition-colors">→</span>
-                      FAQ & Support
-                    </Link>
-                  </li>
-                  <li>
-                    <Link to="/contact" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors group">
-                      <span className="text-muted-foreground group-hover:text-foreground transition-colors">→</span>
-                      Contact Us
-                    </Link>
-                  </li>
+                  {categories.map((category) => (
+                    <li key={category}>
+                      <a 
+                        href={`/products?category=${encodeURIComponent(category)}`}
+                        className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors group"
+                        onClick={() => setIsSearchFocused(false)}
+                      >
+                        <span className="text-muted-foreground group-hover:text-foreground transition-colors">→</span>
+                        {category}
+                      </a>
+                    </li>
+                  ))}
                 </ul>
               </div>
             </div>

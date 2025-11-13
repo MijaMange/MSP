@@ -1,6 +1,7 @@
 -- scripts/upsert_denver_contact.sql
 -- Contact information for Denver Infra
 -- Safe to run multiple times.
+-- This matches the structure used in Contact.tsx
 
 INSERT INTO public.entries (site_id, kind, slug, data, weight, active)
 VALUES (
@@ -15,7 +16,7 @@ VALUES (
       'weekdays', '8:00 AM - 6:00 PM',
       'saturday', '9:00 AM - 2:00 PM',
       'sunday', 'Closed',
-      'emergency', 'Emergency support available 24/7'
+      'emergency', '24/7 emergency support available'
     )
   ),
   0,
