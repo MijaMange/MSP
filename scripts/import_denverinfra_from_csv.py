@@ -64,8 +64,10 @@ def escape_sql_string(value):
     return "'" + str(value).replace("'", "''") + "'"
 
 def main():
-    csv_file = 'scripts/denverinfra_products.csv'
-    output_file = 'scripts/update_denverinfra_products.sql'
+    import os
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    csv_file = os.path.join(script_dir, 'denverinfra_products.csv')
+    output_file = os.path.join(script_dir, 'update_denverinfra_products.sql')
     
     # Read CSV and filter denverinfra.com products
     denver_products = []
