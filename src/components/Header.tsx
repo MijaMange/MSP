@@ -226,32 +226,33 @@ export const Header = ({
                   <span className="absolute top-[-1px] left-1/2 -translate-x-1/2 w-[60%] h-[1px] bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
                 </NavigationMenuTrigger>
                   <NavigationMenuContent className="w-full border border-border bg-background shadow-lg z-[80]">
-                    <div className="py-8 px-8" onMouseDown={(e) => e.stopPropagation()}>
+                    <div className="py-8 px-8 max-h-[600px] overflow-y-auto" onMouseDown={(e) => e.stopPropagation()}>
                       {productsLoading ? (
                         <p className="text-sm text-muted-foreground">Loading products...</p>
                       ) : (
-                        <div className="grid grid-cols-4 gap-8 max-w-4xl">
-                          <div>
-                            <h3 className="text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent mb-6 border-b-2 border-teal-400/50 pb-2">All Products</h3>
-                            <a href="/products" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
-                              View all →
+                        <div className="grid grid-cols-4 gap-8 max-w-6xl">
+                          <div className="bg-gradient-to-br from-teal-400/10 to-cyan-400/10 p-6 rounded-lg border border-teal-400/20">
+                            <h3 className="text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent mb-4">All Products</h3>
+                            <a href="/products" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors group">
+                              View all products
+                              <span className="group-hover:translate-x-1 transition-transform">→</span>
                             </a>
                           </div>
                           
-                          {categories.slice(0, 3).map((category) => (
-                            <div key={category}>
-                              <h3 className="text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent mb-6 border-b-2 border-teal-400/50 pb-2">
+                          {categories.map((category) => (
+                            <div key={category} className="space-y-4">
+                              <h3 className="text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent border-b-2 border-teal-400/30 pb-2">
                                 {category}
                               </h3>
-                              <ul className="space-y-3">
+                              <ul className="space-y-2">
                                 {products
                                   .filter(p => p.category === category)
-                                  .slice(0, 3)
+                                  .slice(0, 5)
                                   .map(product => (
                                     <li key={product.id}>
                                       <a 
                                         href={`/product/${product.slug}`}
-                                        className="block text-sm text-muted-foreground hover:text-foreground transition-colors"
+                                        className="block text-sm text-muted-foreground hover:text-foreground transition-colors hover:translate-x-1 transform duration-200"
                                       >
                                         {product.name}
                                       </a>
