@@ -37,9 +37,9 @@ export const Header = ({
   const panelId = useId();
   
   const { data: siteData } = useSiteContent();
-  const { products, loading: productsLoading } = useProducts({ 
-    siteId: siteData?.site?.id,
-    featured: true 
+  // Get ALL products for dropdown (not just featured)
+  const { products: allProducts, loading: productsLoading } = useProducts({ 
+    siteId: siteData?.site?.id
   });
 
   // Logo from Supabase entries + localStorage fallbacks (match Footer)
@@ -72,10 +72,10 @@ export const Header = ({
     if (s.startsWith('http')) return s;
     return s.startsWith('/') ? s : `/${s}`;
   };
-  // Extract unique categories from featured products
+  // Extract ALL unique categories from products
   const categories = Array.from(
-    new Set(products.map(p => p.category).filter(Boolean))
-  ).slice(0, 6); // Max 6 categories in dropdown
+    new Set(allProducts.map(p => p.category).filter(Boolean))
+  ).sort(); // Sort alphabetically
 
   // Use content from Supabase
   const headerData = siteData?.content?.header as any;
@@ -245,9 +245,9 @@ export const Header = ({
                                 {category}
                               </h3>
                               <ul className="space-y-2">
-                                {products
+                                {allProducts
                                   .filter(p => p.category === category)
-                                  .slice(0, 5)
+                                  .slice(0, 6)
                                   .map(product => (
                                     <li key={product.id}>
                                       <a 
