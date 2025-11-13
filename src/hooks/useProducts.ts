@@ -126,8 +126,8 @@ export function useProduct(slug: string, siteId?: string) {
       }
     }
 
-    // Require siteId to ensure unique product per site and avoid multi-row errors
-    if (!slug || !siteId) {
+    if (!slug) {
+      setLoading(false);
       return;
     }
 
