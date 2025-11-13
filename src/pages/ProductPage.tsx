@@ -110,7 +110,9 @@ const ProductPage = () => {
               </p>
               
               {/* Setup info (hide delivery/shipping for SaaS) */}
-              {product.product_setup && !/delivery|shipping|in\s*stock/i.test(String(product.product_setup)) && (
+              {product.product_setup &&
+                !/(delivery|deliver|ship|shipping|ships|shipped|in\s*stock|instock|availability|available\s+for\s+immediate\s+delivery)/i.test(String(product.product_setup)) &&
+                String(product.product_setup).trim() !== '' && (
                 <p className="text-sm text-primary font-medium">
                   {product.product_setup}
                 </p>
