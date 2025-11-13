@@ -199,21 +199,17 @@ const ProductPage = () => {
                       </div>
                     </CardHeader>
                     <CardContent>
-                      <div className="space-y-4">
-                        {product.product_specs.split('\n').filter(Boolean).map((spec: string, index: number) => {
-                          const gradients = [
-                            'bg-gradient-to-r from-primary via-accent to-primary',
-                            'bg-gradient-to-r from-accent via-primary to-accent',
-                            'bg-gradient-to-br from-primary to-accent',
-                            'bg-gradient-to-bl from-accent to-primary',
-                          ];
-                          const gradientClass = gradients[index % gradients.length];
+                      <div className="space-y-3">
+                        {product.product_specs.split(/[;\n]/).filter(Boolean).map((spec: string, index: number) => {
+                          // Parse "Key: Value" format
+                          const parts = spec.split(':');
+                          const key = parts[0]?.trim();
+                          const value = parts.slice(1).join(':').trim();
+                          
                           return (
-                            <div key={index} className="flex items-start gap-4 p-3 rounded-lg bg-card/50 border border-purple-500/20 hover:border-purple-500/40 transition-colors">
-                              <span className={`text-2xl font-bold ${gradientClass} text-transparent bg-clip-text flex-shrink-0`}>
-                                {index + 1}
-                              </span>
-                              <p className="text-lg text-foreground font-medium flex-1 leading-relaxed">{spec.trim()}</p>
+                            <div key={index} className="flex items-center justify-between p-3 rounded-lg bg-card/50 border border-purple-500/20 hover:border-purple-500/40 transition-colors">
+                              <span className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">{key}</span>
+                              <span className="text-base text-foreground font-medium">{value}</span>
                             </div>
                           );
                         })}
@@ -225,74 +221,78 @@ const ProductPage = () => {
 
                 {/* FAQ Section */}
                 {product.product_faq && (
-                  <Card className="md:col-span-2 relative overflow-hidden border-2 border-cyan-400/30 bg-gradient-to-br from-cyan-400/5 via-background to-teal-400/5 hover:shadow-xl hover:shadow-cyan-400/10 transition-all duration-300">
-                    <CardHeader className="border-b border-cyan-400/20 bg-gradient-to-r from-cyan-400/10 to-teal-400/10">
-                      <div className="flex items-center gap-3 mb-2">
-                        <div className="p-2 rounded-full bg-gradient-to-r from-cyan-400 to-teal-400">
-                          <MessageCircle className="h-5 w-5 text-white" />
-                        </div>
-                        <CardTitle className="text-2xl bg-gradient-to-r from-cyan-400 to-teal-400 bg-clip-text text-transparent font-bold">Frequently Asked Questions</CardTitle>
-                      </div>
-                    </CardHeader>
-                    <CardContent className="pt-6">
-                      <div className="space-y-6">
-                        {(typeof product.product_faq === 'string' ? JSON.parse(product.product_faq) : product.product_faq).map((faq: any, index: number) => (
-                          <div key={index} className="border-b border-border/50 last:border-0 pb-6 last:pb-0">
-                            <h3 className="font-semibold text-lg mb-2 text-foreground">{faq.question}</h3>
-                            <p className="text-muted-foreground leading-relaxed">{faq.answer}</p>
+                  <div className="md:col-span-2">
+                    <Card className="relative overflow-hidden border-2 border-cyan-400/30 bg-gradient-to-br from-cyan-400/5 via-background to-teal-400/5 hover:shadow-xl hover:shadow-cyan-400/10 transition-all duration-300 max-w-5xl mx-auto">
+                      <CardHeader className="border-b border-cyan-400/20 bg-gradient-to-r from-cyan-400/10 to-teal-400/10">
+                        <div className="flex items-center gap-3 mb-2">
+                          <div className="p-2 rounded-full bg-gradient-to-r from-cyan-400 to-teal-400">
+                            <MessageCircle className="h-5 w-5 text-white" />
                           </div>
-                        ))}
-                      </div>
-                    </CardContent>
-                  </Card>
+                          <CardTitle className="text-2xl bg-gradient-to-r from-cyan-400 to-teal-400 bg-clip-text text-transparent font-bold">Frequently Asked Questions</CardTitle>
+                        </div>
+                      </CardHeader>
+                      <CardContent className="pt-6">
+                        <div className="space-y-6">
+                          {(typeof product.product_faq === 'string' ? JSON.parse(product.product_faq) : product.product_faq).map((faq: any, index: number) => (
+                            <div key={index} className="border-b border-border/50 last:border-0 pb-6 last:pb-0">
+                              <h3 className="font-semibold text-lg mb-2 text-foreground">{faq.question}</h3>
+                              <p className="text-muted-foreground leading-relaxed">{faq.answer}</p>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
                 )}
 
                 {/* Reviews Section */}
                 {(product.product_reviews_1 || product.product_reviews_2 || product.product_reviews_3) && (
-                  <Card className="md:col-span-2 relative overflow-hidden border-2 border-yellow-400/30 bg-gradient-to-br from-yellow-400/5 via-background to-orange-400/5 hover:shadow-xl hover:shadow-yellow-400/10 transition-all duration-300">
-                    <CardHeader className="border-b border-yellow-400/20 bg-gradient-to-r from-yellow-400/10 to-orange-400/10">
-                      <div className="flex items-center gap-3 mb-2">
-                        <div className="p-2 rounded-full bg-gradient-to-r from-yellow-400 to-orange-400">
-                          <Star className="h-5 w-5 text-white" />
+                  <div className="md:col-span-2">
+                    <Card className="relative overflow-hidden border-2 border-yellow-400/30 bg-gradient-to-br from-yellow-400/5 via-background to-orange-400/5 hover:shadow-xl hover:shadow-yellow-400/10 transition-all duration-300 max-w-5xl mx-auto">
+                      <CardHeader className="border-b border-yellow-400/20 bg-gradient-to-r from-yellow-400/10 to-orange-400/10">
+                        <div className="flex items-center gap-3 mb-2">
+                          <div className="p-2 rounded-full bg-gradient-to-r from-yellow-400 to-orange-400">
+                            <Star className="h-5 w-5 text-white" />
+                          </div>
+                          <CardTitle className="text-2xl bg-gradient-to-r from-yellow-400 to-orange-400 bg-clip-text text-transparent font-bold">Customer Reviews</CardTitle>
                         </div>
-                        <CardTitle className="text-2xl bg-gradient-to-r from-yellow-400 to-orange-400 bg-clip-text text-transparent font-bold">Customer Reviews</CardTitle>
-                      </div>
-                    </CardHeader>
-                    <CardContent className="pt-6">
-                      <div className="grid md:grid-cols-3 gap-6">
-                        {product.product_reviews_1 && (
-                          <div className="p-4 rounded-lg bg-card border border-yellow-400/20">
-                            <div className="flex gap-1 mb-3">
-                              {[...Array(5)].map((_, i) => (
-                                <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                              ))}
+                      </CardHeader>
+                      <CardContent className="pt-6">
+                        <div className="grid md:grid-cols-3 gap-6">
+                          {product.product_reviews_1 && (
+                            <div className="p-4 rounded-lg bg-card border border-yellow-400/20">
+                              <div className="flex gap-1 mb-3">
+                                {[...Array(5)].map((_, i) => (
+                                  <Star key={i} className="h-5 w-5 fill-amber-400 text-amber-400" />
+                                ))}
+                              </div>
+                              <p className="text-sm text-muted-foreground italic">&ldquo;{product.product_reviews_1}&rdquo;</p>
                             </div>
-                            <p className="text-sm text-muted-foreground italic">&ldquo;{product.product_reviews_1}&rdquo;</p>
-                          </div>
-                        )}
-                        {product.product_reviews_2 && (
-                          <div className="p-4 rounded-lg bg-card border border-yellow-400/20">
-                            <div className="flex gap-1 mb-3">
-                              {[...Array(5)].map((_, i) => (
-                                <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                              ))}
+                          )}
+                          {product.product_reviews_2 && (
+                            <div className="p-4 rounded-lg bg-card border border-yellow-400/20">
+                              <div className="flex gap-1 mb-3">
+                                {[...Array(5)].map((_, i) => (
+                                  <Star key={i} className="h-5 w-5 fill-amber-400 text-amber-400" />
+                                ))}
+                              </div>
+                              <p className="text-sm text-muted-foreground italic">&ldquo;{product.product_reviews_2}&rdquo;</p>
                             </div>
-                            <p className="text-sm text-muted-foreground italic">&ldquo;{product.product_reviews_2}&rdquo;</p>
-                          </div>
-                        )}
-                        {product.product_reviews_3 && (
-                          <div className="p-4 rounded-lg bg-card border border-yellow-400/20">
-                            <div className="flex gap-1 mb-3">
-                              {[...Array(5)].map((_, i) => (
-                                <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                              ))}
+                          )}
+                          {product.product_reviews_3 && (
+                            <div className="p-4 rounded-lg bg-card border border-yellow-400/20">
+                              <div className="flex gap-1 mb-3">
+                                {[...Array(5)].map((_, i) => (
+                                  <Star key={i} className="h-5 w-5 fill-amber-400 text-amber-400" />
+                                ))}
+                              </div>
+                              <p className="text-sm text-muted-foreground italic">&ldquo;{product.product_reviews_3}&rdquo;</p>
                             </div>
-                            <p className="text-sm text-muted-foreground italic">&ldquo;{product.product_reviews_3}&rdquo;</p>
-                          </div>
-                        )}
-                      </div>
-                    </CardContent>
-                  </Card>
+                          )}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
                 )}
 
                 {/* Delivery & Policy Section */}
