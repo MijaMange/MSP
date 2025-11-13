@@ -255,35 +255,38 @@ const ProductPage = () => {
                       </div>
                     </CardHeader>
                     <CardContent className="pt-6">
-                      <div className="space-y-4">
+                      <div className="grid gap-6">
                         {product.product_reviews_1 && (
-                          <div className="p-4 rounded-lg bg-card border border-yellow-400/20">
-                            <div className="flex gap-1 mb-3">
+                          <div className="relative p-6 rounded-lg bg-gradient-to-br from-card to-card/50 border border-yellow-400/20 hover:border-yellow-400/40 transition-all">
+                            <div className="absolute top-4 right-4 text-6xl text-yellow-400/10">&ldquo;</div>
+                            <div className="flex gap-1 mb-4">
                               {[...Array(5)].map((_, i) => (
                                 <Star key={i} className="h-5 w-5 fill-amber-400 text-amber-400" />
                               ))}
                             </div>
-                            <p className="text-sm text-muted-foreground italic">&ldquo;{product.product_reviews_1}&rdquo;</p>
+                            <p className="text-base text-foreground leading-relaxed relative z-10">{product.product_reviews_1}</p>
                           </div>
                         )}
                         {product.product_reviews_2 && (
-                          <div className="p-4 rounded-lg bg-card border border-yellow-400/20">
-                            <div className="flex gap-1 mb-3">
+                          <div className="relative p-6 rounded-lg bg-gradient-to-br from-card to-card/50 border border-yellow-400/20 hover:border-yellow-400/40 transition-all">
+                            <div className="absolute top-4 right-4 text-6xl text-yellow-400/10">&ldquo;</div>
+                            <div className="flex gap-1 mb-4">
                               {[...Array(5)].map((_, i) => (
                                 <Star key={i} className="h-5 w-5 fill-amber-400 text-amber-400" />
                               ))}
                             </div>
-                            <p className="text-sm text-muted-foreground italic">&ldquo;{product.product_reviews_2}&rdquo;</p>
+                            <p className="text-base text-foreground leading-relaxed relative z-10">{product.product_reviews_2}</p>
                           </div>
                         )}
                         {product.product_reviews_3 && (
-                          <div className="p-4 rounded-lg bg-card border border-yellow-400/20">
-                            <div className="flex gap-1 mb-3">
+                          <div className="relative p-6 rounded-lg bg-gradient-to-br from-card to-card/50 border border-yellow-400/20 hover:border-yellow-400/40 transition-all">
+                            <div className="absolute top-4 right-4 text-6xl text-yellow-400/10">&ldquo;</div>
+                            <div className="flex gap-1 mb-4">
                               {[...Array(5)].map((_, i) => (
                                 <Star key={i} className="h-5 w-5 fill-amber-400 text-amber-400" />
                               ))}
                             </div>
-                            <p className="text-sm text-muted-foreground italic">&ldquo;{product.product_reviews_3}&rdquo;</p>
+                            <p className="text-base text-foreground leading-relaxed relative z-10">{product.product_reviews_3}</p>
                           </div>
                         )}
                       </div>
