@@ -44,6 +44,7 @@ export const productLogos: Record<string, string> = {
   // CRM & Sales
   'hubspot': hubspotLogo,
   'hubspot-crm': hubspotCrmLogo,
+  'hubspot-marketing': hubspotLogo, // Use main hubspot logo for marketing
   'salesforce': salesforceLogo,
   'zoho': zohoLogo,
   'zoho-crm': zohoLogo,
