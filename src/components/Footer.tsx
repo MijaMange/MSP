@@ -104,7 +104,7 @@ export const Footer = ({
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {/* Company Info */}
           <div className="animate-fade-in" style={{ animationDelay: '0s' }}>
-            <div className="mb-4 flex items-center gap-2 group">
+            <div className="mb-4 flex items-center gap-2 group cursor-pointer">
               {logo ? (
                 <img
                   src={logo}
@@ -117,7 +117,7 @@ export const Footer = ({
               ) : (
                 <div className="h-8 w-8 rounded bg-primary transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6" />
               )}
-              <span className="text-lg font-bold">{tenant}</span>
+              <span className="text-lg font-bold group-hover:text-primary transition-colors duration-300">{tenant}</span>
             </div>
             <p className="text-sm text-muted-foreground">{desc}</p>
           </div>
