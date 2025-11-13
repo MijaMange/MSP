@@ -90,7 +90,7 @@ export const Header = ({
     logoUrl,
   ].find((v) => v && String(v).trim() && String(v).trim() !== '""');
 
-  const logoImage = normalize(rawLogo) || '/stronglink-logo.svg';
+  const logoImage = normalize(rawLogo) || '/partners/stronglink-logo-min-dark.svg';
 
   const navLinks: NavItem[] =
     nav ?? [
@@ -132,7 +132,7 @@ export const Header = ({
             loading="lazy"
             decoding="async"
             onError={(e) => {
-              e.currentTarget.src = '/stronglink-logo.svg';
+              e.currentTarget.src = '/partners/stronglink-logo-min-dark.svg';
             }}
           />
           {brandName && (

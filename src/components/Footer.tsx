@@ -73,7 +73,7 @@ export const Footer = ({
     storedLogoUrl,
     config.logoUrl,
   ];
-  const logo = normalize(logoCandidates.find((v) => v && String(v).trim() && String(v).trim() !== '""') || '/stronglink-logo.svg');
+  const logo = normalize(logoCandidates.find((v) => v && String(v).trim() && String(v).trim() !== '""') || '/partners/stronglink-logo-min-dark.svg');
 
   const desc =
     companyInfo?.description ??
@@ -125,7 +125,7 @@ export const Footer = ({
                   className="h-8 w-8"
                   loading="lazy"
                   decoding="async"
-                  onError={(e) => { e.currentTarget.src = '/stronglink-logo.svg'; }}
+                  onError={(e) => { e.currentTarget.src = '/partners/stronglink-logo-min-dark.svg'; }}
                 />
               ) : (
                 <div className="h-8 w-8 rounded bg-primary" />

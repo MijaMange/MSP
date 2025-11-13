@@ -11,12 +11,7 @@ import { ServiceCard } from "@/components/ServiceCard";
 import { Testimonial } from "@/components/Testimonial";
 import { BannerCarousel } from "@/components/BannerCarousel";
 import { SiteNotFound } from "@/components/SiteNotFound";
-import {
-  getServices,
-  getTestimonials,
-  type Service,
-  type Testimonial as TestimonialType,
-} from "@/lib/db";
+// Removed unused imports: getServices, getTestimonials, Service, TestimonialType
 import { config } from "@/config";
 import { applyTheme } from "@/lib/applyTheme";
 import { useContent } from "@/hooks/useContent";
@@ -81,9 +76,7 @@ const Index = () => {
     }
   }, [queryDomain]);
 
-  const [services, setServices] = useState<Service[]>([]);
-  const [testimonials, setTestimonials] = useState<TestimonialType[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  // Removed unused services/testimonials state
   const [promos, setPromos] = useState<PromoRow[]>([]);
   const [promosLoading, setPromosLoading] = useState(true);
   const [promosError, setPromosError] = useState<string | null>(null);
@@ -211,12 +204,7 @@ const Index = () => {
     }
   }, [themeFromDb]);
 
-  // Lokala fallback-data: undvik 404 mot icke-existerande tabeller (services/testimonials)
-  useEffect(() => {
-    setServices([]);
-    setTestimonials([]);
-    setIsLoading(false);
-  }, []);
+  // Removed unused services/testimonials initialization
 
   // Show site not found if no site is configured
   if (!siteData?.loading && !siteData?.site) {
