@@ -1,4 +1,4 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Menu, X, ChevronDown, Search } from "lucide-react";
 import { useId, useState, useEffect } from "react";
 import { config } from "@/config";
@@ -34,6 +34,7 @@ export const Header = ({
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
   const panelId = useId();
   
   const { data: siteData } = useSiteContent();
@@ -169,14 +170,18 @@ export const Header = ({
                 <ul className="space-y-3">
                   {categories.map((category) => (
                     <li key={category}>
-                      <a 
-                        href={`/products?category=${encodeURIComponent(category)}`}
+                      <Link 
+                        to={`/products?category=${encodeURIComponent(category)}`}
                         className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors group"
-                        onClick={() => setIsSearchFocused(false)}
+                        onMouseDown={(e) => {
+                          e.preventDefault();
+                          navigate(`/products?category=${encodeURIComponent(category)}`);
+                          setIsSearchFocused(false);
+                        }}
                       >
                         <span className="text-muted-foreground group-hover:text-foreground transition-colors">→</span>
                         {category}
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>
