@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
 import { Helmet } from "react-helmet";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useParams, useNavigate } from "react-router-dom";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -14,30 +14,33 @@ import { useCategoryContent } from "@/hooks/useCategoryContent";
 
 
 const Products = () => {
-  const [searchParams] = useSearchParams();
-  const categoryFromUrl = searchParams.get('category');
+  const { categorySlug } = useParams<{ categorySlug?: string }>();
+  const navigate = useNavigate();
   
-  const [selectedCategory, setSelectedCategory] = useState<string>(categoryFromUrl || "All");
-  const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
   const { data } = useSiteContent();
   const { products, loading } = useProducts({ siteId: data.site?.id });
   
-  // Update selected category when URL changes
-  useEffect(() => {
-    if (categoryFromUrl) {
-      setSelectedCategory(categoryFromUrl);
-    }
-  }, [categoryFromUrl]);
+  // Map slug to category name
+  const slugToCategoryName = useMemo(() => {
+    const map: Record<string, string> = {};
+    const categories = Array.from(new Set(products.map(p => p.category).filter(Boolean)));
+    categories.forEach(cat => {
+      const slug = cat.toLowerCase().replace(/\s+&\s+/g, '-').replace(/\s+/g, '-');
+      map[slug] = cat;
+    });
+    return map;
+  }, [products]);
+  
+  // Determine selected category from URL slug
+  const selectedCategory = categorySlug ? (slugToCategoryName[categorySlug] || "All") : "All";
+  const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
 
   const brandName = data.content?.site?.brand_name || 'Denver Infra';
-  
-  // Convert category name to slug for API lookup
-  const categorySlug = useMemo(() => {
-    if (selectedCategory === "All") return "";
-    return selectedCategory.toLowerCase().replace(/\s+&\s+/g, '-').replace(/\s+/g, '-');
-  }, [selectedCategory]);
-  
-  const { content: categoryContent } = useCategoryContent(data.site?.id || '', categorySlug);
+  // Use categorySlug from URL directly
+  const { content: categoryContent } = useCategoryContent(
+    data.site?.id || '', 
+    categorySlug || ''
+  );
   
   // Use category-specific metadata if available, otherwise use defaults
   const pageTitle = selectedCategory !== "All" && categoryContent?.metaTitle 
@@ -52,11 +55,15 @@ const Products = () => {
   const ogDescription = selectedCategory !== "All" && categoryContent?.ogDescription
     ? categoryContent.ogDescription
     : pageDescription;
-
-  // Extract unique categories from products
-  const categories = Array.from(
-    new Set(products.map(p => p.category).filter(Boolean))
-  ).sort();
+  
+  // Extract unique categories from products and map to slugs
+  const categories = useMemo(() => {
+    return Array.from(new Set(products.map(p => p.category).filter(Boolean))).sort();
+  }, [products]);
+  
+  const categoryToSlug = (category: string) => {
+    return category.toLowerCase().replace(/\s+&\s+/g, '-').replace(/\s+/g, '-');
+  };
 
   const filteredProducts = selectedCategory === "All" 
     ? products 
@@ -155,8 +162,8 @@ const Products = () => {
             <div className="max-w-5xl mx-auto text-center">
               <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-4">Filter by Category</p>
               <div className="flex flex-wrap gap-2 justify-center">
-                <button
-                  onClick={() => setSelectedCategory("All")}
+                <Link
+                  to="/products"
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
                     selectedCategory === "All" 
                       ? "bg-gradient-to-r from-teal-400 to-cyan-400 text-gray-900 shadow-md" 
@@ -164,11 +171,11 @@ const Products = () => {
                   }`}
                 >
                   All Products
-                </button>
+                </Link>
                 {categories.map(cat => (
-                  <button
+                  <Link
                     key={cat}
-                    onClick={() => setSelectedCategory(cat)}
+                    to={`/products/${categoryToSlug(cat)}`}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
                       selectedCategory === cat 
                         ? "bg-gradient-to-r from-teal-400 to-cyan-400 text-gray-900 shadow-md" 
@@ -176,7 +183,7 @@ const Products = () => {
                     }`}
                   >
                     {cat}
-                  </button>
+                  </Link>
                 ))}
               </div>
             </div>

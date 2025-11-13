@@ -168,22 +168,25 @@ export const Header = ({
               <div className="space-y-4">
                 <h3 className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Categories</h3>
                 <ul className="space-y-3">
-                  {categories.map((category) => (
-                    <li key={category}>
-                      <Link 
-                        to={`/products?category=${encodeURIComponent(category)}`}
-                        className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors group"
-                        onMouseDown={(e) => {
-                          e.preventDefault();
-                          navigate(`/products?category=${encodeURIComponent(category)}`);
-                          setIsSearchFocused(false);
-                        }}
-                      >
-                        <span className="text-muted-foreground group-hover:text-foreground transition-colors">→</span>
-                        {category}
-                      </Link>
-                    </li>
-                  ))}
+                  {categories.map((category) => {
+                    const categorySlug = category.toLowerCase().replace(/\s+&\s+/g, '-').replace(/\s+/g, '-');
+                    return (
+                      <li key={category}>
+                        <Link 
+                          to={`/products/${categorySlug}`}
+                          className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors group"
+                          onMouseDown={(e) => {
+                            e.preventDefault();
+                            navigate(`/products/${categorySlug}`);
+                            setIsSearchFocused(false);
+                          }}
+                        >
+                          <span className="text-muted-foreground group-hover:text-foreground transition-colors">→</span>
+                          {category}
+                        </Link>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             </div>
@@ -241,31 +244,34 @@ export const Header = ({
                             </Link>
                           </div>
                           
-                          {categories.map((category) => (
-                            <div key={category} className="space-y-2 md:space-y-4">
-                              <Link 
-                                to={`/products?category=${encodeURIComponent(category)}`}
-                                className="block text-xs md:text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent border-b-2 border-teal-400/30 pb-2 hover:border-teal-400/60 transition-colors"
-                              >
-                                {category}
-                              </Link>
-                              <ul className="space-y-2">
-                                {allProducts
-                                  .filter(p => p.category === category)
-                                  .slice(0, 4)
-                                  .map(product => (
-                                    <li key={product.id}>
-                                      <Link 
-                                        to={`/product/${product.slug}`}
-                                        className="block text-sm text-muted-foreground hover:text-foreground transition-colors hover:translate-x-1 transform duration-200"
-                                      >
-                                        {product.name}
-                                      </Link>
-                                    </li>
-                                  ))}
-                              </ul>
-                            </div>
-                          ))}
+                          {categories.map((category) => {
+                            const categorySlug = category.toLowerCase().replace(/\s+&\s+/g, '-').replace(/\s+/g, '-');
+                            return (
+                              <div key={category} className="space-y-2 md:space-y-4">
+                                <Link 
+                                  to={`/products/${categorySlug}`}
+                                  className="block text-xs md:text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent border-b-2 border-teal-400/30 pb-2 hover:border-teal-400/60 transition-colors"
+                                >
+                                  {category}
+                                </Link>
+                                <ul className="space-y-2">
+                                  {allProducts
+                                    .filter(p => p.category === category)
+                                    .slice(0, 4)
+                                    .map(product => (
+                                      <li key={product.id}>
+                                        <Link 
+                                          to={`/product/${product.slug}`}
+                                          className="block text-sm text-muted-foreground hover:text-foreground transition-colors hover:translate-x-1 transform duration-200"
+                                        >
+                                          {product.name}
+                                        </Link>
+                                      </li>
+                                    ))}
+                                </ul>
+                              </div>
+                            );
+                          })}
                         </div>
                       )}
                     </div>

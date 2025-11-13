@@ -34,7 +34,7 @@ INSERT INTO public.entries (
       'Security & compliance built-in'
     ),
     'cta_label', 'View Cloud Solutions',
-    'cta_href', '/products?category=Cloud%20%26%20Infrastructure',
+    'cta_href', '/products/cloud-infrastructure',
     'image_path', '/categories/cloud-infrastructure.jpg',
     'long_description', '<h2>Why Choose Cloud Infrastructure Solutions?</h2><p>In today''s digital landscape, cloud infrastructure is the backbone of modern business operations. Our comprehensive cloud solutions help organizations of all sizes leverage the power of AWS, Microsoft Azure, and Google Cloud Platform to drive innovation, reduce costs, and scale seamlessly.</p><h3>Benefits of Professional Cloud Services</h3><p>Moving to the cloud isn''t just about technology—it''s about transforming how your business operates. Our cloud infrastructure services include expert consultation, seamless migration, ongoing optimization, and round-the-clock support to ensure your cloud investment delivers maximum value.</p><h3>Complete Cloud Platform Coverage</h3><p>Whether you need compute power, storage solutions, networking capabilities, or advanced services like AI/ML, our cloud experts have you covered. We work with leading providers to deliver tailored solutions that match your specific requirements and budget.</p>',
     'faq', jsonb_build_array(
@@ -47,7 +47,7 @@ INSERT INTO public.entries (
     'breadcrumbs', jsonb_build_array(
       jsonb_build_object('label', 'Home', 'href', '/'),
       jsonb_build_object('label', 'Products', 'href', '/products'),
-      jsonb_build_object('label', 'Cloud & Infrastructure', 'href', '/products?category=Cloud%20%26%20Infrastructure')
+      jsonb_build_object('label', 'Cloud & Infrastructure', 'href', '/products/cloud-infrastructure')
     ),
     'og_title', 'Cloud Infrastructure Solutions | Enterprise Cloud Services',
     'og_description', 'Expert cloud infrastructure services for AWS, Azure & Google Cloud. Migration, optimization & 24/7 support for modern businesses.',
@@ -76,7 +76,7 @@ INSERT INTO public.entries (site_id, kind, slug, data) VALUES (
       'Mobile CRM access'
     ),
     'cta_label', 'Explore CRM Solutions',
-    'cta_href', '/products?category=CRM%20%26%20Sales',
+    'cta_href', '/products/crm-sales',
     'long_description', '<h2>Transform Your Sales Process</h2><p>Modern CRM solutions are essential for businesses looking to scale their sales operations and build lasting customer relationships. Our CRM platforms help you track every interaction, automate repetitive tasks, and gain valuable insights into your sales performance.</p><h3>Why Invest in Professional CRM?</h3><p>A robust CRM system centralizes all customer data, streamlines communication, and provides your team with the tools they need to close deals faster. From lead capture to post-sale support, our CRM solutions cover every stage of the customer journey.</p><h3>Features That Drive Results</h3><p>Our CRM platforms include contact management, deal tracking, email integration, workflow automation, and advanced analytics. Whether you choose Salesforce for enterprise needs, HubSpot for marketing alignment, or Zoho for cost-effective solutions, we ensure seamless implementation and ongoing support.</p>',
     'faq', jsonb_build_array(
       jsonb_build_object('question', 'Which CRM is best for my business?', 'answer', 'The best CRM depends on your business size, industry, and specific needs. Salesforce excels for large enterprises, HubSpot is ideal for marketing-heavy organizations, and Zoho offers excellent value for growing businesses. We provide consultation to help you choose the right platform.'),
@@ -88,7 +88,7 @@ INSERT INTO public.entries (site_id, kind, slug, data) VALUES (
     'breadcrumbs', jsonb_build_array(
       jsonb_build_object('label', 'Home', 'href', '/'),
       jsonb_build_object('label', 'Products', 'href', '/products'),
-      jsonb_build_object('label', 'CRM & Sales', 'href', '/products?category=CRM%20%26%20Sales')
+      jsonb_build_object('label', 'CRM & Sales', 'href', '/products/crm-sales')
     ),
     'og_title', 'CRM & Sales Solutions | Salesforce, HubSpot & Zoho CRM',
     'og_description', 'Professional CRM implementation and support. Boost sales productivity with Salesforce, HubSpot, or Zoho CRM. Expert setup & training included.',
@@ -114,7 +114,7 @@ INSERT INTO public.entries (site_id, kind, slug, data) VALUES (
       'Analytics & conversion tracking'
     ),
     'cta_label', 'Explore E-commerce Tools',
-    'cta_href', '/products?category=E-commerce%20%26%20Marketing',
+    'cta_href', '/products/e-commerce-marketing',
     'long_description', '<h2>Grow Your Online Business</h2><p>E-commerce success requires more than just a website - you need integrated tools for selling, marketing, and customer engagement. Our e-commerce and marketing platforms provide everything you need to launch, manage, and scale your online business.</p><h3>Complete E-commerce Solutions</h3><p>Whether you are starting your first online store or scaling an existing business, platforms like Shopify provide robust features for product management, payment processing, inventory tracking, and order fulfillment. We handle the technical setup so you can focus on growing your business.</p><h3>Marketing That Converts</h3><p>Combine your e-commerce platform with powerful marketing tools like Mailchimp for email campaigns, customer segmentation, and automation workflows. Our integrated approach ensures your marketing efforts drive real revenue growth through targeted campaigns and data-driven strategies.</p>',
     'faq', jsonb_build_array(
       jsonb_build_object('question', 'Can I sell on multiple channels?', 'answer', 'Yes. Our e-commerce solutions support multi-channel selling including your website, social media platforms (Facebook, Instagram), marketplaces (Amazon, eBay), and physical retail locations through POS integrations.'),
@@ -126,7 +126,7 @@ INSERT INTO public.entries (site_id, kind, slug, data) VALUES (
     'breadcrumbs', jsonb_build_array(
       jsonb_build_object('label', 'Home', 'href', '/'),
       jsonb_build_object('label', 'Products', 'href', '/products'),
-      jsonb_build_object('label', 'E-commerce & Marketing', 'href', '/products?category=E-commerce%20%26%20Marketing')
+      jsonb_build_object('label', 'E-commerce & Marketing', 'href', '/products/e-commerce-marketing')
     ),
     'og_title', 'E-commerce & Marketing Solutions | Shopify & Mailchimp',
     'og_description', 'Launch and grow your online store with professional e-commerce and marketing tools. Shopify setup, Mailchimp automation & expert support.',
@@ -152,7 +152,7 @@ INSERT INTO public.entries (site_id, kind, slug, data) VALUES (
       'Multi-currency support'
     ),
     'cta_label', 'View Finance Tools',
-    'cta_href', '/products?category=Finance%20%26%20Accounting',
+    'cta_href', '/products/finance-accounting',
     'long_description', '<h2>Master Your Financial Operations</h2><p>Efficient financial management is crucial for business success. Our finance and accounting solutions automate tedious tasks, ensure compliance, and provide real-time visibility into your financial health. Stop wasting time on manual data entry and start making informed financial decisions.</p><h3>Expense Management Made Easy</h3><p>Solutions like Expensify revolutionize how businesses handle expenses. Employees can snap photos of receipts, submit expense reports from their phones, and get reimbursed faster. Meanwhile, finance teams gain complete visibility and control over company spending with automated approval workflows.</p><h3>Complete Financial Visibility</h3><p>From accounts payable and receivable to financial reporting and tax preparation, our platforms provide comprehensive tools for managing every aspect of your finances. Real-time dashboards and automated reports help you stay on top of cash flow and make better business decisions.</p>',
     'faq', jsonb_build_array(
       jsonb_build_object('question', 'How does automated expense tracking work?', 'answer', 'Employees photograph receipts using mobile apps, and our systems automatically extract data, categorize expenses, and route for approval. Integration with corporate cards provides real-time expense capture without manual entry.'),
@@ -164,7 +164,7 @@ INSERT INTO public.entries (site_id, kind, slug, data) VALUES (
     'breadcrumbs', jsonb_build_array(
       jsonb_build_object('label', 'Home', 'href', '/'),
       jsonb_build_object('label', 'Products', 'href', '/products'),
-      jsonb_build_object('label', 'Finance & Accounting', 'href', '/products?category=Finance%20%26%20Accounting')
+      jsonb_build_object('label', 'Finance & Accounting', 'href', '/products/finance-accounting')
     ),
     'og_title', 'Finance & Accounting Software | Expensify & More',
     'og_description', 'Streamline financial operations with professional accounting software. Automated expense tracking, invoicing & financial reporting.',
@@ -190,7 +190,7 @@ INSERT INTO public.entries (site_id, kind, slug, data) VALUES (
       'Self-service portals'
     ),
     'cta_label', 'Discover HR Solutions',
-    'cta_href', '/products?category=HR%20%26%20People%20Operations',
+    'cta_href', '/products/hr-people-operations',
     'long_description', '<h2>Transform Your HR Operations</h2><p>Modern HR software goes beyond basic record-keeping to become a strategic tool for building great teams and company culture. Our HR platforms help you manage the entire employee lifecycle from recruitment to retirement, while ensuring compliance and improving employee experience.</p><h3>Streamlined HR Processes</h3><p>Automate time-consuming HR tasks like onboarding paperwork, time-off requests, performance reviews, and benefits administration. Self-service portals empower employees to update their information and access important documents, reducing HR workload while improving employee satisfaction.</p><h3>Data-Driven People Decisions</h3><p>Gain insights into workforce metrics like turnover rates, time-to-hire, employee engagement, and performance trends. Our HR analytics help you identify issues early, optimize hiring strategies, and make informed decisions about compensation and development programs.</p>',
     'faq', jsonb_build_array(
       jsonb_build_object('question', 'What HR processes can be automated?', 'answer', 'We can automate onboarding workflows, time-off requests and approvals, performance review cycles, training assignments, benefits enrollment, and much more. Automation reduces administrative burden and ensures consistency.'),
@@ -202,7 +202,7 @@ INSERT INTO public.entries (site_id, kind, slug, data) VALUES (
     'breadcrumbs', jsonb_build_array(
       jsonb_build_object('label', 'Home', 'href', '/'),
       jsonb_build_object('label', 'Products', 'href', '/products'),
-      jsonb_build_object('label', 'HR & People Operations', 'href', '/products?category=HR%20%26%20People%20Operations')
+      jsonb_build_object('label', 'HR & People Operations', 'href', '/products/hr-people-operations')
     ),
     'og_title', 'HR & People Operations Software | BambooHR & Workday',
     'og_description', 'Comprehensive HR management solutions. Streamline recruiting, onboarding, performance management & employee records with expert support.',
@@ -228,7 +228,7 @@ INSERT INTO public.entries (site_id, kind, slug, data) VALUES (
       'Cloud storage & file sharing'
     ),
     'cta_label', 'Explore Productivity Tools',
-    'cta_href', '/products?category=IT%20%26%20Productivity',
+    'cta_href', '/products/it-productivity',
     'long_description', '<h2>Empower Your Team to Do Their Best Work</h2><p>Modern productivity suites are essential for distributed teams and remote work. Our IT and productivity solutions provide the tools your team needs to collaborate effectively, manage projects, and stay connected regardless of location. Integrated platforms mean less time switching between apps and more time getting work done.</p><h3>Complete Productivity Ecosystems</h3><p>Whether you choose Google Workspace or Microsoft 365, you get email, calendaring, document creation, cloud storage, and video conferencing in one integrated package. We handle migration from legacy systems, configure security settings, and train your team for a smooth transition.</p><h3>Enhanced Team Collaboration</h3><p>Add project management with Monday.com to visualize workflows and track progress. Use Slack for instant team communication and integration with your other tools. Store and share files securely with Dropbox Business. Our integrated approach ensures all your productivity tools work together seamlessly.</p>',
     'faq', jsonb_build_array(
       jsonb_build_object('question', 'Google Workspace vs Microsoft 365 - which is better?', 'answer', 'Both are excellent choices. Google Workspace excels in real-time collaboration and ease of use, while Microsoft 365 offers more advanced features and better integration with Windows. We help you evaluate based on your specific needs and existing infrastructure.'),
@@ -240,7 +240,7 @@ INSERT INTO public.entries (site_id, kind, slug, data) VALUES (
     'breadcrumbs', jsonb_build_array(
       jsonb_build_object('label', 'Home', 'href', '/'),
       jsonb_build_object('label', 'Products', 'href', '/products'),
-      jsonb_build_object('label', 'IT & Productivity', 'href', '/products?category=IT%20%26%20Productivity')
+      jsonb_build_object('label', 'IT & Productivity', 'href', '/products/it-productivity')
     ),
     'og_title', 'IT & Productivity Solutions | Google Workspace, Microsoft 365 & More',
     'og_description', 'Boost team productivity with modern collaboration tools. Expert setup of Google Workspace, Microsoft 365, Slack, Monday.com & Dropbox.',
@@ -266,7 +266,7 @@ INSERT INTO public.entries (site_id, kind, slug, data) VALUES (
       'Security awareness training'
     ),
     'cta_label', 'Secure Your Business',
-    'cta_href', '/products?category=Security',
+    'cta_href', '/products/security',
     'long_description', '<h2>Comprehensive Cyber Security Protection</h2><p>Cyber threats are constantly evolving, and businesses need robust security solutions to protect sensitive data, maintain compliance, and ensure business continuity. Our security platforms provide multi-layered protection from email threats, malware, ransomware, and data breaches.</p><h3>Advanced Threat Protection</h3><p>Modern security requires more than basic antivirus. Our solutions include advanced threat detection, behavioral analysis, zero-day protection, and automated response capabilities. We monitor for threats 24/7 and respond immediately to potential security incidents.</p><h3>Security for Cloud and On-Premises</h3><p>Whether your data lives in the cloud, on-premises, or in a hybrid environment, we provide consistent security controls. Cloud security solutions protect your Microsoft 365, Google Workspace, AWS, and Azure environments with data loss prevention, access controls, and threat monitoring.</p>',
     'faq', jsonb_build_array(
       jsonb_build_object('question', 'What types of threats do you protect against?', 'answer', 'Our security solutions protect against phishing, malware, ransomware, business email compromise, data leaks, insider threats, zero-day exploits, and advanced persistent threats. Multi-layered protection provides defense in depth.'),
@@ -278,7 +278,7 @@ INSERT INTO public.entries (site_id, kind, slug, data) VALUES (
     'breadcrumbs', jsonb_build_array(
       jsonb_build_object('label', 'Home', 'href', '/'),
       jsonb_build_object('label', 'Products', 'href', '/products'),
-      jsonb_build_object('label', 'Security', 'href', '/products?category=Security')
+      jsonb_build_object('label', 'Security', 'href', '/products/security')
     ),
     'og_title', 'Enterprise Security Solutions | Email & Cloud Security',
     'og_description', 'Comprehensive cyber security protection for businesses. Email security, threat detection, cloud protection & compliance tools with 24/7 monitoring.',
