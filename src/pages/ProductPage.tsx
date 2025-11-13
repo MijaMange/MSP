@@ -94,6 +94,17 @@ const ProductPage = () => {
         {/* Content Grid - All Information Cards */}
         <section className="py-12 bg-gradient-to-br from-primary/10 via-background to-background">
           <div className="container mx-auto px-4">
+            {/* Product Logo - Above cards */}
+            {getProductLogo(product.slug) && (
+              <div className="mb-8 flex justify-center">
+                <img
+                  src={getProductLogo(product.slug)!}
+                  alt={`${product.name} logo`}
+                  className="w-40 h-auto object-contain"
+                />
+              </div>
+            )}
+            
             <div className="max-w-7xl mx-auto">
               <div className="grid md:grid-cols-2 gap-8">
                 
@@ -103,16 +114,6 @@ const ProductPage = () => {
                     {/* Hero Section */}
                     <div className="py-8 px-6">
                       <div className="text-center">
-                        {/* Product Logo */}
-                        {getProductLogo(product.slug) && (
-                          <div className="mb-6 flex justify-center">
-                            <img
-                              src={getProductLogo(product.slug)!}
-                              alt={`${product.name} logo`}
-                              className="w-32 h-auto object-contain"
-                            />
-                          </div>
-                        )}
                         
                         {/* Product badges */}
                         <div className="inline-flex items-center gap-3 mb-4">
