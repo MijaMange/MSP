@@ -192,19 +192,19 @@ const Products = () => {
 
         {/* Category Long Description - Moved Before Products */}
         {selectedCategory !== "All" && categoryContent?.longDescription && (
-          <section className="py-12 bg-gradient-to-br from-primary/5 via-background to-background">
+          <section className="py-6 bg-gradient-to-br from-primary/5 via-background to-background">
             <div className="container mx-auto px-4">
               <div className="max-w-5xl mx-auto">
                 <Card className="border-2 shadow-xl bg-gradient-to-br from-card via-card to-primary/5">
-                  <CardContent className="p-12">
-                    <div className="prose prose-lg dark:prose-invert max-w-none">
+                  <CardContent className="p-6">
+                    <div className="prose dark:prose-invert max-w-none">
                       <div 
                         className="text-foreground/90 leading-relaxed 
-                        [&>h2]:text-3xl [&>h2]:font-bold [&>h2]:mb-6 [&>h2]:text-foreground
-                        [&>h3]:text-xl [&>h3]:font-semibold [&>h3]:mt-6 [&>h3]:mb-3 [&>h3]:text-foreground/90
-                        [&>p]:mb-5 [&>p]:text-lg [&>p]:leading-relaxed [&>p]:text-muted-foreground
-                        [&>ul]:mb-6 [&>ul]:space-y-2
-                        [&>li]:text-base [&>li]:leading-relaxed"
+                        [&>h2]:text-xl [&>h2]:font-bold [&>h2]:mb-3 [&>h2]:text-foreground
+                        [&>h3]:text-lg [&>h3]:font-semibold [&>h3]:mt-4 [&>h3]:mb-2 [&>h3]:text-foreground/90
+                        [&>p]:mb-3 [&>p]:text-base [&>p]:leading-relaxed [&>p]:text-muted-foreground
+                        [&>ul]:mb-4 [&>ul]:space-y-1
+                        [&>li]:text-sm [&>li]:leading-relaxed"
                         dangerouslySetInnerHTML={{ __html: categoryContent.longDescription }} 
                       />
                     </div>
@@ -217,20 +217,20 @@ const Products = () => {
 
         {/* Default SEO Section for "All Products" - Moved Before Products */}
         {selectedCategory === "All" && (
-          <section className="py-12 bg-gradient-to-br from-primary/5 via-background to-background">
+          <section className="py-6 bg-gradient-to-br from-primary/5 via-background to-background">
             <div className="container mx-auto px-4">
               <div className="max-w-5xl mx-auto">
                 <Card className="border-2 shadow-xl bg-gradient-to-br from-card via-card to-primary/5">
-                  <CardContent className="p-12">
-                    <h2 className="text-3xl font-bold mb-6 text-foreground">
+                  <CardContent className="p-6">
+                    <h2 className="text-xl font-bold mb-3 text-foreground">
                       Professional Software Solutions for Modern Businesses
                     </h2>
-                    <p className="text-lg text-muted-foreground mb-5 leading-relaxed">
+                    <p className="text-base text-muted-foreground mb-3 leading-relaxed">
                       We offer a comprehensive range of industry-leading software solutions covering all aspects 
                       of modern business operations. From cloud infrastructure and security solutions to financial 
                       systems and HR platforms – our portfolio helps businesses digitalize and streamline their processes.
                     </p>
-                    <p className="text-lg text-muted-foreground leading-relaxed">
+                    <p className="text-base text-muted-foreground leading-relaxed">
                       Every product in our portfolio is carefully selected to meet high standards of functionality, 
                       security, and user-friendliness.
                     </p>
