@@ -204,7 +204,10 @@ const ProductPage = () => {
                             
                             // Add autoplay and other params for both YouTube and Wistia
                             if (embedUrl.includes('youtube.com/embed/')) {
-                              return `${embedUrl}?autoplay=1&mute=1&loop=1&controls=0&modestbranding=1&showinfo=0&rel=0&playlist=${embedUrl.split('/embed/')[1]}`;
+                              // Use youtube-nocookie domain and hide branding
+                              embedUrl = embedUrl.replace('youtube.com', 'youtube-nocookie.com');
+                              const videoId = embedUrl.split('/embed/')[1].split('?')[0];
+                              return `${embedUrl}?autoplay=1&mute=1&loop=1&controls=0&modestbranding=1&showinfo=0&rel=0&iv_load_policy=3&disablekb=1&fs=0&playlist=${videoId}`;
                             } else if (embedUrl.includes('wistia.net/embed/iframe/')) {
                               return `${embedUrl}?autoPlay=true&controlsVisibleOnLoad=false&playerColor=00a7e1&silentAutoPlay=true`;
                             }
