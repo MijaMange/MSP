@@ -174,13 +174,13 @@ INSERT INTO public.entries (site_id, kind, slug, data) VALUES (
 )
 ON CONFLICT (site_id, kind, slug) DO UPDATE SET data = EXCLUDED.data, updated_at = NOW();
 
--- ==================== HR & People Operations ====================
+-- ==================== HR & People ====================
 INSERT INTO public.entries (site_id, kind, slug, data) VALUES (
   (SELECT id FROM public.sites WHERE domain = 'denverinfra.com' LIMIT 1),
   'category',
-  'hr-people-operations',
+  'hr-people',
   jsonb_build_object(
-    'title', 'HR & People Operations Software',
+    'title', 'HR & People Management Software',
     'body', 'Modernize your HR operations with comprehensive people management solutions. From BambooHR and Workday to complete HRIS systems, we help you attract, manage, and retain top talent while streamlining HR processes.',
     'bullets', jsonb_build_array(
       'Employee database & records management',
@@ -190,7 +190,7 @@ INSERT INTO public.entries (site_id, kind, slug, data) VALUES (
       'Self-service portals'
     ),
     'cta_label', 'Discover HR Solutions',
-    'cta_href', '/products/hr-people-operations',
+    'cta_href', '/products/hr-people',
     'long_description', '<h2>Transform Your HR Operations</h2><p>Modern HR software goes beyond basic record-keeping to become a strategic tool for building great teams and company culture. Our HR platforms help you manage the entire employee lifecycle from recruitment to retirement, while ensuring compliance and improving employee experience.</p><h3>Streamlined HR Processes</h3><p>Automate time-consuming HR tasks like onboarding paperwork, time-off requests, performance reviews, and benefits administration. Self-service portals empower employees to update their information and access important documents, reducing HR workload while improving employee satisfaction.</p><h3>Data-Driven People Decisions</h3><p>Gain insights into workforce metrics like turnover rates, time-to-hire, employee engagement, and performance trends. Our HR analytics help you identify issues early, optimize hiring strategies, and make informed decisions about compensation and development programs.</p>',
     'faq', jsonb_build_array(
       jsonb_build_object('question', 'What HR processes can be automated?', 'answer', 'We can automate onboarding workflows, time-off requests and approvals, performance review cycles, training assignments, benefits enrollment, and much more. Automation reduces administrative burden and ensures consistency.'),
@@ -202,9 +202,9 @@ INSERT INTO public.entries (site_id, kind, slug, data) VALUES (
     'breadcrumbs', jsonb_build_array(
       jsonb_build_object('label', 'Home', 'href', '/'),
       jsonb_build_object('label', 'Products', 'href', '/products'),
-      jsonb_build_object('label', 'HR & People Operations', 'href', '/products/hr-people-operations')
+      jsonb_build_object('label', 'HR & People', 'href', '/products/hr-people')
     ),
-    'og_title', 'HR & People Operations Software | BambooHR & Workday',
+    'og_title', 'HR & People Management Software | BambooHR & Workday',
     'og_description', 'Comprehensive HR management solutions. Streamline recruiting, onboarding, performance management & employee records with expert support.',
     'meta_title', 'HR Software Solutions | BambooHR, Workday & HRIS Systems',
     'meta_description', 'Modern HR and people operations software for growing businesses. Complete employee management, recruiting automation & HR analytics. Expert implementation included.'
@@ -250,11 +250,11 @@ INSERT INTO public.entries (site_id, kind, slug, data) VALUES (
 )
 ON CONFLICT (site_id, kind, slug) DO UPDATE SET data = EXCLUDED.data, updated_at = NOW();
 
--- ==================== Security ====================
+-- ==================== Security Solutions ====================
 INSERT INTO public.entries (site_id, kind, slug, data) VALUES (
   (SELECT id FROM public.sites WHERE domain = 'denverinfra.com' LIMIT 1),
   'category',
-  'security',
+  'security-solutions',
   jsonb_build_object(
     'title', 'Enterprise Security Solutions',
     'body', 'Protect your business with comprehensive security solutions. From email security and threat protection to cloud security and compliance tools, we help you defend against cyber threats while maintaining business continuity.',
@@ -266,7 +266,7 @@ INSERT INTO public.entries (site_id, kind, slug, data) VALUES (
       'Security awareness training'
     ),
     'cta_label', 'Secure Your Business',
-    'cta_href', '/products/security',
+    'cta_href', '/products/security-solutions',
     'long_description', '<h2>Comprehensive Cyber Security Protection</h2><p>Cyber threats are constantly evolving, and businesses need robust security solutions to protect sensitive data, maintain compliance, and ensure business continuity. Our security platforms provide multi-layered protection from email threats, malware, ransomware, and data breaches.</p><h3>Advanced Threat Protection</h3><p>Modern security requires more than basic antivirus. Our solutions include advanced threat detection, behavioral analysis, zero-day protection, and automated response capabilities. We monitor for threats 24/7 and respond immediately to potential security incidents.</p><h3>Security for Cloud and On-Premises</h3><p>Whether your data lives in the cloud, on-premises, or in a hybrid environment, we provide consistent security controls. Cloud security solutions protect your Microsoft 365, Google Workspace, AWS, and Azure environments with data loss prevention, access controls, and threat monitoring.</p>',
     'faq', jsonb_build_array(
       jsonb_build_object('question', 'What types of threats do you protect against?', 'answer', 'Our security solutions protect against phishing, malware, ransomware, business email compromise, data leaks, insider threats, zero-day exploits, and advanced persistent threats. Multi-layered protection provides defense in depth.'),
@@ -278,7 +278,7 @@ INSERT INTO public.entries (site_id, kind, slug, data) VALUES (
     'breadcrumbs', jsonb_build_array(
       jsonb_build_object('label', 'Home', 'href', '/'),
       jsonb_build_object('label', 'Products', 'href', '/products'),
-      jsonb_build_object('label', 'Security', 'href', '/products/security')
+      jsonb_build_object('label', 'Security Solutions', 'href', '/products/security-solutions')
     ),
     'og_title', 'Enterprise Security Solutions | Email & Cloud Security',
     'og_description', 'Comprehensive cyber security protection for businesses. Email security, threat detection, cloud protection & compliance tools with 24/7 monitoring.',
