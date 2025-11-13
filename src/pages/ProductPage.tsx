@@ -136,7 +136,7 @@ const ProductPage = () => {
               <div className="columns-1 md:columns-2 gap-8">
                 
                 {/* Product Information Card */}
-                <Card className="mb-8 break-inside-avoid overflow-hidden border-2 shadow-xl">
+                <Card className="mb-8 [column-span:all] overflow-hidden border-2 shadow-xl">
                   <CardContent className="p-0">
                     {/* Hero Section */}
                     <div className="py-8 px-6">
