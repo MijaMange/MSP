@@ -132,13 +132,13 @@ export const Header = ({
           <img
             src={logoImage}
             alt={`${brandName || ''} logo`}
-            className="h-12 w-12 rounded bg-card border border-border/30 p-1 object-contain transition-transform group-hover:scale-110"
+            className="h-10 w-auto max-w-[180px] rounded-md bg-foreground px-2 py-1 object-contain border border-primary/50 transition-transform group-hover:scale-105"
+            loading="eager"
             decoding="async"
             crossOrigin="anonymous"
             onLoad={() => console.log('✅ Header logo loaded', { src: logoImage })}
             onError={(e) => {
               console.error('❌ Header logo failed to load', { src: logoImage });
-              // Do not hide; keep space so brand name stays aligned
             }}
           />
           {brandName && (
