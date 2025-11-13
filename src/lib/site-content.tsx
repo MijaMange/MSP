@@ -17,6 +17,7 @@ interface SiteContentData {
     footer?: any;
     settings?: any;
     theme?: any;
+    info_section?: any;
   };
   loading: boolean;
 }
@@ -101,6 +102,7 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
               footer: loaded.content?.footer,
               settings: loaded.content?.settings,
               theme: loaded.content?.theme,
+              info_section: loaded.content?.info_section,
             },
             loading: false,
           });
