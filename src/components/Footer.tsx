@@ -122,8 +122,10 @@ export const Footer = ({
             <p className="text-sm text-muted-foreground">{desc}</p>
           </div>
 
+          {/* Empty spacer for 3-column layout */}
+          <div></div>
 
-          {/* Contact */}
+          {/* Contact - now on the right */}
           <div className="animate-fade-in" style={{ animationDelay: '0.1s' }}>
             <h3 className="mb-4 font-semibold">Contact</h3>
             <ul className="space-y-3 text-sm">
