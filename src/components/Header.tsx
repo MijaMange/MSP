@@ -235,29 +235,32 @@ export const Header = ({
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6 lg:gap-8 max-w-6xl">
                           <div className="bg-gradient-to-br from-teal-400/10 to-cyan-400/10 p-4 md:p-6 rounded-lg border border-teal-400/20">
                             <h3 className="text-xs md:text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent mb-3 md:mb-4">All Products</h3>
-                            <a href="/products" className="inline-flex items-center gap-2 text-xs md:text-sm text-muted-foreground hover:text-foreground transition-colors group">
+                            <Link to="/products" className="inline-flex items-center gap-2 text-xs md:text-sm text-muted-foreground hover:text-foreground transition-colors group">
                               View all products
                               <span className="group-hover:translate-x-1 transition-transform">→</span>
-                            </a>
+                            </Link>
                           </div>
                           
                           {categories.map((category) => (
                             <div key={category} className="space-y-2 md:space-y-4">
-                              <h3 className="text-xs md:text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent border-b-2 border-teal-400/30 pb-2">
+                              <Link 
+                                to={`/products?category=${encodeURIComponent(category)}`}
+                                className="block text-xs md:text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent border-b-2 border-teal-400/30 pb-2 hover:border-teal-400/60 transition-colors"
+                              >
                                 {category}
-                              </h3>
+                              </Link>
                               <ul className="space-y-2">
                                 {allProducts
                                   .filter(p => p.category === category)
                                   .slice(0, 4)
                                   .map(product => (
                                     <li key={product.id}>
-                                      <a 
-                                        href={`/product/${product.slug}`}
+                                      <Link 
+                                        to={`/product/${product.slug}`}
                                         className="block text-sm text-muted-foreground hover:text-foreground transition-colors hover:translate-x-1 transform duration-200"
                                       >
                                         {product.name}
-                                      </a>
+                                      </Link>
                                     </li>
                                   ))}
                               </ul>
