@@ -103,19 +103,19 @@ export const Footer = ({
       <div className="container py-12">
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {/* Company Info */}
-          <div>
-            <div className="mb-4 flex items-center gap-2">
+          <div className="animate-fade-in" style={{ animationDelay: '0s' }}>
+            <div className="mb-4 flex items-center gap-2 group">
               {logo ? (
                 <img
                   src={logo}
                   alt={`${tenant} logo`}
-                  className="h-8 w-8"
+                  className="h-8 w-8 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6"
                   loading="lazy"
                   decoding="async"
                   onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
                 />
               ) : (
-                <div className="h-8 w-8 rounded bg-primary" />
+                <div className="h-8 w-8 rounded bg-primary transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6" />
               )}
               <span className="text-lg font-bold">{tenant}</span>
             </div>
@@ -130,22 +130,22 @@ export const Footer = ({
             <h3 className="mb-4 font-semibold">Contact</h3>
             <ul className="space-y-3 text-sm">
               {contactInfo.phone && (
-                <li className="flex items-start gap-2">
+                <li className="flex items-start gap-2 group">
                   <Phone size={16} className="mt-0.5 text-primary transition-transform duration-200 group-hover:scale-110" />
                   <a
                     href={`tel:${contactInfo.phone}`}
-                    className="text-muted-foreground hover:text-primary transition-colors duration-200 group"
+                    className="text-muted-foreground hover:text-primary transition-colors duration-200"
                   >
                     {contactInfo.phone}
                   </a>
                 </li>
               )}
               {contactInfo.email && (
-                <li className="flex items-start gap-2">
+                <li className="flex items-start gap-2 group">
                   <Mail size={16} className="mt-0.5 text-primary transition-transform duration-200 group-hover:scale-110" />
                   <a
                     href={`mailto:${contactInfo.email}`}
-                    className="text-muted-foreground hover:text-primary transition-colors duration-200 group"
+                    className="text-muted-foreground hover:text-primary transition-colors duration-200"
                   >
                     {contactInfo.email}
                   </a>
@@ -164,7 +164,7 @@ export const Footer = ({
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border/40 pt-8 md:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border/40 pt-8 md:flex-row animate-fade-in" style={{ animationDelay: '0.2s' }}>
           <p className="text-sm text-muted-foreground">{copyright}</p>
           <div className="flex gap-4">
             {socialLinks.linkedin && (

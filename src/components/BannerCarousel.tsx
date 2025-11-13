@@ -264,7 +264,7 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
             <CarouselItem key={slide.slug} className="basis-full">
                 <div 
                   ref={containerRef}
-                  className="relative w-full cursor-pointer overflow-hidden"
+                  className="relative w-full cursor-pointer overflow-hidden group"
                   onClick={() => slide.href && navigate(slide.href)}
               >
                 {isPreview && (
@@ -295,7 +295,7 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
                         key={`${slide.slug}`}
                         src={small}
                         alt={`Partner banner: ${slide.slug}`}
-                        className="block w-full h-auto transform scale-[1.02] md:scale-[1.03]"
+                        className="block w-full h-auto transform scale-[1.02] md:scale-[1.03] transition-transform duration-500 group-hover:scale-105"
                         loading="lazy"
                         onLoad={(e) => {
                           const url = (e.currentTarget as HTMLImageElement).currentSrc || (e.currentTarget as HTMLImageElement).src;
