@@ -95,8 +95,18 @@ const ProductPage = () => {
         <section className="py-12 bg-gradient-to-br from-primary/10 via-background to-background">
           <div className="container mx-auto px-4">
             {/* Product Header - Above cards */}
-            <div className="max-w-4xl mx-auto text-center mb-8">
-              {/* Product Logo */}
+            <div className="max-w-4xl mx-auto mb-8">
+              {/* Product badges - Top left */}
+              <div className="flex items-center gap-3 mb-6">
+                <span className="text-xs font-bold text-white uppercase tracking-wider bg-gradient-to-r from-teal-400 to-cyan-400 px-4 py-2 rounded-full shadow-lg">
+                  {product.name}
+                </span>
+                <span className="text-xs font-bold text-white uppercase tracking-wider bg-gradient-to-r from-purple-500 to-pink-500 px-4 py-2 rounded-full shadow-lg">
+                  {product.category}
+                </span>
+              </div>
+              
+              {/* Product Logo - Centered */}
               {getProductLogo(product.slug) && (
                 <div className="mb-6 flex justify-center">
                   <img
@@ -107,18 +117,8 @@ const ProductPage = () => {
                 </div>
               )}
               
-              {/* Product badges */}
-              <div className="inline-flex items-center gap-3 mb-4">
-                <span className="text-xs font-bold text-white uppercase tracking-wider bg-gradient-to-r from-teal-400 to-cyan-400 px-4 py-2 rounded-full shadow-lg">
-                  {product.name}
-                </span>
-                <span className="text-xs font-bold text-white uppercase tracking-wider bg-gradient-to-r from-purple-500 to-pink-500 px-4 py-2 rounded-full shadow-lg">
-                  {product.category}
-                </span>
-              </div>
-              
-              {/* Subtitle */}
-              <p className="text-xl text-muted-foreground mb-4">
+              {/* Subtitle - Centered */}
+              <p className="text-xl text-muted-foreground text-center">
                 {product.product_subheading || product.description}
               </p>
               
