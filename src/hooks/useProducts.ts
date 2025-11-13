@@ -36,6 +36,7 @@ export interface Product {
   meta_description?: string;
   og_title?: string;
   og_description?: string;
+  company_url?: string; // Company website URL
 }
 
 export interface UseProductsOptions {

@@ -109,11 +109,26 @@ const ProductPage = () => {
               {/* Product Logo - Centered */}
               {getProductLogo(product.slug) && (
                 <div className="mb-6 flex justify-center">
-                  <img
-                    src={getProductLogo(product.slug)!}
-                    alt={`${product.name} logo`}
-                    className="w-64 h-auto object-contain"
-                  />
+                  {product.company_url ? (
+                    <a 
+                      href={product.company_url} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="transition-opacity hover:opacity-80"
+                    >
+                      <img
+                        src={getProductLogo(product.slug)!}
+                        alt={`${product.name} logo`}
+                        className="w-64 h-auto object-contain"
+                      />
+                    </a>
+                  ) : (
+                    <img
+                      src={getProductLogo(product.slug)!}
+                      alt={`${product.name} logo`}
+                      className="w-64 h-auto object-contain"
+                    />
+                  )}
                 </div>
               )}
               
