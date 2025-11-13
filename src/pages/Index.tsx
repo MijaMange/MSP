@@ -293,41 +293,61 @@ const Index = () => {
           };
 
           return (
-            <section className="py-16 bg-gradient-to-b from-background to-muted/30">
-              <div className="container mx-auto px-4">
-                <div className="max-w-4xl mx-auto text-center mb-12">
-                  <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground">
+            <section className="relative py-20 overflow-hidden">
+              {/* Gradient background */}
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-accent/5 to-background" />
+              <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
+              
+              <div className="container mx-auto px-4 relative z-10">
+                <div className="max-w-4xl mx-auto text-center mb-16 animate-fade-in">
+                  <h2 className="text-4xl md:text-5xl font-bold mb-6 text-foreground bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text">
                     {info.title}
                   </h2>
-                  <p className="text-lg text-muted-foreground">
+                  <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
                     {info.description}
                   </p>
                 </div>
 
-                <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div className="grid md:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto">
                   {info.cards?.map((card: any, idx: number) => (
-                    <div key={idx} className="text-center p-6 rounded-lg bg-card border-2 border-border/50 hover:border-primary/50 transition-all hover:-translate-y-1">
-                      <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-primary/10 flex items-center justify-center">
-                        <svg className="w-8 h-8 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          {getIconSvg(card.icon)}
-                        </svg>
+                    <div 
+                      key={idx} 
+                      className="group relative text-center p-8 rounded-2xl bg-card border border-border/50 hover:border-primary/30 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/10 animate-fade-in"
+                      style={{ animationDelay: `${idx * 100}ms` }}
+                    >
+                      {/* Glow effect on hover */}
+                      <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary/0 via-accent/0 to-primary/0 group-hover:from-primary/5 group-hover:via-accent/5 group-hover:to-primary/5 transition-all duration-300" />
+                      
+                      <div className="relative z-10">
+                        <div className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-lg group-hover:shadow-primary/20">
+                          <svg className="w-10 h-10 text-primary group-hover:text-accent transition-colors duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            {getIconSvg(card.icon)}
+                          </svg>
+                        </div>
+                        <h3 className="text-xl font-bold mb-3 text-foreground group-hover:text-primary transition-colors duration-300">
+                          {card.title}
+                        </h3>
+                        <p className="text-muted-foreground leading-relaxed">
+                          {card.description}
+                        </p>
                       </div>
-                      <h3 className="text-xl font-semibold mb-2 text-foreground">{card.title}</h3>
-                      <p className="text-muted-foreground">{card.description}</p>
                     </div>
                   ))}
                 </div>
 
                 {info.stats && (
-                  <div className="mt-12 text-center">
-                    <p className="text-muted-foreground mb-6">
+                  <div className="mt-16 text-center animate-fade-in" style={{ animationDelay: '400ms' }}>
+                    <p className="text-muted-foreground mb-8 text-lg">
                       {info.subtitle}
                     </p>
-                    <div className="flex flex-wrap justify-center gap-4">
+                    <div className="flex flex-wrap justify-center gap-6">
                       {info.stats.map((stat: any, idx: number) => (
-                        <div key={idx} className="px-6 py-3 bg-muted/50 rounded-lg">
-                          <p className="text-2xl font-bold text-foreground">{stat.value}</p>
-                          <p className="text-sm text-muted-foreground">{stat.label}</p>
+                        <div 
+                          key={idx} 
+                          className="group px-8 py-4 bg-gradient-to-br from-muted/50 to-muted/30 hover:from-primary/10 hover:to-accent/10 rounded-xl border border-border/50 hover:border-primary/30 transition-all duration-300 hover:scale-105 hover:shadow-lg"
+                        >
+                          <p className="text-3xl font-bold text-foreground group-hover:text-primary transition-colors">{stat.value}</p>
+                          <p className="text-sm text-muted-foreground mt-1">{stat.label}</p>
                         </div>
                       ))}
                     </div>
