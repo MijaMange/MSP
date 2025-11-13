@@ -91,81 +91,86 @@ const ProductPage = () => {
       </Helmet>
       <Header />
       <main className="flex-1">
-        {/* Hero Section */}
-        <section className="bg-gradient-to-br from-primary/10 via-background to-background py-12">
+        {/* Product Information Card */}
+        <section className="py-12 bg-gradient-to-br from-primary/10 via-background to-background">
           <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto text-center">
-              {/* Product Logo - Now prominent at top */}
-              {getProductLogo(product.slug) && (
-                <div className="mb-8 flex justify-center">
-                  <img
-                    src={getProductLogo(product.slug)!}
-                    alt={`${product.name} logo`}
-                    className="h-24 md:h-32 w-auto object-contain"
-                  />
+            <Card className="max-w-5xl mx-auto overflow-hidden border-2 shadow-xl">
+              <CardContent className="p-0">
+                {/* Hero Section */}
+                <div className="py-12 px-6">
+                  <div className="max-w-4xl mx-auto text-center">
+                    {/* Product Logo - Now prominent at top */}
+                    {getProductLogo(product.slug) && (
+                      <div className="mb-8 flex justify-center">
+                        <img
+                          src={getProductLogo(product.slug)!}
+                          alt={`${product.name} logo`}
+                          className="w-48 h-auto object-contain"
+                        />
+                      </div>
+                    )}
+                    
+                    {/* Product badges */}
+                    <div className="inline-flex items-center gap-3 mb-4">
+                      <span className="text-xs font-bold text-white uppercase tracking-wider bg-gradient-to-r from-teal-400 to-cyan-400 px-4 py-2 rounded-full shadow-lg">
+                        {product.name}
+                      </span>
+                      <span className="text-xs font-bold text-white uppercase tracking-wider bg-gradient-to-r from-purple-500 to-pink-500 px-4 py-2 rounded-full shadow-lg">
+                        {product.category}
+                      </span>
+                    </div>
+                    
+                    {/* H1 - Now more subtle below logo */}
+                    <h1 className="text-2xl md:text-3xl font-semibold mb-6 text-foreground/80">
+                      {product.product_h1 || product.name}
+                    </h1>
+                    <p className="text-xl text-muted-foreground mb-4">
+                      {product.product_subheading || product.description}
+                    </p>
+                    
+                    {/* Setup info (hide delivery/shipping for SaaS) */}
+                    {product.product_setup &&
+                      !/(delivery|deliver|ship|shipping|ships|shipped|in\s*stock|instock|availability|available\s+for\s+immediate\s+delivery)/i.test(String(product.product_setup)) &&
+                      String(product.product_setup).trim() !== '' && (
+                      <p className="text-sm text-primary font-medium">
+                        {product.product_setup}
+                      </p>
+                    )}
+                  </div>
                 </div>
-              )}
-              
-              {/* Product badges */}
-              <div className="inline-flex items-center gap-3 mb-4">
-                <span className="text-xs font-bold text-white uppercase tracking-wider bg-gradient-to-r from-teal-400 to-cyan-400 px-4 py-2 rounded-full shadow-lg">
-                  {product.name}
-                </span>
-                <span className="text-xs font-bold text-white uppercase tracking-wider bg-gradient-to-r from-purple-500 to-pink-500 px-4 py-2 rounded-full shadow-lg">
-                  {product.category}
-                </span>
-              </div>
-              
-              {/* H1 - Now more subtle below logo */}
-              <h1 className="text-2xl md:text-3xl font-semibold mb-6 text-foreground/80">
-                {product.product_h1 || product.name}
-              </h1>
-              <p className="text-xl text-muted-foreground mb-4">
-                {product.product_subheading || product.description}
-              </p>
-              
-              {/* Setup info (hide delivery/shipping for SaaS) */}
-              {product.product_setup &&
-                !/(delivery|deliver|ship|shipping|ships|shipped|in\s*stock|instock|availability|available\s+for\s+immediate\s+delivery)/i.test(String(product.product_setup)) &&
-                String(product.product_setup).trim() !== '' && (
-                <p className="text-sm text-primary font-medium">
-                  {product.product_setup}
-                </p>
-              )}
-            </div>
+
+                {/* Trust Icons Row */}
+                {product.product_icons && (
+                  <div className="py-8 border-y bg-muted/30">
+                    <div className="px-6">
+                      <div className="max-w-4xl mx-auto">
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                          {(Array.isArray(product.product_icons) ? product.product_icons : JSON.parse(product.product_icons)).map((icon: string, index: number) => (
+                            <div key={index} className="text-center">
+                              <p className="text-sm font-semibold text-foreground">{icon}</p>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Long Description */}
+                {product.product_long_description && (
+                  <div className="py-12 px-6">
+                    <div className="max-w-4xl mx-auto prose prose-lg dark:prose-invert max-w-none">
+                      <div 
+                        className="text-foreground leading-relaxed [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:mt-8 [&>h2]:mb-4 [&>h3]:text-xl [&>h3]:font-semibold [&>h3]:mt-6 [&>h3]:mb-3 [&>p]:mb-4"
+                        dangerouslySetInnerHTML={{ __html: product.product_long_description }}
+                      />
+                    </div>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
           </div>
         </section>
-
-        {/* Trust Icons Row */}
-        {product.product_icons && (
-          <section className="py-8 border-y bg-muted/30">
-            <div className="container mx-auto px-4">
-              <div className="max-w-5xl mx-auto">
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                  {(Array.isArray(product.product_icons) ? product.product_icons : JSON.parse(product.product_icons)).map((icon: string, index: number) => (
-                    <div key={index} className="text-center">
-                      <p className="text-sm font-semibold text-foreground">{icon}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </section>
-        )}
-
-        {/* Long Description */}
-        {product.product_long_description && (
-          <section className="py-12 bg-background">
-            <div className="container mx-auto px-4">
-              <div className="max-w-4xl mx-auto prose prose-lg dark:prose-invert max-w-none">
-                <div 
-                  className="text-foreground leading-relaxed [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:mt-8 [&>h2]:mb-4 [&>h3]:text-xl [&>h3]:font-semibold [&>h3]:mt-6 [&>h3]:mb-3 [&>p]:mb-4"
-                  dangerouslySetInnerHTML={{ __html: product.product_long_description }}
-                />
-              </div>
-            </div>
-          </section>
-        )}
 
         {/* Content Grid - All Information Cards */}
         <section className="py-12">
