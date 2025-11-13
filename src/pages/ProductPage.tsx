@@ -112,7 +112,7 @@ const ProductPage = () => {
                   <img
                     src={getProductLogo(product.slug)!}
                     alt={`${product.name} logo`}
-                    className="w-40 h-auto object-contain"
+                    className="w-64 h-auto object-contain"
                   />
                 </div>
               )}
