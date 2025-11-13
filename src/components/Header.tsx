@@ -166,9 +166,11 @@ export const Header = ({
           <div className="relative w-full">
             	<input
               type="search"
-              placeholder="Search"
+              placeholder="Search products..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full pl-4 pr-10 py-2 text-sm bg-muted/50 dark:bg-muted/40 border border-border dark:border-foreground/30 rounded-full text-foreground placeholder-muted-foreground dark:ring-1 dark:ring-foreground/15 focus:outline-none focus:ring-2 focus:ring-ring focus:bg-background transition-all duration-200"
-              aria-label="Search"
+              aria-label="Search products"
               onFocus={() => setIsSearchFocused(true)}
               onBlur={() => setTimeout(() => setIsSearchFocused(false), 200)}
             />
