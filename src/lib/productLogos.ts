@@ -32,8 +32,10 @@ import stronglinkLogo from '@/assets/logos/stronglink.png';
 export const productLogos: Record<string, string> = {
   // Cloud & Infrastructure
   'aws': awsLogo,
+  'aws-cloud-solutions': awsLogo, // Same logo as AWS
   'amazon-web-services': amazonWebServicesLogo,
   'microsoft-azure': microsoftAzureLogo,
+  'microsoft-azure-security': microsoftAzureLogo, // Same logo as Azure
   'azure': microsoftAzureLogo, // Same as microsoft-azure
   'google-cloud': googleCloudLogo,
   'google-cloud-platform': googleCloudLogo,
