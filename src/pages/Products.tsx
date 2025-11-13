@@ -190,6 +190,57 @@ const Products = () => {
           </div>
         </section>
 
+        {/* Category Long Description - Moved Before Products */}
+        {selectedCategory !== "All" && categoryContent?.longDescription && (
+          <section className="py-12 bg-gradient-to-br from-primary/5 via-background to-background">
+            <div className="container mx-auto px-4">
+              <div className="max-w-5xl mx-auto">
+                <Card className="border-2 shadow-xl bg-gradient-to-br from-card via-card to-primary/5">
+                  <CardContent className="p-12">
+                    <div className="prose prose-lg dark:prose-invert max-w-none">
+                      <div 
+                        className="text-foreground/90 leading-relaxed 
+                        [&>h2]:text-3xl [&>h2]:font-bold [&>h2]:mb-6 [&>h2]:text-foreground
+                        [&>h3]:text-xl [&>h3]:font-semibold [&>h3]:mt-6 [&>h3]:mb-3 [&>h3]:text-foreground/90
+                        [&>p]:mb-5 [&>p]:text-lg [&>p]:leading-relaxed [&>p]:text-muted-foreground
+                        [&>ul]:mb-6 [&>ul]:space-y-2
+                        [&>li]:text-base [&>li]:leading-relaxed"
+                        dangerouslySetInnerHTML={{ __html: categoryContent.longDescription }} 
+                      />
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Default SEO Section for "All Products" - Moved Before Products */}
+        {selectedCategory === "All" && (
+          <section className="py-12 bg-gradient-to-br from-primary/5 via-background to-background">
+            <div className="container mx-auto px-4">
+              <div className="max-w-5xl mx-auto">
+                <Card className="border-2 shadow-xl bg-gradient-to-br from-card via-card to-primary/5">
+                  <CardContent className="p-12">
+                    <h2 className="text-3xl font-bold mb-6 text-foreground">
+                      Professional Software Solutions for Modern Businesses
+                    </h2>
+                    <p className="text-lg text-muted-foreground mb-5 leading-relaxed">
+                      We offer a comprehensive range of industry-leading software solutions covering all aspects 
+                      of modern business operations. From cloud infrastructure and security solutions to financial 
+                      systems and HR platforms – our portfolio helps businesses digitalize and streamline their processes.
+                    </p>
+                    <p className="text-lg text-muted-foreground leading-relaxed">
+                      Every product in our portfolio is carefully selected to meet high standards of functionality, 
+                      security, and user-friendliness.
+                    </p>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* Products Grid */}
         <section className="py-10">
           <div className="container mx-auto px-4">
@@ -269,59 +320,7 @@ const Products = () => {
           </div>
         </section>
 
-        {/* Category Long Description - SEO Content */}
-        {selectedCategory !== "All" && categoryContent?.longDescription && (
-          <section className="py-16 bg-muted/30">
-            <div className="container mx-auto px-4">
-              <div className="max-w-4xl mx-auto prose prose-lg dark:prose-invert">
-                <div dangerouslySetInnerHTML={{ __html: categoryContent.longDescription }} />
-              </div>
-            </div>
-          </section>
-        )}
-
         {/* Category FAQ */}
-        {selectedCategory !== "All" && categoryContent?.faq && categoryContent.faq.length > 0 && (
-          <section className="py-16">
-            <div className="container mx-auto px-4">
-              <div className="max-w-4xl mx-auto">
-                <h2 className="text-3xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
-                <Accordion type="single" collapsible className="w-full">
-                  {categoryContent.faq.map((item, index) => (
-                    <AccordionItem key={index} value={`item-${index}`}>
-                      <AccordionTrigger className="text-left">
-                        {item.question}
-                      </AccordionTrigger>
-                      <AccordionContent className="text-muted-foreground">
-                        {item.answer}
-                      </AccordionContent>
-                    </AccordionItem>
-                  ))}
-                </Accordion>
-              </div>
-            </div>
-          </section>
-        )}
-
-        {/* Default SEO Section for "All Products" view */}
-        {selectedCategory === "All" && (
-          <section className="bg-muted/30 py-16">
-            <div className="container mx-auto px-4">
-              <div className="max-w-4xl mx-auto">
-                <h2 className="text-2xl font-bold mb-4">Professional Software Solutions for Modern Businesses</h2>
-                <p className="text-muted-foreground mb-4">
-                  We offer a comprehensive range of industry-leading software solutions covering all aspects 
-                  of modern business operations. From cloud infrastructure and security solutions to financial 
-                  systems and HR platforms – our portfolio helps businesses digitalize and streamline their processes.
-                </p>
-                <p className="text-muted-foreground">
-                  Every product in our portfolio is carefully selected to meet high standards of functionality, 
-                  security, and user-friendliness.
-                </p>
-              </div>
-            </div>
-          </section>
-        )}
       </main>
 
       <Footer />
