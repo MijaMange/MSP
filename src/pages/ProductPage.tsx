@@ -133,10 +133,10 @@ const ProductPage = () => {
             </div>
             
             <div className="max-w-7xl mx-auto">
-              <div className="max-w-4xl mx-auto space-y-8">
+              <div className="columns-1 md:columns-2 gap-8">
                 
                 {/* Product Information Card */}
-                <Card className="overflow-hidden border-2 shadow-xl">
+                <Card className="mb-8 break-inside-avoid overflow-hidden border-2 shadow-xl">
                   <CardContent className="p-0">
                     {/* Hero Section */}
                     <div className="py-8 px-6">
@@ -180,7 +180,7 @@ const ProductPage = () => {
                 
                 {/* Product Highlights Card */}
                 {Array.isArray(product.product_highlights) && product.product_highlights.length > 0 && (
-                  <Card className="relative overflow-hidden border-2 border-teal-400/30 bg-gradient-to-br from-teal-400/5 via-background to-cyan-400/5 hover:shadow-xl hover:shadow-teal-400/10 transition-all duration-300 hover:-translate-y-1">
+                  <Card className="mb-8 break-inside-avoid relative overflow-hidden border-2 border-teal-400/30 bg-gradient-to-br from-teal-400/5 via-background to-cyan-400/5 hover:shadow-xl hover:shadow-teal-400/10 transition-all duration-300 hover:-translate-y-1">
                     <CardHeader className="border-b border-teal-400/20 bg-gradient-to-r from-teal-400/10 to-cyan-400/10">
                       <div className="flex items-center gap-3 mb-2">
                         <div className="p-2 rounded-full bg-gradient-to-r from-teal-400 to-cyan-400">
@@ -211,7 +211,7 @@ const ProductPage = () => {
 
                 {/* Specifications Card */}
                 {product.product_specs && (
-                  <Card className="relative overflow-hidden border-2 border-purple-500/30 bg-gradient-to-br from-purple-500/5 via-background to-pink-500/5 hover:shadow-xl hover:shadow-purple-500/10 transition-all duration-300 hover:-translate-y-1">
+                  <Card className="mb-8 break-inside-avoid relative overflow-hidden border-2 border-purple-500/30 bg-gradient-to-br from-purple-500/5 via-background to-pink-500/5 hover:shadow-xl hover:shadow-purple-500/10 transition-all duration-300 hover:-translate-y-1">
                     <CardHeader className="border-b border-purple-500/20 bg-gradient-to-r from-purple-500/10 to-pink-500/10">
                       <div className="flex items-center gap-3 mb-2">
                         <div className="p-2 rounded-full bg-gradient-to-r from-purple-500 to-pink-500">
@@ -243,7 +243,7 @@ const ProductPage = () => {
 
                 {/* FAQ Section */}
                 {product.product_faq && (
-                  <Card className="relative overflow-hidden border-2 border-cyan-400/30 bg-gradient-to-br from-cyan-400/5 via-background to-teal-400/5 hover:shadow-xl hover:shadow-cyan-400/10 transition-all duration-300">
+                  <Card className="mb-8 break-inside-avoid relative overflow-hidden border-2 border-cyan-400/30 bg-gradient-to-br from-cyan-400/5 via-background to-teal-400/5 hover:shadow-xl hover:shadow-cyan-400/10 transition-all duration-300">
                     <CardHeader className="border-b border-cyan-400/20 bg-gradient-to-r from-cyan-400/10 to-teal-400/10">
                       <div className="flex items-center gap-3 mb-2">
                         <div className="p-2 rounded-full bg-gradient-to-r from-cyan-400 to-teal-400">
@@ -267,7 +267,7 @@ const ProductPage = () => {
 
                 {/* Reviews Section */}
                 {(product.product_reviews_1 || product.product_reviews_2 || product.product_reviews_3) && (
-                  <Card className="relative overflow-hidden border-2 border-yellow-400/30 bg-gradient-to-br from-yellow-400/5 via-background to-orange-400/5 hover:shadow-xl hover:shadow-yellow-400/10 transition-all duration-300">
+                  <Card className="mb-8 break-inside-avoid relative overflow-hidden border-2 border-yellow-400/30 bg-gradient-to-br from-yellow-400/5 via-background to-orange-400/5 hover:shadow-xl hover:shadow-yellow-400/10 transition-all duration-300">
                     <CardHeader className="border-b border-yellow-400/20 bg-gradient-to-r from-yellow-400/10 to-orange-400/10">
                       <div className="flex items-center gap-3 mb-2">
                         <div className="p-2 rounded-full bg-gradient-to-r from-yellow-400 to-orange-400">
@@ -320,7 +320,7 @@ const ProductPage = () => {
                 {/* Related Products - Spans full width across both columns */}
                 {product.product_related && (
                   <div className="md:col-span-2">
-                    <Card className="relative overflow-hidden border-2 border-blue-400/30 bg-gradient-to-br from-blue-400/5 via-background to-indigo-400/5">
+                    <Card className="mb-8 break-inside-avoid relative overflow-hidden border-2 border-blue-400/30 bg-gradient-to-br from-blue-400/5 via-background to-indigo-400/5">
                       <CardHeader className="border-b border-blue-400/20 bg-gradient-to-r from-blue-400/10 to-indigo-400/10">
                         <div className="flex items-center gap-3 mb-2">
                           <div className="p-2 rounded-full bg-gradient-to-r from-blue-400 to-indigo-400">
