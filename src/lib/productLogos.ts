@@ -4,7 +4,6 @@
 import awsLogo from '@/assets/logos/aws.png';
 import amazonWebServicesLogo from '@/assets/logos/amazon-web-services.png';
 import hubspotLogo from '@/assets/logos/hubspot.png';
-import hubspotCrmLogo from '@/assets/logos/hubspot-crm.png';
 import salesforceLogo from '@/assets/logos/salesforce.png';
 import shopifyLogo from '@/assets/logos/shopify.png';
 import microsoft365Logo from '@/assets/logos/microsoft-365.png';
@@ -41,8 +40,8 @@ export const productLogos: Record<string, string> = {
   
   // CRM & Sales
   'hubspot': hubspotLogo,
-  'hubspot-crm': hubspotCrmLogo,
-  'hubspot-marketing': hubspotLogo, // Use main hubspot logo for marketing
+  'hubspot-crm': hubspotLogo,
+  'hubspot-marketing': hubspotLogo,
   'salesforce': salesforceLogo,
   'zoho': zohoLogo,
   'zoho-crm': zohoLogo,
