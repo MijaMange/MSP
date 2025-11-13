@@ -276,6 +276,72 @@ const Index = () => {
           />
         )}
 
+        {/* Denver Infra Information Section */}
+        <section className="py-16 bg-gradient-to-b from-background to-muted/30">
+          <div className="container mx-auto px-4">
+            <div className="max-w-4xl mx-auto text-center mb-12">
+              <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground">
+                Enterprise Technology Solutions for Modern Business
+              </h2>
+              <p className="text-lg text-muted-foreground">
+                Denver Infra provides comprehensive technology infrastructure and software solutions to help businesses scale, secure, and succeed in the digital age.
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+              <div className="text-center p-6 rounded-lg bg-card border-2 border-border/50 hover:border-primary/50 transition-all hover:-translate-y-1">
+                <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-primary/10 flex items-center justify-center">
+                  <svg className="w-8 h-8 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+                  </svg>
+                </div>
+                <h3 className="text-xl font-semibold mb-2 text-foreground">Cloud Infrastructure</h3>
+                <p className="text-muted-foreground">AWS, Azure, and Google Cloud solutions for scalable, reliable infrastructure.</p>
+              </div>
+
+              <div className="text-center p-6 rounded-lg bg-card border-2 border-border/50 hover:border-primary/50 transition-all hover:-translate-y-1">
+                <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-primary/10 flex items-center justify-center">
+                  <svg className="w-8 h-8 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                  </svg>
+                </div>
+                <h3 className="text-xl font-semibold mb-2 text-foreground">Enterprise Security</h3>
+                <p className="text-muted-foreground">Comprehensive security solutions including Okta, CrowdStrike, and Duo.</p>
+              </div>
+
+              <div className="text-center p-6 rounded-lg bg-card border-2 border-border/50 hover:border-primary/50 transition-all hover:-translate-y-1">
+                <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-primary/10 flex items-center justify-center">
+                  <svg className="w-8 h-8 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                </div>
+                <h3 className="text-xl font-semibold mb-2 text-foreground">Business Software</h3>
+                <p className="text-muted-foreground">CRM, HR, and productivity tools from Salesforce, HubSpot, and more.</p>
+              </div>
+            </div>
+
+            <div className="mt-12 text-center">
+              <p className="text-muted-foreground mb-6">
+                Trusted by businesses across industries to deliver reliable, scalable technology solutions.
+              </p>
+              <div className="flex flex-wrap justify-center gap-4">
+                <div className="px-6 py-3 bg-muted/50 rounded-lg">
+                  <p className="text-2xl font-bold text-foreground">200+</p>
+                  <p className="text-sm text-muted-foreground">Enterprise Clients</p>
+                </div>
+                <div className="px-6 py-3 bg-muted/50 rounded-lg">
+                  <p className="text-2xl font-bold text-foreground">99.9%</p>
+                  <p className="text-sm text-muted-foreground">Uptime SLA</p>
+                </div>
+                <div className="px-6 py-3 bg-muted/50 rounded-lg">
+                  <p className="text-2xl font-bold text-foreground">24/7</p>
+                  <p className="text-sm text-muted-foreground">Support Available</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Category Grid - temporarily hidden but kept in DOM for SEO */}
         {/* To re-enable: remove the 'hidden' class below */}
         <div className="hidden">
