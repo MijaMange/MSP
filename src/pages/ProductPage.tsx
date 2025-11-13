@@ -133,7 +133,7 @@ const ProductPage = () => {
             </div>
             
             <div className="max-w-7xl mx-auto">
-              <div className="grid md:grid-cols-2 gap-8">
+              <div className="grid md:grid-cols-2 gap-8 items-start">
                 
                 {/* Product Information Card */}
                 <Card className="overflow-hidden border-2 shadow-xl">
