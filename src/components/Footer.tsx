@@ -83,21 +83,6 @@ export const Footer = ({
     footerData?.description ??
     "Enterprise-grade IT and cybersecurity solutions for modern businesses.";
 
-  const quick =
-    quickLinks ??
-    footerData?.quickLinks ??
-    [
-      { label: "Home", href: "/" },
-      { label: "Contact", href: "/contact" },
-    ];
-
-  const legal =
-    legalLinks ??
-    footerData?.legalLinks ??
-    [
-      { label: "Privacy Policy", href: "/privacy" },
-      { label: "Terms of Service", href: "/terms" },
-    ];
 
   const contactInfo = {
     phone: contact?.phone ?? footerData?.contactInfo?.phone ?? config.phone,
@@ -116,7 +101,7 @@ export const Footer = ({
   return (
     <footer className="relative border-t-0 bg-muted/30 before:absolute before:top-0 before:left-0 before:right-0 before:h-[1px] before:bg-gradient-to-r before:from-transparent before:via-teal-400 before:to-transparent before:bg-[length:200%_100%] before:animate-border-pulse">
       <div className="container py-12">
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {/* Company Info */}
           <div>
             <div className="mb-4 flex items-center gap-2">
@@ -137,42 +122,9 @@ export const Footer = ({
             <p className="text-sm text-muted-foreground">{desc}</p>
           </div>
 
-          {/* Quick Links */}
-          <div className="animate-fade-in" style={{ animationDelay: '0.1s' }}>
-            <h3 className="mb-4 font-semibold">Quick Links</h3>
-            <ul className="space-y-2 text-sm">
-              {quick.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    to={link.href}
-                    className="text-muted-foreground hover:text-primary transition-all duration-200 hover:translate-x-1 inline-block"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Legal */}
-          <div className="animate-fade-in" style={{ animationDelay: '0.2s' }}>
-            <h3 className="mb-4 font-semibold">Legal</h3>
-            <ul className="space-y-2 text-sm">
-              {legal.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    to={link.href}
-                    className="text-muted-foreground hover:text-primary transition-all duration-200 hover:translate-x-1 inline-block"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
 
           {/* Contact */}
-          <div className="animate-fade-in" style={{ animationDelay: '0.3s' }}>
+          <div className="animate-fade-in" style={{ animationDelay: '0.1s' }}>
             <h3 className="mb-4 font-semibold">Contact</h3>
             <ul className="space-y-3 text-sm">
               {contactInfo.phone && (
