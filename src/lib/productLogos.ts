@@ -30,7 +30,7 @@ import deelLogo from '@/assets/logos/deel.png';
 import greenhouseLogo from '@/assets/logos/greenhouse.png';
 
 // Stronglink logo is in public folder - reference as URL string
-const stronglinkLogo = '/partners/stronglink-logo.svg';
+const stronglinkLogo = '/stronglink-logo.png';
 
 export const productLogos: Record<string, string> = {
   // Cloud & Infrastructure
