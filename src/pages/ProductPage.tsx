@@ -312,35 +312,37 @@ const ProductPage = () => {
                 )}
 
 
-                {/* Related Products */}
+                {/* Related Products - Spans full width across both columns */}
                 {product.product_related && (
-                  <Card className="relative overflow-hidden border-2 border-blue-400/30 bg-gradient-to-br from-blue-400/5 via-background to-indigo-400/5">
-                    <CardHeader className="border-b border-blue-400/20 bg-gradient-to-r from-blue-400/10 to-indigo-400/10">
-                      <div className="flex items-center gap-3 mb-2">
-                        <div className="p-2 rounded-full bg-gradient-to-r from-blue-400 to-indigo-400">
-                          <Package className="h-5 w-5 text-white" />
+                  <div className="md:col-span-2">
+                    <Card className="relative overflow-hidden border-2 border-blue-400/30 bg-gradient-to-br from-blue-400/5 via-background to-indigo-400/5">
+                      <CardHeader className="border-b border-blue-400/20 bg-gradient-to-r from-blue-400/10 to-indigo-400/10">
+                        <div className="flex items-center gap-3 mb-2">
+                          <div className="p-2 rounded-full bg-gradient-to-r from-blue-400 to-indigo-400">
+                            <Package className="h-5 w-5 text-white" />
+                          </div>
+                          <CardTitle className="text-lg bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent font-bold">Related Products</CardTitle>
                         </div>
-                        <CardTitle className="text-lg bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent font-bold">Related Products</CardTitle>
-                      </div>
-                    </CardHeader>
-                    <CardContent className="pt-4">
-                      <div className="flex flex-wrap gap-2">
-                        {product.product_related.split(',').map((relSlug: string, index: number) => {
-                          const cleanSlug = relSlug.trim();
-                          const displayName = cleanSlug.split('-').map((word: string) => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
-                          return (
-                            <a
-                              key={index}
-                              href={`/product/${cleanSlug}`}
-                              className="px-3 py-1 rounded-full bg-blue-400/10 border border-blue-400/20 text-sm text-foreground hover:bg-blue-400/20 transition-colors"
-                            >
-                              {displayName}
-                            </a>
-                          );
-                        })}
-                      </div>
-                    </CardContent>
-                  </Card>
+                      </CardHeader>
+                      <CardContent className="pt-4">
+                        <div className="flex flex-wrap gap-2">
+                          {product.product_related.split(',').map((relSlug: string, index: number) => {
+                            const cleanSlug = relSlug.trim();
+                            const displayName = cleanSlug.split('-').map((word: string) => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+                            return (
+                              <a
+                                key={index}
+                                href={`/product/${cleanSlug}`}
+                                className="px-3 py-1 rounded-full bg-blue-400/10 border border-blue-400/20 text-sm text-foreground hover:bg-blue-400/20 transition-colors"
+                              >
+                                {displayName}
+                              </a>
+                            );
+                          })}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
                 )}
 
               </div>
