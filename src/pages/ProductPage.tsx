@@ -294,24 +294,6 @@ const ProductPage = () => {
                   </Card>
                 )}
 
-                {/* Delivery & Policy Section */}
-                <Card className="relative overflow-hidden border-2 border-green-400/30 bg-gradient-to-br from-green-400/5 via-background to-emerald-400/5">
-                  <CardHeader className="border-b border-green-400/20 bg-gradient-to-r from-green-400/10 to-emerald-400/10">
-                    <CardTitle className="text-lg bg-gradient-to-r from-green-400 to-emerald-400 bg-clip-text text-transparent font-bold">Delivery & Availability</CardTitle>
-                  </CardHeader>
-                  <CardContent className="pt-4">
-                    {product.product_geo_delivery && (
-                      <p className="text-sm text-muted-foreground mb-3">
-                        <span className="font-semibold text-foreground">Region:</span> {product.product_geo_delivery}
-                      </p>
-                    )}
-                    {product.product_policy_trust && (
-                      <p className="text-sm text-muted-foreground leading-relaxed">
-                        {product.product_policy_trust}
-                      </p>
-                    )}
-                  </CardContent>
-                </Card>
 
                 {/* Related Products */}
                 {product.product_related && (
