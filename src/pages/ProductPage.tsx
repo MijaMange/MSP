@@ -247,7 +247,6 @@ const ProductPage = () => {
                 {(product.product_reviews_1 || product.product_reviews_2 || product.product_reviews_3) && (
                   <Card className="relative overflow-hidden border-2 border-yellow-400/30 bg-gradient-to-br from-yellow-400/5 via-background to-orange-400/5 hover:shadow-xl hover:shadow-yellow-400/10 transition-all duration-300">
                     <CardHeader className="border-b border-yellow-400/20 bg-gradient-to-r from-yellow-400/10 to-orange-400/10">
-                    <CardHeader className="border-b border-yellow-400/20 bg-gradient-to-r from-yellow-400/10 to-orange-400/10">
                       <div className="flex items-center gap-3 mb-2">
                         <div className="p-2 rounded-full bg-gradient-to-r from-yellow-400 to-orange-400">
                           <Star className="h-5 w-5 text-white" />
