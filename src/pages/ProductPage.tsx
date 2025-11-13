@@ -251,7 +251,7 @@ const ProductPage = () => {
                         <div className="p-2 rounded-full bg-gradient-to-r from-yellow-400 to-orange-400">
                           <Star className="h-5 w-5 text-white" />
                         </div>
-                        <CardTitle className="text-2xl bg-gradient-to-r from-yellow-400 to-orange-400 bg-clip-text text-transparent font-bold">Customer Reviews</CardTitle>
+                        <CardTitle className="text-2xl font-bold text-foreground">Customer Reviews</CardTitle>
                       </div>
                     </CardHeader>
                     <CardContent className="pt-6">
