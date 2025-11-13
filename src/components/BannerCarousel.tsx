@@ -126,6 +126,15 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
           return String(a.slug).localeCompare(String(b.slug));
         });
 
+        // Move stronglink to first position
+        const stronglinkIndex = sorted.findIndex((e: any) => 
+          e.slug.includes('stronglink') || e.data?.image?.includes('stronglink')
+        );
+        if (stronglinkIndex > 0) {
+          const [stronglink] = sorted.splice(stronglinkIndex, 1);
+          sorted.unshift(stronglink);
+        }
+
         const mapped: PromoSlide[] = sorted.map((entry: any) => {
           const data = entry.data as any;
           const imageRaw = (data?.image ?? '').toString();
@@ -215,7 +224,11 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
   }, [siteId]);
 
   if (loading) {
-    return null;
+    return (
+      <section className="w-full bg-background py-4">
+        <div className="w-[95vw] sm:w-[90vw] md:w-[86vw] lg:w-[82vw] mx-auto h-[200px] md:h-[300px] lg:h-[400px] rounded-2xl bg-muted/30 animate-pulse" />
+      </section>
+    );
   }
 
   const fallbackSlide: PromoSlide = {
@@ -240,11 +253,11 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
           setApi={setApi}
           plugins={[
             Autoplay({
-              delay: 4000,
+              delay: 6000,
               stopOnInteraction: false,
             }),
           ]}
-          className="w-full"
+          className="w-full animate-fade-in"
         >
         <CarouselContent>
           {effectiveSlides.filter(s => !invalidSlugs.has(s.slug)).map((slide) => (
