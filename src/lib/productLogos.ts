@@ -85,8 +85,10 @@ export const productLogos: Record<string, string> = {
   
   // Security
   'crowdstrike': crowdstrikeLogo,
+  'crowdstrike-endpoint-protection': crowdstrikeLogo,
   'okta': oktaLogo,
   'duo': oktaLogo, // Reuse till you get duo logo
+  'duo-security': oktaLogo,
   'barracuda': crowdstrikeLogo, // Reuse till you get barracuda logo
   'stronglink-email-security': stronglinkLogo,
   'stronglink': stronglinkLogo,
