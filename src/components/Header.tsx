@@ -303,14 +303,14 @@ export const Header = ({
                         <h3 className="text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent mb-6 border-b-2 border-teal-400/50 pb-2">Get in Touch</h3>
                         <ul className="space-y-3">
                           <li>
-                            <Link to="/contact" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
+                            <a href="/contact" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
                               Contact us
-                            </Link>
+                            </a>
                           </li>
                           <li>
-                            <Link to="/contact/support" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
+                            <a href="/contact/support" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
                               Support information
-                            </Link>
+                            </a>
                           </li>
                         </ul>
                       </div>
@@ -318,14 +318,14 @@ export const Header = ({
                         <h3 className="text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent mb-6 border-b-2 border-teal-400/50 pb-2">Business</h3>
                         <ul className="space-y-3">
                           <li>
-                            <Link to="/contact/sales" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
+                            <a href="/contact/sales" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
                               Sales inquiries
-                            </Link>
+                            </a>
                           </li>
                           <li>
-                            <Link to="/contact/partners" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
+                            <a href="/contact/partners" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
                               Partner inquiries
-                            </Link>
+                            </a>
                           </li>
                         </ul>
                       </div>
@@ -333,9 +333,9 @@ export const Header = ({
                         <h3 className="text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent mb-6 border-b-2 border-teal-400/50 pb-2">Locations</h3>
                         <ul className="space-y-3">
                           <li>
-                            <Link to="/contact/locations" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
+                            <a href="/contact/locations" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
                               Our locations
-                            </Link>
+                            </a>
                           </li>
                         </ul>
                       </div>
