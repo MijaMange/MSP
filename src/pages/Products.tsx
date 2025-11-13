@@ -1,23 +1,57 @@
-import { useState } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Helmet } from "react-helmet";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useSiteContent } from "@/lib/site-content";
 import { useProducts } from "@/hooks/useProducts";
+import { useCategoryContent } from "@/hooks/useCategoryContent";
+
 
 const Products = () => {
-  const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [searchParams] = useSearchParams();
+  const categoryFromUrl = searchParams.get('category');
+  
+  const [selectedCategory, setSelectedCategory] = useState<string>(categoryFromUrl || "All");
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
   const { data } = useSiteContent();
   const { products, loading } = useProducts({ siteId: data.site?.id });
+  
+  // Update selected category when URL changes
+  useEffect(() => {
+    if (categoryFromUrl) {
+      setSelectedCategory(categoryFromUrl);
+    }
+  }, [categoryFromUrl]);
 
   const brandName = data.content?.site?.brand_name || 'Denver Infra';
-  const pageTitle = `Products | ${brandName}`;
-  const pageDescription = `Browse our complete catalog of enterprise software solutions and cloud services at ${brandName}.`;
+  
+  // Convert category name to slug for API lookup
+  const categorySlug = useMemo(() => {
+    if (selectedCategory === "All") return "";
+    return selectedCategory.toLowerCase().replace(/\s+&\s+/g, '-').replace(/\s+/g, '-');
+  }, [selectedCategory]);
+  
+  const { content: categoryContent } = useCategoryContent(data.site?.id || '', categorySlug);
+  
+  // Use category-specific metadata if available, otherwise use defaults
+  const pageTitle = selectedCategory !== "All" && categoryContent?.metaTitle 
+    ? categoryContent.metaTitle 
+    : `Products | ${brandName}`;
+  const pageDescription = selectedCategory !== "All" && categoryContent?.metaDescription
+    ? categoryContent.metaDescription
+    : `Browse our complete catalog of enterprise software solutions and cloud services at ${brandName}.`;
+  const ogTitle = selectedCategory !== "All" && categoryContent?.ogTitle
+    ? categoryContent.ogTitle
+    : pageTitle;
+  const ogDescription = selectedCategory !== "All" && categoryContent?.ogDescription
+    ? categoryContent.ogDescription
+    : pageDescription;
 
   // Extract unique categories from products
   const categories = Array.from(
@@ -33,24 +67,84 @@ const Products = () => {
       ? a.name.localeCompare(b.name)
       : b.name.localeCompare(a.name);
   });
+  
+  // Generate JSON-LD schema for category
+  const schemaMarkup = useMemo(() => {
+    if (selectedCategory === "All" || !categoryContent) return null;
+    
+    const itemListElement = sortedProducts.map((product, index) => ({
+      "@type": "ListItem",
+      "position": index + 1,
+      "item": {
+        "@type": "Product",
+        "name": product.name,
+        "description": product.description,
+      }
+    }));
+    
+    return {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": categoryContent.title || selectedCategory,
+      "description": categoryContent.intro,
+      "numberOfItems": sortedProducts.length,
+      "itemListElement": itemListElement
+    };
+  }, [selectedCategory, categoryContent, sortedProducts]);
 
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
+        <meta property="og:title" content={ogTitle} />
+        <meta property="og:description" content={ogDescription} />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={ogTitle} />
+        <meta name="twitter:description" content={ogDescription} />
         <link rel="canonical" href={`${window.location.origin}/products`} />
+        {schemaMarkup && (
+          <script type="application/ld+json">
+            {JSON.stringify(schemaMarkup)}
+          </script>
+        )}
+        {categoryContent?.breadcrumbs && (
+          <script type="application/ld+json">
+            {JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "BreadcrumbList",
+              "itemListElement": categoryContent.breadcrumbs.map((crumb, index) => ({
+                "@type": "ListItem",
+                "position": index + 1,
+                "name": crumb.label,
+                "item": `${window.location.origin}${crumb.href}`
+              }))
+            })}
+          </script>
+        )}
       </Helmet>
       <Header />
       <main className="flex-1">
         {/* Hero Section */}
         <section className="bg-gradient-to-br from-primary/10 via-background to-background py-12">
           <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto text-center">
-              <h1 className="text-4xl md:text-5xl font-bold mb-4">Our Products</h1>
-              <p className="text-xl text-muted-foreground">
-                Explore our comprehensive range of professional software solutions.
-              </p>
+            <div className="max-w-4xl mx-auto">
+              {categoryContent?.breadcrumbs && (
+                <Breadcrumbs items={categoryContent.breadcrumbs} />
+              )}
+              <div className="text-center">
+                <h1 className="text-4xl md:text-5xl font-bold mb-4">
+                  {selectedCategory !== "All" && categoryContent?.title 
+                    ? categoryContent.title 
+                    : "Our Products"}
+                </h1>
+                <p className="text-xl text-muted-foreground">
+                  {selectedCategory !== "All" && categoryContent?.intro 
+                    ? categoryContent.intro 
+                    : "Explore our comprehensive range of professional software solutions."}
+                </p>
+              </div>
             </div>
           </div>
         </section>
@@ -168,23 +262,59 @@ const Products = () => {
           </div>
         </section>
 
-        {/* SEO Section */}
-        <section className="bg-muted/30 py-16">
-          <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto">
-              <h2 className="text-2xl font-bold mb-4">Professional Software Solutions for Modern Businesses</h2>
-              <p className="text-muted-foreground mb-4">
-                We offer a comprehensive range of industry-leading software solutions covering all aspects 
-                of modern business operations. From cloud infrastructure and security solutions to financial 
-                systems and HR platforms – our portfolio helps businesses digitalize and streamline their processes.
-              </p>
-              <p className="text-muted-foreground">
-                Every product in our portfolio is carefully selected to meet high standards of functionality, 
-                security, and user-friendliness.
-              </p>
+        {/* Category Long Description - SEO Content */}
+        {selectedCategory !== "All" && categoryContent?.longDescription && (
+          <section className="py-16 bg-muted/30">
+            <div className="container mx-auto px-4">
+              <div className="max-w-4xl mx-auto prose prose-lg dark:prose-invert">
+                <div dangerouslySetInnerHTML={{ __html: categoryContent.longDescription }} />
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        )}
+
+        {/* Category FAQ */}
+        {selectedCategory !== "All" && categoryContent?.faq && categoryContent.faq.length > 0 && (
+          <section className="py-16">
+            <div className="container mx-auto px-4">
+              <div className="max-w-4xl mx-auto">
+                <h2 className="text-3xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
+                <Accordion type="single" collapsible className="w-full">
+                  {categoryContent.faq.map((item, index) => (
+                    <AccordionItem key={index} value={`item-${index}`}>
+                      <AccordionTrigger className="text-left">
+                        {item.question}
+                      </AccordionTrigger>
+                      <AccordionContent className="text-muted-foreground">
+                        {item.answer}
+                      </AccordionContent>
+                    </AccordionItem>
+                  ))}
+                </Accordion>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Default SEO Section for "All Products" view */}
+        {selectedCategory === "All" && (
+          <section className="bg-muted/30 py-16">
+            <div className="container mx-auto px-4">
+              <div className="max-w-4xl mx-auto">
+                <h2 className="text-2xl font-bold mb-4">Professional Software Solutions for Modern Businesses</h2>
+                <p className="text-muted-foreground mb-4">
+                  We offer a comprehensive range of industry-leading software solutions covering all aspects 
+                  of modern business operations. From cloud infrastructure and security solutions to financial 
+                  systems and HR platforms – our portfolio helps businesses digitalize and streamline their processes.
+                </p>
+                <p className="text-muted-foreground">
+                  Every product in our portfolio is carefully selected to meet high standards of functionality, 
+                  security, and user-friendliness.
+                </p>
+              </div>
+            </div>
+          </section>
+        )}
       </main>
 
       <Footer />
