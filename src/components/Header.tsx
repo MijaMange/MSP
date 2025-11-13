@@ -296,10 +296,10 @@ export const Header = ({
                     <span className="absolute top-[-1px] left-1/2 -translate-x-1/2 w-[60%] h-[1px] bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
                   </a>
                 </NavigationMenuTrigger>
-                <NavigationMenuContent className="w-full border border-border bg-background shadow-lg z-[80]">
-                   <div className="py-8 px-8">
-                     <div className="max-w-md">
-                       <h3 className="text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent mb-6 border-b-2 border-teal-400/50 pb-2">Get in Touch</h3>
+                <NavigationMenuContent className="left-0 top-0 w-auto border border-border bg-background shadow-lg z-[80]">
+                   <div className="py-6 px-6">
+                     <div className="w-48">
+                       <h3 className="text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent mb-4 border-b-2 border-teal-400/50 pb-2">Get in Touch</h3>
                        <ul className="space-y-3">
                          <li>
                            <Link to="/contact" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
