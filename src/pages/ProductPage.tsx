@@ -94,15 +94,15 @@ const ProductPage = () => {
         <section className="bg-gradient-to-br from-primary/10 via-background to-background py-12">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto text-center">
-              <div className="inline-flex items-center gap-3 mb-4">
-                <span className="text-xs font-semibold text-foreground uppercase tracking-wider bg-gradient-to-r from-primary/20 to-accent/20 px-4 py-1.5 rounded-full shadow-md border border-border">
+              <div className="inline-flex items-center gap-3 mb-6">
+                <span className="text-xs font-bold text-white uppercase tracking-wider bg-gradient-to-r from-teal-400 to-cyan-400 px-4 py-2 rounded-full shadow-lg">
                   {product.name}
                 </span>
-                <span className="text-xs font-semibold text-foreground uppercase tracking-wider bg-gradient-to-r from-accent/20 to-primary/20 px-4 py-1.5 rounded-full shadow-md border border-border">
+                <span className="text-xs font-bold text-white uppercase tracking-wider bg-gradient-to-r from-purple-500 to-pink-500 px-4 py-2 rounded-full shadow-lg">
                   {product.category}
                 </span>
               </div>
-              <h1 className="text-4xl md:text-5xl font-bold mb-4">
+              <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent">
                 {product.product_h1 || product.name}
               </h1>
               <p className="text-xl text-muted-foreground">
@@ -133,11 +133,13 @@ const ProductPage = () => {
                 
                 {/* Product Highlights Card */}
                 {Array.isArray(product.product_highlights) && product.product_highlights.length > 0 && (
-                  <Card className="bg-gradient-to-br from-primary/5 to-background hover:shadow-lg transition-shadow">
-                    <CardHeader>
-                      <div className="flex items-center gap-2 mb-2">
-                        <CheckCircle2 className="h-6 w-6 text-primary" />
-                        <CardTitle className="text-2xl">Product Highlights</CardTitle>
+                  <Card className="relative overflow-hidden border-2 border-teal-400/30 bg-gradient-to-br from-teal-400/5 via-background to-cyan-400/5 hover:shadow-xl hover:shadow-teal-400/10 transition-all duration-300 hover:-translate-y-1">
+                    <CardHeader className="border-b border-teal-400/20 bg-gradient-to-r from-teal-400/10 to-cyan-400/10">
+                      <div className="flex items-center gap-3 mb-2">
+                        <div className="p-2 rounded-full bg-gradient-to-r from-teal-400 to-cyan-400">
+                          <CheckCircle2 className="h-5 w-5 text-white" />
+                        </div>
+                        <CardTitle className="text-2xl bg-gradient-to-r from-teal-400 to-cyan-400 bg-clip-text text-transparent font-bold">Product Highlights</CardTitle>
                       </div>
                     </CardHeader>
                     <CardContent>
@@ -146,8 +148,8 @@ const ProductPage = () => {
                           const title = typeof highlight === 'object' ? highlight.title : highlight;
                           const description = typeof highlight === 'object' ? highlight.description : '';
                           return (
-                            <div key={index} className="flex gap-3">
-                              <span className="text-primary text-xl flex-shrink-0">✓</span>
+                            <div key={index} className="flex gap-4 p-3 rounded-lg bg-card/50 border border-teal-400/20 hover:border-teal-400/40 transition-colors">
+                              <span className="text-teal-400 text-2xl flex-shrink-0 font-bold">✓</span>
                               <div>
                                 <h3 className="font-semibold text-foreground">{title}</h3>
                                 {description && <p className="text-sm text-muted-foreground mt-1">{description}</p>}
@@ -162,11 +164,13 @@ const ProductPage = () => {
 
                 {/* Specifications Card */}
                 {product.product_specs && (
-                  <Card className="bg-gradient-to-br from-secondary/20 to-background hover:shadow-lg transition-shadow">
-                    <CardHeader>
-                      <div className="flex items-center gap-2 mb-2">
-                        <Settings className="h-6 w-6 text-primary" />
-                        <CardTitle className="text-2xl">Specifications</CardTitle>
+                  <Card className="relative overflow-hidden border-2 border-purple-500/30 bg-gradient-to-br from-purple-500/5 via-background to-pink-500/5 hover:shadow-xl hover:shadow-purple-500/10 transition-all duration-300 hover:-translate-y-1">
+                    <CardHeader className="border-b border-purple-500/20 bg-gradient-to-r from-purple-500/10 to-pink-500/10">
+                      <div className="flex items-center gap-3 mb-2">
+                        <div className="p-2 rounded-full bg-gradient-to-r from-purple-500 to-pink-500">
+                          <Settings className="h-5 w-5 text-white" />
+                        </div>
+                        <CardTitle className="text-2xl bg-gradient-to-r from-purple-500 to-pink-500 bg-clip-text text-transparent font-bold">Specifications</CardTitle>
                       </div>
                     </CardHeader>
                     <CardContent>
@@ -180,7 +184,7 @@ const ProductPage = () => {
                           ];
                           const gradientClass = gradients[index % gradients.length];
                           return (
-                            <div key={index} className="flex items-start gap-4 p-3 rounded-lg hover:bg-primary/5 transition-colors">
+                            <div key={index} className="flex items-start gap-4 p-3 rounded-lg bg-card/50 border border-purple-500/20 hover:border-purple-500/40 transition-colors">
                               <span className={`text-2xl font-bold ${gradientClass} text-transparent bg-clip-text flex-shrink-0`}>
                                 {index + 1}
                               </span>
@@ -195,11 +199,13 @@ const ProductPage = () => {
 
                 {/* FAQ Card */}
                 {Array.isArray(product.product_faq) && product.product_faq.length > 0 && (
-                  <Card className="bg-gradient-to-br from-accent/10 to-background hover:shadow-lg transition-shadow">
-                    <CardHeader>
-                      <div className="flex items-center gap-2 mb-2">
-                        <MessageCircle className="h-6 w-6 text-primary" />
-                        <CardTitle className="text-2xl">Frequently Asked Questions</CardTitle>
+                  <Card className="relative overflow-hidden border-2 border-cyan-400/30 bg-gradient-to-br from-cyan-400/5 via-background to-blue-500/5 hover:shadow-xl hover:shadow-cyan-400/10 transition-all duration-300 hover:-translate-y-1">
+                    <CardHeader className="border-b border-cyan-400/20 bg-gradient-to-r from-cyan-400/10 to-blue-500/10">
+                      <div className="flex items-center gap-3 mb-2">
+                        <div className="p-2 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500">
+                          <MessageCircle className="h-5 w-5 text-white" />
+                        </div>
+                        <CardTitle className="text-2xl bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent font-bold">Frequently Asked Questions</CardTitle>
                       </div>
                     </CardHeader>
                     <CardContent>
@@ -208,9 +214,12 @@ const ProductPage = () => {
                           const question = typeof faq === 'object' ? faq.question : faq.split(' A: ')[0]?.replace('Q: ', '');
                           const answer = typeof faq === 'object' ? faq.answer : faq.split(' A: ')[1];
                           return (
-                            <div key={index}>
-                              <h3 className="font-semibold text-foreground mb-2">{question}</h3>
-                              <p className="text-muted-foreground text-sm">{answer}</p>
+                            <div key={index} className="p-4 rounded-lg bg-card/50 border border-cyan-400/20 hover:border-cyan-400/40 transition-colors">
+                              <h3 className="font-bold text-lg text-foreground mb-3 flex items-start gap-2">
+                                <span className="text-cyan-400 text-xl">Q:</span>
+                                {question}
+                              </h3>
+                              <p className="text-muted-foreground pl-7">{answer}</p>
                             </div>
                           );
                         })}
@@ -221,28 +230,45 @@ const ProductPage = () => {
 
                 {/* Customer Reviews Card */}
                 {(product.product_reviews_1 || product.product_reviews_2 || product.product_reviews_3) && (
-                  <Card className="bg-gradient-to-br from-muted/50 to-background hover:shadow-lg transition-shadow">
-                    <CardHeader>
-                      <div className="flex items-center gap-2 mb-2">
-                        <Star className="h-6 w-6 text-primary fill-primary" />
-                        <CardTitle className="text-2xl">Customer Reviews</CardTitle>
+                  <Card className="relative overflow-hidden border-2 border-amber-400/30 bg-gradient-to-br from-amber-400/5 via-background to-orange-500/5 hover:shadow-xl hover:shadow-amber-400/10 transition-all duration-300 hover:-translate-y-1">
+                    <CardHeader className="border-b border-amber-400/20 bg-gradient-to-r from-amber-400/10 to-orange-500/10">
+                      <div className="flex items-center gap-3 mb-2">
+                        <div className="p-2 rounded-full bg-gradient-to-r from-amber-400 to-orange-500">
+                          <Star className="h-5 w-5 text-white fill-white" />
+                        </div>
+                        <CardTitle className="text-2xl bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent font-bold">Customer Reviews</CardTitle>
                       </div>
                     </CardHeader>
                     <CardContent>
                       <div className="space-y-4">
                         {product.product_reviews_1 && (
-                          <div className="border-l-2 border-primary pl-4">
-                            <p className="text-foreground italic">"{product.product_reviews_1}"</p>
+                          <div className="p-4 rounded-lg bg-card/50 border-l-4 border-amber-400 shadow-sm">
+                            <div className="flex gap-1 mb-2">
+                              {[...Array(5)].map((_, i) => (
+                                <Star key={i} className="h-4 w-4 text-amber-400 fill-amber-400" />
+                              ))}
+                            </div>
+                            <p className="text-foreground italic leading-relaxed">"{product.product_reviews_1}"</p>
                           </div>
                         )}
                         {product.product_reviews_2 && (
-                          <div className="border-l-2 border-primary pl-4">
-                            <p className="text-foreground italic">"{product.product_reviews_2}"</p>
+                          <div className="p-4 rounded-lg bg-card/50 border-l-4 border-amber-400 shadow-sm">
+                            <div className="flex gap-1 mb-2">
+                              {[...Array(5)].map((_, i) => (
+                                <Star key={i} className="h-4 w-4 text-amber-400 fill-amber-400" />
+                              ))}
+                            </div>
+                            <p className="text-foreground italic leading-relaxed">"{product.product_reviews_2}"</p>
                           </div>
                         )}
                         {product.product_reviews_3 && (
-                          <div className="border-l-2 border-primary pl-4">
-                            <p className="text-foreground italic">"{product.product_reviews_3}"</p>
+                          <div className="p-4 rounded-lg bg-card/50 border-l-4 border-amber-400 shadow-sm">
+                            <div className="flex gap-1 mb-2">
+                              {[...Array(5)].map((_, i) => (
+                                <Star key={i} className="h-4 w-4 text-amber-400 fill-amber-400" />
+                              ))}
+                            </div>
+                            <p className="text-foreground italic leading-relaxed">"{product.product_reviews_3}"</p>
                           </div>
                         )}
                       </div>
