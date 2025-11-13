@@ -90,6 +90,15 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
             if (logoUrl) localStorage.setItem('logoUrl', logoUrl);
           } catch {}
 
+          // If API didn't include info_section, fetch it from DB
+          let infoSectionData = loaded.content?.info_section as any;
+          if (!infoSectionData && (loaded.site as Site | null)?.id) {
+            try {
+              const infoEntry = await getEntry((loaded.site as Site).id, 'info_section', 'home_about');
+              infoSectionData = infoEntry?.data;
+            } catch {}
+          }
+
           setData({
             site: loaded.site as Site,
             content: {
@@ -102,7 +111,7 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
               footer: loaded.content?.footer,
               settings: loaded.content?.settings,
               theme: loaded.content?.theme,
-              info_section: loaded.content?.info_section,
+              info_section: infoSectionData,
             },
             loading: false,
           });
