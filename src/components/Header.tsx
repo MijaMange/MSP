@@ -130,15 +130,16 @@ export const Header = ({
         
         <Link to="/" className="flex items-center gap-3 group animate-slide-in-right pl-6 pr-4 h-16" style={{ animationDelay: '0.1s' }}>
           <img
+            key={logoImage}
             src={logoImage}
             alt={`${brandName || ''} logo`}
-            className="h-10 w-auto max-w-[180px] rounded-md bg-foreground px-2 py-1 object-contain border border-primary/50 transition-transform group-hover:scale-105"
+            className="block h-10 w-auto max-w-[180px] rounded-md bg-card/70 border border-border/30 px-2 py-1 object-contain transition-transform group-hover:scale-105"
             loading="eager"
             decoding="async"
-            crossOrigin="anonymous"
             onLoad={() => console.log('✅ Header logo loaded', { src: logoImage })}
             onError={(e) => {
               console.error('❌ Header logo failed to load', { src: logoImage });
+              (e.currentTarget as HTMLImageElement).style.display = 'block';
             }}
           />
           {brandName && (
