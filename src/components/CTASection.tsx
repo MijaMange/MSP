@@ -32,7 +32,7 @@ export const CTASection = ({
         <h2 className="mb-4 text-3xl font-bold text-foreground animate-scale-in">{_title}</h2>
         <p className="mb-8 text-muted-foreground max-w-2xl mx-auto">{_text}</p>
         <Button asChild size="lg" variant="outline" className="bg-background text-foreground border-2 border-foreground hover:bg-foreground hover:text-background transition-all duration-300 hover:scale-105 hover:shadow-xl">
-          <a href={_btnHref}>{_btnText}</a>
+          <Link to={_btnHref}>{_btnText}</Link>
         </Button>
       </div>
     </section>

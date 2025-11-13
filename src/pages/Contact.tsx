@@ -283,8 +283,8 @@ const Contact = () => {
                       <Phone className="mt-0.5 h-5 w-5 text-gray-900" />
                       <div>
                         <p className="font-medium">Phone</p>
-                        <a href={`tel:${config.phone}`} className="text-gray-600 hover:text-gray-900">
-                          {config.phone}
+                        <a href={`tel:${footerFromDb?.contactInfo?.phone || config.phone}`} className="text-gray-600 hover:text-gray-900">
+                          {footerFromDb?.contactInfo?.phone || config.phone}
                         </a>
                       </div>
                     </div>
@@ -293,8 +293,8 @@ const Contact = () => {
                       <Mail className="mt-0.5 h-5 w-5 text-gray-900" />
                       <div>
                         <p className="font-medium">Email</p>
-                        <a href={`mailto:${config.email}`} className="text-gray-600 hover:text-gray-900">
-                          {config.email}
+                        <a href={`mailto:${footerFromDb?.contactInfo?.email || config.email}`} className="text-gray-600 hover:text-gray-900">
+                          {footerFromDb?.contactInfo?.email || config.email}
                         </a>
                       </div>
                     </div>
@@ -303,7 +303,7 @@ const Contact = () => {
                       <MapPin className="mt-0.5 h-5 w-5 text-gray-900" />
                       <div>
                         <p className="font-medium">Address</p>
-                        <p className="text-gray-600">{config.address}</p>
+                        <p className="text-gray-600">{footerFromDb?.contactInfo?.address || config.address}</p>
                       </div>
                     </div>
                   </CardContent>
