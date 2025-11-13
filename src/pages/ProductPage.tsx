@@ -94,16 +94,46 @@ const ProductPage = () => {
         {/* Content Grid - All Information Cards */}
         <section className="py-12 bg-gradient-to-br from-primary/10 via-background to-background">
           <div className="container mx-auto px-4">
-            {/* Product Logo - Above cards */}
-            {getProductLogo(product.slug) && (
-              <div className="mb-8 flex justify-center">
-                <img
-                  src={getProductLogo(product.slug)!}
-                  alt={`${product.name} logo`}
-                  className="w-40 h-auto object-contain"
-                />
+            {/* Product Header - Above cards */}
+            <div className="max-w-4xl mx-auto text-center mb-8">
+              {/* Product Logo */}
+              {getProductLogo(product.slug) && (
+                <div className="mb-6 flex justify-center">
+                  <img
+                    src={getProductLogo(product.slug)!}
+                    alt={`${product.name} logo`}
+                    className="w-40 h-auto object-contain"
+                  />
+                </div>
+              )}
+              
+              {/* Product badges */}
+              <div className="inline-flex items-center gap-3 mb-4">
+                <span className="text-xs font-bold text-white uppercase tracking-wider bg-gradient-to-r from-teal-400 to-cyan-400 px-4 py-2 rounded-full shadow-lg">
+                  {product.name}
+                </span>
+                <span className="text-xs font-bold text-white uppercase tracking-wider bg-gradient-to-r from-purple-500 to-pink-500 px-4 py-2 rounded-full shadow-lg">
+                  {product.category}
+                </span>
               </div>
-            )}
+              
+              {/* H1 */}
+              <h1 className="text-2xl md:text-3xl font-semibold mb-4 text-foreground/80">
+                {product.product_h1 || product.name}
+              </h1>
+              <p className="text-xl text-muted-foreground mb-4">
+                {product.product_subheading || product.description}
+              </p>
+              
+              {/* Setup info */}
+              {product.product_setup &&
+                !/(delivery|deliver|ship|shipping|ships|shipped|in\s*stock|instock|availability|available\s+for\s+immediate\s+delivery)/i.test(String(product.product_setup)) &&
+                String(product.product_setup).trim() !== '' && (
+                <p className="text-sm text-primary font-medium">
+                  {product.product_setup}
+                </p>
+              )}
+            </div>
             
             <div className="max-w-7xl mx-auto">
               <div className="grid md:grid-cols-2 gap-8">
@@ -111,38 +141,6 @@ const ProductPage = () => {
                 {/* Product Information Card */}
                 <Card className="overflow-hidden border-2 shadow-xl">
                   <CardContent className="p-0">
-                    {/* Hero Section */}
-                    <div className="py-8 px-6">
-                      <div className="text-center">
-                        
-                        {/* Product badges */}
-                        <div className="inline-flex items-center gap-3 mb-4">
-                          <span className="text-xs font-bold text-white uppercase tracking-wider bg-gradient-to-r from-teal-400 to-cyan-400 px-4 py-2 rounded-full shadow-lg">
-                            {product.name}
-                          </span>
-                          <span className="text-xs font-bold text-white uppercase tracking-wider bg-gradient-to-r from-purple-500 to-pink-500 px-4 py-2 rounded-full shadow-lg">
-                            {product.category}
-                          </span>
-                        </div>
-                        
-                        {/* H1 */}
-                        <h1 className="text-xl md:text-2xl font-semibold mb-4 text-foreground/80">
-                          {product.product_h1 || product.name}
-                        </h1>
-                        <p className="text-lg text-muted-foreground mb-4">
-                          {product.product_subheading || product.description}
-                        </p>
-                        
-                        {/* Setup info */}
-                        {product.product_setup &&
-                          !/(delivery|deliver|ship|shipping|ships|shipped|in\s*stock|instock|availability|available\s+for\s+immediate\s+delivery)/i.test(String(product.product_setup)) &&
-                          String(product.product_setup).trim() !== '' && (
-                          <p className="text-sm text-primary font-medium">
-                            {product.product_setup}
-                          </p>
-                        )}
-                      </div>
-                    </div>
 
                     {/* Trust Icons Row */}
                     {product.product_icons && (
