@@ -4,7 +4,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CTASection } from "@/components/CTASection";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { CheckCircle2, Settings, MessageCircle, Star } from "lucide-react";
+import { CheckCircle2, Settings, MessageCircle, Star, Package } from "lucide-react";
 import { useSiteContent } from "@/lib/site-content";
 import { useProduct } from "@/hooks/useProducts";
 
@@ -138,12 +138,13 @@ const ProductPage = () => {
 
         {/* Long Description */}
         {product.product_long_description && (
-          <section className="py-8">
+          <section className="py-12 bg-background">
             <div className="container mx-auto px-4">
-              <div className="max-w-4xl mx-auto">
-                <p className="text-lg text-foreground leading-relaxed">
-                  {product.product_long_description}
-                </p>
+              <div className="max-w-4xl mx-auto prose prose-lg dark:prose-invert max-w-none">
+                <div 
+                  className="text-foreground leading-relaxed [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:mt-8 [&>h2]:mb-4 [&>h3]:text-xl [&>h3]:font-semibold [&>h3]:mt-6 [&>h3]:mb-3 [&>p]:mb-4"
+                  dangerouslySetInnerHTML={{ __html: product.product_long_description }}
+                />
               </div>
             </div>
           </section>
@@ -295,6 +296,128 @@ const ProductPage = () => {
                             <p className="text-foreground italic leading-relaxed">"{product.product_reviews_3}"</p>
                           </div>
                         )}
+                      </div>
+                    </CardContent>
+                  </Card>
+                )}
+
+                {/* FAQ Section */}
+                {product.product_faq && (
+                  <Card className="md:col-span-2 relative overflow-hidden border-2 border-cyan-400/30 bg-gradient-to-br from-cyan-400/5 via-background to-teal-400/5 hover:shadow-xl hover:shadow-cyan-400/10 transition-all duration-300">
+                    <CardHeader className="border-b border-cyan-400/20 bg-gradient-to-r from-cyan-400/10 to-teal-400/10">
+                      <div className="flex items-center gap-3 mb-2">
+                        <div className="p-2 rounded-full bg-gradient-to-r from-cyan-400 to-teal-400">
+                          <MessageCircle className="h-5 w-5 text-white" />
+                        </div>
+                        <CardTitle className="text-2xl bg-gradient-to-r from-cyan-400 to-teal-400 bg-clip-text text-transparent font-bold">Frequently Asked Questions</CardTitle>
+                      </div>
+                    </CardHeader>
+                    <CardContent className="pt-6">
+                      <div className="space-y-6">
+                        {(typeof product.product_faq === 'string' ? JSON.parse(product.product_faq) : product.product_faq).map((faq: any, index: number) => (
+                          <div key={index} className="border-b border-border/50 last:border-0 pb-6 last:pb-0">
+                            <h3 className="font-semibold text-lg mb-2 text-foreground">{faq.question}</h3>
+                            <p className="text-muted-foreground leading-relaxed">{faq.answer}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+                )}
+
+                {/* Reviews Section */}
+                {(product.product_reviews_1 || product.product_reviews_2 || product.product_reviews_3) && (
+                  <Card className="md:col-span-2 relative overflow-hidden border-2 border-yellow-400/30 bg-gradient-to-br from-yellow-400/5 via-background to-orange-400/5 hover:shadow-xl hover:shadow-yellow-400/10 transition-all duration-300">
+                    <CardHeader className="border-b border-yellow-400/20 bg-gradient-to-r from-yellow-400/10 to-orange-400/10">
+                      <div className="flex items-center gap-3 mb-2">
+                        <div className="p-2 rounded-full bg-gradient-to-r from-yellow-400 to-orange-400">
+                          <Star className="h-5 w-5 text-white" />
+                        </div>
+                        <CardTitle className="text-2xl bg-gradient-to-r from-yellow-400 to-orange-400 bg-clip-text text-transparent font-bold">Customer Reviews</CardTitle>
+                      </div>
+                    </CardHeader>
+                    <CardContent className="pt-6">
+                      <div className="grid md:grid-cols-3 gap-6">
+                        {product.product_reviews_1 && (
+                          <div className="p-4 rounded-lg bg-card border border-yellow-400/20">
+                            <div className="flex gap-1 mb-3">
+                              {[...Array(5)].map((_, i) => (
+                                <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
+                              ))}
+                            </div>
+                            <p className="text-sm text-muted-foreground italic">&ldquo;{product.product_reviews_1}&rdquo;</p>
+                          </div>
+                        )}
+                        {product.product_reviews_2 && (
+                          <div className="p-4 rounded-lg bg-card border border-yellow-400/20">
+                            <div className="flex gap-1 mb-3">
+                              {[...Array(5)].map((_, i) => (
+                                <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
+                              ))}
+                            </div>
+                            <p className="text-sm text-muted-foreground italic">&ldquo;{product.product_reviews_2}&rdquo;</p>
+                          </div>
+                        )}
+                        {product.product_reviews_3 && (
+                          <div className="p-4 rounded-lg bg-card border border-yellow-400/20">
+                            <div className="flex gap-1 mb-3">
+                              {[...Array(5)].map((_, i) => (
+                                <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
+                              ))}
+                            </div>
+                            <p className="text-sm text-muted-foreground italic">&ldquo;{product.product_reviews_3}&rdquo;</p>
+                          </div>
+                        )}
+                      </div>
+                    </CardContent>
+                  </Card>
+                )}
+
+                {/* Delivery & Policy Section */}
+                <Card className="relative overflow-hidden border-2 border-green-400/30 bg-gradient-to-br from-green-400/5 via-background to-emerald-400/5">
+                  <CardHeader className="border-b border-green-400/20 bg-gradient-to-r from-green-400/10 to-emerald-400/10">
+                    <CardTitle className="text-lg bg-gradient-to-r from-green-400 to-emerald-400 bg-clip-text text-transparent font-bold">Delivery & Availability</CardTitle>
+                  </CardHeader>
+                  <CardContent className="pt-4">
+                    {product.product_geo_delivery && (
+                      <p className="text-sm text-muted-foreground mb-3">
+                        <span className="font-semibold text-foreground">Region:</span> {product.product_geo_delivery}
+                      </p>
+                    )}
+                    {product.product_policy_trust && (
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        {product.product_policy_trust}
+                      </p>
+                    )}
+                  </CardContent>
+                </Card>
+
+                {/* Related Products */}
+                {product.product_related && (
+                  <Card className="relative overflow-hidden border-2 border-blue-400/30 bg-gradient-to-br from-blue-400/5 via-background to-indigo-400/5">
+                    <CardHeader className="border-b border-blue-400/20 bg-gradient-to-r from-blue-400/10 to-indigo-400/10">
+                      <div className="flex items-center gap-3 mb-2">
+                        <div className="p-2 rounded-full bg-gradient-to-r from-blue-400 to-indigo-400">
+                          <Package className="h-5 w-5 text-white" />
+                        </div>
+                        <CardTitle className="text-lg bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent font-bold">Related Products</CardTitle>
+                      </div>
+                    </CardHeader>
+                    <CardContent className="pt-4">
+                      <div className="flex flex-wrap gap-2">
+                        {product.product_related.split(',').map((relSlug: string, index: number) => {
+                          const cleanSlug = relSlug.trim();
+                          const displayName = cleanSlug.split('-').map((word: string) => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+                          return (
+                            <a
+                              key={index}
+                              href={`/product/${cleanSlug}`}
+                              className="px-3 py-1 rounded-full bg-blue-400/10 border border-blue-400/20 text-sm text-foreground hover:bg-blue-400/20 transition-colors"
+                            >
+                              {displayName}
+                            </a>
+                          );
+                        })}
                       </div>
                     </CardContent>
                   </Card>
