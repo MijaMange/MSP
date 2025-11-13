@@ -85,7 +85,13 @@ def main():
     sql_statements.append("-- Generated from CSV export\n\n")
     
     for row in denver_products:
-        product_name = row.get('Box', '').strip()
+        # Extract product name from long description (first occurrence before "streamlines")
+        long_desc = row.get('product_long_description', '')
+        if not long_desc:
+            continue
+        
+        # Product name is at the start of long description
+        product_name = long_desc.split(' streamlines')[0].strip()
         if not product_name:
             continue
             
