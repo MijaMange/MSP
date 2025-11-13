@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/navigation-menu";
 import { useProducts } from "@/hooks/useProducts";
 import { useSiteContent } from "@/lib/site-content";
+import { isStoragePath, toPublicUrl } from "@/lib/storage";
 
 type NavItem = { to: string; label: string };
 type Cta = { href: string; label: string };
@@ -66,8 +67,10 @@ export const Header = ({
 
   const normalize = (p?: string) => {
     if (!p) return p;
-    if (p.startsWith('http')) return p;
-    return p.startsWith('/') ? p : `/${p}`;
+    const s = String(p).trim().replace(/^"|"$/g, '');
+    if (isStoragePath(s)) return toPublicUrl(s) as string;
+    if (s.startsWith('http')) return s;
+    return s.startsWith('/') ? s : `/${s}`;
   };
   // Extract unique categories from featured products
   const categories = Array.from(
