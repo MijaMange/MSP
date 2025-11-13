@@ -88,7 +88,6 @@ export const Footer = ({
     footerData?.quickLinks ??
     [
       { label: "Home", href: "/" },
-      { label: "Services", href: "/services" },
       { label: "Contact", href: "/contact" },
     ];
 
