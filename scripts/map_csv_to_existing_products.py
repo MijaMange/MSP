@@ -107,10 +107,9 @@ def extract_product_name_from_description(long_desc):
     return None
 
 def main():
-    import os
-    script_dir = os.path.dirname(os.path.abspath(__file__))
+    # All files in same directory: C:\Users\mijan\Documents\mijaproject\
     csv_file = r'C:\Users\mijan\Documents\mijaproject\denverinfra_products.csv'
-    output_file = os.path.join(script_dir, 'update_existing_denver_products.sql')
+    output_file = r'C:\Users\mijan\Documents\mijaproject\update_existing_denver_products.sql'
     
     # Read CSV and filter denverinfra.com products
     denver_products = []
