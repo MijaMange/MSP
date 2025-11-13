@@ -226,16 +226,16 @@ export const Header = ({
                   <span className="absolute top-[-1px] left-1/2 -translate-x-1/2 w-[60%] h-[1px] bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
                 </NavigationMenuTrigger>
                   <NavigationMenuContent className="w-full border border-border bg-background shadow-lg z-[80]">
-                    <div className="py-8 px-8">
+                    <div className="py-8 px-8" onMouseDown={(e) => e.stopPropagation()}>
                       {productsLoading ? (
                         <p className="text-sm text-muted-foreground">Loading products...</p>
                       ) : (
                         <div className="grid grid-cols-4 gap-8 max-w-4xl">
                           <div>
                             <h3 className="text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent mb-6 border-b-2 border-teal-400/50 pb-2">All Products</h3>
-                            <Link to="/products" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
+                            <a href="/products" className="block text-sm text-muted-foreground hover:text-foreground transition-colors">
                               View all →
-                            </Link>
+                            </a>
                           </div>
                           
                           {categories.slice(0, 3).map((category) => (
@@ -249,12 +249,12 @@ export const Header = ({
                                   .slice(0, 3)
                                   .map(product => (
                                     <li key={product.id}>
-                                      <Link 
-                                        to={`/product/${product.slug}`} 
+                                      <a 
+                                        href={`/product/${product.slug}`}
                                         className="block text-sm text-muted-foreground hover:text-foreground transition-colors"
                                       >
                                         {product.name}
-                                      </Link>
+                                      </a>
                                     </li>
                                   ))}
                               </ul>
