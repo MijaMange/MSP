@@ -133,7 +133,7 @@ export const Header = ({
             key={logoImage}
             src={logoImage}
             alt={`${brandName || ''} logo`}
-            className="block h-10 w-auto max-w-[180px] rounded-md bg-card/70 border border-border/30 px-2 py-1 object-contain transition-transform group-hover:scale-105"
+            className="block h-12 w-auto max-w-[200px] object-contain transition-transform group-hover:scale-105"
             loading="eager"
             decoding="async"
             onLoad={() => console.log('✅ Header logo loaded', { src: logoImage })}
