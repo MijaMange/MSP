@@ -16,32 +16,26 @@ END $$;
 -- Insert/Update category content for Cloud & Infrastructure
 INSERT INTO public.entries (
   site_id,
-  entry_kind,
+  kind,
   slug,
-  title,
-  body,
-  bullets,
-  cta_label,
-  cta_href,
-  image_path,
-  meta
+  data
 ) VALUES (
   (SELECT id FROM public.sites WHERE domain = 'denverinfra.com' LIMIT 1),
   'category',
   'cloud-infrastructure',
-  'Cloud Infrastructure & Platform Services',
-  'Transform your business with cutting-edge cloud infrastructure solutions. From AWS and Azure to Google Cloud Platform, we provide enterprise-grade cloud services that scale with your needs. Expert implementation, 24/7 support, and cost optimization included.',
-  jsonb_build_array(
-    'Enterprise cloud migration & deployment',
-    'Multi-cloud strategy & management',
-    '24/7 monitoring & support',
-    'Cost optimization & governance',
-    'Security & compliance built-in'
-  ),
-  'View Cloud Solutions',
-  '/products?category=Cloud%20%26%20Infrastructure',
-  '/categories/cloud-infrastructure.jpg',
   jsonb_build_object(
+    'title', 'Cloud Infrastructure & Platform Services',
+    'body', 'Transform your business with cutting-edge cloud infrastructure solutions. From AWS and Azure to Google Cloud Platform, we provide enterprise-grade cloud services that scale with your needs. Expert implementation, 24/7 support, and cost optimization included.',
+    'bullets', jsonb_build_array(
+      'Enterprise cloud migration & deployment',
+      'Multi-cloud strategy & management',
+      '24/7 monitoring & support',
+      'Cost optimization & governance',
+      'Security & compliance built-in'
+    ),
+    'cta_label', 'View Cloud Solutions',
+    'cta_href', '/products?category=Cloud%20%26%20Infrastructure',
+    'image_path', '/categories/cloud-infrastructure.jpg',
     'long_description', '<h2>Why Choose Cloud Infrastructure Solutions?</h2><p>In today''s digital landscape, cloud infrastructure is the backbone of modern business operations. Our comprehensive cloud solutions help organizations of all sizes leverage the power of AWS, Microsoft Azure, and Google Cloud Platform to drive innovation, reduce costs, and scale seamlessly.</p><h3>Benefits of Professional Cloud Services</h3><p>Moving to the cloud isn''t just about technology—it''s about transforming how your business operates. Our cloud infrastructure services include expert consultation, seamless migration, ongoing optimization, and round-the-clock support to ensure your cloud investment delivers maximum value.</p><h3>Complete Cloud Platform Coverage</h3><p>Whether you need compute power, storage solutions, networking capabilities, or advanced services like AI/ML, our cloud experts have you covered. We work with leading providers to deliver tailored solutions that match your specific requirements and budget.</p>',
     'faq', jsonb_build_array(
       jsonb_build_object('question', 'What cloud platforms do you support?', 'answer', 'We provide expert services for AWS, Microsoft Azure, and Google Cloud Platform. Our team is certified across all major cloud providers and can help you choose the best platform for your specific needs, or implement a multi-cloud strategy.'),
@@ -61,15 +55,9 @@ INSERT INTO public.entries (
     'meta_description', 'Transform your business with professional cloud infrastructure services. Expert AWS, Azure & Google Cloud implementation, migration & support. Get started today.'
   )
 )
-ON CONFLICT (site_id, entry_kind, slug) 
+ON CONFLICT (site_id, kind, slug)
 DO UPDATE SET
-  title = EXCLUDED.title,
-  body = EXCLUDED.body,
-  bullets = EXCLUDED.bullets,
-  cta_label = EXCLUDED.cta_label,
-  cta_href = EXCLUDED.cta_href,
-  image_path = EXCLUDED.image_path,
-  meta = EXCLUDED.meta,
+  data = EXCLUDED.data,
   updated_at = NOW();
 
 -- You can add more categories following the same pattern
