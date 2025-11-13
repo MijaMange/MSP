@@ -33,6 +33,7 @@ export const Header = ({
 }: HeaderProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSearchFocused, setIsSearchFocused] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
   const location = useLocation();
   const navigate = useNavigate();
   const panelId = useId();
@@ -77,6 +78,18 @@ export const Header = ({
   const categories = Array.from(
     new Set(allProducts.map(p => p.category).filter(Boolean))
   ).sort(); // Sort alphabetically
+
+  // Filter products based on search query
+  const filteredProducts = searchQuery.trim()
+    ? allProducts.filter(product => {
+        const query = searchQuery.toLowerCase();
+        return (
+          product.name.toLowerCase().includes(query) ||
+          product.category?.toLowerCase().includes(query) ||
+          product.product_subheading?.toLowerCase().includes(query)
+        );
+      }).slice(0, 5) // Limit to 5 results
+    : [];
 
   // Use content from Supabase
   const headerData = siteData?.content?.header as any;
@@ -164,31 +177,68 @@ export const Header = ({
           
           {/* Search Dropdown */}
           {isSearchFocused && (
-            <div className="absolute top-full left-0 right-0 mt-2 bg-card border border-border rounded-2xl shadow-lg p-6 z-50 animate-fade-in">
-              <div className="space-y-4">
-                <h3 className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Categories</h3>
-                <ul className="space-y-3">
-                  {categories.map((category) => {
-                    const categorySlug = category.toLowerCase().replace(/\s+&\s+/g, '-').replace(/\s+/g, '-');
-                    return (
-                      <li key={category}>
-                        <Link 
-                          to={`/products/${categorySlug}`}
-                          className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors group"
-                          onMouseDown={(e) => {
-                            e.preventDefault();
-                            navigate(`/products/${categorySlug}`);
-                            setIsSearchFocused(false);
-                          }}
-                        >
-                          <span className="text-muted-foreground group-hover:text-foreground transition-colors">→</span>
-                          {category}
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
+            <div className="absolute top-full left-0 right-0 mt-2 bg-card border border-border rounded-2xl shadow-lg p-6 z-50 animate-fade-in max-h-96 overflow-y-auto">
+              {searchQuery.trim() ? (
+                filteredProducts.length > 0 ? (
+                  <div className="space-y-2">
+                    <h3 className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-3">Products</h3>
+                    {filteredProducts.map((product) => (
+                      <Link
+                        key={product.slug}
+                        to={`/product/${product.slug}`}
+                        className="flex items-start gap-3 p-3 rounded-lg hover:bg-muted/50 transition-colors group"
+                        onMouseDown={(e) => {
+                          e.preventDefault();
+                          navigate(`/product/${product.slug}`);
+                          setIsSearchFocused(false);
+                          setSearchQuery("");
+                        }}
+                      >
+                        <div className="flex-1">
+                          <div className="font-medium text-sm text-foreground group-hover:text-primary transition-colors">
+                            {product.name}
+                          </div>
+                          {product.category && (
+                            <div className="text-xs text-muted-foreground mt-1">
+                              {product.category}
+                            </div>
+                          )}
+                        </div>
+                        <span className="text-muted-foreground group-hover:text-primary transition-colors">→</span>
+                      </Link>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="text-sm text-muted-foreground text-center py-4">
+                    No products found for "{searchQuery}"
+                  </div>
+                )
+              ) : (
+                <div className="space-y-4">
+                  <h3 className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Categories</h3>
+                  <ul className="space-y-3">
+                    {categories.map((category) => {
+                      const categorySlug = category.toLowerCase().replace(/\s+&\s+/g, '-').replace(/\s+/g, '-');
+                      return (
+                        <li key={category}>
+                          <Link 
+                            to={`/products/${categorySlug}`}
+                            className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors group"
+                            onMouseDown={(e) => {
+                              e.preventDefault();
+                              navigate(`/products/${categorySlug}`);
+                              setIsSearchFocused(false);
+                            }}
+                          >
+                            <span className="text-muted-foreground group-hover:text-foreground transition-colors">→</span>
+                            {category}
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              )}
             </div>
           )}
         </div>
