@@ -25,12 +25,12 @@ export const ServiceCard = ({ service, product }: ServiceCardProps) => {
   const ctaUrl = product ? `/product/${product.slug}` : '#';
 
   return (
-    <Card className="transition-all hover:shadow-lg hover:-translate-y-1">
+    <Card className="group transition-all duration-300 hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-2 animate-fade-in">
       <CardHeader>
-        <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary">
-          <IconComponent size={24} />
+        <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary/20 group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
+          <IconComponent size={24} className="group-hover:scale-110 transition-transform duration-300" />
         </div>
-        <CardTitle className="text-xl">{title}</CardTitle>
+        <CardTitle className="text-xl group-hover:text-primary transition-colors duration-300">{title}</CardTitle>
         <CardDescription className="text-xs font-medium uppercase tracking-wider text-primary">
           {category}
         </CardDescription>
@@ -38,7 +38,7 @@ export const ServiceCard = ({ service, product }: ServiceCardProps) => {
       <CardContent className="space-y-4">
         <p className="text-muted-foreground">{description}</p>
         {product && (
-          <Button asChild variant="outline" className="w-full">
+          <Button asChild variant="outline" className="w-full group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary transition-all duration-300">
             <a href={ctaUrl}>{ctaText}</a>
           </Button>
         )}
