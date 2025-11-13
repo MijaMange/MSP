@@ -65,6 +65,7 @@ const Contact = () => {
 
   const headerFromDb = data?.content?.header ?? null;
   const footerFromDb = data?.content?.footer?.default ?? null;
+  const contactFromDb = data?.content?.contact?.default ?? null;
 
   const settingsFromDb = data?.content?.settings ?? null;
   const themeSlug: string = settingsFromDb?.themeSlug ?? "graphite";
@@ -193,24 +194,28 @@ const Contact = () => {
           <div className="container">
             <div className="grid gap-8 lg:grid-cols-2">
               {/* Contact Form */}
-              <Card>
+              <Card className="border-2 border-teal-500/20 bg-gradient-to-br from-teal-500/5 to-cyan-500/5 hover:border-teal-500/30 transition-all duration-300">
                 <CardHeader>
-                  <CardTitle>Send us a message</CardTitle>
-                  <CardDescription>
+                  <CardTitle className="text-2xl bg-gradient-to-r from-teal-400 to-cyan-400 bg-clip-text text-transparent">Send us a message</CardTitle>
+                  <CardDescription className="text-base">
                     Fill out the form below and we'll get back to you within 24 hours.
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
                   <Form {...form}>
-                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
                       <FormField
                         control={form.control}
                         name="full_name"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Full Name</FormLabel>
+                            <FormLabel className="text-base">Full Name</FormLabel>
                             <FormControl>
-                              <Input placeholder="John Doe" {...field} />
+                              <Input 
+                                placeholder="John Doe" 
+                                {...field} 
+                                className="h-11 border-2 focus:border-teal-500/50 transition-colors"
+                              />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -222,9 +227,14 @@ const Contact = () => {
                         name="email"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Email</FormLabel>
+                            <FormLabel className="text-base">Email</FormLabel>
                             <FormControl>
-                              <Input type="email" placeholder="john@example.com" {...field} />
+                              <Input 
+                                type="email" 
+                                placeholder="john@example.com" 
+                                {...field} 
+                                className="h-11 border-2 focus:border-teal-500/50 transition-colors"
+                              />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -236,9 +246,14 @@ const Contact = () => {
                         name="phone"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Phone</FormLabel>
+                            <FormLabel className="text-base">Phone</FormLabel>
                             <FormControl>
-                              <Input type="tel" placeholder="+1 (555) 123-4567" {...field} />
+                              <Input 
+                                type="tel" 
+                                placeholder="+1 (555) 123-4567" 
+                                {...field} 
+                                className="h-11 border-2 focus:border-teal-500/50 transition-colors"
+                              />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -250,11 +265,11 @@ const Contact = () => {
                         name="message"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Message</FormLabel>
+                            <FormLabel className="text-base">Message</FormLabel>
                             <FormControl>
                               <Textarea
                                 placeholder="Tell us about your IT needs..."
-                                className="min-h-[120px]"
+                                className="min-h-[140px] border-2 focus:border-teal-500/50 transition-colors resize-none"
                                 {...field}
                               />
                             </FormControl>
@@ -263,7 +278,11 @@ const Contact = () => {
                         )}
                       />
 
-                      <Button type="submit" className="w-full bg-gray-900 text-white hover:bg-gray-800" disabled={isSubmitting}>
+                      <Button 
+                        type="submit" 
+                        className="w-full h-12 text-base bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-600 hover:to-cyan-600 text-white font-semibold shadow-lg shadow-teal-500/30 hover:shadow-xl hover:shadow-teal-500/40 transition-all duration-300" 
+                        disabled={isSubmitting}
+                      >
                         {isSubmitting ? 'Sending...' : 'Send Message'}
                       </Button>
                     </form>
@@ -273,24 +292,17 @@ const Contact = () => {
 
               {/* Contact Info */}
               <div className="space-y-4">
-                <div>
-                  <h2 className="text-2xl font-bold mb-4 bg-gradient-to-r from-teal-400 to-cyan-400 bg-clip-text text-transparent">
-                    Contact Information
-                  </h2>
-                  <p className="text-muted-foreground mb-6">Get in touch with us directly</p>
-                </div>
-
                 {/* Phone Card */}
                 <Card className="border-2 border-teal-500/20 bg-gradient-to-br from-teal-500/5 to-cyan-500/5 hover:border-teal-500/40 transition-all duration-300 hover:shadow-lg hover:shadow-teal-500/10">
                   <CardContent className="p-6">
                     <div className="flex items-start gap-4">
-                      <div className="p-3 rounded-lg bg-gradient-to-br from-teal-500 to-cyan-500">
+                      <div className="p-3 rounded-lg bg-gradient-to-br from-teal-500 to-cyan-500 shadow-lg">
                         <Phone className="h-6 w-6 text-white" />
                       </div>
                       <div className="flex-1">
                         <p className="font-semibold text-lg mb-1">Phone</p>
-                        <a href={`tel:${footerFromDb?.contactInfo?.phone || config.phone}`} className="text-muted-foreground hover:text-teal-500 transition-colors text-lg">
-                          {footerFromDb?.contactInfo?.phone || config.phone}
+                        <a href={`tel:${contactFromDb?.phone || config.phone}`} className="text-muted-foreground hover:text-teal-500 transition-colors text-lg">
+                          {contactFromDb?.phone || config.phone}
                         </a>
                       </div>
                     </div>
@@ -301,13 +313,13 @@ const Contact = () => {
                 <Card className="border-2 border-purple-500/20 bg-gradient-to-br from-purple-500/5 to-pink-500/5 hover:border-purple-500/40 transition-all duration-300 hover:shadow-lg hover:shadow-purple-500/10">
                   <CardContent className="p-6">
                     <div className="flex items-start gap-4">
-                      <div className="p-3 rounded-lg bg-gradient-to-br from-purple-500 to-pink-500">
+                      <div className="p-3 rounded-lg bg-gradient-to-br from-purple-500 to-pink-500 shadow-lg">
                         <Mail className="h-6 w-6 text-white" />
                       </div>
                       <div className="flex-1">
                         <p className="font-semibold text-lg mb-1">Email</p>
-                        <a href={`mailto:${footerFromDb?.contactInfo?.email || config.email}`} className="text-muted-foreground hover:text-purple-500 transition-colors text-lg break-all">
-                          {footerFromDb?.contactInfo?.email || config.email}
+                        <a href={`mailto:${contactFromDb?.email || config.email}`} className="text-muted-foreground hover:text-purple-500 transition-colors text-lg break-all">
+                          {contactFromDb?.email || config.email}
                         </a>
                       </div>
                     </div>
@@ -318,36 +330,37 @@ const Contact = () => {
                 <Card className="border-2 border-cyan-500/20 bg-gradient-to-br from-cyan-500/5 to-blue-500/5 hover:border-cyan-500/40 transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/10">
                   <CardContent className="p-6">
                     <div className="flex items-start gap-4">
-                      <div className="p-3 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-500">
+                      <div className="p-3 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-500 shadow-lg">
                         <MapPin className="h-6 w-6 text-white" />
                       </div>
                       <div className="flex-1">
                         <p className="font-semibold text-lg mb-1">Address</p>
-                        <p className="text-muted-foreground text-lg">{footerFromDb?.contactInfo?.address || config.address}</p>
+                        <p className="text-muted-foreground text-lg">{contactFromDb?.address || config.address}</p>
                       </div>
                     </div>
                   </CardContent>
                 </Card>
 
-                <Card className="bg-gray-900 text-white">
+                {/* Business Hours Card */}
+                <Card className="border-2 border-amber-500/20 bg-gradient-to-br from-amber-500/5 to-orange-500/5 hover:border-amber-500/40 transition-all duration-300 hover:shadow-lg hover:shadow-amber-500/10">
                   <CardHeader>
-                    <CardTitle>Business Hours</CardTitle>
+                    <CardTitle className="text-xl bg-gradient-to-r from-amber-400 to-orange-400 bg-clip-text text-transparent">Business Hours</CardTitle>
                   </CardHeader>
-                  <CardContent className="space-y-2">
-                    <div className="flex justify-between">
-                      <span>Monday - Friday</span>
-                      <span>8:00 AM - 6:00 PM</span>
+                  <CardContent className="space-y-3">
+                    <div className="flex justify-between items-center">
+                      <span className="font-medium">Monday - Friday</span>
+                      <span className="text-muted-foreground">{contactFromDb?.businessHours?.weekdays || '8:00 AM - 6:00 PM'}</span>
                     </div>
-                    <div className="flex justify-between">
-                      <span>Saturday</span>
-                      <span>9:00 AM - 2:00 PM</span>
+                    <div className="flex justify-between items-center">
+                      <span className="font-medium">Saturday</span>
+                      <span className="text-muted-foreground">{contactFromDb?.businessHours?.saturday || '9:00 AM - 2:00 PM'}</span>
                     </div>
-                    <div className="flex justify-between">
-                      <span>Sunday</span>
-                      <span>Closed</span>
+                    <div className="flex justify-between items-center">
+                      <span className="font-medium">Sunday</span>
+                      <span className="text-muted-foreground">{contactFromDb?.businessHours?.sunday || 'Closed'}</span>
                     </div>
-                    <p className="mt-4 text-sm opacity-90">
-                      Emergency support available 24/7
+                    <p className="mt-4 pt-4 border-t border-amber-500/20 text-sm font-medium text-amber-600">
+                      {contactFromDb?.businessHours?.emergency || 'Emergency support available 24/7'}
                     </p>
                   </CardContent>
                 </Card>
