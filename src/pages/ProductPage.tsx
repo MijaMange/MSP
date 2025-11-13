@@ -105,12 +105,36 @@ const ProductPage = () => {
               <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent">
                 {product.product_h1 || product.name}
               </h1>
-              <p className="text-xl text-muted-foreground">
+              <p className="text-xl text-muted-foreground mb-4">
                 {product.product_subheading || product.description}
               </p>
+              
+              {/* Setup/Availability */}
+              {product.product_setup && (
+                <p className="text-sm text-primary font-medium">
+                  {product.product_setup}
+                </p>
+              )}
             </div>
           </div>
         </section>
+
+        {/* Trust Icons Row */}
+        {product.product_icons && (
+          <section className="py-8 border-y bg-muted/30">
+            <div className="container mx-auto px-4">
+              <div className="max-w-5xl mx-auto">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  {JSON.parse(product.product_icons).map((icon: string, index: number) => (
+                    <div key={index} className="text-center">
+                      <p className="text-sm font-semibold text-foreground">{icon}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* Long Description */}
         {product.product_long_description && (
