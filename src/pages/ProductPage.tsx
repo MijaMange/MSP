@@ -132,46 +132,41 @@ const ProductPage = () => {
               )}
             </div>
             
+            {/* Long Description - Full Width Card */}
+            {product.product_long_description && (
+              <div className="max-w-7xl mx-auto mb-8">
+                <Card className="overflow-hidden border-2 shadow-xl">
+                  <CardContent className="p-8">
+                    <div className="prose prose-lg dark:prose-invert max-w-none">
+                      <div 
+                        className="text-foreground leading-relaxed [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:mt-8 [&>h2]:mb-4 [&>h3]:text-xl [&>h3]:font-semibold [&>h3]:mt-6 [&>h3]:mb-3 [&>p]:mb-4"
+                        dangerouslySetInnerHTML={{ __html: product.product_long_description }}
+                      />
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            )}
+            
             <div className="max-w-7xl mx-auto">
               <div className="columns-1 md:columns-2 gap-8">
                 
-                {/* Product Information Card */}
-                <Card className="mb-8 [column-span:all] overflow-hidden border-2 shadow-xl">
-                  <CardContent className="p-0">
-                    {/* Hero Section */}
-                    <div className="py-8 px-6">
-                      <div className="text-center">
-                        {/* H1 */}
-                        <h1 className="text-xl md:text-2xl font-semibold mb-6 text-foreground/80">
-                          {product.product_h1 || product.name}
-                        </h1>
-                      </div>
-                    </div>
+                {/* Product Information Card - H1 and Trust Icons */}
+                <Card className="mb-8 break-inside-avoid overflow-hidden border-2 shadow-xl">
+                  <CardContent className="p-6">
+                    {/* H1 */}
+                    <h1 className="text-xl md:text-2xl font-semibold mb-6 text-foreground/80 text-center">
+                      {product.product_h1 || product.name}
+                    </h1>
 
-                    {/* Trust Icons Row */}
+                    {/* Trust Icons */}
                     {product.product_icons && (
-                      <div className="py-6 border-y bg-muted/30">
-                        <div className="px-6">
-                          <div className="grid grid-cols-2 gap-4">
-                            {(Array.isArray(product.product_icons) ? product.product_icons : JSON.parse(product.product_icons)).map((icon: string, index: number) => (
-                              <div key={index} className="text-center">
-                                <p className="text-sm font-semibold text-foreground">{icon}</p>
-                              </div>
-                            ))}
+                      <div className="grid grid-cols-2 gap-4">
+                        {(Array.isArray(product.product_icons) ? product.product_icons : JSON.parse(product.product_icons)).map((icon: string, index: number) => (
+                          <div key={index} className="text-center">
+                            <p className="text-sm font-semibold text-foreground">{icon}</p>
                           </div>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Long Description */}
-                    {product.product_long_description && (
-                      <div className="py-8 px-6">
-                        <div className="prose prose-sm dark:prose-invert max-w-none">
-                          <div 
-                            className="text-foreground leading-relaxed [&>h2]:text-xl [&>h2]:font-bold [&>h2]:mt-6 [&>h2]:mb-3 [&>h3]:text-lg [&>h3]:font-semibold [&>h3]:mt-4 [&>h3]:mb-2 [&>p]:mb-3"
-                            dangerouslySetInnerHTML={{ __html: product.product_long_description }}
-                          />
-                        </div>
+                        ))}
                       </div>
                     )}
                   </CardContent>
