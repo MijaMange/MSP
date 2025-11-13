@@ -272,38 +272,58 @@ const Contact = () => {
               </Card>
 
               {/* Contact Info */}
-              <div className="space-y-6">
-                <Card>
-                  <CardHeader>
-                    <CardTitle>Contact Information</CardTitle>
-                    <CardDescription>Get in touch with us directly</CardDescription>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <div className="flex items-start gap-3">
-                      <Phone className="mt-0.5 h-5 w-5 text-gray-900" />
-                      <div>
-                        <p className="font-medium">Phone</p>
-                        <a href={`tel:${footerFromDb?.contactInfo?.phone || config.phone}`} className="text-gray-600 hover:text-gray-900">
+              <div className="space-y-4">
+                <div>
+                  <h2 className="text-2xl font-bold mb-4 bg-gradient-to-r from-teal-400 to-cyan-400 bg-clip-text text-transparent">
+                    Contact Information
+                  </h2>
+                  <p className="text-muted-foreground mb-6">Get in touch with us directly</p>
+                </div>
+
+                {/* Phone Card */}
+                <Card className="border-2 border-teal-500/20 bg-gradient-to-br from-teal-500/5 to-cyan-500/5 hover:border-teal-500/40 transition-all duration-300 hover:shadow-lg hover:shadow-teal-500/10">
+                  <CardContent className="p-6">
+                    <div className="flex items-start gap-4">
+                      <div className="p-3 rounded-lg bg-gradient-to-br from-teal-500 to-cyan-500">
+                        <Phone className="h-6 w-6 text-white" />
+                      </div>
+                      <div className="flex-1">
+                        <p className="font-semibold text-lg mb-1">Phone</p>
+                        <a href={`tel:${footerFromDb?.contactInfo?.phone || config.phone}`} className="text-muted-foreground hover:text-teal-500 transition-colors text-lg">
                           {footerFromDb?.contactInfo?.phone || config.phone}
                         </a>
                       </div>
                     </div>
+                  </CardContent>
+                </Card>
 
-                    <div className="flex items-start gap-3">
-                      <Mail className="mt-0.5 h-5 w-5 text-gray-900" />
-                      <div>
-                        <p className="font-medium">Email</p>
-                        <a href={`mailto:${footerFromDb?.contactInfo?.email || config.email}`} className="text-gray-600 hover:text-gray-900">
+                {/* Email Card */}
+                <Card className="border-2 border-purple-500/20 bg-gradient-to-br from-purple-500/5 to-pink-500/5 hover:border-purple-500/40 transition-all duration-300 hover:shadow-lg hover:shadow-purple-500/10">
+                  <CardContent className="p-6">
+                    <div className="flex items-start gap-4">
+                      <div className="p-3 rounded-lg bg-gradient-to-br from-purple-500 to-pink-500">
+                        <Mail className="h-6 w-6 text-white" />
+                      </div>
+                      <div className="flex-1">
+                        <p className="font-semibold text-lg mb-1">Email</p>
+                        <a href={`mailto:${footerFromDb?.contactInfo?.email || config.email}`} className="text-muted-foreground hover:text-purple-500 transition-colors text-lg break-all">
                           {footerFromDb?.contactInfo?.email || config.email}
                         </a>
                       </div>
                     </div>
+                  </CardContent>
+                </Card>
 
-                    <div className="flex items-start gap-3">
-                      <MapPin className="mt-0.5 h-5 w-5 text-gray-900" />
-                      <div>
-                        <p className="font-medium">Address</p>
-                        <p className="text-gray-600">{footerFromDb?.contactInfo?.address || config.address}</p>
+                {/* Address Card */}
+                <Card className="border-2 border-cyan-500/20 bg-gradient-to-br from-cyan-500/5 to-blue-500/5 hover:border-cyan-500/40 transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/10">
+                  <CardContent className="p-6">
+                    <div className="flex items-start gap-4">
+                      <div className="p-3 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-500">
+                        <MapPin className="h-6 w-6 text-white" />
+                      </div>
+                      <div className="flex-1">
+                        <p className="font-semibold text-lg mb-1">Address</p>
+                        <p className="text-muted-foreground text-lg">{footerFromDb?.contactInfo?.address || config.address}</p>
                       </div>
                     </div>
                   </CardContent>
