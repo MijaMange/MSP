@@ -98,13 +98,11 @@ const ProductPage = () => {
               {/* Product Logo - Now prominent at top */}
               {getProductLogo(product.slug) && (
                 <div className="mb-8 flex justify-center">
-                  <div className="bg-white/90 dark:bg-gray-900/90 rounded-2xl p-6 shadow-lg backdrop-blur-sm">
-                    <img
-                      src={getProductLogo(product.slug)!}
-                      alt={`${product.name} logo`}
-                      className="h-24 md:h-32 w-auto object-contain"
-                    />
-                  </div>
+                  <img
+                    src={getProductLogo(product.slug)!}
+                    alt={`${product.name} logo`}
+                    className="h-24 md:h-32 w-auto object-contain"
+                  />
                 </div>
               )}
               
