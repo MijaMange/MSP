@@ -350,21 +350,6 @@ const ProductPage = () => {
           </div>
         </section>
 
-        {/* Trust Section */}
-        {(product.product_geo_delivery || product.product_policy_trust) && (
-          <section className="py-8 bg-muted/30">
-            <div className="container mx-auto px-4">
-              <div className="max-w-4xl mx-auto text-center">
-                {product.product_geo_delivery && (
-                  <p className="text-muted-foreground mb-2">{product.product_geo_delivery}</p>
-                )}
-                {product.product_policy_trust && (
-                  <p className="text-sm text-muted-foreground">{product.product_policy_trust}</p>
-                )}
-              </div>
-            </div>
-          </section>
-        )}
 
         {/* CTA Section */}
         <CTASection 
