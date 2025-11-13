@@ -173,7 +173,7 @@ const ProductPage = () => {
                 </Card>
 
                 {/* Video Card */}
-                {product.product_video && (
+{product.product_video && (
                   <Card className="mb-8 break-inside-avoid overflow-hidden border-2 shadow-xl">
                     <CardContent className="p-0">
                       <div className="relative w-full" style={{ paddingBottom: '56.25%' }}>
@@ -181,25 +181,35 @@ const ProductPage = () => {
                           className="absolute top-0 left-0 w-full h-full"
                           src={(() => {
                             const videoUrl = product.product_video;
+                            let embedUrl = videoUrl;
+                            
                             // If already an embed URL, use it
                             if (videoUrl.includes('youtube.com/embed/') || videoUrl.includes('wistia.net/embed/iframe/')) {
-                              return videoUrl;
+                              embedUrl = videoUrl;
                             }
                             // If it's a Wistia ID (alphanumeric string)
-                            if (/^[a-z0-9]+$/i.test(videoUrl)) {
-                              return `https://fast.wistia.net/embed/iframe/${videoUrl}`;
+                            else if (/^[a-z0-9]+$/i.test(videoUrl)) {
+                              embedUrl = `https://fast.wistia.net/embed/iframe/${videoUrl}`;
                             }
                             // If it's a YouTube watch URL
-                            if (videoUrl.includes('youtube.com/watch')) {
+                            else if (videoUrl.includes('youtube.com/watch')) {
                               const videoId = new URL(videoUrl).searchParams.get('v');
-                              return `https://www.youtube.com/embed/${videoId}`;
+                              embedUrl = `https://www.youtube.com/embed/${videoId}`;
                             }
                             // If it's a youtu.be short URL
-                            if (videoUrl.includes('youtu.be/')) {
+                            else if (videoUrl.includes('youtu.be/')) {
                               const videoId = videoUrl.split('youtu.be/')[1].split('?')[0];
-                              return `https://www.youtube.com/embed/${videoId}`;
+                              embedUrl = `https://www.youtube.com/embed/${videoId}`;
                             }
-                            return videoUrl;
+                            
+                            // Add autoplay and other params for both YouTube and Wistia
+                            if (embedUrl.includes('youtube.com/embed/')) {
+                              return `${embedUrl}?autoplay=1&mute=1&loop=1&controls=0&modestbranding=1&showinfo=0&rel=0&playlist=${embedUrl.split('/embed/')[1]}`;
+                            } else if (embedUrl.includes('wistia.net/embed/iframe/')) {
+                              return `${embedUrl}?autoPlay=true&controlsVisibleOnLoad=false&playerColor=00a7e1&silentAutoPlay=true`;
+                            }
+                            
+                            return embedUrl;
                           })()}
                           title="Product video"
                           frameBorder="0"
