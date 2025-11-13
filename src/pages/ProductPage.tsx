@@ -7,6 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { CheckCircle2, Settings, MessageCircle, Star, Package } from "lucide-react";
 import { useSiteContent } from "@/lib/site-content";
 import { useProduct } from "@/hooks/useProducts";
+import { getProductLogo } from "@/lib/productLogos";
 
 function generateProductSchema(product: { name: string; description: string; category: string }, brandName: string) {
   return {
@@ -95,15 +96,12 @@ const ProductPage = () => {
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto text-center">
               {/* Product Logo */}
-              {product.product_logo && (
+              {getProductLogo(product.slug) && (
                 <div className="mb-6 flex justify-center">
                   <img
-                    src={`https://gmgcwcmmfsgtzeunotsq.supabase.co/storage/v1/object/public/product-logos/${product.product_logo}`}
+                    src={getProductLogo(product.slug)!}
                     alt={`${product.name} logo`}
                     className="h-16 md:h-20 w-auto object-contain"
-                    onError={(e) => {
-                      e.currentTarget.style.display = 'none';
-                    }}
                   />
                 </div>
               )}
