@@ -9,32 +9,32 @@ All colors MUST be HSL.
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 25 25% 20%;
+    --foreground: 220 15% 20%;
     --card: 0 0% 100%;
-    --card-foreground: 25 25% 20%;
+    --card-foreground: 220 15% 20%;
     --popover: 0 0% 100%;
-    --popover-foreground: 25 25% 20%;
+    --popover-foreground: 220 15% 20%;
     --primary: 174 72% 56%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 38 55% 88%;
-    --secondary-foreground: 25 25% 20%;
-    --muted: 38 35% 92%;
-    --muted-foreground: 25 15% 45%;
-    --accent: 18 80% 65%;
+    --secondary: 174 35% 92%;
+    --secondary-foreground: 220 15% 20%;
+    --muted: 220 15% 95%;
+    --muted-foreground: 220 10% 50%;
+    --accent: 180 65% 50%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
-    --border: 38 30% 88%;
-    --input: 38 30% 88%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
     --ring: 174 72% 56%;
     --radius: 0.75rem;
-    --sidebar-background: 38 40% 95%;
-    --sidebar-foreground: 25 25% 20%;
+    --sidebar-background: 220 15% 97%;
+    --sidebar-foreground: 220 15% 20%;
     --sidebar-primary: 174 72% 56%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 38 35% 90%;
-    --sidebar-accent-foreground: 25 25% 20%;
-    --sidebar-border: 38 30% 85%;
+    --sidebar-accent: 174 25% 93%;
+    --sidebar-accent-foreground: 220 15% 20%;
+    --sidebar-border: 220 13% 88%;
     --sidebar-ring: 174 72% 56%;
   }
 
