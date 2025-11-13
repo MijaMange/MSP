@@ -119,12 +119,13 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
           return;
         }
 
-        const [settingsEntry, headerEntry, heroEntry, footerEntry, themeEntry] = await Promise.all([
+        const [settingsEntry, headerEntry, heroEntry, footerEntry, themeEntry, infoSectionEntry] = await Promise.all([
           getEntry(site.id, 'settings', 'default'),
           getEntry(site.id, 'header', 'default'),
           getEntry(site.id, 'hero', 'home'),
           getEntry(site.id, 'footer', 'default'),
           getEntry(site.id, 'theme', 'default'),
+          getEntry(site.id, 'info_section', 'home_about'),
         ]);
 
         const settingsData = settingsEntry?.data && typeof settingsEntry.data === 'object'
@@ -177,6 +178,7 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
             footer: footerEntry?.data,
             settings: settingsEntry?.data,
             theme: themeEntry?.data,
+            info_section: infoSectionEntry?.data,
           },
           loading: false,
         });
