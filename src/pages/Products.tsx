@@ -66,7 +66,7 @@ const Products = () => {
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
                     selectedCategory === "All" 
                       ? "bg-gradient-to-r from-teal-400 to-cyan-400 text-gray-900 shadow-md" 
-                      : "bg-muted text-muted-foreground hover:bg-muted/80"
+                      : "bg-card border border-border text-foreground hover:bg-accent"
                   }`}
                 >
                   All Products
@@ -78,7 +78,7 @@ const Products = () => {
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
                       selectedCategory === cat 
                         ? "bg-gradient-to-r from-teal-400 to-cyan-400 text-gray-900 shadow-md" 
-                        : "bg-muted text-muted-foreground hover:bg-muted/80"
+                        : "bg-card border border-border text-foreground hover:bg-accent"
                     }`}
                   >
                     {cat}
@@ -101,7 +101,7 @@ const Products = () => {
                   className={`px-3 py-1 rounded text-xs font-medium transition-all ${
                     sortOrder === "asc" 
                       ? "bg-gradient-to-r from-teal-400 to-cyan-400 text-gray-900" 
-                      : "bg-muted/50 text-muted-foreground hover:bg-muted"
+                      : "bg-card border border-border text-foreground hover:bg-accent"
                   }`}
                 >
                   A-Z
@@ -111,7 +111,7 @@ const Products = () => {
                   className={`px-3 py-1 rounded text-xs font-medium transition-all ${
                     sortOrder === "desc" 
                       ? "bg-gradient-to-r from-teal-400 to-cyan-400 text-gray-900" 
-                      : "bg-muted/50 text-muted-foreground hover:bg-muted"
+                      : "bg-card border border-border text-foreground hover:bg-accent"
                   }`}
                 >
                   Z-A

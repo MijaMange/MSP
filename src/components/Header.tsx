@@ -202,9 +202,9 @@ export const Header = ({
         <div className="hidden items-center md:flex gap-1 animate-slide-in-right" style={{ animationDelay: '0.3s' }}>
           {/* Home Link */}
           {navLinks.map((link) => link.to === "/" && (
-            <Link
+            <a
               key={link.to}
-              to={link.to}
+              href={link.to}
               className={`text-sm font-medium transition-all duration-200 px-4 hover:-translate-y-0.5 relative group ${
                 isActive(link.to) ? "text-foreground font-semibold" : "text-muted-foreground hover:text-foreground"
               }`}
@@ -212,7 +212,7 @@ export const Header = ({
             >
               {link.label}
               <span className="absolute top-[-1px] left-1/2 -translate-x-1/2 w-[60%] h-[1px] bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
-            </Link>
+            </a>
           ))}
           
           <span className="text-muted-foreground px-1">/</span>
