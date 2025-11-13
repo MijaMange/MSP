@@ -312,7 +312,7 @@ const Index = () => {
                   {info.cards?.map((card: any, idx: number) => (
                     <div 
                       key={idx} 
-                      className="group relative text-center p-8 rounded-2xl bg-card border border-border/50 hover:border-primary/30 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/10 animate-fade-in"
+                      className="group relative text-center p-8 rounded-2xl bg-card border border-border/50 hover:border-primary/30 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/10 animate-fade-in cursor-pointer"
                       style={{ animationDelay: `${idx * 100}ms` }}
                     >
                       {/* Glow effect on hover */}
