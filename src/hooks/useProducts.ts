@@ -18,6 +18,7 @@ export interface Product {
   product_h1?: string;
   product_subheading?: string;
   product_setup?: string;
+  product_logo?: string; // Path to logo in storage
   product_icons?: string;
   product_alt_texts?: string;
   product_video?: string;
