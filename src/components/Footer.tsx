@@ -3,6 +3,7 @@ import { Mail, Phone, MapPin, Linkedin, Twitter } from "lucide-react";
 import { config } from "@/config";
 import { useEffect, useState } from "react";
 import { useSiteContent } from "@/lib/site-content";
+import { isStoragePath, toPublicUrl } from "@/lib/storage";
 
 type FooterProps = {
   companyInfo?: {
@@ -62,6 +63,7 @@ export const Footer = ({
   const normalize = (p?: string) => {
     if (!p) return p;
     const s = String(p).trim().replace(/^"|"$/g, '');
+    if (isStoragePath(s)) return toPublicUrl(s) as string;
     if (s.startsWith('http')) return s;
     return s.startsWith('/') ? s : `/${s}`;
   };
@@ -73,7 +75,7 @@ export const Footer = ({
     storedLogoUrl,
     config.logoUrl,
   ];
-  const logo = normalize(logoCandidates.find((v) => v && String(v).trim() && String(v).trim() !== '""') || '/partners/stronglink-logo-min-dark.svg');
+  const logo = normalize(logoCandidates.find((v) => v && String(v).trim() && String(v).trim() !== '""'));
 
   const desc =
     companyInfo?.description ??
@@ -125,7 +127,7 @@ export const Footer = ({
                   className="h-8 w-8"
                   loading="lazy"
                   decoding="async"
-                  onError={(e) => { e.currentTarget.src = '/partners/stronglink-logo-min-dark.svg'; }}
+                  onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
                 />
               ) : (
                 <div className="h-8 w-8 rounded bg-primary" />

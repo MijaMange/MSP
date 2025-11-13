@@ -90,7 +90,7 @@ export const Header = ({
     logoUrl,
   ].find((v) => v && String(v).trim() && String(v).trim() !== '""');
 
-  const logoImage = normalize(rawLogo) || '/partners/stronglink-logo-min-dark.svg';
+  const logoImage = normalize(rawLogo) || '';
 
   const navLinks: NavItem[] =
     nav ?? [
@@ -131,9 +131,9 @@ export const Header = ({
             className="h-12 w-12 transition-transform group-hover:scale-110"
             loading="lazy"
             decoding="async"
-            onError={(e) => {
-              e.currentTarget.src = '/partners/stronglink-logo-min-dark.svg';
-            }}
+              onError={(e) => {
+                (e.currentTarget as HTMLImageElement).style.display = 'none';
+              }}
           />
           {brandName && (
             <span className="text-2xl font-bold tracking-tight text-foreground">{brandName}</span>

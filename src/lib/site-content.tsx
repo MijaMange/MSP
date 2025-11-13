@@ -71,9 +71,6 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
             ? toPublicUrl(rawLogoUrl)
             : normalizePath(rawLogoUrl);
 
-          if (!logoUrl) {
-            logoUrl = toPublicUrl(defaultStoragePath);
-          }
 
           // Apply theme if present
           const colors = loaded.content?.theme?.colors as Record<string, string> | undefined;
@@ -145,9 +142,6 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
           ? toPublicUrl(rawLogoUrl)
           : normalizePath(rawLogoUrl);
 
-        if (!logoUrl) {
-          logoUrl = toPublicUrl(defaultStoragePath);
-        }
 
         if (themeEntry?.data && typeof themeEntry.data === 'object' && 'colors' in themeEntry.data) {
           const colors = themeEntry.data.colors as Record<string, string>;
