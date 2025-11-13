@@ -401,16 +401,6 @@ export const Header = ({
             {navLinks.map((link) => link.to === "/" && (
               <Link
                 key={link.to}
-                to={link.to}
-                onClick={() => setIsMenuOpen(false)}
-                className={`text-sm font-medium transition-colors ${
-                  isActive(link.to) ? "text-foreground" : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
-            
             {/* Mobile Products Section */}
             <div className="space-y-2">
               <div className="text-sm font-medium text-foreground px-2">Products</div>
@@ -418,37 +408,31 @@ export const Header = ({
                 <Link to="/products" onClick={() => setIsMenuOpen(false)} className="block text-sm font-semibold text-foreground hover:text-foreground">
                   All Products
                 </Link>
-                <Link to="/products/cloud" onClick={() => setIsMenuOpen(false)} className="block text-sm text-muted-foreground hover:text-foreground">
-                  Cloud & Infrastructure
-                </Link>
-                <Link to="/products/security" onClick={() => setIsMenuOpen(false)} className="block text-sm text-muted-foreground hover:text-foreground">
-                  Security Solutions
-                </Link>
-                <Link to="/products/finance" onClick={() => setIsMenuOpen(false)} className="block text-sm text-muted-foreground hover:text-foreground">
-                  Finance & Accounting
-                </Link>
-                <Link to="/products/it" onClick={() => setIsMenuOpen(false)} className="block text-sm text-muted-foreground hover:text-foreground">
-                  IT & Productivity
-                </Link>
-                <Link to="/products/crm" onClick={() => setIsMenuOpen(false)} className="block text-sm text-muted-foreground hover:text-foreground">
-                  CRM & Sales
-                </Link>
-                <Link to="/products/ecommerce" onClick={() => setIsMenuOpen(false)} className="block text-sm text-muted-foreground hover:text-foreground">
-                  E-commerce & Marketing
-                </Link>
-                <Link to="/products/hr" onClick={() => setIsMenuOpen(false)} className="block text-sm text-gray-600 hover:text-gray-900">
-                  HR & People
-                </Link>
+                {categories.map((category) => {
+                  const categorySlug = category.toLowerCase().replace(/\s+&\s+/g, '-').replace(/\s+/g, '-');
+                  return (
+                    <Link 
+                      key={category}
+                      to={`/products/${categorySlug}`} 
+                      onClick={() => setIsMenuOpen(false)} 
+                      className="block text-sm text-muted-foreground hover:text-foreground"
+                    >
+                      {category}
+                    </Link>
+                  );
+                })}
               </div>
             </div>
 
-            {/* Mobile FAQ Section */}
+            {/* Mobile Contact Section */}
             <div className="space-y-2">
-              <div className="text-sm font-medium text-gray-900 px-2">FAQ</div>
+              <div className="text-sm font-medium text-foreground px-2">Contact</div>
               <div className="pl-4 space-y-2">
-                <Link to="/faq/general" onClick={() => setIsMenuOpen(false)} className="block text-sm text-gray-600 hover:text-gray-900">
-                  General Questions
+                <Link to="/contact" onClick={() => setIsMenuOpen(false)} className="block text-sm text-muted-foreground hover:text-foreground">
+                  Contact us
                 </Link>
+              </div>
+            </div>
                 <Link to="/faq/pricing" onClick={() => setIsMenuOpen(false)} className="block text-sm text-gray-600 hover:text-gray-900">
                   Pricing & Billing
                 </Link>
