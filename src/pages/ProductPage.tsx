@@ -117,10 +117,7 @@ const ProductPage = () => {
                 </span>
               </div>
               
-              {/* H1 */}
-              <h1 className="text-2xl md:text-3xl font-semibold mb-4 text-foreground/80">
-                {product.product_h1 || product.name}
-              </h1>
+              {/* Subtitle */}
               <p className="text-xl text-muted-foreground mb-4">
                 {product.product_subheading || product.description}
               </p>
@@ -141,6 +138,15 @@ const ProductPage = () => {
                 {/* Product Information Card */}
                 <Card className="overflow-hidden border-2 shadow-xl">
                   <CardContent className="p-0">
+                    {/* Hero Section */}
+                    <div className="py-8 px-6">
+                      <div className="text-center">
+                        {/* H1 */}
+                        <h1 className="text-xl md:text-2xl font-semibold mb-6 text-foreground/80">
+                          {product.product_h1 || product.name}
+                        </h1>
+                      </div>
+                    </div>
 
                     {/* Trust Icons Row */}
                     {product.product_icons && (
