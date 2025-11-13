@@ -147,14 +147,19 @@ const ProductPage = () => {
               )}
             </div>
             
-            {/* Long Description - Full Width Card */}
+            {/* Long Description - Full Width Card with Professional Styling */}
             {product.product_long_description && (
               <div className="max-w-7xl mx-auto mb-8">
-                <Card className="overflow-hidden border-2 shadow-xl">
-                  <CardContent className="p-8">
+                <Card className="overflow-hidden border-2 shadow-xl bg-gradient-to-br from-card via-card to-primary/5">
+                  <CardContent className="p-12">
                     <div className="prose prose-lg dark:prose-invert max-w-none">
                       <div 
-                        className="text-foreground leading-relaxed [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:mt-8 [&>h2]:mb-4 [&>h3]:text-xl [&>h3]:font-semibold [&>h3]:mt-6 [&>h3]:mb-3 [&>p]:mb-4"
+                        className="text-foreground/90 leading-relaxed 
+                        [&>h2]:text-3xl [&>h2]:font-bold [&>h2]:mt-12 [&>h2]:mb-6 [&>h2]:text-foreground [&>h2]:border-l-4 [&>h2]:border-primary [&>h2]:pl-4
+                        [&>h3]:text-2xl [&>h3]:font-semibold [&>h3]:mt-8 [&>h3]:mb-4 [&>h3]:text-foreground/90
+                        [&>p]:mb-6 [&>p]:text-lg [&>p]:leading-relaxed
+                        [&>ul]:mb-6 [&>ul]:space-y-2
+                        [&>li]:text-lg [&>li]:leading-relaxed"
                         dangerouslySetInnerHTML={{ __html: product.product_long_description }}
                       />
                     </div>
