@@ -102,7 +102,7 @@ const ProductPage = () => {
                   {product.category}
                 </span>
               </div>
-              <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent">
+              <h1 className="text-4xl md:text-6xl font-bold mb-6 pb-2 bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent">
                 {product.product_h1 || product.name}
               </h1>
               <p className="text-xl text-muted-foreground mb-4">
