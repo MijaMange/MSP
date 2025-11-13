@@ -28,9 +28,7 @@ import workdayLogo from '@/assets/logos/workday.png';
 import bamboohrLogo from '@/assets/logos/bamboohr.png';
 import deelLogo from '@/assets/logos/deel.png';
 import greenhouseLogo from '@/assets/logos/greenhouse.png';
-
-// Stronglink logo is in public folder - reference as URL string
-const stronglinkLogo = '/stronglink-logo.png';
+import stronglinkLogo from '@/assets/logos/stronglink.png';
 
 export const productLogos: Record<string, string> = {
   // Cloud & Infrastructure
