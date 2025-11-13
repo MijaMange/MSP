@@ -172,6 +172,24 @@ const ProductPage = () => {
                   </CardContent>
                 </Card>
 
+                {/* Video Card */}
+                {product.product_video && (
+                  <Card className="mb-8 break-inside-avoid overflow-hidden border-2 shadow-xl">
+                    <CardContent className="p-0">
+                      <div className="relative w-full" style={{ paddingBottom: '56.25%' }}>
+                        <iframe
+                          className="absolute top-0 left-0 w-full h-full"
+                          src={product.product_video}
+                          title="Product video"
+                          frameBorder="0"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          allowFullScreen
+                        />
+                      </div>
+                    </CardContent>
+                  </Card>
+                )}
+
                 
                 {/* Product Highlights Card */}
                 {Array.isArray(product.product_highlights) && product.product_highlights.length > 0 && (
