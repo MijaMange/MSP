@@ -179,7 +179,28 @@ const ProductPage = () => {
                       <div className="relative w-full" style={{ paddingBottom: '56.25%' }}>
                         <iframe
                           className="absolute top-0 left-0 w-full h-full"
-                          src={product.product_video}
+                          src={(() => {
+                            const videoUrl = product.product_video;
+                            // If already an embed URL, use it
+                            if (videoUrl.includes('youtube.com/embed/') || videoUrl.includes('wistia.net/embed/iframe/')) {
+                              return videoUrl;
+                            }
+                            // If it's a Wistia ID (alphanumeric string)
+                            if (/^[a-z0-9]+$/i.test(videoUrl)) {
+                              return `https://fast.wistia.net/embed/iframe/${videoUrl}`;
+                            }
+                            // If it's a YouTube watch URL
+                            if (videoUrl.includes('youtube.com/watch')) {
+                              const videoId = new URL(videoUrl).searchParams.get('v');
+                              return `https://www.youtube.com/embed/${videoId}`;
+                            }
+                            // If it's a youtu.be short URL
+                            if (videoUrl.includes('youtu.be/')) {
+                              const videoId = videoUrl.split('youtu.be/')[1].split('?')[0];
+                              return `https://www.youtube.com/embed/${videoId}`;
+                            }
+                            return videoUrl;
+                          })()}
                           title="Product video"
                           frameBorder="0"
                           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
