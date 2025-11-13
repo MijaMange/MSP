@@ -226,28 +226,28 @@ export const Header = ({
                   <span className="absolute top-[-1px] left-1/2 -translate-x-1/2 w-[60%] h-[1px] bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
                 </NavigationMenuTrigger>
                   <NavigationMenuContent className="w-full border border-border bg-background shadow-lg z-[80]">
-                    <div className="py-8 px-8 max-h-[600px] overflow-y-auto" onMouseDown={(e) => e.stopPropagation()}>
+                    <div className="py-4 md:py-8 px-4 md:px-8 max-h-[500px] md:max-h-[600px] overflow-y-auto" onMouseDown={(e) => e.stopPropagation()}>
                       {productsLoading ? (
                         <p className="text-sm text-muted-foreground">Loading products...</p>
                       ) : (
-                        <div className="grid grid-cols-4 gap-8 max-w-6xl">
-                          <div className="bg-gradient-to-br from-teal-400/10 to-cyan-400/10 p-6 rounded-lg border border-teal-400/20">
-                            <h3 className="text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent mb-4">All Products</h3>
-                            <a href="/products" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors group">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6 lg:gap-8 max-w-6xl">
+                          <div className="bg-gradient-to-br from-teal-400/10 to-cyan-400/10 p-4 md:p-6 rounded-lg border border-teal-400/20">
+                            <h3 className="text-xs md:text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent mb-3 md:mb-4">All Products</h3>
+                            <a href="/products" className="inline-flex items-center gap-2 text-xs md:text-sm text-muted-foreground hover:text-foreground transition-colors group">
                               View all products
                               <span className="group-hover:translate-x-1 transition-transform">→</span>
                             </a>
                           </div>
                           
                           {categories.map((category) => (
-                            <div key={category} className="space-y-4">
-                              <h3 className="text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent border-b-2 border-teal-400/30 pb-2">
+                            <div key={category} className="space-y-2 md:space-y-4">
+                              <h3 className="text-xs md:text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent border-b-2 border-teal-400/30 pb-2">
                                 {category}
                               </h3>
                               <ul className="space-y-2">
                                 {allProducts
                                   .filter(p => p.category === category)
-                                  .slice(0, 6)
+                                  .slice(0, 4)
                                   .map(product => (
                                     <li key={product.id}>
                                       <a 
