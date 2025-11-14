@@ -289,7 +289,12 @@ const Index = () => {
             {/* Hero Text Overlay */}
             <div className="absolute inset-0 flex items-center px-4 md:px-12 lg:px-24">
               <div className="max-w-4xl">
-                <h1 className="text-6xl md:text-8xl lg:text-9xl text-white leading-tight">
+                <h1 
+                  className="text-5xl md:text-7xl lg:text-8xl text-white leading-tight animate-fade-in"
+                  style={{
+                    animation: 'slideInLeft 1s ease-out'
+                  }}
+                >
                   {siteData?.content?.site?.hero_title ? (
                     <>
                       {siteData.content.site.hero_title.split(' ').slice(0, -1).join(' ')}{' '}
@@ -303,7 +308,12 @@ const Index = () => {
                     </>
                   )}
                 </h1>
-                <p className="mt-6 text-xl md:text-2xl text-white/90">
+                <p 
+                  className="mt-6 text-lg md:text-xl text-white/90"
+                  style={{
+                    animation: 'slideInRight 1s ease-out 0.2s backwards'
+                  }}
+                >
                   {siteData?.content?.site?.hero_subtitle || 'Your complete partner for cloud infrastructure and enterprise solutions'}
                 </p>
               </div>
