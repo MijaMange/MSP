@@ -290,7 +290,7 @@ const Index = () => {
             <div className="absolute inset-0 flex items-center px-4 md:px-12 lg:px-24">
               <div className="max-w-4xl">
                 <h1 
-                  className="text-5xl md:text-7xl lg:text-8xl text-white leading-tight"
+                  className="text-5xl md:text-7xl lg:text-8xl text-white leading-tight transition-all duration-300 hover:scale-105 hover:text-shadow-glow cursor-default"
                   style={{
                     animation: 'slideInLeft 1.2s cubic-bezier(0.16, 1, 0.3, 1)'
                   }}
@@ -298,18 +298,18 @@ const Index = () => {
                   {siteData?.content?.site?.hero_title ? (
                     <>
                       {siteData.content.site.hero_title.split(' ').slice(0, -1).join(' ')}{' '}
-                      <span className="font-bold">
+                      <span className="font-bold hover:text-primary transition-colors duration-300">
                         {siteData.content.site.hero_title.split(' ').slice(-1)[0]}
                       </span>
                     </>
                   ) : (
                     <>
-                      Technology made <span className="font-bold">simple</span>
+                      Technology made <span className="font-bold hover:text-primary transition-colors duration-300">simple</span>
                     </>
                   )}
                 </h1>
                 <p 
-                  className="mt-6 text-lg md:text-xl text-white/90"
+                  className="mt-6 text-lg md:text-xl text-white/90 transition-all duration-300 hover:text-white hover:translate-x-2 cursor-default"
                   style={{
                     animation: 'slideInRight 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards'
                   }}
