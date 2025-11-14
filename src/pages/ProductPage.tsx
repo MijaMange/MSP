@@ -147,11 +147,18 @@ const ProductPage = () => {
               )}
             </div>
             
-            {/* Long Description - Full Width Card with Professional Styling */}
+            {/* Long Description - Full Width Card with H1 and stats integrated */}
             {product.product_long_description && (
               <div className="max-w-7xl mx-auto mb-8">
-                <Card className="overflow-hidden border-2 shadow-xl bg-gradient-to-br from-card via-card to-primary/5">
-                  <CardContent className="p-12">
+                <Card className="overflow-hidden border-2 shadow-xl bg-gradient-to-br from-card via-card to-primary/5 relative">
+                  {/* H1 as subtle badge at top center */}
+                  <div className="absolute top-4 left-1/2 -translate-x-1/2 z-10">
+                    <span className="text-xs font-medium text-muted-foreground/60 bg-background/80 backdrop-blur-sm px-4 py-1.5 rounded-full border border-border/50 shadow-sm">
+                      {product.product_h1 || product.name}
+                    </span>
+                  </div>
+                  
+                  <CardContent className="p-12 pt-16">
                     <div className="prose prose-lg dark:prose-invert max-w-none">
                       <div 
                         className="text-foreground/90 leading-relaxed 
@@ -163,6 +170,19 @@ const ProductPage = () => {
                         dangerouslySetInnerHTML={{ __html: product.product_long_description }}
                       />
                     </div>
+                    
+                    {/* Trust Icons at bottom */}
+                    {product.product_icons && (
+                      <div className="mt-8 pt-6 border-t border-border/30">
+                        <div className="flex flex-wrap justify-center gap-4">
+                          {(Array.isArray(product.product_icons) ? product.product_icons : JSON.parse(product.product_icons)).map((icon: string, index: number) => (
+                            <span key={index} className="text-xs font-medium text-muted-foreground/70 bg-background/50 px-3 py-1.5 rounded-full border border-border/30">
+                              {icon}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </CardContent>
                 </Card>
               </div>
@@ -171,27 +191,6 @@ const ProductPage = () => {
             <div className="max-w-7xl mx-auto">
               <div className="columns-1 md:columns-2 gap-8">
                 
-                {/* Product Information Card - H1 and Trust Icons */}
-                <Card className="mb-8 break-inside-avoid overflow-hidden border-2 shadow-xl">
-                  <CardContent className="p-6">
-                    {/* H1 */}
-                    <h1 className="text-xl md:text-2xl font-semibold mb-6 text-foreground/80 text-center">
-                      {product.product_h1 || product.name}
-                    </h1>
-
-                    {/* Trust Icons */}
-                    {product.product_icons && (
-                      <div className="grid grid-cols-2 gap-4">
-                        {(Array.isArray(product.product_icons) ? product.product_icons : JSON.parse(product.product_icons)).map((icon: string, index: number) => (
-                          <div key={index} className="text-center">
-                            <p className="text-sm font-semibold text-foreground">{icon}</p>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </CardContent>
-                </Card>
-
                 {/* Video Card */}
 {product.product_video && (
                   <Card className="mb-8 break-inside-avoid overflow-hidden border-2 shadow-xl">
