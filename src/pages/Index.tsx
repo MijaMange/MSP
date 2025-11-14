@@ -272,29 +272,28 @@ const Index = () => {
       <main className="flex-1">
         {/* Hero Title Above Image - Only for Denver Infra */}
         {siteData?.site?.domain === 'denverinfra.com' && (
-          <section className="bg-background pt-8 pb-2">
+          <section className="bg-background pt-8 pb-8">
             <div className="container mx-auto px-4 md:px-12 lg:px-24">
               <div className="group cursor-default">
                 <h1 
                   className="text-5xl md:text-7xl lg:text-8xl text-foreground leading-[0.95] font-heading tracking-tight transition-transform duration-500"
                   style={{
-                    animation: 'slideInLeft 1.2s cubic-bezier(0.16, 1, 0.3, 1)',
-                    fontWeight: 700
+                    animation: 'slideInLeft 1.2s cubic-bezier(0.16, 1, 0.3, 1)'
                   }}
                 >
                   {siteData?.content?.site?.hero_title ? (
                     <>
-                      <span className="block text-foreground/90">
+                      <span className="block font-normal text-foreground/90">
                         {siteData.content.site.hero_title.split(' ').slice(0, -1).join(' ')}
                       </span>
-                      <span className="block font-bold text-foreground" style={{ fontFamily: 'Georgia, serif' }}>
+                      <span className="block font-bold text-foreground">
                         {siteData.content.site.hero_title.split(' ').slice(-1)[0]}
                       </span>
                     </>
                   ) : (
                     <>
-                      <span className="block text-foreground/90">Technology Made</span>
-                      <span className="block font-bold text-foreground" style={{ fontFamily: 'Georgia, serif' }}>Simple</span>
+                      <span className="block font-normal text-foreground/90">Technology Made</span>
+                      <span className="block font-bold text-foreground">Simple</span>
                     </>
                   )}
                 </h1>
@@ -305,8 +304,8 @@ const Index = () => {
 
         {/* Animated Hero Banner - Only for Denver Infra */}
         {siteData?.site?.domain === 'denverinfra.com' && (
-          <section className="relative w-full h-[60vh] md:h-[65vh] overflow-hidden">
-            <div className="absolute inset-0 animate-fade-in">
+          <section className="relative w-full h-[60vh] md:h-[65vh] overflow-hidden bg-white pt-5">
+            <div className="absolute inset-0 animate-fade-in mt-5">
               <img 
                 src={heroTechAnimated} 
                 alt="Enterprise Technology Infrastructure"
@@ -319,11 +318,11 @@ const Index = () => {
               <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/80" />
             </div>
             
-            {/* Subtitle and CTA at bottom - moved up slightly */}
-            <div className="absolute inset-x-0 bottom-0 pb-12 px-4 md:px-12 lg:px-24" style={{ transform: 'translateY(-50px)' }}>
+            {/* Subtitle and CTA at bottom - moved up more */}
+            <div className="absolute inset-x-0 bottom-0 pb-12 px-4 md:px-12 lg:px-24" style={{ transform: 'translateY(-100px)' }}>
               <div className="max-w-4xl group cursor-default">
                 <p 
-                  className="text-lg md:text-xl text-black font-heading mb-6 transition-transform duration-500 group-hover:translate-x-2"
+                  className="text-lg md:text-xl text-white font-heading mb-6 transition-transform duration-500 group-hover:translate-x-2"
                   style={{
                     animation: 'slideInRight 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards',
                     fontWeight: 500
@@ -334,12 +333,12 @@ const Index = () => {
                 
                 <a 
                   href="/products"
-                  className="inline-flex items-center gap-2 bg-foreground text-background px-8 py-4 rounded-lg font-medium hover:bg-foreground/90 transition-all hover:gap-3 group"
+                  className="inline-flex items-center gap-2 bg-black text-white px-8 py-4 rounded-lg font-medium hover:bg-black/90 transition-all hover:gap-3 group"
                   style={{
                     animation: 'slideInRight 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.5s backwards'
                   }}
                 >
-                  Explore Our Solutions
+                  Go Explore
                   <svg className="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                   </svg>

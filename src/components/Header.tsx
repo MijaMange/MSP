@@ -178,10 +178,10 @@ export const Header = ({ nav, cta, logoUrl, tenantName }: HeaderProps) => {
               }}
             />
             {displayBrandName && (
-              <span className="text-2xl font-bold tracking-tight text-foreground">
+              <span className="text-2xl font-bold tracking-tight text-foreground font-heading">
                 {displayBrandName}
                 {siteData?.site?.domain === "denverinfra.com" && (
-                  <sup className="ml-1 text-[10px] align-super text-muted-foreground">TM</sup>
+                  <sup className="ml-0.5 text-[8px] align-super text-muted-foreground">TM</sup>
                 )}
               </span>
             )}
