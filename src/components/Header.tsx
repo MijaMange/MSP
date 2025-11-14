@@ -192,7 +192,7 @@ export const Header = ({ nav, cta, logoUrl, tenantName }: HeaderProps) => {
         <div className="flex items-center gap-4">
           {/* 🔍 Search Bar */}
           <div
-            className="hidden md:flex items-center max-w-xs relative animate-fade-in"
+            className="hidden lg:flex items-center max-w-xs relative animate-fade-in"
             style={{ animationDelay: "0.2s" }}
           >
             <div className="relative w-full">
@@ -282,7 +282,7 @@ export const Header = ({ nav, cta, logoUrl, tenantName }: HeaderProps) => {
             )}
           </div>
           {/* Desktop Navigation - hidden below md (tablet) */}
-          <div className="hidden md:flex items-center gap-0 flex-1 justify-center">
+          <div className="hidden lg:flex items-center gap-0 flex-1 justify-center">
             {/* Home Link */}
             {navLinks.map(
               (link) =>
@@ -426,7 +426,7 @@ export const Header = ({ nav, cta, logoUrl, tenantName }: HeaderProps) => {
           {/* CTA Button - Desktop */}
           <Link
             to={primaryCta.href}
-            className="hidden md:flex h-20 items-center justify-center px-8 bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-[length:200%_100%] text-gray-900 font-semibold text-sm hover:bg-[position:100%_0] transition-all duration-500 animate-scale-in shadow-lg hover:shadow-teal-400/50"
+            className="hidden lg:flex h-20 items-center justify-center px-8 bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-[length:200%_100%] text-gray-900 font-semibold text-sm hover:bg-[position:100%_0] transition-all duration-500 animate-scale-in shadow-lg hover:shadow-teal-400/50"
             style={{ animationDelay: "0.4s" }}
           >
             {primaryCta.label}
@@ -436,7 +436,7 @@ export const Header = ({ nav, cta, logoUrl, tenantName }: HeaderProps) => {
         {/* 📱 Mobile/Tablet Menu Button */}
         <button
           onClick={() => setIsMobileMenuOpen((v) => !v)}
-          className="md:hidden text-muted-foreground hover:text-foreground transition-colors"
+          className="lg:hidden text-muted-foreground hover:text-foreground transition-colors"
           aria-label="Toggle menu"
           aria-expanded={isMobileMenuOpen}
         >
@@ -446,7 +446,7 @@ export const Header = ({ nav, cta, logoUrl, tenantName }: HeaderProps) => {
 
       {/* 📱 Mobile/Tablet Navigation Panel */}
       {isMobileMenuOpen && (
-        <div className="border-t border-border bg-background md:hidden animate-fade-in">
+        <div className="border-t border-border bg-background lg:hidden animate-fade-in">
           <div className="container flex flex-col gap-4 py-4">
             {/* Home Link */}
             <Link

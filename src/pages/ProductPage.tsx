@@ -152,7 +152,7 @@ const ProductPage = () => {
               <div className="max-w-7xl mx-auto mb-8">
                 <Card className="overflow-hidden border-2 shadow-xl bg-gradient-to-br from-card via-card to-primary/5 relative">
                   {/* H1 as subtle badge at top center */}
-                  <div className="absolute top-4 left-1/2 -translate-x-1/2 z-10">
+                  <div className="absolute top-4 left-4 z-10">
                     <span className="text-xs font-medium text-muted-foreground/60 bg-background/80 backdrop-blur-sm px-4 py-1.5 rounded-full border border-border/50 shadow-sm">
                       {product.product_h1 || product.name}
                     </span>
