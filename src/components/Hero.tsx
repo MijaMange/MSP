@@ -35,15 +35,14 @@ export const Hero = ({
   const WATERMARK_DEBUG = false;
   const { data: siteData } = useSiteContent();
 
-  // Get banners for product if provided
   const banners = useProductBanners(product || null, siteData?.site?.domain);
   const heroImage = image || (product && banners[0]) || undefined;
 
-  // Use hero content from Supabase if available
   const heroData = siteData?.content?.hero;
   const heroTitle =
     title ||
     (heroData && typeof heroData === "object" && "headline" in heroData ? String(heroData.headline) : config.tagline);
+
   const heroSubtitle =
     subtitle ||
     (heroData && typeof heroData === "object" && "sub" in heroData
@@ -65,7 +64,6 @@ export const Hero = ({
   const secondary = secondaryCta || { label: "View Our Services", href: "/services" };
 
   const luma = useImageLuma(heroImage);
-
   const isDarkBg = heroImage ? (luma !== null ? luma < 0.5 : true) : dark;
 
   useEffect(() => {
@@ -73,8 +71,6 @@ export const Hero = ({
       console.log({ luma, isDarkBg, src: heroImage });
     }
   }, [luma, isDarkBg, heroImage]);
-
-  const watermarkSrc = isDarkBg ? "/partners/stronglink-logo-outline.svg" : "/partners/stronglink-logo-min-dark.svg";
 
   return (
     <section
@@ -115,48 +111,10 @@ export const Hero = ({
         </div>
       )}
 
-      {showWatermark && (
-        <>
-          {WATERMARK_DEBUG ? (
-            <div
-              className="absolute left-1/2 top-[60%] -translate-x-1/2 -translate-y-1/2 z-0 border-2 border-red-500/70 bg-white/20"
-              style={{ width: 900, height: 900 }}
-            >
-              <img
-                src={watermarkSrc}
-                alt=""
-                aria-hidden="true"
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "contain",
-                  opacity: 0.35,
-                  filter: "none",
-                }}
-              />
-            </div>
-          ) : (
-            <img
-              src={watermarkSrc}
-              alt=""
-              aria-hidden="true"
-              className="
-                pointer-events-none select-none
-                absolute left-1/2 top-[58%] -translate-x-1/2 -translate-y-1/2
-                w-[1600px] md:w-[1900px] lg:w-[2100px]
-                z-0
-              "
-              style={{
-                opacity: isDarkBg ? 0.04 : 0.06,
-                filter: "blur(1px)",
-              }}
-            />
-          )}
-        </>
-      )}
+      {/* 🔥 WATERMARK HAR TAGITS BORT HÄR — INGET MER 🔥 */}
 
       <div className="container relative z-10">
-        <div className="mx-auto max-w-3xl text-center">
+        <div className="mx-auto max-w-3xl text-center -mt-8 md:-mt-10">
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 backdrop-blur-sm px-4 py-2 text-sm font-medium shadow-sm text-white">
             <Shield size={16} />
             Trusted by 500+ Businesses
