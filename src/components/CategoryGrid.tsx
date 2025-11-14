@@ -63,71 +63,62 @@ const categories = [
 
 export const CategoryGrid = () => {
   return (
-    <section className="py-10 md:py-14 bg-background transition-colors duration-500 relative overflow-hidden">
-      {/* 3D Particles Background */}
-      <Particles3D />
+    <section className="py-10 md:py-14 relative overflow-hidden">
+      {/* Hero-inspired background */}
+      <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 opacity-95" />
+      <div className="absolute inset-0 bg-[url('/hero-tech-animated.jpg')] bg-cover bg-center opacity-20" />
       
-      <div className="container relative z-10">
-        {/* Section Intro */}
-        <div className="max-w-2xl mx-auto mb-8 md:mb-10 text-center">
-          <h2 className="text-4xl font-bold mb-4 bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-[length:200%_auto] animate-[shimmer_3s_linear_infinite] bg-clip-text text-transparent">
-            Explore Solution Areas
+      <div className="container relative z-10 px-4 md:px-12 lg:px-24">
+        {/* Section Title - vänsterställd som hero */}
+        <div className="mb-8 md:mb-12">
+          <h2 className="text-5xl md:text-6xl lg:text-7xl font-light tracking-tight text-white leading-tight">
+            Professional Solutions for Your Business
           </h2>
-          <p className="text-lg text-muted-foreground">
-            Enterprise solutions designed to modernize your operations.
-          </p>
         </div>
 
-        {/* Category Boxes - 2 per row, vägg i vägg - max width container */}
-        <div className="max-w-5xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2">
-          {categories.map((category, index) => (
-            <Link
-              key={category.id}
-              to={category.href}
-              className="group relative block w-full border-r border-b border-border transform-gpu will-change-transform transition-all duration-300 ease-out hover:scale-105 hover:shadow-xl hover:z-20 h-32 md:h-40"
-              style={{ animationDelay: `${index * 0.1}s` }}
-            >
-              <div className="relative h-full transform-gpu will-change-transform transition-transform duration-300 ease-out group-hover:scale-110 z-0">
-                {/* Keep background the same on hover */}
-                <div className="absolute inset-0 bg-background transition-all duration-300 overflow-hidden z-0" />
+        {/* Category Cards - kantiga, sammanhängande */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-0 max-w-6xl">
+          {categories.map((category) => {
+            const categoryColors: Record<string, string> = {
+              cloud: 'from-blue-500/20 to-cyan-500/20',
+              security: 'from-red-500/20 to-orange-500/20',
+              finance: 'from-green-500/20 to-emerald-500/20',
+              'it-productivity': 'from-purple-500/20 to-pink-500/20',
+              'crm-sales': 'from-yellow-500/20 to-amber-500/20',
+              ecommerce: 'from-indigo-500/20 to-blue-500/20',
+              'hr-people': 'from-teal-500/20 to-cyan-500/20',
+              'view-all': 'from-slate-500/20 to-gray-500/20',
+            };
+            
+            return (
+              <Link
+                key={category.id}
+                to={category.href}
+                className="group relative block border border-white/10 transition-all duration-300 hover:scale-105 hover:z-10 hover:shadow-2xl"
+              >
+                {/* Transparent background med tint */}
+                <div className={`absolute inset-0 bg-gradient-to-br ${categoryColors[category.id]} backdrop-blur-sm transition-all duration-300 group-hover:opacity-80`} />
                 
-                {/* Hover soft glowing trail */}
-                <svg className="absolute inset-0 z-20 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300" width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
-                  {/* soft trailing glow */}
-                  <rect x="1" y="1" width="98" height="98" fill="none" stroke="white" strokeOpacity="0.3" strokeWidth="12" strokeDasharray="25 300" className="animate-dash" style={{ filter: 'blur(8px)' }} />
-                </svg>
-                
-                {/* Vertical divider on right side */}
-                <div className="absolute top-0 right-0 w-[1px] h-full bg-muted-foreground/20" />
-                
-                {/* Animated bottom border */}
-                <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-purple-500 via-pink-500 to-purple-500 animate-pulse" style={{ animationDuration: '3s' }} />
-                
-                {/* Content overlay */}
-                <div className="relative z-10 h-full flex items-center justify-between px-8 md:px-12">
-                  {/* Text */}
-                  <div className="flex-1">
-                    <h3 className="text-xl md:text-2xl font-bold mb-1 bg-gradient-to-r from-blue-600 via-purple-600 to-blue-600 bg-[length:200%_auto] animate-[shimmer_3s_linear_infinite] bg-clip-text text-transparent">
-                      {category.title}
-                    </h3>
-                    <p className="text-sm md:text-base text-muted-foreground">
-                      {category.description}
-                    </p>
+                {/* Content */}
+                <div className="relative p-8 md:p-10 min-h-[200px] flex flex-col">
+                  {/* Badge */}
+                  <div className="mb-4">
+                    <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-xs font-medium text-white">
+                      <category.icon className="w-3 h-3" />
+                      {category.id === 'view-all' ? 'All Solutions' : category.id.replace('-', ' & ').toUpperCase()}
+                    </span>
                   </div>
                   
-                  {/* Icon */}
-                  <div className="ml-6">
-                    <category.icon 
-                      className="w-16 h-16 md:w-20 md:h-20 text-foreground/70 transition-all duration-500 group-hover:scale-110 group-hover:rotate-12 group-hover:text-foreground" 
-                      strokeWidth={1.5}
-                    />
-                  </div>
+                  <h3 className="text-2xl md:text-3xl font-bold mb-3 text-white transition-all duration-300 group-hover:translate-x-1">
+                    {category.title}
+                  </h3>
+                  <p className="text-base text-white/80 transition-all duration-300 group-hover:text-white">
+                    {category.description}
+                  </p>
                 </div>
-              </div>
-            </Link>
-          ))}
-        </div>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>
