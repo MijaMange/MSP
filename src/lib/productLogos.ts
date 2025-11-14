@@ -92,6 +92,11 @@ export const productLogos: Record<string, string> = {
   'barracuda': crowdstrikeLogo, // Reuse till you get barracuda logo
   'stronglink-email-security': stronglinkLogo,
   'stronglink': stronglinkLogo,
+  
+  // Productivity & Collaboration
+  'atlassian-suite': mondayLogo, // Temporary - using Monday logo until Atlassian logo is added
+  'jira': mondayLogo, // Temporary
+  'confluence': mondayLogo, // Temporary
 };
 
 export function getProductLogo(slug: string): string | null {
