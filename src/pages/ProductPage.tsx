@@ -30,6 +30,7 @@ const ProductPage = () => {
 
   const brandName = data.content?.site?.brand_name || 'Denver Infra';
   
+  // Meta tags from product data
   const metaTitle = product?.meta_title || (product ? `${product.name} | ${brandName}` : brandName);
   const metaDescription = product?.meta_description || product?.description?.slice(0, 160) || '';
   const ogTitle = product?.og_title || metaTitle;
@@ -88,21 +89,23 @@ const ProductPage = () => {
           </script>
         )}
       </Helmet>
-      
-      <div className="relative bg-gradient-to-b from-muted/20 to-background border-b border-border/50">
-        <div 
-          className="absolute inset-0 bg-cover bg-center pointer-events-none"
-          style={{ 
-            backgroundImage: `url(/hero-tech-animated.jpg)`,
-            opacity: 0.03
-          }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/98 via-background/95 to-background pointer-events-none" />
-        
-        <div className="relative z-10">
-          <Header />
-          <div className="container mx-auto px-4 md:px-12 lg:px-24 pt-8 pb-12">
+      <Header />
+      <main className="flex-1">
+        {/* Hero Background Section */}
+        <section className="relative py-12 overflow-hidden">
+          <div className="absolute inset-0 opacity-15">
+            <img 
+              src="/hero-tech-animated.jpg" 
+              alt="Technology Background"
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div className="absolute inset-0 bg-gradient-to-br from-slate-700/60 via-teal-800/60 to-slate-800/60" />
+          
+          <div className="container mx-auto px-4 relative z-10">
+            {/* Product Header - Above cards */}
             <div className="max-w-4xl mx-auto mb-8">
+              {/* Product badges - Top left */}
               <div className="flex items-start gap-3 mb-6">
                 <span className="text-xs font-bold text-white uppercase tracking-wider bg-gradient-to-r from-teal-400 to-cyan-400 px-4 py-2 rounded-full shadow-lg">
                   {product.name}
@@ -112,6 +115,7 @@ const ProductPage = () => {
                 </span>
               </div>
               
+              {/* Product Logo - Centered */}
               {getProductLogo(product.slug) && (
                 <div className="mb-6 flex justify-center">
                   {product.company_url ? (
@@ -141,10 +145,12 @@ const ProductPage = () => {
                 </div>
               )}
               
+              {/* Subtitle - Centered */}
               <p className="text-xl text-muted-foreground text-center">
                 {product.product_subheading || product.description}
               </p>
               
+              {/* Setup info */}
               {product.product_setup &&
                 !/(delivery|deliver|ship|shipping|ships|shipped|in\s*stock|instock|availability|available\s+for\s+immediate\s+delivery)/i.test(String(product.product_setup)) &&
                 String(product.product_setup).trim() !== '' && (
@@ -153,15 +159,12 @@ const ProductPage = () => {
                 </p>
               )}
             </div>
-          </div>
-        </div>
-      </div>
-
-      <main className="flex-1">
-        <div className="container mx-auto px-4 md:px-12 lg:px-24 py-8">
+            
+            {/* Long Description - Full Width Card with H1 and stats integrated */}
             {product.product_long_description && (
               <div className="max-w-7xl mx-auto mb-8">
                 <Card className="overflow-hidden border-2 shadow-xl bg-gradient-to-br from-card via-card to-primary/5 relative">
+                  {/* H1 as subtle badge at top center */}
                   <div className="absolute top-4 left-4 z-10">
                     <span className="text-xs font-medium text-muted-foreground/60 bg-background/80 backdrop-blur-sm px-4 py-1.5 rounded-full border border-border/50 shadow-sm">
                       {product.product_h1 || product.name}
@@ -181,59 +184,259 @@ const ProductPage = () => {
                       />
                     </div>
                     
-                    <div className="mt-12 pt-8 border-t border-border/30">
-                      <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                        <div className="text-center p-4 bg-gradient-to-br from-primary/5 to-transparent rounded-lg">
-                          <Package className="w-8 h-8 mx-auto mb-2 text-primary" />
-                          <p className="text-sm text-muted-foreground">Category</p>
-                          <p className="font-semibold text-foreground">{product.category}</p>
-                        </div>
-                        <div className="text-center p-4 bg-gradient-to-br from-primary/5 to-transparent rounded-lg">
-                          <Settings className="w-8 h-8 mx-auto mb-2 text-primary" />
-                          <p className="text-sm text-muted-foreground">Setup</p>
-                          <p className="font-semibold text-foreground">Easy</p>
-                        </div>
-                        <div className="text-center p-4 bg-gradient-to-br from-primary/5 to-transparent rounded-lg">
-                          <MessageCircle className="w-8 h-8 mx-auto mb-2 text-primary" />
-                          <p className="text-sm text-muted-foreground">Support</p>
-                          <p className="font-semibold text-foreground">24/7</p>
-                        </div>
-                        <div className="text-center p-4 bg-gradient-to-br from-primary/5 to-transparent rounded-lg">
-                          <Star className="w-8 h-8 mx-auto mb-2 text-primary" />
-                          <p className="text-sm text-muted-foreground">Rating</p>
-                          <p className="font-semibold text-foreground">★★★★★</p>
+                    {/* Trust Icons at bottom */}
+                    {product.product_icons && (
+                      <div className="mt-8 pt-6 border-t border-border/30">
+                        <div className="flex flex-wrap justify-center gap-3">
+                          {(Array.isArray(product.product_icons) ? product.product_icons : JSON.parse(product.product_icons)).map((icon: string, index: number) => (
+                            <div key={index} className="flex items-center gap-2 bg-gradient-to-r from-primary/10 to-primary/5 px-4 py-2.5 rounded-lg border border-primary/20 shadow-sm">
+                              <CheckCircle2 className="w-4 h-4 text-primary" />
+                              <span className="text-sm font-semibold text-foreground">{icon}</span>
+                            </div>
+                          ))}
                         </div>
                       </div>
+                    )}
+                  </CardContent>
+                </Card>
+              </div>
+            )}
+            
+            {/* Video Card - Full Width */}
+            {product.product_video && (
+              <div className="max-w-7xl mx-auto mb-8">
+                <Card className="overflow-hidden border-2 shadow-xl">
+                  <CardContent className="p-0">
+                    <div className="relative w-full" style={{ paddingBottom: '56.25%' }}>
+                      <iframe
+                        className="absolute top-0 left-0 w-full h-full"
+                        src={(() => {
+                          const videoUrl = product.product_video;
+                          let embedUrl = videoUrl;
+                          
+                          // If already an embed URL, use it
+                          if (videoUrl.includes('youtube.com/embed/') || videoUrl.includes('wistia.net/embed/iframe/')) {
+                            embedUrl = videoUrl;
+                          }
+                          // If it's a Wistia ID (alphanumeric string)
+                          else if (/^[a-z0-9]+$/i.test(videoUrl)) {
+                            embedUrl = `https://fast.wistia.net/embed/iframe/${videoUrl}`;
+                          }
+                          // If it's a YouTube watch URL
+                          else if (videoUrl.includes('youtube.com/watch')) {
+                            const videoId = new URL(videoUrl).searchParams.get('v');
+                            embedUrl = `https://www.youtube.com/embed/${videoId}`;
+                          }
+                          // If it's a youtu.be short URL
+                          else if (videoUrl.includes('youtu.be/')) {
+                            const videoId = videoUrl.split('youtu.be/')[1].split('?')[0];
+                            embedUrl = `https://www.youtube.com/embed/${videoId}`;
+                          }
+                          
+                          // Add autoplay and other params for both YouTube and Wistia
+                          if (embedUrl.includes('youtube.com/embed/')) {
+                            // Use youtube-nocookie domain and hide branding
+                            embedUrl = embedUrl.replace('youtube.com', 'youtube-nocookie.com');
+                            const videoId = embedUrl.split('/embed/')[1].split('?')[0];
+                            return `${embedUrl}?autoplay=1&mute=1&loop=1&controls=0&modestbranding=1&showinfo=0&rel=0&iv_load_policy=3&disablekb=1&fs=0&playlist=${videoId}`;
+                          } else if (embedUrl.includes('wistia.net/embed/iframe/')) {
+                            return `${embedUrl}?autoPlay=true&controlsVisibleOnLoad=false&playerColor=00a7e1&silentAutoPlay=true`;
+                          }
+                          
+                          return embedUrl;
+                        })()}
+                        title="Product video"
+                        frameBorder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                      />
                     </div>
                   </CardContent>
                 </Card>
               </div>
             )}
             
-            {product.product_highlights && (
-              <div className="max-w-7xl mx-auto mb-8">
-                <Card className="border-2 shadow-lg">
-                  <CardHeader>
-                    <CardTitle className="text-3xl">Key Features</CardTitle>
-                    <CardDescription>
-                      Everything you need to know about {product.name}
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <div 
-                      className="prose prose-lg dark:prose-invert max-w-none
-                      [&>ul]:grid [&>ul]:md:grid-cols-2 [&>ul]:gap-4
-                      [&>li]:flex [&>li]:items-start [&>li]:gap-2
-                      [&>li::marker]:content-none
-                      [&>li]:before:content-['✓'] [&>li]:before:text-primary [&>li]:before:font-bold [&>li]:before:mr-2"
-                      dangerouslySetInnerHTML={{ __html: product.product_highlights }}
-                    />
-                  </CardContent>
-                </Card>
-              </div>
-            )}
-        </div>
+            <div className="max-w-7xl mx-auto">
+              <div className="columns-1 md:columns-2 gap-8">
+                {/* Product Highlights Card */}
+                {Array.isArray(product.product_highlights) && product.product_highlights.length > 0 && (
+                  <Card className="mb-8 break-inside-avoid relative overflow-hidden border-2 border-teal-400/30 bg-gradient-to-br from-teal-400/5 via-background to-cyan-400/5 hover:shadow-xl hover:shadow-teal-400/10 transition-all duration-300 hover:-translate-y-1">
+                    <CardHeader className="border-b border-teal-400/20 bg-gradient-to-r from-teal-400/10 to-cyan-400/10">
+                      <div className="flex items-center gap-3 mb-2">
+                        <div className="p-2 rounded-full bg-gradient-to-r from-teal-400 to-cyan-400">
+                          <CheckCircle2 className="h-5 w-5 text-white" />
+                        </div>
+                        <CardTitle className="text-2xl bg-gradient-to-r from-teal-400 to-cyan-400 bg-clip-text text-transparent font-bold">Product Highlights</CardTitle>
+                      </div>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        {product.product_highlights.map((highlight: any, index: number) => {
+                          const title = typeof highlight === 'object' ? highlight.title : highlight;
+                          const description = typeof highlight === 'object' ? highlight.description : '';
+                          return (
+                            <div key={index} className="flex gap-4 p-3 rounded-lg bg-card/50 border border-teal-400/20 hover:border-teal-400/40 transition-colors">
+                              <span className="text-teal-400 text-2xl flex-shrink-0 font-bold">✓</span>
+                              <div>
+                                <h3 className="font-semibold text-foreground">{title}</h3>
+                                {description && <p className="text-sm text-muted-foreground mt-1">{description}</p>}
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </CardContent>
+                  </Card>
+                )}
 
+                {/* Specifications Card */}
+                {product.product_specs && (
+                  <Card className="mb-8 break-inside-avoid relative overflow-hidden border-2 border-purple-500/30 bg-gradient-to-br from-purple-500/5 via-background to-pink-500/5 hover:shadow-xl hover:shadow-purple-500/10 transition-all duration-300 hover:-translate-y-1">
+                    <CardHeader className="border-b border-purple-500/20 bg-gradient-to-r from-purple-500/10 to-pink-500/10">
+                      <div className="flex items-center gap-3 mb-2">
+                        <div className="p-2 rounded-full bg-gradient-to-r from-purple-500 to-pink-500">
+                          <Settings className="h-5 w-5 text-white" />
+                        </div>
+                        <CardTitle className="text-2xl bg-gradient-to-r from-purple-500 to-pink-500 bg-clip-text text-transparent font-bold">Specifications</CardTitle>
+                      </div>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-3">
+                        {product.product_specs.split(/[;\n]/).filter(Boolean).map((spec: string, index: number) => {
+                          // Parse "Key: Value" format
+                          const parts = spec.split(':');
+                          const key = parts[0]?.trim();
+                          const value = parts.slice(1).join(':').trim();
+                          
+                          return (
+                            <div key={index} className="flex items-center justify-between p-3 rounded-lg bg-card/50 border border-purple-500/20 hover:border-purple-500/40 transition-colors">
+                              <span className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">{key}</span>
+                              <span className="text-base text-foreground font-medium">{value}</span>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </CardContent>
+                  </Card>
+                )}
+
+
+                {/* FAQ Section */}
+                {product.product_faq && (
+                  <Card className="mb-8 break-inside-avoid relative overflow-hidden border-2 border-cyan-400/30 bg-gradient-to-br from-cyan-400/5 via-background to-teal-400/5 hover:shadow-xl hover:shadow-cyan-400/10 transition-all duration-300">
+                    <CardHeader className="border-b border-cyan-400/20 bg-gradient-to-r from-cyan-400/10 to-teal-400/10">
+                      <div className="flex items-center gap-3 mb-2">
+                        <div className="p-2 rounded-full bg-gradient-to-r from-cyan-400 to-teal-400">
+                          <MessageCircle className="h-5 w-5 text-white" />
+                        </div>
+                        <CardTitle className="text-2xl bg-gradient-to-r from-cyan-400 to-teal-400 bg-clip-text text-transparent font-bold">Frequently Asked Questions</CardTitle>
+                      </div>
+                    </CardHeader>
+                    <CardContent className="pt-6">
+                      <div className="space-y-6">
+                        {(typeof product.product_faq === 'string' ? JSON.parse(product.product_faq) : product.product_faq).map((faq: any, index: number) => (
+                          <div key={index} className="border-b border-border/50 last:border-0 pb-6 last:pb-0">
+                            <h3 className="font-semibold text-lg mb-2 text-foreground">{faq.question}</h3>
+                            <p className="text-muted-foreground leading-relaxed">{faq.answer}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+                )}
+
+                {/* Reviews Section */}
+                {(product.product_reviews_1 || product.product_reviews_2 || product.product_reviews_3) && (
+                  <Card className="mb-8 break-inside-avoid relative overflow-hidden border-2 border-yellow-400/30 bg-gradient-to-br from-yellow-400/5 via-background to-orange-400/5 hover:shadow-xl hover:shadow-yellow-400/10 transition-all duration-300">
+                    <CardHeader className="border-b border-yellow-400/20 bg-gradient-to-r from-yellow-400/10 to-orange-400/10">
+                      <div className="flex items-center gap-3 mb-2">
+                        <div className="p-2 rounded-full bg-gradient-to-r from-yellow-400 to-orange-400">
+                          <Star className="h-5 w-5 text-white" />
+                        </div>
+                        <CardTitle className="text-2xl font-bold text-foreground">Customer Reviews</CardTitle>
+                      </div>
+                    </CardHeader>
+                    <CardContent className="pt-6">
+                      <div className="grid gap-6">
+                        {product.product_reviews_1 && (
+                          <div className="relative p-6 rounded-lg bg-gradient-to-br from-card to-card/50 border border-yellow-400/20 hover:border-yellow-400/40 transition-all">
+                            <div className="absolute top-4 right-4 text-6xl text-yellow-400/10">&ldquo;</div>
+                            <div className="flex gap-1 mb-4">
+                              {[...Array(5)].map((_, i) => (
+                                <Star key={i} className="h-5 w-5 fill-amber-400 text-amber-400" />
+                              ))}
+                            </div>
+                            <p className="text-base text-foreground leading-relaxed relative z-10">{product.product_reviews_1}</p>
+                          </div>
+                        )}
+                        {product.product_reviews_2 && (
+                          <div className="relative p-6 rounded-lg bg-gradient-to-br from-card to-card/50 border border-yellow-400/20 hover:border-yellow-400/40 transition-all">
+                            <div className="absolute top-4 right-4 text-6xl text-yellow-400/10">&ldquo;</div>
+                            <div className="flex gap-1 mb-4">
+                              {[...Array(5)].map((_, i) => (
+                                <Star key={i} className="h-5 w-5 fill-amber-400 text-amber-400" />
+                              ))}
+                            </div>
+                            <p className="text-base text-foreground leading-relaxed relative z-10">{product.product_reviews_2}</p>
+                          </div>
+                        )}
+                        {product.product_reviews_3 && (
+                          <div className="relative p-6 rounded-lg bg-gradient-to-br from-card to-card/50 border border-yellow-400/20 hover:border-yellow-400/40 transition-all">
+                            <div className="absolute top-4 right-4 text-6xl text-yellow-400/10">&ldquo;</div>
+                            <div className="flex gap-1 mb-4">
+                              {[...Array(5)].map((_, i) => (
+                                <Star key={i} className="h-5 w-5 fill-amber-400 text-amber-400" />
+                              ))}
+                            </div>
+                            <p className="text-base text-foreground leading-relaxed relative z-10">{product.product_reviews_3}</p>
+                          </div>
+                        )}
+                      </div>
+                    </CardContent>
+                  </Card>
+                )}
+
+
+                {/* Related Products - Spans full width across both columns */}
+                {product.product_related && (
+                  <div className="md:col-span-2">
+                    <Card className="mb-8 break-inside-avoid relative overflow-hidden border-2 border-blue-400/30 bg-gradient-to-br from-blue-400/5 via-background to-indigo-400/5">
+                      <CardHeader className="border-b border-blue-400/20 bg-gradient-to-r from-blue-400/10 to-indigo-400/10">
+                        <div className="flex items-center gap-3 mb-2">
+                          <div className="p-2 rounded-full bg-gradient-to-r from-blue-400 to-indigo-400">
+                            <Package className="h-5 w-5 text-white" />
+                          </div>
+                          <CardTitle className="text-lg bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent font-bold">Related Products</CardTitle>
+                        </div>
+                      </CardHeader>
+                      <CardContent className="pt-4">
+                        <div className="flex flex-wrap gap-2">
+                          {product.product_related.split(',').map((relSlug: string, index: number) => {
+                            const cleanSlug = relSlug.trim();
+                            const displayName = cleanSlug.split('-').map((word: string) => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+                            return (
+                              <Link
+                                key={index}
+                                to={`/product/${cleanSlug}`}
+                                className="px-3 py-1 rounded-full bg-blue-400/10 border border-blue-400/20 text-sm text-foreground hover:bg-blue-400/20 transition-colors"
+                              >
+                                {displayName}
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                )}
+
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        {/* CTA Section */}
         <CTASection 
           title={`Ready to get started with ${product.name}?`}
           text="Contact us today to learn more about how this solution can benefit your business."

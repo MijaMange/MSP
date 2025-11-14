@@ -180,7 +180,7 @@ const Contact = () => {
           <div className="absolute inset-0 opacity-20">
             <img 
               src="/hero-tech-animated.jpg" 
-              alt=""
+              alt="Technology Background"
               className="w-full h-full object-cover"
             />
           </div>
@@ -220,9 +220,9 @@ const Contact = () => {
                             <FormLabel className="text-base">Full Name</FormLabel>
                             <FormControl>
                               <Input 
-                                placeholder="Enter your full name" 
+                                placeholder="John Doe" 
                                 {...field} 
-                                className="h-11 border-2 focus:border-teal-500/50 transition-all duration-200 focus:scale-[1.02]"
+                                className="h-11 border-2 focus:border-teal-500/50 transition-colors"
                               />
                             </FormControl>
                             <FormMessage />
@@ -239,9 +239,9 @@ const Contact = () => {
                             <FormControl>
                               <Input 
                                 type="email" 
-                                placeholder="your.email@company.com" 
+                                placeholder="john@example.com" 
                                 {...field} 
-                                className="h-11 border-2 focus:border-teal-500/50 transition-all duration-200 focus:scale-[1.02]"
+                                className="h-11 border-2 focus:border-teal-500/50 transition-colors"
                               />
                             </FormControl>
                             <FormMessage />
@@ -258,9 +258,9 @@ const Contact = () => {
                             <FormControl>
                               <Input 
                                 type="tel" 
-                                placeholder="Enter your phone number" 
+                                placeholder="+1 (555) 123-4567" 
                                 {...field} 
-                                className="h-11 border-2 focus:border-teal-500/50 transition-all duration-200 focus:scale-[1.02]"
+                                className="h-11 border-2 focus:border-teal-500/50 transition-colors"
                               />
                             </FormControl>
                             <FormMessage />
@@ -301,10 +301,10 @@ const Contact = () => {
               {/* Contact Info */}
               <div className="space-y-4">
                 {/* Phone Card */}
-                <Card className="border-2 border-teal-500/20 bg-gradient-to-br from-teal-500/5 to-cyan-500/5 hover:border-teal-500/40 transition-all duration-300 hover:shadow-xl hover:scale-105">
+                <Card className="border-2 border-teal-500/20 bg-gradient-to-br from-teal-500/5 to-cyan-500/5 hover:border-teal-500/40 transition-all duration-300 hover:shadow-lg hover:shadow-teal-500/10">
                   <CardContent className="p-6">
                     <div className="flex items-start gap-4">
-                      <div className="p-3 rounded-lg bg-gradient-to-br from-teal-500 to-cyan-500 shadow-lg hover:shadow-teal-500/30 transition-shadow duration-300">
+                      <div className="p-3 rounded-lg bg-gradient-to-br from-teal-500 to-cyan-500 shadow-lg">
                         <Phone className="h-6 w-6 text-white" />
                       </div>
                       <div className="flex-1">
@@ -318,10 +318,10 @@ const Contact = () => {
                 </Card>
 
                 {/* Email Card */}
-                <Card className="border-2 border-purple-500/20 bg-gradient-to-br from-purple-500/5 to-pink-500/5 hover:border-purple-500/40 transition-all duration-300 hover:shadow-xl hover:scale-105">
+                <Card className="border-2 border-purple-500/20 bg-gradient-to-br from-purple-500/5 to-pink-500/5 hover:border-purple-500/40 transition-all duration-300 hover:shadow-lg hover:shadow-purple-500/10">
                   <CardContent className="p-6">
                     <div className="flex items-start gap-4">
-                      <div className="p-3 rounded-lg bg-gradient-to-br from-purple-500 to-pink-500 shadow-lg hover:shadow-purple-500/30 transition-shadow duration-300">
+                      <div className="p-3 rounded-lg bg-gradient-to-br from-purple-500 to-pink-500 shadow-lg">
                         <Mail className="h-6 w-6 text-white" />
                       </div>
                       <div className="flex-1">
@@ -335,10 +335,10 @@ const Contact = () => {
                 </Card>
 
                 {/* Address Card */}
-                <Card className="border-2 border-cyan-500/20 bg-gradient-to-br from-cyan-500/5 to-blue-500/5 hover:border-cyan-500/40 transition-all duration-300 hover:shadow-xl hover:scale-105">
+                <Card className="border-2 border-cyan-500/20 bg-gradient-to-br from-cyan-500/5 to-blue-500/5 hover:border-cyan-500/40 transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/10">
                   <CardContent className="p-6">
                     <div className="flex items-start gap-4">
-                      <div className="p-3 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-500 shadow-lg hover:shadow-cyan-500/30 transition-shadow duration-300">
+                      <div className="p-3 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-500 shadow-lg">
                         <MapPin className="h-6 w-6 text-white" />
                       </div>
                       <div className="flex-1">
