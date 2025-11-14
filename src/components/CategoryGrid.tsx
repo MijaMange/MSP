@@ -66,7 +66,7 @@ export const CategoryGrid = () => {
     <section className="py-10 md:py-14 relative overflow-hidden">
       {/* Hero-inspired background */}
       <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 opacity-95" />
-      <div className="absolute inset-0 bg-[url('/hero-tech-animated.jpg')] bg-cover bg-center opacity-20" />
+      <div className="absolute inset-0 bg-cover bg-center opacity-20" style={{ backgroundImage: "url('/hero-tech-animated.jpg')" }} />
       
       <div className="container relative z-10 px-4 md:px-12 lg:px-24">
         {/* Section Title - vänsterställd som hero */}

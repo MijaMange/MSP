@@ -97,7 +97,7 @@ const ProductPage = () => {
             {/* Product Header - Above cards */}
             <div className="max-w-4xl mx-auto mb-8">
               {/* Product badges - Top left */}
-              <div className="flex items-center gap-3 mb-6">
+              <div className="flex items-start gap-3 mb-6">
                 <span className="text-xs font-bold text-white uppercase tracking-wider bg-gradient-to-r from-teal-400 to-cyan-400 px-4 py-2 rounded-full shadow-lg">
                   {product.name}
                 </span>

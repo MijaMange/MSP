@@ -28,6 +28,7 @@ export const Header = ({ nav, cta, logoUrl, tenantName }: HeaderProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
   const panelId = useId();
@@ -280,372 +281,229 @@ export const Header = ({ nav, cta, logoUrl, tenantName }: HeaderProps) => {
               </div>
             )}
           </div>
-          {/* Home Link */}
-          {navLinks.map(
-            (link) =>
-              link.to === "/" && (
-                <a
-                  key={link.to}
-                  href={link.to}
-                  className={`text-sm transition-all duration-200 px-4 hover:-translate-y-0.5 relative group ${
-                    isActive(link.to) ? "text-foreground" : "text-muted-foreground hover:text-foreground"
-                  }`}
-                  aria-current={isActive(link.to) ? "page" : undefined}
-                >
-                  {link.label}
-                  <span className="absolute top-[-1px] left-1/2 -translate-x-1/2 w-[60%] h-[1px] bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
-                </a>
-              ),
-          )}
-
-          <span className="text-muted-foreground px-1">|</span>
-
-          {/* Products Link + Dropdown */}
-          <NavigationMenu>
-            <NavigationMenuList>
-              <NavigationMenuItem>
-                <NavigationMenuTrigger className="text-sm text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200 hover:-translate-y-0.5 relative group px-4 [&>svg]:hidden">
+          {/* Desktop Navigation - hidden below md (tablet) */}
+          <div className="hidden md:flex items-center gap-0 flex-1 justify-center">
+            {/* Home Link */}
+            {navLinks.map(
+              (link) =>
+                link.to === "/" && (
                   <a
-                    href="/products"
-                    className="relative"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      window.location.href = "/products";
-                    }}
+                    key={link.to}
+                    href={link.to}
+                    className={`text-sm font-normal transition-all duration-200 px-4 hover:-translate-y-0.5 relative group ${
+                      isActive(link.to) ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+                    }`}
+                    aria-current={isActive(link.to) ? "page" : undefined}
                   >
-                    Products
+                    {link.label}
                     <span className="absolute top-[-1px] left-1/2 -translate-x-1/2 w-[60%] h-[1px] bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
                   </a>
-                </NavigationMenuTrigger>
-                <NavigationMenuContent className="w-full border border-border bg-background shadow-lg z-[80]">
-                  <div
-                    className="py-4 md:py-8 px-4 md:px-8 max-h-[500px] md:max-h-[600px] overflow-y-auto"
-                    onMouseDown={(e) => e.stopPropagation()}
-                  >
-                    {productsLoading ? (
-                      <p className="text-sm text-muted-foreground">Loading products...</p>
-                    ) : (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6 lg:gap-8 max-w-6xl">
-                        <div className="bg-gradient-to-br from-teal-400/10 to-cyan-400/10 p-4 md:p-6 rounded-lg border border-teal-400/20">
-                          <h3 className="text-xs md:text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent mb-3 md:mb-4">
-                            All Products
-                          </h3>
-                          <Link
-                            to="/products"
-                            className="inline-flex items-center gap-2 text-xs md:text-sm text-muted-foreground hover:text-foreground transition-colors group"
-                          >
-                            View all products
-                            <span className="group-hover:translate-x-1 transition-transform">→</span>
-                          </Link>
+                ),
+            )}
+
+            <span className="text-muted-foreground px-1">|</span>
+
+            {/* Products Link + Dropdown */}
+            <NavigationMenu>
+              <NavigationMenuList>
+                <NavigationMenuItem>
+                  <NavigationMenuTrigger className="text-sm font-normal text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200 hover:-translate-y-0.5 relative group px-4 [&>svg]:hidden">
+                    <a
+                      href="/products"
+                      className="relative"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        window.location.href = "/products";
+                      }}
+                    >
+                      Products
+                      <span className="absolute top-[-1px] left-1/2 -translate-x-1/2 w-[60%] h-[1px] bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
+                    </a>
+                  </NavigationMenuTrigger>
+                  <NavigationMenuContent className="w-full border border-border bg-background shadow-lg z-[80]">
+                    <div
+                      className="py-4 md:py-8 px-4 md:px-8 max-h-[500px] md:max-h-[600px] overflow-y-auto"
+                      onMouseDown={(e) => e.stopPropagation()}
+                    >
+                      {productsLoading ? (
+                        <p className="text-sm text-muted-foreground">Loading products...</p>
+                      ) : (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6 lg:gap-8 max-w-6xl">
+                          <div className="bg-gradient-to-br from-teal-400/10 to-cyan-400/10 p-4 md:p-6 rounded-lg border border-teal-400/20">
+                            <h3 className="text-xs md:text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent mb-3 md:mb-4">
+                              All Products
+                            </h3>
+                            <Link
+                              to="/products"
+                              className="inline-flex items-center gap-2 text-xs md:text-sm text-muted-foreground hover:text-foreground transition-colors group"
+                            >
+                              View all products
+                              <span className="group-hover:translate-x-1 transition-transform">→</span>
+                            </Link>
+                          </div>
+
+                          {categories.map((category) => {
+                            const categorySlug = category
+                              .toLowerCase()
+                              .replace(/\s+&\s+/g, "-")
+                              .replace(/\s+/g, "-");
+                            return (
+                              <div key={category} className="space-y-2 md:space-y-4">
+                                <Link
+                                  to={`/products/${categorySlug}`}
+                                  className="block text-xs md:text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent border-b-2 border-teal-400/30 pb-2 hover:border-teal-400/60 transition-colors"
+                                >
+                                  {category}
+                                </Link>
+                                <ul className="space-y-2">
+                                  {allProducts
+                                    .filter((p) => p.category === category)
+                                    .slice(0, 4)
+                                    .map((product) => (
+                                      <li key={product.id}>
+                                        <Link
+                                          to={`/product/${product.slug}`}
+                                          className="block text-sm text-muted-foreground hover:text-foreground transition-colors hover:translate-x-1 transform duration-200"
+                                        >
+                                          {product.name}
+                                        </Link>
+                                      </li>
+                                    ))}
+                                </ul>
+                              </div>
+                            );
+                          })}
                         </div>
-
-                        {categories.map((category) => {
-                          const categorySlug = category
-                            .toLowerCase()
-                            .replace(/\s+&\s+/g, "-")
-                            .replace(/\s+/g, "-");
-                          return (
-                            <div key={category} className="space-y-2 md:space-y-4">
-                              <Link
-                                to={`/products/${categorySlug}`}
-                                className="block text-xs md:text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent border-b-2 border-teal-400/30 pb-2 hover:border-teal-400/60 transition-colors"
-                              >
-                                {category}
-                              </Link>
-                              <ul className="space-y-2">
-                                {allProducts
-                                  .filter((p) => p.category === category)
-                                  .slice(0, 4)
-                                  .map((product) => (
-                                    <li key={product.id}>
-                                      <Link
-                                        to={`/product/${product.slug}`}
-                                        className="block text-sm text-muted-foreground hover:text-foreground transition-colors hover:translate-x-1 transform duration-200"
-                                      >
-                                        {product.name}
-                                      </Link>
-                                    </li>
-                                  ))}
-                              </ul>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
-                </NavigationMenuContent>
-              </NavigationMenuItem>
-            </NavigationMenuList>
-          </NavigationMenu>
-
-          <span className="text-muted-foreground px-1">|</span>
-
-          <NavigationMenu className="relative">
-            <NavigationMenuList>
-              <NavigationMenuItem>
-                <NavigationMenuTrigger className="text-sm text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200 hover:-translate-y-0.5 relative group px-4 [&>svg]:hidden">
-                  <a
-                    href="/contact"
-                    className="relative"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      window.location.href = "/contact";
-                    }}
-                  >
-                    Contact
-                    <span className="absolute top-[-1px] left-1/2 -translate-x-1/2 w-[60%] h-[1px] bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
-                  </a>
-                </NavigationMenuTrigger>
-                <NavigationMenuContent className="absolute left-1/2 -translate-x-1/2 mt-2 w-auto border border-border bg-background shadow-lg z-[80]">
-                  <div className="py-6 px-6">
-                    <div className="w-48">
-                      <h3 className="text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent mb-4 border-b-2 border-teal-400/50 pb-2">
-                        Get in Touch
-                      </h3>
-                      <ul className="space-y-3">
-                        <li>
-                          <Link
-                            to="/contact"
-                            className="block text-sm text-muted-foreground hover:text-foreground transition-colors"
-                          >
-                            Contact us
-                          </Link>
-                        </li>
-                      </ul>
+                      )}
                     </div>
-                  </div>
-                </NavigationMenuContent>
-              </NavigationMenuItem>
-            </NavigationMenuList>
-          </NavigationMenu>
+                  </NavigationMenuContent>
+                </NavigationMenuItem>
+              </NavigationMenuList>
+            </NavigationMenu>
 
+            <span className="text-muted-foreground px-1">|</span>
+
+            <NavigationMenu className="relative">
+              <NavigationMenuList>
+                <NavigationMenuItem>
+                  <NavigationMenuTrigger className="text-sm font-normal text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200 hover:-translate-y-0.5 relative group px-4 [&>svg]:hidden">
+                    <a
+                      href="/contact"
+                      className="relative"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        window.location.href = "/contact";
+                      }}
+                    >
+                      Contact
+                      <span className="absolute top-[-1px] left-1/2 -translate-x-1/2 w-[60%] h-[1px] bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
+                    </a>
+                  </NavigationMenuTrigger>
+                  <NavigationMenuContent className="absolute left-1/2 -translate-x-1/2 mt-2 w-auto border border-border bg-background shadow-lg z-[80]">
+                    <div className="py-6 px-6">
+                      <div className="w-48">
+                        <h3 className="text-sm font-bold bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent mb-4 border-b-2 border-teal-400/50 pb-2">
+                          Get in Touch
+                        </h3>
+                        <ul className="space-y-3">
+                          <li>
+                            <Link
+                              to="/contact"
+                              className="block text-sm text-muted-foreground hover:text-foreground transition-colors"
+                            >
+                              Contact us
+                            </Link>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </NavigationMenuContent>
+                </NavigationMenuItem>
+              </NavigationMenuList>
+            </NavigationMenu>
+          </div>
+
+          {/* CTA Button - Desktop */}
           <Link
             to={primaryCta.href}
-            className="h-20 flex items-center justify-center px-8 bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-[length:200%_100%] text-gray-900 font-semibold text-sm hover:bg-[position:100%_0] transition-all duration-500 animate-scale-in shadow-lg hover:shadow-teal-400/50"
+            className="hidden md:flex h-20 items-center justify-center px-8 bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-[length:200%_100%] text-gray-900 font-semibold text-sm hover:bg-[position:100%_0] transition-all duration-500 animate-scale-in shadow-lg hover:shadow-teal-400/50"
             style={{ animationDelay: "0.4s" }}
           >
             {primaryCta.label}
           </Link>
         </div>
 
-        {/* 📱 Mobile Menu Button */}
+        {/* 📱 Mobile/Tablet Menu Button */}
         <button
-          onClick={() => setIsMenuOpen((v) => !v)}
+          onClick={() => setIsMobileMenuOpen((v) => !v)}
           className="md:hidden text-muted-foreground hover:text-foreground transition-colors"
           aria-label="Toggle menu"
-          aria-expanded={isMenuOpen}
-          aria-controls={panelId}
+          aria-expanded={isMobileMenuOpen}
         >
-          {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </nav>
 
-      {/* 📱 Mobile Navigation Panel */}
-      {isMenuOpen && (
-        <div id={panelId} className="border-t border-border bg-background md:hidden animate-fade-in">
+      {/* 📱 Mobile/Tablet Navigation Panel */}
+      {isMobileMenuOpen && (
+        <div className="border-t border-border bg-background md:hidden animate-fade-in">
           <div className="container flex flex-col gap-4 py-4">
             {/* Home Link */}
-            {navLinks.map(
-              (link) =>
-                link.to === "/" && (
-                  <Link
-                    key={link.to}
-                    to={link.to}
-                    onClick={() => setIsMenuOpen(false)}
-                    className={`text-sm font-medium transition-colors ${
-                      isActive(link.to) ? "text-foreground" : "text-muted-foreground hover:text-foreground"
-                    }`}
-                  >
-                    {link.label}
-                  </Link>
-                ),
-            )}
+            <Link
+              to="/"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="text-sm font-normal text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Home
+            </Link>
 
             {/* Mobile Products Section */}
             <div className="space-y-2">
-              <div className="text-sm font-medium text-foreground px-2">Products</div>
+              <div className="text-sm font-medium text-foreground">Products</div>
               <div className="pl-4 space-y-2">
+                {categories.map((category) => {
+                  const categorySlug = category
+                    .toLowerCase()
+                    .replace(/\s+&\s+/g, "-")
+                    .replace(/\s+/g, "-");
+                  return (
+                    <Link
+                      key={category}
+                      to={`/products/${categorySlug}`}
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className="block text-sm font-normal text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                      {category}
+                    </Link>
+                  );
+                })}
                 <Link
                   to="/products"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="block text-sm font-semibold text-foreground hover:text-foreground"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="block text-sm font-normal text-primary hover:text-primary/80 transition-colors"
                 >
-                  All Products
-                </Link>
-                <Link
-                  to="/products/cloud"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="block text-sm text-muted-foreground hover:text-foreground"
-                >
-                  Cloud & Infrastructure
-                </Link>
-                <Link
-                  to="/products/security"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="block text-sm text-muted-foreground hover:text-foreground"
-                >
-                  Security Solutions
-                </Link>
-                <Link
-                  to="/products/finance"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="block text-sm text-muted-foreground hover:text-foreground"
-                >
-                  Finance & Accounting
-                </Link>
-                <Link
-                  to="/products/it"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="block text-sm text-muted-foreground hover:text-foreground"
-                >
-                  IT & Productivity
-                </Link>
-                <Link
-                  to="/products/crm"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="block text-sm text-muted-foreground hover:text-foreground"
-                >
-                  CRM & Sales
-                </Link>
-                <Link
-                  to="/products/ecommerce"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="block text-sm text-muted-foreground hover:text-foreground"
-                >
-                  E-commerce & Marketing
-                </Link>
-                <Link
-                  to="/products/hr"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="block text-sm text-gray-600 hover:text-gray-900"
-                >
-                  HR & People
+                  View All Products →
                 </Link>
               </div>
             </div>
 
-            {/* Mobile FAQ Section */}
-            <div className="space-y-2">
-              <div className="text-sm font-medium text-gray-900 px-2">FAQ</div>
-              <div className="pl-4 space-y-2">
-                <Link
-                  to="/faq/general"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="block text-sm text-gray-600 hover:text-gray-900"
-                >
-                  General Questions
-                </Link>
-                <Link
-                  to="/faq/pricing"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="block text-sm text-gray-600 hover:text-gray-900"
-                >
-                  Pricing & Billing
-                </Link>
-                <Link
-                  to="/faq/onboarding"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="block text-sm text-gray-600 hover:text-gray-900"
-                >
-                  Onboarding & Implementation
-                </Link>
-                <Link
-                  to="/faq/security"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="block text-sm text-gray-600 hover:text-gray-900"
-                >
-                  Security & Compliance
-                </Link>
-                <Link
-                  to="/faq/support"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="block text-sm text-gray-600 hover:text-gray-900"
-                >
-                  Support & SLA
-                </Link>
-                <Link
-                  to="/faq/technical"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="block text-sm text-gray-600 hover:text-gray-900"
-                >
-                  Technical Requirements
-                </Link>
-                <div className="pt-2">
-                  <div className="text-xs font-semibold text-gray-900 px-2 mb-1">Product Category FAQs</div>
-                  <div className="pl-4 space-y-1">
-                    <Link
-                      to="/faq/products/cloud"
-                      onClick={() => setIsMenuOpen(false)}
-                      className="block text-sm text-gray-600 hover:text-gray-900"
-                    >
-                      Cloud & Infrastructure
-                    </Link>
-                    <Link
-                      to="/faq/products/security"
-                      onClick={() => setIsMenuOpen(false)}
-                      className="block text-sm text-gray-600 hover:text-gray-900"
-                    >
-                      Security Solutions
-                    </Link>
-                    <Link
-                      to="/faq/products/finance"
-                      onClick={() => setIsMenuOpen(false)}
-                      className="block text-sm text-gray-600 hover:text-gray-900"
-                    >
-                      Finance & Accounting
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
+            {/* Contact Link */}
+            <Link
+              to="/contact"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="text-sm font-normal text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Contact
+            </Link>
 
-            {/* Mobile Contact Section */}
-            <div className="space-y-2">
-              <div className="text-sm font-medium text-gray-900 px-2">Contact</div>
-              <div className="pl-4 space-y-2">
-                <Link
-                  to="/contact"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="block text-sm text-gray-600 hover:text-gray-900"
-                >
-                  Contact us
-                </Link>
-                <Link
-                  to="/contact/support"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="block text-sm text-gray-600 hover:text-gray-900"
-                >
-                  Support information
-                </Link>
-                <Link
-                  to="/contact/sales"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="block text-sm text-gray-600 hover:text-gray-900"
-                >
-                  Sales inquiries
-                </Link>
-                <Link
-                  to="/contact/partners"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="block text-sm text-gray-600 hover:text-gray-900"
-                >
-                  Partner inquiries
-                </Link>
-                <Link
-                  to="/contact/locations"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="block text-sm text-gray-600 hover:text-gray-900"
-                >
-                  Our locations
-                </Link>
-              </div>
-            </div>
-
-            <Button asChild className="w-full mt-2 bg-gray-900/75 text-white hover:bg-gray-900/90">
-              <Link to={primaryCta.href} onClick={() => setIsMenuOpen(false)}>
-                {primaryCta.label}
-              </Link>
-            </Button>
+            {/* Mobile CTA */}
+            <Link
+              to={primaryCta.href}
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="mt-4 px-6 py-3 bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 text-gray-900 font-semibold text-sm text-center rounded-md hover:shadow-lg transition-all"
+            >
+              {primaryCta.label}
+            </Link>
           </div>
         </div>
       )}
