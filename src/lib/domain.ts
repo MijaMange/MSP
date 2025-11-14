@@ -7,6 +7,7 @@
 
 const ENABLE_SWITCHER = import.meta.env.VITE_ENABLE_SWITCHER === 'true';
 const ALLOW_QUERY_DOMAIN = import.meta.env.VITE_ALLOW_QUERY_DOMAIN !== 'false';
+const FALLBACK_DOMAIN = (import.meta.env.VITE_DEFAULT_DOMAIN_DEV as string) || 'denverinfra.com';
 
 /**
  * Check if we're on a preview/dev environment
@@ -32,24 +33,32 @@ function isPreviewHost(): boolean {
  */
 export function getActiveDomain(): string {
   if (typeof window === 'undefined') {
-    return 'denverinfra.com';
+    return FALLBACK_DOMAIN;
   }
 
   const hostname = window.location.hostname;
   const isPreview = isPreviewHost();
-  
-  // In preview with query domain support
-  if (isPreview && ALLOW_QUERY_DOMAIN) {
-    const params = new URLSearchParams(window.location.search);
-    const queryDomain = params.get('domain');
-    if (queryDomain && queryDomain.trim()) {
-      return queryDomain.trim();
+
+  // In preview environments (lovable*, vercel, localhost), prefer explicit domain hints
+  if (isPreview) {
+    // 1) URL override when allowed
+    if (ALLOW_QUERY_DOMAIN) {
+      const params = new URLSearchParams(window.location.search);
+      const queryDomain = params.get('domain');
+      if (queryDomain && queryDomain.trim()) {
+        return queryDomain.trim();
+      }
     }
-    // Default to denverinfra.com in preview
-    return 'denverinfra.com';
+    // 2) Persisted selection
+    try {
+      const persisted = localStorage.getItem('selectedDomain');
+      if (persisted && persisted.trim()) return persisted.trim();
+    } catch {}
+    // 3) Fallback to configured default
+    return FALLBACK_DOMAIN;
   }
 
-  // Production: always return actual hostname
+  // Production custom domains
   return hostname;
 }
 
