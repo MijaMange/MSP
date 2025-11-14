@@ -9,10 +9,12 @@ type CornerDockProps = {
 };
 
 export default function CornerDock({ api, domain }: CornerDockProps) {
-  const showDevTools = shouldShowDevTools();
+  // Temporarily disabled for production preview
+  const showDevTools = false; // shouldShowDevTools();
   
   return (
     <div className="fixed bottom-4 right-4 z-[70] flex flex-col items-end gap-3">
+      {/* Temporarily disabled for clean production preview
       {showDevTools && (
         <>
           <div className="relative">
@@ -26,6 +28,7 @@ export default function CornerDock({ api, domain }: CornerDockProps) {
       <div className="relative">
         <ThemeSwitcher />
       </div>
+      */}
     </div>
   );
 }
