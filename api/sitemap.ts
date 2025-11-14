@@ -1,5 +1,7 @@
-import { VercelRequest, VercelResponse } from '@vercel/node';
+import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { createClient } from '@supabase/supabase-js';
+
+export const config = { runtime: 'nodejs20.x' };
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   try {
