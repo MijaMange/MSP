@@ -285,6 +285,33 @@ const Index = () => {
               />
               <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/80" />
             </div>
+            
+            {/* Hero Text Overlay */}
+            <div className="absolute inset-0 flex items-center justify-center px-4">
+              <div className="text-center max-w-5xl">
+                <h1 
+                  className="text-5xl md:text-7xl lg:text-8xl font-bold text-white leading-tight"
+                  style={{
+                    textShadow: '0 0 1px rgba(0,0,0,0.8), 0 0 2px rgba(0,0,0,0.6), 1px 1px 3px rgba(0,0,0,0.4)',
+                    WebkitTextStroke: '0.5px rgba(0,0,0,0.3)'
+                  }}
+                >
+                  Enterprise Technology
+                  <br />
+                  <span className="bg-gradient-to-r from-teal-400 to-cyan-400 bg-clip-text text-transparent">
+                    Made Simple
+                  </span>
+                </h1>
+                <p 
+                  className="mt-6 text-xl md:text-2xl text-white/90 font-medium"
+                  style={{
+                    textShadow: '0 0 2px rgba(0,0,0,0.8), 1px 1px 3px rgba(0,0,0,0.5)'
+                  }}
+                >
+                  Your complete partner for cloud infrastructure and enterprise solutions
+                </p>
+              </div>
+            </div>
           </section>
         )}
 
