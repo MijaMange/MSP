@@ -6,7 +6,7 @@ import { CTASection } from "@/components/CTASection";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { CheckCircle2, Settings, MessageCircle, Star, Package } from "lucide-react";
 import { useSiteContent } from "@/lib/site-content";
-import { useProduct } from "@/hooks/useProducts";
+import { useProduct, useProducts } from "@/hooks/useProducts";
 import { getProductLogo } from "@/lib/productLogos";
 
 function generateProductSchema(product: { name: string; description: string; category: string }, brandName: string) {
@@ -28,6 +28,8 @@ const ProductPage = () => {
   const { data } = useSiteContent();
   const { product, loading, error } = useProduct(slug || '', data.site?.id);
 
+  const { products: allProducts } = useProducts({ siteId: data.site?.id });
+  
   const brandName = data.content?.site?.brand_name || 'Denver Infra';
   
   // Meta tags from product data
@@ -410,13 +412,25 @@ const ProductPage = () => {
                       </CardHeader>
                       <CardContent className="pt-4">
                         <div className="flex flex-wrap gap-2">
-                          {product.product_related.split(',').map((relSlug: string, index: number) => {
-                            const cleanSlug = relSlug.trim();
-                            const displayName = cleanSlug.split('-').map((word: string) => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+                          {product.product_related.split(',').map((rel: string, index: number) => {
+                            const raw = rel.trim();
+                            const normalized = raw
+                              .toLowerCase()
+                              .replace(/\s+&\s+/g, '-')
+                              .replace(/[^a-z0-9]+/g, '-')
+                              .replace(/^-+|-+$/g, '');
+
+                            const match = allProducts.find(
+                              (p) => p.slug === normalized || p.name?.toLowerCase() === raw.toLowerCase()
+                            );
+
+                            const destSlug = match?.slug || normalized;
+                            const displayName = match?.name || raw.split('-').map((w: string) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+
                             return (
                               <Link
                                 key={index}
-                                to={`/product/${cleanSlug}`}
+                                to={`/product/${destSlug}`}
                                 className="px-3 py-1 rounded-full bg-blue-400/10 border border-blue-400/20 text-sm text-foreground hover:bg-blue-400/20 transition-colors"
                               >
                                 {displayName}
