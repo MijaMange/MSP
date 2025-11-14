@@ -290,9 +290,9 @@ const Index = () => {
             <div className="absolute inset-0 flex items-center px-4 md:px-12 lg:px-24">
               <div className="max-w-4xl">
                 <h1 
-                  className="text-5xl md:text-7xl lg:text-8xl text-white leading-tight animate-fade-in"
+                  className="text-5xl md:text-7xl lg:text-8xl text-white leading-tight"
                   style={{
-                    animation: 'slideInLeft 1s ease-out'
+                    animation: 'slideInLeft 1.2s cubic-bezier(0.16, 1, 0.3, 1)'
                   }}
                 >
                   {siteData?.content?.site?.hero_title ? (
@@ -311,7 +311,7 @@ const Index = () => {
                 <p 
                   className="mt-6 text-lg md:text-xl text-white/90"
                   style={{
-                    animation: 'slideInRight 1s ease-out 0.2s backwards'
+                    animation: 'slideInRight 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards'
                   }}
                 >
                   {siteData?.content?.site?.hero_subtitle || 'Your complete partner for cloud infrastructure and enterprise solutions'}
