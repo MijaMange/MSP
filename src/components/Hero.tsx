@@ -111,10 +111,10 @@ export const Hero = ({
         </div>
       )}
 
-      {/* 🔥 WATERMARK HAR TAGITS BORT HÄR — INGET MER 🔥 */}
+      {/* 🔥 WATERMARK BORTTAGET — ENDAST DET 🔥 */}
 
       <div className="container relative z-10">
-        <div className="mx-auto max-w-3xl text-center -mt-8 md:-mt-10">
+        <div className="mx-auto max-w-3xl text-center -mt-20 md:-mt-24">
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 backdrop-blur-sm px-4 py-2 text-sm font-medium shadow-sm text-white">
             <Shield size={16} />
             Trusted by 500+ Businesses
