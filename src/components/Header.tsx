@@ -419,12 +419,6 @@ export const Header = ({ nav, cta, logoUrl, tenantName }: HeaderProps) => {
             </NavigationMenuList>
           </NavigationMenu>
 
-          {/* Vertical animated line on the right of CTA */}
-          <div
-            className="absolute right-0 top-0 bottom-0 w-[1px] bg-gradient-to-b from-transparent via-primary to-transparent bg-[length:100%_200%] animate-border-pulse"
-            style={{ animationDelay: "1.5s" }}
-          />
-
           <Link
             to={primaryCta.href}
             className="h-20 flex items-center justify-center px-8 bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 bg-[length:200%_100%] text-gray-900 font-semibold text-sm hover:bg-[position:100%_0] transition-all duration-500 animate-scale-in shadow-lg hover:shadow-teal-400/50"
