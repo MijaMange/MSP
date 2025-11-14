@@ -319,30 +319,32 @@ const Index = () => {
             </div>
             
             {/* Subtitle and CTA at bottom - moved up more */}
-            <div className="absolute inset-x-0 bottom-0 pb-12 px-4 md:px-12 lg:px-24" style={{ transform: 'translateY(-100px)' }}>
-              <div className="max-w-4xl group cursor-default">
-                <p 
-                  className="text-lg md:text-xl text-white font-heading mb-6 transition-transform duration-500 group-hover:translate-x-2"
-                  style={{
-                    animation: 'slideInRight 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards',
-                    fontWeight: 500
-                  }}
-                >
-                  {siteData?.content?.site?.hero_subtitle || 'Your complete partner for cloud infrastructure and enterprise solutions'}
-                </p>
-                
-                <a 
-                  href="/products"
-                  className="inline-flex items-center gap-2 bg-black text-white px-8 py-4 rounded-lg font-medium hover:bg-black/90 transition-all hover:gap-3 group"
-                  style={{
-                    animation: 'slideInRight 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.5s backwards'
-                  }}
-                >
-                  Go Explore
-                  <svg className="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
-                </a>
+            <div className="absolute inset-x-0 bottom-0 pb-12" style={{ transform: 'translateY(-100px)' }}>
+              <div className="container">
+                <div className="max-w-4xl group cursor-default">
+                  <p 
+                    className="text-lg md:text-xl text-white font-heading mb-6 transition-transform duration-500 group-hover:translate-x-2"
+                    style={{
+                      animation: 'slideInRight 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards',
+                      fontWeight: 500
+                    }}
+                  >
+                    {siteData?.content?.site?.hero_subtitle || 'Your complete partner for cloud infrastructure and enterprise solutions'}
+                  </p>
+                  
+                  <a 
+                    href="/products"
+                    className="inline-flex items-center gap-2 bg-black text-white px-8 py-4 rounded-lg font-medium hover:bg-black/90 transition-all hover:gap-3 group"
+                    style={{
+                      animation: 'slideInRight 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.5s backwards'
+                    }}
+                  >
+                    Go Explore
+                    <svg className="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                  </a>
+                </div>
               </div>
             </div>
           </section>
@@ -356,7 +358,7 @@ const Index = () => {
         )}
 
         {/* Denver Infra Information Section */}
-        {siteData?.content?.info_section && (() => {
+        {siteData?.site?.domain !== 'denverinfra.com' && siteData?.content?.info_section && (() => {
           const info = siteData.content.info_section;
           const getIconSvg = (iconType: string) => {
             switch(iconType) {
