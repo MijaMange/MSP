@@ -46,81 +46,9 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
         console.log('🌐 Loading site content for domain:', domain);
         const defaultStoragePath = `brand-assets/${domain}/logo.svg`;
 
-        // Try API first
-        try {
-          const loaded = await loadContent(domain);
-          console.log('✅ Loaded content from API');
-
-          const normalizePath = (p?: string) => {
-            if (!p) return p;
-            if (p.startsWith('http')) return p;
-            return p.startsWith('/') ? p : `/${p}`;
-          };
-
-          const brandName = (loaded.content?.settings?.brandName
-            || loaded.content?.header?.brandName
-            || loaded.content?.site?.brand_name) as string | undefined;
-
-          const rawLogoUrlInput = (loaded.content?.settings?.logoUrl
-            || loaded.content?.header?.logoUrl
-            || loaded.content?.site?.logo_url) as string | undefined;
-
-          // Use raw logo URL directly
-          const rawLogoUrl = rawLogoUrlInput;
-
-          let logoUrl = isStoragePath(rawLogoUrl)
-            ? toPublicUrl(rawLogoUrl)
-            : normalizePath(rawLogoUrl);
-          if (!logoUrl) {
-            logoUrl = toPublicUrl(defaultStoragePath);
-          }
-
-
-          console.log('🧪 Logo resolve (API)', { domain, rawLogoUrlInput, rawLogoUrl, logoUrl, defaultStoragePath });
-          // Apply theme if present
-          const colors = loaded.content?.theme?.colors as Record<string, string> | undefined;
-          if (colors) {
-            Object.entries(colors).forEach(([key, value]) => {
-              document.documentElement.style.setProperty(`--${key}`, value);
-            });
-          }
-
-          try {
-            if (brandName) localStorage.setItem('tenantName', brandName);
-            if (logoUrl) localStorage.setItem('logoUrl', logoUrl);
-          } catch {}
-
-          // If API didn't include info_section, fetch it from DB
-          let infoSectionData = loaded.content?.info_section as any;
-          if (!infoSectionData && (loaded.site as Site | null)?.id) {
-            try {
-              const infoEntry = await getEntry((loaded.site as Site).id, 'info_section', 'home_about');
-              infoSectionData = infoEntry?.data;
-            } catch {}
-          }
-
-          setData({
-            site: loaded.site as Site,
-            content: {
-              site: {
-                brand_name: brandName,
-                logo_url: logoUrl,
-              },
-              header: loaded.content?.header,
-              hero: loaded.content?.hero,
-              footer: loaded.content?.footer,
-              settings: loaded.content?.settings,
-              theme: loaded.content?.theme,
-              info_section: infoSectionData,
-            },
-            loading: false,
-          });
-          return; // done
-        } catch (apiErr) {
-          console.warn('⚠️ API content load failed, falling back to DB:', apiErr);
-        }
-
-        // Fallback: DB (existing behavior)
+        // Load directly from Supabase database
+        console.log('📦 Loading content directly from Supabase database');
+        
         const site = await fetchCurrentSite(domain);
         if (!site) {
           console.warn('⚠️ No site found for domain:', domain);
