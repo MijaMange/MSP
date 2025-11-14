@@ -65,10 +65,8 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
             || loaded.content?.header?.logoUrl
             || loaded.content?.site?.logo_url) as string | undefined;
 
-          // Ignore invalid logo paths
-          const rawLogoUrl = rawLogoUrlInput && (/stronglink-logo\.svg$/i.test(String(rawLogoUrlInput).trim()) || String(rawLogoUrlInput).trim() === '""')
-            ? undefined
-            : rawLogoUrlInput;
+          // Use raw logo URL directly
+          const rawLogoUrl = rawLogoUrlInput;
 
           let logoUrl = isStoragePath(rawLogoUrl)
             ? toPublicUrl(rawLogoUrl)

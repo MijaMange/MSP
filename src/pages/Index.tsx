@@ -2,8 +2,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import heroTechAnimated from "@/assets/hero-tech-animated.jpg";
-import heroSoft3 from "@/assets/hero-soft-3.jpg";
-import enterpriseTechCenter from "@/assets/enterprise-tech-center.png";
 import { Particles3D } from "@/components/Particles3D";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
@@ -12,8 +10,6 @@ import { ServiceCard } from "@/components/ServiceCard";
 import { Testimonial } from "@/components/Testimonial";
 import { BannerCarousel } from "@/components/BannerCarousel";
 import { SiteNotFound } from "@/components/SiteNotFound";
-// Removed unused imports: getServices, getTestimonials, Service, TestimonialType
-import { config } from "@/config";
 import { applyTheme } from "@/lib/applyTheme";
 import { useContent } from "@/hooks/useContent";
 import PartnerPromoBanner from "@/components/PartnerPromoBanner";

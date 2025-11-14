@@ -30,7 +30,7 @@ const ProductPage = () => {
 
   const { products: allProducts } = useProducts({ siteId: data.site?.id });
   
-  const brandName = data.content?.site?.brand_name || 'Denver Infra';
+  const brandName = data.content?.site?.brand_name || data.content?.header?.brandName || 'Denver Infra';
   
   // Meta tags from product data
   const metaTitle = product?.meta_title || (product ? `${product.name} | ${brandName}` : brandName);
