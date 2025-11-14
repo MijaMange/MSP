@@ -1,5 +1,5 @@
--- Update Denver Infra info section and add hero text to content
--- First, update info_section
+-- Update Denver Infra info section and add hero text to settings
+-- First, update info_section title and description
 UPDATE entries
 SET data = jsonb_set(
   jsonb_set(
@@ -15,11 +15,11 @@ WHERE kind = 'info_section'
     SELECT id FROM sites WHERE domain = 'denverinfra.com'
   );
 
--- Then, add hero text fields to site content if they don't exist
+-- Then, add hero text fields to settings entry
 UPDATE entries
-SET content = jsonb_set(
+SET data = jsonb_set(
   jsonb_set(
-    COALESCE(content, '{}'::jsonb),
+    COALESCE(data, '{}'::jsonb),
     '{hero_title}',
     '"Technology made simple"',
     true
@@ -28,7 +28,8 @@ SET content = jsonb_set(
   '"Your complete partner for cloud infrastructure and enterprise solutions"',
   true
 )
-WHERE kind = 'site'
+WHERE kind = 'settings'
+  AND slug = 'default'
   AND site_id IN (
     SELECT id FROM sites WHERE domain = 'denverinfra.com'
   );
