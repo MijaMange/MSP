@@ -174,11 +174,12 @@ const ProductPage = () => {
                     {/* Trust Icons at bottom */}
                     {product.product_icons && (
                       <div className="mt-8 pt-6 border-t border-border/30">
-                        <div className="flex flex-wrap justify-center gap-4">
+                        <div className="flex flex-wrap justify-center gap-3">
                           {(Array.isArray(product.product_icons) ? product.product_icons : JSON.parse(product.product_icons)).map((icon: string, index: number) => (
-                            <span key={index} className="text-xs font-medium text-muted-foreground/70 bg-background/50 px-3 py-1.5 rounded-full border border-border/30">
-                              {icon}
-                            </span>
+                            <div key={index} className="flex items-center gap-2 bg-gradient-to-r from-primary/10 to-primary/5 px-4 py-2.5 rounded-lg border border-primary/20 shadow-sm">
+                              <CheckCircle2 className="w-4 h-4 text-primary" />
+                              <span className="text-sm font-semibold text-foreground">{icon}</span>
+                            </div>
                           ))}
                         </div>
                       </div>
