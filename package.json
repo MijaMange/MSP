@@ -9,7 +9,7 @@
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
-    "prebuild": "node scripts/export-content.mjs",
+    // "prebuild": "node scripts/export-content.mjs",
     "export:content": "node scripts/export-content.mjs"
   },
   "dependencies": {
