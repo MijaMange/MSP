@@ -274,25 +274,36 @@ const Index = () => {
         {siteData?.site?.domain === 'denverinfra.com' && (
           <section className="bg-background py-8">
             <div className="container mx-auto px-4 md:px-12 lg:px-24">
-              <h1 
-                className="text-5xl md:text-7xl lg:text-8xl text-foreground leading-[0.95] font-light tracking-tight"
-                style={{
-                  animation: 'slideInLeft 1.2s cubic-bezier(0.16, 1, 0.3, 1)'
-                }}
-              >
-                {siteData?.content?.site?.hero_title ? (
-                  <>
-                    {siteData.content.site.hero_title.split(' ').slice(0, -1).join(' ')}<br/>
-                    <span className="font-normal">
-                      {siteData.content.site.hero_title.split(' ').slice(-1)[0]}
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    Technology made<br/><span className="font-normal">simple</span>
-                  </>
-                )}
-              </h1>
+              <div className="group cursor-default">
+                <h1 
+                  className="text-5xl md:text-7xl lg:text-8xl text-foreground leading-[0.95] font-light tracking-tight transition-transform duration-500"
+                  style={{
+                    animation: 'slideInLeft 1.2s cubic-bezier(0.16, 1, 0.3, 1)'
+                  }}
+                >
+                  {siteData?.content?.site?.hero_title ? (
+                    <>
+                      <span className="inline-block group-hover:-translate-x-4 transition-transform duration-500">
+                        {siteData.content.site.hero_title.split(' ').slice(0, -1).join(' ')}
+                      </span>
+                      <br/>
+                      <span className="font-normal inline-block group-hover:translate-x-4 transition-transform duration-500">
+                        {siteData.content.site.hero_title.split(' ').slice(-1)[0]}
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <span className="inline-block group-hover:-translate-x-4 transition-transform duration-500">
+                        Technology made
+                      </span>
+                      <br/>
+                      <span className="font-normal inline-block group-hover:translate-x-4 transition-transform duration-500">
+                        simple
+                      </span>
+                    </>
+                  )}
+                </h1>
+              </div>
             </div>
           </section>
         )}
