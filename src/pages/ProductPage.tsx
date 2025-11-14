@@ -189,62 +189,62 @@ const ProductPage = () => {
               </div>
             )}
             
+            {/* Video Card - Full Width */}
+            {product.product_video && (
+              <div className="max-w-7xl mx-auto mb-8">
+                <Card className="overflow-hidden border-2 shadow-xl">
+                  <CardContent className="p-0">
+                    <div className="relative w-full" style={{ paddingBottom: '56.25%' }}>
+                      <iframe
+                        className="absolute top-0 left-0 w-full h-full"
+                        src={(() => {
+                          const videoUrl = product.product_video;
+                          let embedUrl = videoUrl;
+                          
+                          // If already an embed URL, use it
+                          if (videoUrl.includes('youtube.com/embed/') || videoUrl.includes('wistia.net/embed/iframe/')) {
+                            embedUrl = videoUrl;
+                          }
+                          // If it's a Wistia ID (alphanumeric string)
+                          else if (/^[a-z0-9]+$/i.test(videoUrl)) {
+                            embedUrl = `https://fast.wistia.net/embed/iframe/${videoUrl}`;
+                          }
+                          // If it's a YouTube watch URL
+                          else if (videoUrl.includes('youtube.com/watch')) {
+                            const videoId = new URL(videoUrl).searchParams.get('v');
+                            embedUrl = `https://www.youtube.com/embed/${videoId}`;
+                          }
+                          // If it's a youtu.be short URL
+                          else if (videoUrl.includes('youtu.be/')) {
+                            const videoId = videoUrl.split('youtu.be/')[1].split('?')[0];
+                            embedUrl = `https://www.youtube.com/embed/${videoId}`;
+                          }
+                          
+                          // Add autoplay and other params for both YouTube and Wistia
+                          if (embedUrl.includes('youtube.com/embed/')) {
+                            // Use youtube-nocookie domain and hide branding
+                            embedUrl = embedUrl.replace('youtube.com', 'youtube-nocookie.com');
+                            const videoId = embedUrl.split('/embed/')[1].split('?')[0];
+                            return `${embedUrl}?autoplay=1&mute=1&loop=1&controls=0&modestbranding=1&showinfo=0&rel=0&iv_load_policy=3&disablekb=1&fs=0&playlist=${videoId}`;
+                          } else if (embedUrl.includes('wistia.net/embed/iframe/')) {
+                            return `${embedUrl}?autoPlay=true&controlsVisibleOnLoad=false&playerColor=00a7e1&silentAutoPlay=true`;
+                          }
+                          
+                          return embedUrl;
+                        })()}
+                        title="Product video"
+                        frameBorder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                      />
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            )}
+            
             <div className="max-w-7xl mx-auto">
               <div className="columns-1 md:columns-2 gap-8">
-                
-                {/* Video Card */}
-{product.product_video && (
-                  <Card className="mb-8 break-inside-avoid overflow-hidden border-2 shadow-xl">
-                    <CardContent className="p-0">
-                      <div className="relative w-full" style={{ paddingBottom: '56.25%' }}>
-                        <iframe
-                          className="absolute top-0 left-0 w-full h-full"
-                          src={(() => {
-                            const videoUrl = product.product_video;
-                            let embedUrl = videoUrl;
-                            
-                            // If already an embed URL, use it
-                            if (videoUrl.includes('youtube.com/embed/') || videoUrl.includes('wistia.net/embed/iframe/')) {
-                              embedUrl = videoUrl;
-                            }
-                            // If it's a Wistia ID (alphanumeric string)
-                            else if (/^[a-z0-9]+$/i.test(videoUrl)) {
-                              embedUrl = `https://fast.wistia.net/embed/iframe/${videoUrl}`;
-                            }
-                            // If it's a YouTube watch URL
-                            else if (videoUrl.includes('youtube.com/watch')) {
-                              const videoId = new URL(videoUrl).searchParams.get('v');
-                              embedUrl = `https://www.youtube.com/embed/${videoId}`;
-                            }
-                            // If it's a youtu.be short URL
-                            else if (videoUrl.includes('youtu.be/')) {
-                              const videoId = videoUrl.split('youtu.be/')[1].split('?')[0];
-                              embedUrl = `https://www.youtube.com/embed/${videoId}`;
-                            }
-                            
-                            // Add autoplay and other params for both YouTube and Wistia
-                            if (embedUrl.includes('youtube.com/embed/')) {
-                              // Use youtube-nocookie domain and hide branding
-                              embedUrl = embedUrl.replace('youtube.com', 'youtube-nocookie.com');
-                              const videoId = embedUrl.split('/embed/')[1].split('?')[0];
-                              return `${embedUrl}?autoplay=1&mute=1&loop=1&controls=0&modestbranding=1&showinfo=0&rel=0&iv_load_policy=3&disablekb=1&fs=0&playlist=${videoId}`;
-                            } else if (embedUrl.includes('wistia.net/embed/iframe/')) {
-                              return `${embedUrl}?autoPlay=true&controlsVisibleOnLoad=false&playerColor=00a7e1&silentAutoPlay=true`;
-                            }
-                            
-                            return embedUrl;
-                          })()}
-                          title="Product video"
-                          frameBorder="0"
-                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                          allowFullScreen
-                        />
-                      </div>
-                    </CardContent>
-                  </Card>
-                )}
-
-                
                 {/* Product Highlights Card */}
                 {Array.isArray(product.product_highlights) && product.product_highlights.length > 0 && (
                   <Card className="mb-8 break-inside-avoid relative overflow-hidden border-2 border-teal-400/30 bg-gradient-to-br from-teal-400/5 via-background to-cyan-400/5 hover:shadow-xl hover:shadow-teal-400/10 transition-all duration-300 hover:-translate-y-1">
