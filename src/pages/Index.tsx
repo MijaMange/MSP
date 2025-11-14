@@ -273,7 +273,7 @@ const Index = () => {
         {/* Hero Title Above Image - Only for Denver Infra */}
         {siteData?.site?.domain === 'denverinfra.com' && (
           <section className="bg-background py-8">
-            <div className="container mx-auto px-4 md:px-12 lg:px-24">
+            <div className="container mx-auto">
               <div className="group cursor-default">
                 <h1 
                   className="text-5xl md:text-7xl lg:text-8xl text-foreground leading-[0.95] font-light tracking-tight transition-transform duration-500"

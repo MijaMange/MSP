@@ -211,8 +211,8 @@ export const Header = ({
                     </a>
                     <ChevronDown className="ml-1 h-3 w-3 inline-block transition-transform duration-200 group-data-[state=open]:rotate-180" />
                   </NavigationMenuTrigger>
-                  <NavigationMenuContent>
-                    <div className="w-[600px] p-6 bg-card border border-border rounded-lg shadow-lg">
+                   <NavigationMenuContent className="left-0">
+                    <div className="w-[600px] max-w-[90vw] p-6 bg-card border border-border rounded-lg shadow-lg">
                       <div className="grid grid-cols-3 gap-6">
                         {categories.map((category) => {
                           const categoryProducts = allProducts.filter(p => p.category === category);
@@ -247,21 +247,6 @@ export const Header = ({
               </NavigationMenuList>
             </NavigationMenu>
             
-            {navFiltered.map((link) => (
-              <div key={link.to} className="flex items-center gap-1">
-                <span className="text-muted-foreground px-1">/</span>
-                <a
-                  href={link.to}
-                  className={`text-sm font-light transition-all duration-200 px-4 hover:-translate-y-0.5 relative group ${
-                    isActive(link.to) ? "text-foreground font-normal" : "text-muted-foreground hover:text-foreground"
-                  }`}
-                  aria-current={isActive(link.to) ? "page" : undefined}
-                >
-                  {link.label}
-                  <span className="absolute top-[-1px] left-1/2 -translate-x-1/2 w-[60%] h-[1px] bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
-                </a>
-              </div>
-            ))}
           </nav>
         </div>
 
