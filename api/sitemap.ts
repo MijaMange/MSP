@@ -1,9 +1,7 @@
-// @ts-nocheck
-/// <reference types="node" />
+import { VercelRequest, VercelResponse } from '@vercel/node';
 import { createClient } from '@supabase/supabase-js';
 
-
-export default async function handler(req: any, res: any) {
+export default async function handler(req: VercelRequest, res: VercelResponse) {
   try {
     const host = req.headers.host || 'denverinfra.com';
     const protocol = host.includes('localhost') ? 'http' : 'https';
