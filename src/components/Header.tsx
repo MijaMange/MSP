@@ -138,11 +138,11 @@ export const Header = ({
         <div className="absolute top-0 left-1/4 w-96 h-96 bg-purple-500/40 rounded-full blur-3xl animate-[aurora-drift_20s_ease-in-out_infinite]" />
         <div className="absolute top-0 right-1/3 w-80 h-80 bg-pink-500/35 rounded-full blur-3xl animate-[aurora-drift_25s_ease-in-out_infinite_reverse]" style={{ animationDelay: '-8s' }} />
       </div>
-      <nav className="container flex h-20 items-center justify-between animate-fade-in relative z-10">
+      <nav className="container flex h-24 items-center justify-between animate-fade-in relative z-10">
         
         {/* Logo + Brand Name + Nav Links */}
         <div className="flex items-center gap-8">
-          <Link to="/" className="flex items-center gap-3 group animate-slide-in-right pl-6 pr-4 h-20" style={{ animationDelay: '0.1s' }}>
+          <Link to="/" className="flex items-center gap-3 group animate-slide-in-right pl-6 pr-4 h-24" style={{ animationDelay: '0.1s' }}>
             <img
               key={logoImage}
               src={logoImage}
@@ -196,7 +196,7 @@ export const Header = ({
                     <ChevronDown className="ml-1 h-3 w-3 inline-block transition-transform duration-200 group-data-[state=open]:rotate-180" />
                   </NavigationMenuTrigger>
                   <NavigationMenuContent>
-                    <div className="w-[600px] p-6">
+                    <div className="w-[600px] p-6 bg-card border border-border rounded-lg shadow-lg">
                       <div className="grid grid-cols-3 gap-6">
                         {categories.map((category) => {
                           const categoryProducts = allProducts.filter(p => p.category === category);
