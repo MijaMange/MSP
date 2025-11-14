@@ -175,24 +175,32 @@ const Contact = () => {
       />
       
       <main className="flex-1">
-        {/* Hero Section */}
-        <section className="py-20 bg-gradient-to-br from-primary/10 via-background to-secondary/10">
-          <div className="container">
+        {/* Hero Section with background */}
+        <section className="relative py-20 overflow-hidden">
+          <div className="absolute inset-0 opacity-20">
+            <img 
+              src="/hero-tech-animated.jpg" 
+              alt="Technology Background"
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div className="absolute inset-0 bg-gradient-to-br from-slate-800/70 via-teal-900/70 to-slate-900/70" />
+          
+          <div className="container relative z-10">
             <div className="mx-auto max-w-3xl text-center">
-              <h1 className="mb-4 text-4xl font-bold tracking-tight md:text-5xl text-gray-900">
+              <h1 className="mb-6 text-4xl font-bold tracking-tight md:text-5xl text-white">
                 Get In Touch
               </h1>
-              <p className="text-lg text-gray-600">
+              <p className="text-xl text-white/90 leading-relaxed">
                 Ready to secure your business? Contact us for a free consultation.
               </p>
             </div>
           </div>
         </section>
 
-        {/* Contact Section */}
-        <section className="py-16 bg-background">
+        <section className="py-16 bg-white">
           <div className="container">
-            <div className="grid gap-8 lg:grid-cols-2">
+            <div className="grid gap-8 lg:grid-cols-2 max-w-6xl mx-auto">
               {/* Contact Form */}
               <Card className="border-2 border-teal-500/20 bg-gradient-to-br from-teal-500/5 to-cyan-500/5 hover:border-teal-500/30 transition-all duration-300">
                 <CardHeader>

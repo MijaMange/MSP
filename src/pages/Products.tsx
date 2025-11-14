@@ -135,25 +135,32 @@ const Products = () => {
       </Helmet>
       <Header />
       <main className="flex-1">
-        {/* Hero Section */}
-        <section className="bg-gradient-to-br from-primary/10 via-background to-background py-12">
-          <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto">
+        {/* Hero Section with background */}
+        <section className="relative py-20 overflow-hidden">
+          <div className="absolute inset-0 opacity-20">
+            <img 
+              src="/hero-tech-animated.jpg" 
+              alt="Technology Background"
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div className="absolute inset-0 bg-gradient-to-br from-slate-800/70 via-teal-900/70 to-slate-900/70" />
+          
+          <div className="container relative z-10">
+            <div className="max-w-4xl mx-auto text-center">
               {categoryContent?.breadcrumbs && (
                 <Breadcrumbs items={categoryContent.breadcrumbs} />
               )}
-              <div className="text-center">
-                <h1 className="text-4xl md:text-5xl font-bold mb-4">
-                  {selectedCategory !== "All" && categoryContent?.title 
-                    ? categoryContent.title 
-                    : "Our Products"}
-                </h1>
-                <p className="text-xl text-muted-foreground">
-                  {selectedCategory !== "All" && categoryContent?.intro 
-                    ? categoryContent.intro 
-                    : "Explore our comprehensive range of professional software solutions."}
-                </p>
-              </div>
+              <h1 className="text-4xl md:text-5xl font-bold mb-6 text-white">
+                {selectedCategory !== "All" && categoryContent?.title 
+                  ? categoryContent.title 
+                  : "Our Products"}
+              </h1>
+              <p className="text-xl text-white/90 leading-relaxed">
+                {selectedCategory !== "All" && categoryContent?.intro 
+                  ? categoryContent.intro 
+                  : "Explore our comprehensive range of professional software solutions."}
+              </p>
             </div>
           </div>
         </section>
@@ -164,27 +171,35 @@ const Products = () => {
             <div className="container mx-auto px-4">
               <div className="max-w-5xl mx-auto">
                 {showInfoSection ? (
-                  <Card className="border-2 shadow-xl bg-gradient-to-br from-card via-card to-primary/5 animate-fade-in relative">
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => setShowInfoSection(false)}
-                      className="absolute top-2 right-2 text-xs text-muted-foreground hover:text-foreground z-10"
-                    >
-                      Hide
-                    </Button>
-                    <CardContent className="p-4 pt-8">
+                <Card className="border-2 shadow-2xl bg-gradient-to-br from-card/95 via-card to-primary/5 animate-fade-in relative backdrop-blur-sm">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setShowInfoSection(false)}
+                    className="absolute top-4 right-4 text-sm text-muted-foreground hover:text-foreground z-10 font-medium"
+                  >
+                    Hide
+                  </Button>
+                  <CardHeader className="pb-4">
+                    <CardTitle className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                      Professional Software <span className="font-extrabold">Solutions</span> for Modern Businesses
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="grid md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
                       <div className="prose dark:prose-invert max-w-none">
-                        <div 
-                          className="text-foreground/90 leading-relaxed 
-                          [&>h2]:text-lg [&>h2]:font-bold [&>h2]:mb-2 [&>h2]:text-foreground
-                          [&>h3]:text-base [&>h3]:font-semibold [&>h3]:mt-3 [&>h3]:mb-1.5 [&>h3]:text-foreground/90
-                          [&>p]:mb-2 [&>p]:text-sm [&>p]:leading-relaxed [&>p]:text-muted-foreground
-                          [&>ul]:mb-3 [&>ul]:space-y-0.5
-                          [&>li]:text-xs [&>li]:leading-relaxed"
-                          dangerouslySetInnerHTML={{ __html: categoryContent.longDescription }} 
-                        />
+                        <p className="text-base leading-relaxed text-muted-foreground">
+                          We offer a comprehensive range of industry-leading software solutions covering all aspects of modern business operations. From cloud infrastructure and security solutions to financial systems and HR platforms – our portfolio helps businesses digitalize and streamline their processes.
+                        </p>
                       </div>
+                    </div>
+                    <div className="space-y-4">
+                      <div className="prose dark:prose-invert max-w-none">
+                        <p className="text-base leading-relaxed text-muted-foreground">
+                          Every product in our portfolio is carefully selected to meet high standards of functionality, security, and user-friendliness.
+                        </p>
+                      </div>
+                    </div>
                     </CardContent>
                   </Card>
                 ) : (

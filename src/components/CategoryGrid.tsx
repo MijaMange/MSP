@@ -95,7 +95,7 @@ export const CategoryGrid = () => {
   }
 
   return (
-    <section className="py-10 md:py-14 relative overflow-hidden">
+    <section className="py-10 md:py-14 relative overflow-hidden bg-white">
       {/* Hero-inspired background with teal tones */}
       <div className="absolute inset-0 bg-gradient-to-br from-slate-800 via-teal-900 to-slate-900 opacity-70" />
       <div className="absolute inset-0 bg-cover bg-center opacity-25" style={{ backgroundImage: `url(${heroTech})` }} />
@@ -108,8 +108,8 @@ export const CategoryGrid = () => {
           </h2>
         </div>
 
-        {/* Category Cards - kantiga, sammanhängande */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-0 max-w-6xl">
+        {/* Category Cards - centered content, not title */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-0 max-w-6xl mx-auto">
           {categories.map((category) => {
             const IconComponent = category.icon_name ? iconMap[category.icon_name.toLowerCase()] || ArrowRight : ArrowRight;
             
