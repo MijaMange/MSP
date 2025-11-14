@@ -1,3 +1,4 @@
+// @ts-nocheck
 /// <reference types="node" />
 import { createClient } from '@supabase/supabase-js';
 

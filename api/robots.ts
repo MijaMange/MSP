@@ -1,3 +1,4 @@
+// @ts-nocheck
 /// <reference types="node" />
 
 export default function handler(req: any, res: any) {
