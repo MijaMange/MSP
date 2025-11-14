@@ -3,8 +3,6 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { Helmet } from 'react-helmet';
-import Map, { Marker } from 'react-map-gl';
-import 'mapbox-gl/dist/mapbox-gl.css';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { Button } from '@/components/ui/button';
@@ -28,7 +26,6 @@ type FormData = z.infer<typeof formSchema>;
 
 const Contact = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [mapboxToken, setMapboxToken] = useState<string>('');
   const { data } = useSiteContent();
 
   const brandName = data.content?.site?.brand_name || data.content?.header?.brandName || 'Denver Infra';
@@ -280,51 +277,6 @@ const Contact = () => {
                 </Card>
               </div>
             </div>
-
-            {/* Google Maps Section */}
-            {contactInfo.address && (
-              <div className="max-w-6xl mx-auto mt-12">
-                <Card className="border border-white/20 bg-background/5 backdrop-blur-md shadow-2xl overflow-hidden">
-                  <CardContent className="p-0">
-                    <div className="h-[400px] w-full">
-                      {!mapboxToken ? (
-                        <div className="h-full flex items-center justify-center bg-background/20">
-                          <div className="text-center p-8 max-w-md">
-                            <MapPin className="h-12 w-12 text-white/50 mx-auto mb-4" />
-                            <p className="text-white/70 mb-4">Enter your Mapbox token to display the map</p>
-                            <Input
-                              type="text"
-                              placeholder="pk.eyJ1..."
-                              className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
-                              onChange={(e) => setMapboxToken(e.target.value)}
-                            />
-                            <p className="text-xs text-white/50 mt-2">
-                              Get your token at{' '}
-                              <a href="https://mapbox.com" target="_blank" rel="noopener noreferrer" className="underline hover:text-white">
-                                mapbox.com
-                              </a>
-                            </p>
-                          </div>
-                        </div>
-                      ) : (
-                        <Map
-                          mapboxAccessToken={mapboxToken}
-                          initialViewState={{
-                            longitude: -104.9903,
-                            latitude: 39.7392,
-                            zoom: 14
-                          }}
-                          style={{ width: '100%', height: '100%' }}
-                          mapStyle="mapbox://styles/mapbox/dark-v11"
-                        >
-                          <Marker longitude={-104.9903} latitude={39.7392} color="#14b8a6" />
-                        </Map>
-                      )}
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
-            )}
           </div>
         </section>
       </main>
