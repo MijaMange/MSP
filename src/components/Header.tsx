@@ -99,6 +99,7 @@ export const Header = ({
     || tenantName 
     || config.tenantName;
   
+  
   const rawLogo = [
     siteData?.content?.site?.logo_url,
     logoFromEntries,
@@ -110,11 +111,21 @@ export const Header = ({
   const logoImage = normalize(rawLogo) || '';
   console.log('🧪 Header logo', { rawLogo, logoImage, siteLogo: siteData?.content?.site?.logo_url, fromEntries: logoFromEntries, headerLogo: headerData?.logoUrl, storedLogoUrl, propLogo: logoUrl });
 
+  // Brand override for denverinfra.com
+  const displayBrandName = siteData?.site?.domain === 'denverinfra.com' ? 'DenverInfra' : brandName;
+
   const navLinks: NavItem[] =
     nav ?? [
       { to: "/", label: "Home" },
       { to: "/contact", label: "Contact" },
     ];
+
+  // Avoid duplicates: remove home and products from the generic list (we render them separately)
+  const navFiltered: NavItem[] = (navLinks || []).filter((l) => {
+    const path = (l.to || '').toLowerCase();
+    const label = (l.label || '').toLowerCase();
+    return path !== '/' && !/^\/products?\b/.test(path) && label !== 'products';
+  });
 
   const primaryCta: Cta = cta ?? { href: "/products", label: "Explore our solutions" };
 
@@ -142,7 +153,7 @@ export const Header = ({
         
         {/* Logo + Brand Name + Nav Links */}
         <div className="flex items-center gap-8">
-          <Link to="/" className="flex items-center gap-3 group animate-slide-in-right pl-6 pr-4 h-24" style={{ animationDelay: '0.1s' }}>
+          <Link to="/" className="flex items-center gap-3 group animate-slide-in-right h-24" style={{ animationDelay: '0.1s' }}>
             <img
               key={logoImage}
               src={logoImage}
@@ -156,8 +167,13 @@ export const Header = ({
                 (e.currentTarget as HTMLImageElement).style.display = 'block';
               }}
             />
-            {brandName && (
-              <span className="text-2xl font-bold tracking-tight text-foreground">{brandName}</span>
+            {displayBrandName && (
+              <span className="text-2xl font-bold tracking-tight text-foreground">
+                {displayBrandName}
+                {siteData?.site?.domain === 'denverinfra.com' && (
+                  <sup className="ml-1 text-[10px] align-super text-muted-foreground">TM</sup>
+                )}
+              </span>
             )}
           </Link>
 
@@ -231,7 +247,7 @@ export const Header = ({
               </NavigationMenuList>
             </NavigationMenu>
             
-            {navLinks.filter((link) => link.to !== "/").map((link) => (
+            {navFiltered.map((link) => (
               <div key={link.to} className="flex items-center gap-1">
                 <span className="text-muted-foreground px-1">/</span>
                 <a
