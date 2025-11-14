@@ -1,4 +1,6 @@
-import { VercelRequest, VercelResponse } from '@vercel/node';
+import type { VercelRequest, VercelResponse } from '@vercel/node';
+
+export const config = { runtime: 'nodejs20.x' };
 
 export default function handler(req: VercelRequest, res: VercelResponse) {
   const host = req.headers.host || 'denverinfra.com';
