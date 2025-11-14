@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -402,13 +402,13 @@ const ProductPage = () => {
                             const cleanSlug = relSlug.trim();
                             const displayName = cleanSlug.split('-').map((word: string) => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
                             return (
-                              <a
+                              <Link
                                 key={index}
-                                href={`/product/${cleanSlug}`}
+                                to={`/product/${cleanSlug}`}
                                 className="px-3 py-1 rounded-full bg-blue-400/10 border border-blue-400/20 text-sm text-foreground hover:bg-blue-400/20 transition-colors"
                               >
                                 {displayName}
-                              </a>
+                              </Link>
                             );
                           })}
                         </div>
