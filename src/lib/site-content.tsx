@@ -130,14 +130,13 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
           return;
         }
 
-        const [settingsEntry, headerEntry, heroEntry, footerEntry, themeEntry, infoSectionEntry, siteEntry] = await Promise.all([
+        const [settingsEntry, headerEntry, heroEntry, footerEntry, themeEntry, infoSectionEntry] = await Promise.all([
           getEntry(site.id, 'settings', 'default'),
           getEntry(site.id, 'header', 'default'),
           getEntry(site.id, 'hero', 'home'),
           getEntry(site.id, 'footer', 'default'),
           getEntry(site.id, 'theme', 'default'),
           getEntry(site.id, 'info_section', 'home_about'),
-          getEntry(site.id, 'site', 'default'),
         ]);
 
         const settingsData = settingsEntry?.data && typeof settingsEntry.data === 'object'
@@ -150,6 +149,8 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
 
         const brandName = (settingsData.brandName ?? headerData.brandName) ? String(settingsData.brandName ?? headerData.brandName) : undefined;
         const rawLogoUrl = (settingsData.logoUrl ?? headerData.logoUrl) ? String(settingsData.logoUrl ?? headerData.logoUrl) : undefined;
+        const heroTitle = settingsData.hero_title as string | undefined;
+        const heroSubtitle = settingsData.hero_subtitle as string | undefined;
 
         const normalizePath = (p?: string) => {
           if (!p) return p;
@@ -178,18 +179,14 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
           if (logoUrl) localStorage.setItem('logoUrl', logoUrl);
         } catch {}
 
-        const siteData = siteEntry?.data && typeof siteEntry.data === 'object'
-          ? (siteEntry.data as Record<string, any>)
-          : {};
-
         setData({
           site,
           content: {
             site: {
               brand_name: brandName,
               logo_url: logoUrl,
-              hero_title: siteData.hero_title as string | undefined,
-              hero_subtitle: siteData.hero_subtitle as string | undefined,
+              hero_title: heroTitle,
+              hero_subtitle: heroSubtitle,
             },
             header: headerEntry?.data,
             hero: heroEntry?.data,
