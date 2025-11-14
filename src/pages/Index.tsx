@@ -9,6 +9,7 @@ import { SiteNotFound } from "@/components/SiteNotFound";
 import { applyTheme } from "@/lib/applyTheme";
 import { loadPromos, type PromoRow } from "@/integrations/supabase/promos";
 import CornerDock from "@/components/CornerDock";
+import { CategoryGrid } from "@/components/CategoryGrid";
 import { useSiteContent } from "@/lib/site-content";
 import { useProducts } from "@/hooks/useProducts";
 import { getActiveDomain } from "@/lib/domain";
@@ -171,6 +172,13 @@ export default function Index() {
         )}
 
         {siteData?.site && <BannerCarousel siteId={siteData.site.id} />}
+
+        {/* Category Grid Section */}
+        {siteData?.site && (
+          <section className="py-16 bg-muted/30">
+            <CategoryGrid siteId={siteData.site.id} />
+          </section>
+        )}
       </main>
 
       <Footer />
