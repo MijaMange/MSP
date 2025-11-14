@@ -273,7 +273,7 @@ const Index = () => {
         {/* Hero Title Above Image - Only for Denver Infra */}
         {siteData?.site?.domain === 'denverinfra.com' && (
           <section className="bg-background pt-8 pb-8">
-            <div className="container mx-auto px-4 md:px-12 lg:px-24">
+            <div className="container">
               <div className="group cursor-default">
                 <h1 
                   className="text-5xl md:text-7xl lg:text-8xl text-foreground leading-[0.95] font-heading tracking-tight transition-transform duration-500"
@@ -304,46 +304,46 @@ const Index = () => {
 
         {/* Animated Hero Banner - Only for Denver Infra */}
         {siteData?.site?.domain === 'denverinfra.com' && (
-          <section className="relative w-full h-[60vh] md:h-[65vh] overflow-hidden bg-white pt-5">
-            <div className="absolute inset-0 animate-fade-in mt-5">
-              <img 
-                src={heroTechAnimated} 
-                alt="Enterprise Technology Infrastructure"
-                className="w-full h-full object-cover animate-pulse"
-                style={{ 
-                  animationDuration: '8s',
-                  animationTimingFunction: 'ease-in-out'
-                }}
-              />
-              <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/80" />
-            </div>
-            
-            {/* Subtitle and CTA at bottom - moved up more */}
-            <div className="absolute inset-x-0 bottom-0 pb-12" style={{ transform: 'translateY(-100px)' }}>
-              <div className="container">
-                <div className="max-w-4xl group cursor-default">
-                  <p 
-                    className="text-lg md:text-xl text-white font-heading mb-6 transition-transform duration-500 group-hover:translate-x-2"
-                    style={{
-                      animation: 'slideInRight 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards',
-                      fontWeight: 500
-                    }}
-                  >
-                    {siteData?.content?.site?.hero_subtitle || 'Your complete partner for cloud infrastructure and enterprise solutions'}
-                  </p>
-                  
-                  <a 
-                    href="/products"
-                    className="inline-flex items-center gap-2 bg-black text-white px-8 py-4 rounded-lg font-medium hover:bg-black/90 transition-all hover:gap-3 group"
-                    style={{
-                      animation: 'slideInRight 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.5s backwards'
-                    }}
-                  >
-                    Go Explore
-                    <svg className="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                    </svg>
-                  </a>
+          <section className="relative w-full overflow-hidden bg-white py-5">
+            <div className="container">
+              <div className="relative h-[60vh] md:h-[65vh] overflow-hidden rounded-2xl animate-fade-in">
+                <img 
+                  src={heroTechAnimated} 
+                  alt="Enterprise Technology Infrastructure"
+                  className="w-full h-full object-cover animate-pulse"
+                  style={{ 
+                    animationDuration: '8s',
+                    animationTimingFunction: 'ease-in-out'
+                  }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/80" />
+                
+                {/* Subtitle and CTA at bottom - moved up more */}
+                <div className="absolute inset-x-0 bottom-0 pb-12 px-6 md:px-12 lg:px-16" style={{ transform: 'translateY(-100px)' }}>
+                  <div className="max-w-4xl group cursor-default">
+                    <p 
+                      className="text-lg md:text-xl text-white font-heading mb-6 transition-transform duration-500 group-hover:translate-x-2"
+                      style={{
+                        animation: 'slideInRight 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards',
+                        fontWeight: 500
+                      }}
+                    >
+                      {siteData?.content?.site?.hero_subtitle || 'Your complete partner for cloud infrastructure and enterprise solutions'}
+                    </p>
+                    
+                    <a 
+                      href="/products"
+                      className="inline-flex items-center gap-2 bg-black text-white px-8 py-4 rounded-lg font-medium hover:bg-black/90 transition-all hover:gap-3 group"
+                      style={{
+                        animation: 'slideInRight 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.5s backwards'
+                      }}
+                    >
+                      Go Explore
+                      <svg className="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                      </svg>
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
