@@ -17,8 +17,7 @@ export const Testimonial = ({ testimonial }: TestimonialProps) => {
   return (
     <Card className="h-full">
       <CardContent className="pt-6">
-        <Quote className="mb-4 h-8 w-8 text-primary/30" />
-        <p className="mb-6 text-lg italic text-foreground">"{testimonial.quote}"</p>
+        <p className="mb-6 text-lg italic text-foreground">{testimonial.quote}</p>
         <div className="flex items-center gap-3">
           <Avatar>
             <AvatarImage src={testimonial.avatar_url} alt={testimonial.author} />
