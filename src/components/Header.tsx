@@ -162,21 +162,18 @@ export const Header = ({
           </Link>
 
           {/* 🌐 Desktop Navigation */}
-          <div className="hidden items-center md:flex gap-1 animate-slide-in-right" style={{ animationDelay: '0.3s' }}>
+          <nav className="hidden items-center md:flex gap-1 animate-slide-in-right" style={{ animationDelay: '0.3s' }}>
             {/* Home Link */}
-            {navLinks.map((link) => link.to === "/" && (
-              <a
-                key={link.to}
-                href={link.to}
-                className={`text-sm font-medium transition-all duration-200 px-4 hover:-translate-y-0.5 relative group ${
-                  isActive(link.to) ? "text-foreground font-semibold" : "text-muted-foreground hover:text-foreground"
-                }`}
-                aria-current={isActive(link.to) ? "page" : undefined}
-              >
-                {link.label}
-                <span className="absolute top-[-1px] left-1/2 -translate-x-1/2 w-[60%] h-[1px] bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
-              </a>
-            ))}
+            <a
+              href="/"
+              className={`text-sm font-light transition-all duration-200 px-4 hover:-translate-y-0.5 relative group ${
+                isActive("/") ? "text-foreground font-normal" : "text-muted-foreground hover:text-foreground"
+              }`}
+              aria-current={isActive("/") ? "page" : undefined}
+            >
+              Home
+              <span className="absolute top-[-1px] left-1/2 -translate-x-1/2 w-[60%] h-[1px] bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
+            </a>
             
             <span className="text-muted-foreground px-1">/</span>
             
@@ -184,7 +181,7 @@ export const Header = ({
             <NavigationMenu>
               <NavigationMenuList>
                 <NavigationMenuItem>
-                  <NavigationMenuTrigger className="text-sm font-medium text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200 hover:-translate-y-0.5 relative group px-4 [&>svg]:hidden">
+                  <NavigationMenuTrigger className="text-sm font-light text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200 hover:-translate-y-0.5 relative group px-4 [&>svg]:hidden">
                     <a 
                       href="/products" 
                       className="relative"
@@ -239,8 +236,8 @@ export const Header = ({
                 <span className="text-muted-foreground px-1">/</span>
                 <a
                   href={link.to}
-                  className={`text-sm font-medium transition-all duration-200 px-4 hover:-translate-y-0.5 relative group ${
-                    isActive(link.to) ? "text-foreground font-semibold" : "text-muted-foreground hover:text-foreground"
+                  className={`text-sm font-light transition-all duration-200 px-4 hover:-translate-y-0.5 relative group ${
+                    isActive(link.to) ? "text-foreground font-normal" : "text-muted-foreground hover:text-foreground"
                   }`}
                   aria-current={isActive(link.to) ? "page" : undefined}
                 >
@@ -249,7 +246,7 @@ export const Header = ({
                 </a>
               </div>
             ))}
-          </div>
+          </nav>
         </div>
 
         {/* Right Side - Search + CTA */}
