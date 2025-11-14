@@ -3,7 +3,6 @@ import { Helmet } from "react-helmet";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -11,7 +10,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { useSiteContent } from "@/lib/site-content";
 import { useProducts } from "@/hooks/useProducts";
 import { useCategoryContent } from "@/hooks/useCategoryContent";
-
+import heroTech from "@/assets/hero-tech-animated.jpg";
 
 const Products = () => {
   const { categorySlug } = useParams<{ categorySlug?: string }>();
@@ -20,9 +19,6 @@ const Products = () => {
   const { data } = useSiteContent();
   const { products, loading } = useProducts({ siteId: data.site?.id });
   
-  const [showInfoSection, setShowInfoSection] = useState(true);
-  
-  // Map slug to category name
   const slugToCategoryName = useMemo(() => {
     const map: Record<string, string> = {};
     const categories = Array.from(new Set(products.map(p => p.category).filter(Boolean)));
@@ -33,32 +29,15 @@ const Products = () => {
     return map;
   }, [products]);
   
-  // Determine selected category from URL slug
   const selectedCategory = categorySlug ? (slugToCategoryName[categorySlug] || "All") : "All";
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
 
   const brandName = data.content?.site?.brand_name || 'Denver Infra';
-  // Use categorySlug from URL directly
-  const { content: categoryContent } = useCategoryContent(
-    data.site?.id || '', 
-    categorySlug || ''
-  );
+  const { content: categoryContent } = useCategoryContent(data.site?.id || '', categorySlug || '');
   
-  // Use category-specific metadata if available, otherwise use defaults
-  const pageTitle = selectedCategory !== "All" && categoryContent?.metaTitle 
-    ? categoryContent.metaTitle 
-    : `Products | ${brandName}`;
-  const pageDescription = selectedCategory !== "All" && categoryContent?.metaDescription
-    ? categoryContent.metaDescription
-    : `Browse our complete catalog of enterprise software solutions and cloud services at ${brandName}.`;
-  const ogTitle = selectedCategory !== "All" && categoryContent?.ogTitle
-    ? categoryContent.ogTitle
-    : pageTitle;
-  const ogDescription = selectedCategory !== "All" && categoryContent?.ogDescription
-    ? categoryContent.ogDescription
-    : pageDescription;
+  const pageTitle = selectedCategory !== "All" && categoryContent?.metaTitle ? categoryContent.metaTitle : `Products | ${brandName}`;
+  const pageDescription = selectedCategory !== "All" && categoryContent?.metaDescription ? categoryContent.metaDescription : `Browse our complete catalog of enterprise software solutions and cloud services at ${brandName}.`;
   
-  // Extract unique categories from products and map to slugs
   const categories = useMemo(() => {
     return Array.from(new Set(products.map(p => p.category).filter(Boolean))).sort();
   }, [products]);
@@ -67,321 +46,107 @@ const Products = () => {
     return category.toLowerCase().replace(/\s+&\s+/g, '-').replace(/\s+/g, '-');
   };
 
-  const filteredProducts = selectedCategory === "All" 
-    ? products 
-    : products.filter(p => p.category === selectedCategory);
-
-  const sortedProducts = [...filteredProducts].sort((a, b) => {
-    return sortOrder === "asc" 
-      ? a.name.localeCompare(b.name)
-      : b.name.localeCompare(a.name);
-  });
-  
-  // Generate JSON-LD schema for category
-  const schemaMarkup = useMemo(() => {
-    if (selectedCategory === "All" || !categoryContent) return null;
-    
-    const itemListElement = sortedProducts.map((product, index) => ({
-      "@type": "ListItem",
-      "position": index + 1,
-      "item": {
-        "@type": "Product",
-        "name": product.name,
-        "description": product.description,
-      }
-    }));
-    
-    return {
-      "@context": "https://schema.org",
-      "@type": "ItemList",
-      "name": categoryContent.title || selectedCategory,
-      "description": categoryContent.intro,
-      "numberOfItems": sortedProducts.length,
-      "itemListElement": itemListElement
-    };
-  }, [selectedCategory, categoryContent, sortedProducts]);
+  const filteredProducts = selectedCategory === "All" ? products : products.filter(p => p.category === selectedCategory);
+  const sortedProducts = [...filteredProducts].sort((a, b) => sortOrder === "asc" ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name));
 
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
-        <meta property="og:title" content={ogTitle} />
-        <meta property="og:description" content={ogDescription} />
-        <meta property="og:type" content="website" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={ogTitle} />
-        <meta name="twitter:description" content={ogDescription} />
-        <link rel="canonical" href={`${window.location.origin}/products`} />
-        {schemaMarkup && (
-          <script type="application/ld+json">
-            {JSON.stringify(schemaMarkup)}
-          </script>
-        )}
-        {categoryContent?.breadcrumbs && (
-          <script type="application/ld+json">
-            {JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "BreadcrumbList",
-              "itemListElement": categoryContent.breadcrumbs.map((crumb, index) => ({
-                "@type": "ListItem",
-                "position": index + 1,
-                "name": crumb.label,
-                "item": `${window.location.origin}${crumb.href}`
-              }))
-            })}
-          </script>
-        )}
       </Helmet>
       <Header />
       <main className="flex-1">
-        {/* Hero Section with background */}
-        <section className="relative py-20 overflow-hidden">
-          <div className="absolute inset-0 opacity-20">
-            <img 
-              src="/hero-tech-animated.jpg" 
-              alt="Technology Background"
-              className="w-full h-full object-cover"
-            />
+      <div className="relative min-h-[300px] flex items-center justify-center overflow-hidden">
+        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${heroTech})`, opacity: 0.08 }} />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/95 via-background/90 to-background" />
+        <div className="container relative z-10 px-4 md:px-12 lg:px-24 py-12">
+          <div className="max-w-4xl mx-auto text-center">
+            <h1 className="text-4xl md:text-6xl font-bold mb-6">
+              {selectedCategory !== "All" && categoryContent?.title ? categoryContent.title : "Our Products"}
+            </h1>
+            {selectedCategory !== "All" && categoryContent?.intro && (
+              <p className="text-xl text-muted-foreground mb-8">{categoryContent.intro}</p>
+            )}
           </div>
-          <div className="absolute inset-0 bg-gradient-to-br from-slate-800/70 via-teal-900/70 to-slate-900/70" />
-          
-          <div className="container relative z-10">
-            <div className="max-w-4xl mx-auto text-center">
-              {categoryContent?.breadcrumbs && (
-                <Breadcrumbs items={categoryContent.breadcrumbs} />
-              )}
-              <h1 className="text-4xl md:text-5xl font-bold mb-6 text-white">
-                {selectedCategory !== "All" && categoryContent?.title 
-                  ? categoryContent.title 
-                  : "Our Products"}
-              </h1>
-              <p className="text-xl text-white/90 leading-relaxed">
-                {selectedCategory !== "All" && categoryContent?.intro 
-                  ? categoryContent.intro 
-                  : "Explore our comprehensive range of professional software solutions."}
-              </p>
-            </div>
-          </div>
-        </section>
+        </div>
+      </div>
 
-        {/* Category Long Description - Before Filter */}
-        {selectedCategory !== "All" && categoryContent?.longDescription && (
-          <section className="py-2 bg-gradient-to-br from-primary/5 via-background to-background">
-            <div className="container mx-auto px-4">
-              <div className="max-w-5xl mx-auto">
-                {showInfoSection ? (
-                <Card className="border-2 shadow-2xl bg-gradient-to-br from-card/95 via-card to-primary/5 animate-fade-in relative backdrop-blur-sm">
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => setShowInfoSection(false)}
-                    className="absolute top-4 right-4 text-sm text-muted-foreground hover:text-foreground z-10 font-medium"
-                  >
-                    Hide
-                  </Button>
-                  <CardHeader className="pb-4">
-                    <CardTitle className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                      Professional Software <span className="font-extrabold">Solutions</span> for Modern Businesses
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="grid md:grid-cols-2 gap-6">
-                    <div className="space-y-4">
-                      <div className="prose dark:prose-invert max-w-none">
-                        <p className="text-base leading-relaxed text-muted-foreground">
-                          We offer a comprehensive range of industry-leading software solutions covering all aspects of modern business operations. From cloud infrastructure and security solutions to financial systems and HR platforms – our portfolio helps businesses digitalize and streamline their processes.
-                        </p>
-                      </div>
-                    </div>
-                    <div className="space-y-4">
-                      <div className="prose dark:prose-invert max-w-none">
-                        <p className="text-base leading-relaxed text-muted-foreground">
-                          Every product in our portfolio is carefully selected to meet high standards of functionality, security, and user-friendliness.
-                        </p>
-                      </div>
-                    </div>
-                    </CardContent>
-                  </Card>
-                ) : (
-                  <div className="text-center">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => setShowInfoSection(true)}
-                      className="text-xs"
-                    >
-                      Show Category Info
-                    </Button>
-                  </div>
-                )}
+      {selectedCategory === "All" && (
+        <div className="container mx-auto px-4 md:px-12 lg:px-24 py-2">
+          <div className="max-w-4xl mx-auto">
+            <div className="bg-card/50 backdrop-blur-sm border border-border/50 rounded-lg p-8 shadow-sm">
+              <h2 className="text-2xl font-bold text-primary mb-4">
+                Professional Software <span className="font-bold">Solutions</span> for Modern Businesses
+              </h2>
+              <div className="prose prose-lg max-w-none">
+                <p className="text-muted-foreground leading-relaxed">
+                  Discover our comprehensive suite of enterprise-grade software solutions designed to transform your business operations.
+                </p>
               </div>
             </div>
-          </section>
-        )}
+          </div>
+        </div>
+      )}
 
-        {/* Default SEO Section for "All Products" - Before Filter */}
-        {selectedCategory === "All" && (
-          <section className="py-4 bg-gradient-to-br from-primary/5 via-background to-background">
-            <div className="container mx-auto px-4">
-              <div className="max-w-5xl mx-auto">
-                {showInfoSection ? (
-                  <Card className="border-2 shadow-xl bg-gradient-to-br from-card via-card to-primary/5 animate-fade-in relative">
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => setShowInfoSection(false)}
-                      className="absolute top-2 right-2 text-xs text-muted-foreground hover:text-foreground z-10"
-                    >
-                      Hide
-                    </Button>
-                    <CardContent className="p-4 pt-8">
-                      <h2 className="text-lg font-bold mb-2 text-foreground">
-                        Professional Software Solutions for Modern Businesses
-                      </h2>
-                      <p className="text-sm text-muted-foreground mb-2 leading-relaxed">
-                        We offer a comprehensive range of industry-leading software solutions covering all aspects 
-                        of modern business operations. From cloud infrastructure and security solutions to financial 
-                        systems and HR platforms – our portfolio helps businesses digitalize and streamline their processes.
-                      </p>
-                      <p className="text-sm text-muted-foreground leading-relaxed">
-                        Every product in our portfolio is carefully selected to meet high standards of functionality, 
-                        security, and user-friendliness.
-                      </p>
-                    </CardContent>
-                  </Card>
-                ) : (
-                  <div className="text-center">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => setShowInfoSection(true)}
-                      className="text-xs"
-                    >
-                      Show Info
-                    </Button>
-                  </div>
-                )}
-              </div>
-            </div>
-          </section>
-        )}
-
-        {/* Filter Section */}
-        <section className="border-b bg-card py-8">
-          <div className="container mx-auto px-4">
-            <div className="max-w-5xl mx-auto text-center">
-              <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-4">Filter by Category</p>
-              <div className="flex flex-wrap gap-2 justify-center">
-                <Link
-                  to="/products"
-                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-                    selectedCategory === "All" 
-                      ? "bg-gradient-to-r from-teal-400 to-cyan-400 text-gray-900 shadow-md" 
-                      : "bg-card border border-border text-foreground hover:bg-accent"
-                  }`}
-                >
-                  All Products
-                </Link>
-                {categories.map(cat => (
-                  <Link
-                    key={cat}
-                    to={`/products/${categoryToSlug(cat)}`}
-                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-                      selectedCategory === cat 
-                        ? "bg-gradient-to-r from-teal-400 to-cyan-400 text-gray-900 shadow-md" 
-                        : "bg-card border border-border text-foreground hover:bg-accent"
-                    }`}
-                  >
-                    {cat}
-                  </Link>
+        <section className="py-8 bg-muted/30">
+          <div className="container mx-auto px-4 md:px-12 lg:px-24">
+            <div className="flex flex-col lg:flex-row gap-6 items-start lg:items-center justify-between">
+              <div className="flex flex-wrap gap-2">
+                <Button variant={selectedCategory === "All" ? "default" : "outline"} onClick={() => navigate('/products')} size="sm">All Products</Button>
+                {categories.map((category) => (
+                  <Button key={category} variant={selectedCategory === category ? "default" : "outline"} onClick={() => navigate(`/products/${categoryToSlug(category)}`)} size="sm">{category}</Button>
                 ))}
               </div>
+              <div className="flex items-center gap-2">
+                <span className="text-sm text-muted-foreground">Sort:</span>
+                <Button variant={sortOrder === "asc" ? "default" : "outline"} onClick={() => setSortOrder("asc")} size="sm">A-Z</Button>
+                <Button variant={sortOrder === "desc" ? "default" : "outline"} onClick={() => setSortOrder("desc")} size="sm">Z-A</Button>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* Products Grid */}
-        <section className="py-10">
-          <div className="container mx-auto px-4">
-            <div className="max-w-7xl mx-auto">
-              {/* Sort Controls */}
-              <div className="flex items-center justify-end gap-2 mb-6">
-                <span className="text-xs text-muted-foreground">Sort:</span>
-                <button
-                  onClick={() => setSortOrder("asc")}
-                  className={`px-3 py-1 rounded text-xs font-medium transition-all ${
-                    sortOrder === "asc" 
-                      ? "bg-gradient-to-r from-teal-400 to-cyan-400 text-gray-900" 
-                      : "bg-card border border-border text-foreground hover:bg-accent"
-                  }`}
-                >
-                  A-Z
-                </button>
-                <button
-                  onClick={() => setSortOrder("desc")}
-                  className={`px-3 py-1 rounded text-xs font-medium transition-all ${
-                    sortOrder === "desc" 
-                      ? "bg-gradient-to-r from-teal-400 to-cyan-400 text-gray-900" 
-                      : "bg-card border border-border text-foreground hover:bg-accent"
-                  }`}
-                >
-                  Z-A
-                </button>
-              </div>
+        <section className="py-12 bg-background">
+          <div className="container mx-auto px-4 md:px-12 lg:px-24">
             {loading ? (
-              <div className="text-center py-12">
-                <p className="text-muted-foreground">Loading products...</p>
-              </div>
+              <div className="text-center py-12"><p className="text-muted-foreground">Loading products...</p></div>
             ) : sortedProducts.length === 0 ? (
-              <div className="text-center py-12">
-                <p className="text-muted-foreground">No products found.</p>
-              </div>
+              <div className="text-center py-12"><p className="text-muted-foreground">No products found in this category.</p></div>
             ) : (
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {sortedProducts.map((product) => (
-                  <Link key={product.id} to={`/product/${product.slug}`} className="block group">
-                    <Card className="h-full flex flex-col hover:shadow-lg transition-all hover:-translate-y-1 cursor-pointer">
+                  <Link key={product.id} to={`/product/${product.slug}`} className="group">
+                    <Card className="h-full transition-all duration-300 hover:shadow-xl hover:scale-105 border-2 hover:border-primary/50">
                       <CardHeader>
-                        <div className="mb-2">
-                          <Badge variant="secondary">{product.category || 'Uncategorized'}</Badge>
+                        <div className="flex items-start justify-between mb-2">
+                          <CardTitle className="text-xl group-hover:text-primary transition-colors">{product.name}</CardTitle>
+                          {product.category && <Badge variant="secondary" className="ml-2 shrink-0">{product.category}</Badge>}
                         </div>
-                        <CardTitle className="text-xl group-hover:text-primary transition-colors">{product.name}</CardTitle>
-                        <CardDescription className="line-clamp-2">
-                          {(product.description || '').slice(0, 120)}
-                        </CardDescription>
+                        <CardDescription className="line-clamp-2">{product.description}</CardDescription>
                       </CardHeader>
-                      <CardContent className="flex flex-col flex-1">
-                        {Array.isArray(product.product_highlights) && product.product_highlights.length > 0 && (
-                          <ul className="space-y-2 mb-4">
-                            {product.product_highlights.slice(0, 3).map((highlight: any, idx: number) => {
-                              const title = typeof highlight === 'object' ? highlight.title : highlight;
-                              return (
-                                <li key={idx} className="flex items-start">
-                                  <span className="text-primary mr-2">•</span>
-                                  <span className="text-sm text-muted-foreground">{title}</span>
-                                </li>
-                              );
-                            })}
-                          </ul>
+                      <CardContent>
+                        {product.product_highlights && (
+                          <Accordion type="single" collapsible>
+                            <AccordionItem value="highlights" className="border-none">
+                              <AccordionTrigger className="text-sm py-2 hover:no-underline">
+                                <span className="text-primary font-medium">View Highlights</span>
+                              </AccordionTrigger>
+                              <AccordionContent>
+                                <div className="text-sm text-muted-foreground prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: product.product_highlights }} />
+                              </AccordionContent>
+                            </AccordionItem>
+                          </Accordion>
                         )}
-                        <div className="w-full mt-auto pt-4 text-center">
-                          <span className="text-sm font-medium bg-gradient-to-r from-teal-400 to-cyan-400 text-gray-900 px-6 py-2 rounded-lg inline-block group-hover:opacity-90 transition-opacity">
-                            Learn More →
-                          </span>
-                        </div>
                       </CardContent>
                     </Card>
                   </Link>
                 ))}
               </div>
             )}
-            </div>
           </div>
         </section>
-
-        {/* Category FAQ */}
       </main>
-
       <Footer />
     </div>
   );
