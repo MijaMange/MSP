@@ -272,7 +272,7 @@ const Index = () => {
       <main className="flex-1">
         {/* Animated Hero Banner - Only for Denver Infra */}
         {siteData?.site?.domain === 'denverinfra.com' && (
-          <section className="relative w-full h-[400px] md:h-[500px] overflow-hidden">
+          <section className="relative w-full h-[70vh] md:h-[80vh] overflow-hidden">
             <div className="absolute inset-0 animate-fade-in">
               <img 
                 src={heroTechAnimated} 
