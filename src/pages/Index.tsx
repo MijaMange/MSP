@@ -1,6 +1,7 @@
 // src/pages/Index.tsx
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import heroTechAnimated from "@/assets/hero-tech-animated.jpg";
 import heroSoft3 from "@/assets/hero-soft-3.jpg";
 import enterpriseTechCenter from "@/assets/enterprise-tech-center.png";
 import { Particles3D } from "@/components/Particles3D";
@@ -269,6 +270,24 @@ const Index = () => {
       </div>
 
       <main className="flex-1">
+        {/* Animated Hero Banner - Only for Denver Infra */}
+        {siteData?.site?.domain === 'denverinfra.com' && (
+          <section className="relative w-full h-[400px] md:h-[500px] overflow-hidden">
+            <div className="absolute inset-0 animate-fade-in">
+              <img 
+                src={heroTechAnimated} 
+                alt="Enterprise Technology Infrastructure"
+                className="w-full h-full object-cover animate-pulse"
+                style={{ 
+                  animationDuration: '8s',
+                  animationTimingFunction: 'ease-in-out'
+                }}
+              />
+              <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/80" />
+            </div>
+          </section>
+        )}
+
         {/* Banner Carousel - shows if we have slides from Supabase */}
         {siteData?.site && (
           <BannerCarousel 
