@@ -114,7 +114,7 @@ export const Hero = ({
       {/* 🔥 WATERMARK BORTTAGET — ENDAST DET 🔥 */}
 
       <div className="container relative z-10">
-        <div className="mx-auto max-w-3xl text-center -mt-32 md:-mt-40">
+        <div className="mx-auto max-w-3xl text-center -mt-40 md:-mt-48">
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 backdrop-blur-sm px-4 py-2 text-sm font-medium shadow-sm text-white">
             <Shield size={16} />
             Trusted by 500+ Businesses
@@ -124,7 +124,7 @@ export const Hero = ({
             {heroTitle}
           </h1>
 
-          <p className="mb-4 text-lg md:text-xl font-light opacity-0 animate-fade-in [animation-delay:200ms] text-gray-100 drop-shadow-[0_1px_4px_rgba(0,0,0,.5)]">
+          <p className="mb-4 text-lg md:text-xl font-medium opacity-0 animate-fade-in [animation-delay:200ms] text-foreground">
             {heroSubtitle}
           </p>
 

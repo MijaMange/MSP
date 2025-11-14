@@ -272,7 +272,7 @@ const Index = () => {
       <main className="flex-1">
         {/* Hero Title Above Image - Only for Denver Infra */}
         {siteData?.site?.domain === 'denverinfra.com' && (
-          <section className="bg-background pt-8 pb-4">
+          <section className="bg-background pt-8 pb-8">
             <div className="container mx-auto px-4 md:px-12 lg:px-24">
               <div className="group cursor-default">
                 <h1 
@@ -283,23 +283,17 @@ const Index = () => {
                 >
                   {siteData?.content?.site?.hero_title ? (
                     <>
-                      <span className="inline-block group-hover:-translate-x-4 transition-transform duration-500">
+                      <span className="block text-foreground/90">
                         {siteData.content.site.hero_title.split(' ').slice(0, -1).join(' ')}
                       </span>
-                      <br/>
-                      <span className="font-normal inline-block group-hover:translate-x-4 transition-transform duration-500">
+                      <span className="block font-bold text-foreground" style={{ fontFamily: 'Georgia, serif' }}>
                         {siteData.content.site.hero_title.split(' ').slice(-1)[0]}
                       </span>
                     </>
                   ) : (
                     <>
-                      <span className="inline-block group-hover:-translate-x-4 transition-transform duration-500">
-                        Technology made
-                      </span>
-                      <br/>
-                      <span className="font-normal inline-block group-hover:translate-x-4 transition-transform duration-500">
-                        simple
-                      </span>
+                      <span className="block text-foreground/90">Technology Made</span>
+                      <span className="block font-bold text-foreground" style={{ fontFamily: 'Georgia, serif' }}>Simple</span>
                     </>
                   )}
                 </h1>
