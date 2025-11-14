@@ -1,68 +1,99 @@
 import { Link } from "react-router-dom";
-import { Cloud, Shield, DollarSign, Laptop, Users, ShoppingCart, HeartHandshake, ArrowRight } from "lucide-react";
+import { Cloud, Shield, DollarSign, Laptop, Users, ShoppingCart, HeartHandshake, ArrowRight, LucideIcon } from "lucide-react";
 import { Particles3D } from "./Particles3D";
 import heroTech from "@/assets/hero-tech-animated.jpg";
+import { useSiteContent } from "@/lib/site-content";
+import { useCategoryGrid } from "@/hooks/useCategoryGrid";
 
-const categories = [
+// Icon mapping
+const iconMap: Record<string, LucideIcon> = {
+  cloud: Cloud,
+  shield: Shield,
+  dollarsign: DollarSign,
+  laptop: Laptop,
+  users: Users,
+  shoppingcart: ShoppingCart,
+  hearthandshake: HeartHandshake,
+  arrowright: ArrowRight,
+};
+
+// Fallback categories if Supabase doesn't have data
+const fallbackCategories = [
   {
     id: "cloud",
     title: "Cloud & Infrastructure",
     description: "Scale your operations with resilient cloud solutions",
-    icon: Cloud,
+    icon_name: "cloud",
     href: "/products?category=cloud",
   },
   {
     id: "security",
     title: "Security Solutions",
     description: "Protect your business with enterprise-grade security",
-    icon: Shield,
+    icon_name: "shield",
     href: "/products?category=security",
   },
   {
     id: "finance",
     title: "Finance & Accounting",
     description: "Streamline financial operations and compliance",
-    icon: DollarSign,
+    icon_name: "dollarsign",
     href: "/products?category=finance",
   },
   {
     id: "it-productivity",
     title: "IT & Productivity",
     description: "Empower teams with modern collaboration tools",
-    icon: Laptop,
+    icon_name: "laptop",
     href: "/products?category=it",
   },
   {
     id: "crm-sales",
     title: "CRM & Sales",
     description: "Drive revenue with intelligent customer management",
-    icon: Users,
+    icon_name: "users",
     href: "/products?category=crm",
   },
   {
     id: "ecommerce",
     title: "E-commerce & Marketing",
     description: "Grow your digital presence and conversions",
-    icon: ShoppingCart,
+    icon_name: "shoppingcart",
     href: "/products?category=ecommerce",
   },
   {
     id: "hr-people",
     title: "HR & People",
     description: "Build and nurture high-performing teams",
-    icon: HeartHandshake,
+    icon_name: "hearthandshake",
     href: "/products?category=hr",
   },
   {
     id: "view-all",
     title: "View All",
     description: "Explore our complete range of solutions",
-    icon: ArrowRight,
+    icon_name: "arrowright",
     href: "/products",
   },
 ];
 
 export const CategoryGrid = () => {
+  const { data: siteData } = useSiteContent();
+  const { categories: supabaseCategories, loading } = useCategoryGrid(siteData?.site?.id);
+  
+  // Use Supabase categories if available, otherwise use fallback
+  const categories = supabaseCategories.length > 0 ? supabaseCategories : fallbackCategories;
+
+  if (loading) {
+    return (
+      <section className="py-10 md:py-14 relative overflow-hidden">
+        <div className="container relative z-10 px-4 md:px-12 lg:px-24">
+          <p className="text-white">Loading categories...</p>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="py-10 md:py-14 relative overflow-hidden">
       {/* Hero-inspired background */}
@@ -80,6 +111,8 @@ export const CategoryGrid = () => {
         {/* Category Cards - kantiga, sammanhängande */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-0 max-w-6xl">
           {categories.map((category) => {
+            const IconComponent = category.icon_name ? iconMap[category.icon_name.toLowerCase()] || ArrowRight : ArrowRight;
+            
             const categoryColors: Record<string, string> = {
               cloud: 'from-blue-500/20 to-cyan-500/20',
               security: 'from-red-500/20 to-orange-500/20',
@@ -98,14 +131,14 @@ export const CategoryGrid = () => {
                 className="group relative block border border-white/10 transition-all duration-300 hover:scale-105 hover:z-10 hover:shadow-2xl"
               >
                 {/* Transparent background med tint */}
-                <div className={`absolute inset-0 bg-gradient-to-br ${categoryColors[category.id]} backdrop-blur-sm transition-all duration-300 group-hover:opacity-80`} />
+                <div className={`absolute inset-0 bg-gradient-to-br ${categoryColors[category.id] || 'from-slate-500/20 to-gray-500/20'} backdrop-blur-sm transition-all duration-300 group-hover:opacity-80`} />
                 
                 {/* Content */}
                 <div className="relative p-8 md:p-10 min-h-[200px] flex flex-col">
                   {/* Badge */}
                   <div className="mb-4">
                     <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-xs font-medium text-white">
-                      <category.icon className="w-3 h-3" />
+                      <IconComponent className="w-3 h-3" />
                       {category.id === 'view-all' ? 'All Solutions' : category.id.replace('-', ' & ').toUpperCase()}
                     </span>
                   </div>

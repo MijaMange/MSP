@@ -290,7 +290,7 @@ export const Header = ({ nav, cta, logoUrl, tenantName }: HeaderProps) => {
                   <a
                     key={link.to}
                     href={link.to}
-                    className={`text-sm font-normal transition-all duration-200 px-4 hover:-translate-y-0.5 relative group ${
+                    className={`text-sm font-heading font-normal transition-all duration-200 px-4 hover:-translate-y-0.5 relative group ${
                       isActive(link.to) ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                     }`}
                     aria-current={isActive(link.to) ? "page" : undefined}
@@ -307,7 +307,7 @@ export const Header = ({ nav, cta, logoUrl, tenantName }: HeaderProps) => {
             <NavigationMenu>
               <NavigationMenuList>
                 <NavigationMenuItem>
-                  <NavigationMenuTrigger className="text-sm font-normal text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200 hover:-translate-y-0.5 relative group px-4 [&>svg]:hidden">
+                  <NavigationMenuTrigger className="text-sm font-heading font-normal text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200 hover:-translate-y-0.5 relative group px-4 [&>svg]:hidden">
                     <a
                       href="/products"
                       className="relative"
@@ -386,7 +386,7 @@ export const Header = ({ nav, cta, logoUrl, tenantName }: HeaderProps) => {
             <NavigationMenu className="relative">
               <NavigationMenuList>
                 <NavigationMenuItem>
-                  <NavigationMenuTrigger className="text-sm font-normal text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200 hover:-translate-y-0.5 relative group px-4 [&>svg]:hidden">
+                  <NavigationMenuTrigger className="text-sm font-heading font-normal text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200 hover:-translate-y-0.5 relative group px-4 [&>svg]:hidden">
                     <a
                       href="/contact"
                       className="relative"

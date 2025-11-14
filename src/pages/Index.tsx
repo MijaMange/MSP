@@ -272,13 +272,14 @@ const Index = () => {
       <main className="flex-1">
         {/* Hero Title Above Image - Only for Denver Infra */}
         {siteData?.site?.domain === 'denverinfra.com' && (
-          <section className="bg-background pt-8 pb-8">
+          <section className="bg-background pt-8 pb-2">
             <div className="container mx-auto px-4 md:px-12 lg:px-24">
               <div className="group cursor-default">
                 <h1 
-                  className="text-5xl md:text-7xl lg:text-8xl text-foreground leading-[0.95] font-light tracking-tight transition-transform duration-500"
+                  className="text-5xl md:text-7xl lg:text-8xl text-foreground leading-[0.95] font-heading tracking-tight transition-transform duration-500"
                   style={{
-                    animation: 'slideInLeft 1.2s cubic-bezier(0.16, 1, 0.3, 1)'
+                    animation: 'slideInLeft 1.2s cubic-bezier(0.16, 1, 0.3, 1)',
+                    fontWeight: 700
                   }}
                 >
                   {siteData?.content?.site?.hero_title ? (
@@ -318,13 +319,14 @@ const Index = () => {
               <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/80" />
             </div>
             
-            {/* Subtitle and CTA at bottom */}
-            <div className="absolute inset-x-0 bottom-0 pb-12 px-4 md:px-12 lg:px-24">
+            {/* Subtitle and CTA at bottom - moved up slightly */}
+            <div className="absolute inset-x-0 bottom-0 pb-12 px-4 md:px-12 lg:px-24" style={{ transform: 'translateY(-50px)' }}>
               <div className="max-w-4xl group cursor-default">
                 <p 
-                  className="text-lg md:text-xl text-white/90 mb-6 transition-transform duration-500 group-hover:translate-x-2"
+                  className="text-lg md:text-xl text-black font-heading mb-6 transition-transform duration-500 group-hover:translate-x-2"
                   style={{
-                    animation: 'slideInRight 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards'
+                    animation: 'slideInRight 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards',
+                    fontWeight: 500
                   }}
                 >
                   {siteData?.content?.site?.hero_subtitle || 'Your complete partner for cloud infrastructure and enterprise solutions'}
