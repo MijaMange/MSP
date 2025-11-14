@@ -125,7 +125,6 @@ const ProductPage = () => {
                         alt={`${product.name} logo`}
                         className="w-64 h-auto object-contain"
                         loading="eager"
-                        fetchPriority="high"
                         onLoad={(e) => {
                           e.currentTarget.style.opacity = '1';
                         }}
@@ -138,7 +137,6 @@ const ProductPage = () => {
                       alt={`${product.name} logo`}
                       className="w-64 h-auto object-contain"
                       loading="eager"
-                      fetchPriority="high"
                       onLoad={(e) => {
                         e.currentTarget.style.opacity = '1';
                       }}
