@@ -293,7 +293,7 @@ const Index = () => {
                   Technology made <span className="font-bold">simple</span>
                 </h1>
                 <p className="mt-6 text-xl md:text-2xl text-white/90">
-                  Professional solutions tailored for your business
+                  Your complete partner for cloud infrastructure and enterprise solutions
                 </p>
               </div>
             </div>
