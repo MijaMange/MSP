@@ -167,7 +167,7 @@ const Products = () => {
 
         {/* Category Long Description - Before Filter */}
         {selectedCategory !== "All" && categoryContent?.longDescription && (
-          <section className="py-4 bg-gradient-to-br from-primary/5 via-background to-background">
+          <section className="py-2 bg-gradient-to-br from-primary/5 via-background to-background">
             <div className="container mx-auto px-4">
               <div className="max-w-5xl mx-auto">
                 {showInfoSection ? (
