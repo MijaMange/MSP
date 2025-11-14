@@ -69,7 +69,7 @@ export const CategoryGrid = () => {
       <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 opacity-60" />
       <div className="absolute inset-0 bg-cover bg-center opacity-30" style={{ backgroundImage: `url(${heroTech})` }} />
       
-      <div className="container relative z-10">
+      <div className="container relative z-10 px-4 md:px-12 lg:px-24">
         {/* Section Title - vänsterställd som hero */}
         <div className="mb-8 md:mb-12">
           <h2 className="text-5xl md:text-6xl lg:text-7xl font-light tracking-tight text-white leading-tight">
