@@ -77,9 +77,10 @@ const fallbackCategories = [
   },
 ];
 
-export const CategoryGrid = () => {
+export const CategoryGrid = ({ siteId }: { siteId?: string }) => {
   const { data: siteData } = useSiteContent();
-  const { categories: supabaseCategories, loading } = useCategoryGrid(siteData?.site?.id);
+  const effectiveSiteId = siteId || siteData?.site?.id;
+  const { categories: supabaseCategories, loading } = useCategoryGrid(effectiveSiteId);
   
   // Use Supabase categories if available, otherwise use fallback
   const categories = supabaseCategories.length > 0 ? supabaseCategories : fallbackCategories;
