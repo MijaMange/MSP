@@ -1,44 +1,39 @@
-import type { VercelRequest, VercelResponse } from '@vercel/node';
+
 import { createClient } from '@supabase/supabase-js';
 
-const supabaseUrl = process.env.VITE_SUPABASE_URL!;
-const supabaseKey = process.env.VITE_SUPABASE_PUBLISHABLE_KEY!;
-const supabase = createClient(supabaseUrl, supabaseKey);
 
-export default async function handler(req: VercelRequest, res: VercelResponse) {
+export default async function handler(req: any, res: any) {
   try {
     const host = req.headers.host || 'denverinfra.com';
     const protocol = host.includes('localhost') ? 'http' : 'https';
     const baseUrl = `${protocol}://${host}`;
 
-    // Fetch site by domain
-    const { data: site } = await supabase
-      .from('sites')
-      .select('id')
-      .eq('domain', host)
-      .maybeSingle();
+    // Optionally fetch product slugs if environment is configured
+    const supabaseUrl = process.env.VITE_SUPABASE_URL;
+    const supabaseKey = process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
-    if (!site) {
-      // Return basic sitemap if no site found
-      const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>${baseUrl}/</loc>
-    <priority>1.0</priority>
-  </url>
-</urlset>`;
-      
-      res.setHeader('Content-Type', 'application/xml');
-      return res.status(200).send(sitemap);
+    let productSlugs: { slug: string }[] = [];
+    if (supabaseUrl && supabaseKey) {
+      try {
+        const supabase = createClient(supabaseUrl, supabaseKey);
+        const { data: site } = await supabase
+          .from('sites')
+          .select('id')
+          .eq('domain', host)
+          .maybeSingle();
+
+        if (site?.id) {
+          const { data: products } = await supabase
+            .from('products')
+            .select('slug')
+            .eq('site_id', site.id);
+          productSlugs = products || [];
+        }
+      } catch (e) {
+        // Ignore errors and proceed with static routes only
+        productSlugs = [];
+      }
     }
-
-    // Fetch products from products table
-    const { data: products } = await supabase
-      .from('products')
-      .select('slug')
-      .eq('site_id', site.id);
-
-    const productSlugs = products || [];
 
     // Build sitemap XML
     const urls = [
