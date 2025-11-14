@@ -30,7 +30,7 @@ export const useCategoryGrid = (siteId?: string) => {
           .eq('site_id', siteId)
           .eq('kind', 'settings')
           .eq('slug', 'category_grid')
-          .single();
+          .maybeSingle();
 
         if (fetchError) throw fetchError;
 
