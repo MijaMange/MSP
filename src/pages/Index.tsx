@@ -288,9 +288,9 @@ const Index = () => {
             
             {/* Hero Text Overlay */}
             <div className="absolute inset-0 flex items-center px-4 md:px-12 lg:px-24">
-              <div className="max-w-4xl">
+              <div className="max-w-4xl group cursor-default">
                 <h1 
-                  className="text-5xl md:text-7xl lg:text-8xl text-white leading-tight transition-transform duration-500 hover:-translate-x-3 cursor-default"
+                  className="text-5xl md:text-7xl lg:text-8xl text-white leading-tight transition-transform duration-500 group-hover:-translate-x-4"
                   style={{
                     animation: 'slideInLeft 1.2s cubic-bezier(0.16, 1, 0.3, 1)'
                   }}
@@ -309,7 +309,7 @@ const Index = () => {
                   )}
                 </h1>
                 <p 
-                  className="mt-6 text-lg md:text-xl text-white/90 transition-transform duration-500 hover:translate-x-3 cursor-default"
+                  className="mt-6 text-lg md:text-xl text-white/90 transition-transform duration-500 group-hover:translate-x-4"
                   style={{
                     animation: 'slideInRight 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards'
                   }}
