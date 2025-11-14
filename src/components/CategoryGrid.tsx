@@ -95,60 +95,37 @@ export const CategoryGrid = () => {
   }
 
   return (
-    <section className="py-10 md:py-14 relative overflow-hidden bg-white">
-      {/* Hero-inspired background with teal tones */}
-      <div className="absolute inset-0 bg-gradient-to-br from-slate-800 via-teal-900 to-slate-900 opacity-70" />
-      <div className="absolute inset-0 bg-cover bg-center opacity-25" style={{ backgroundImage: `url(${heroTech})` }} />
-      
-      <div className="container relative z-10">
-        {/* Section Title - vänsterställd som hero */}
-        <div className="mb-8 md:mb-12">
-          <h2 className="text-5xl md:text-6xl lg:text-7xl font-light tracking-tight text-white leading-tight">
-            Professional <span className="font-bold">Solutions</span> for Your Business
-          </h2>
-        </div>
-
-        {/* Category Cards - centered content, not title */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-0 max-w-6xl mx-auto">
+    <section className="py-16 bg-background">
+      <div className="container mx-auto px-4 max-w-7xl">
+        <h2 className="text-4xl font-bold mb-8 text-center">
+          Professional <span className="font-bold text-primary">Solutions</span> for Your Business
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
           {categories.map((category) => {
-            const IconComponent = category.icon_name ? iconMap[category.icon_name.toLowerCase()] || ArrowRight : ArrowRight;
-            
-            const categoryColors: Record<string, string> = {
-              cloud: 'from-cyan-600/25 to-teal-600/25',
-              security: 'from-slate-600/25 to-slate-500/25',
-              finance: 'from-teal-600/25 to-emerald-600/25',
-              'it-productivity': 'from-blue-600/25 to-cyan-600/25',
-              'crm-sales': 'from-cyan-700/25 to-teal-700/25',
-              ecommerce: 'from-teal-500/25 to-cyan-500/25',
-              'hr-people': 'from-slate-500/25 to-cyan-600/25',
-              'view-all': 'from-cyan-800/25 to-teal-800/25',
-            };
-            
+            const IconComponent = category.icon_name 
+              ? iconMap[category.icon_name.toLowerCase().replace(/\s+/g, '')]
+              : null;
+
             return (
               <Link
                 key={category.id}
                 to={category.href}
-                className="group relative block border border-white/10 transition-all duration-300 hover:scale-105 hover:z-10 hover:shadow-2xl"
+                className="group block bg-card/80 backdrop-blur-sm border-2 border-primary/20 hover:border-primary/50 transition-all duration-300 p-6 hover:shadow-xl hover:scale-105"
               >
-                {/* Transparent background with teal tint */}
-                <div className={`absolute inset-0 bg-gradient-to-br ${categoryColors[category.id] || 'from-cyan-600/25 to-teal-600/25'} backdrop-blur-sm transition-all duration-300 group-hover:opacity-80`} />
-                
-                {/* Content */}
-                <div className="relative p-8 md:p-10 min-h-[200px] flex flex-col">
-                  {/* Badge */}
-                  <div className="mb-4">
-                    <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-xs font-medium text-white">
-                      <IconComponent className="w-3 h-3" />
-                      {category.id === 'view-all' ? 'All Solutions' : category.id.replace('-', ' & ').toUpperCase()}
-                    </span>
+                <div className="flex items-start gap-4">
+                  {IconComponent && (
+                    <div className="shrink-0 p-3 bg-primary/10 group-hover:bg-primary/20 transition-colors duration-300">
+                      <IconComponent className="w-6 h-6 text-primary" />
+                    </div>
+                  )}
+                  <div className="flex-1">
+                    <h3 className="text-xl font-semibold mb-2 group-hover:text-primary transition-colors duration-300">
+                      {category.title}
+                    </h3>
+                    <p className="text-sm text-muted-foreground">
+                      {category.description}
+                    </p>
                   </div>
-                  
-                  <h3 className="text-2xl md:text-3xl font-bold mb-3 text-white transition-all duration-300 group-hover:translate-x-1">
-                    {category.title}
-                  </h3>
-                  <p className="text-base text-white/80 transition-all duration-300 group-hover:text-white">
-                    {category.description}
-                  </p>
                 </div>
               </Link>
             );

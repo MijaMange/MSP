@@ -93,14 +93,14 @@ const ProductPage = () => {
       <main className="flex-1">
         {/* Hero Background Section */}
         <section className="relative py-12 overflow-hidden">
-          <div className="absolute inset-0 opacity-15">
+          <div className="absolute inset-0 opacity-5">
             <img 
               src="/hero-tech-animated.jpg" 
-              alt="Technology Background"
+              alt=""
               className="w-full h-full object-cover"
             />
           </div>
-          <div className="absolute inset-0 bg-gradient-to-br from-slate-700/60 via-teal-800/60 to-slate-800/60" />
+          <div className="absolute inset-0 bg-gradient-to-br from-background/95 via-background/90 to-primary/5" />
           
           <div className="container mx-auto px-4 relative z-10">
             {/* Product Header - Above cards */}
