@@ -113,6 +113,11 @@ export const CategoryGrid = () => {
           {categories.map((category) => {
             const IconComponent = category.icon_name ? iconMap[category.icon_name.toLowerCase()] || ArrowRight : ArrowRight;
             
+            // Create the proper href with category slug
+            const categoryHref = category.id === "view-all" 
+              ? "/products" 
+              : `/products/${category.id}`;
+            
             const categoryColors: Record<string, string> = {
               cloud: 'from-cyan-600/25 to-teal-600/25',
               security: 'from-slate-600/25 to-slate-500/25',
@@ -127,7 +132,7 @@ export const CategoryGrid = () => {
             return (
               <Link
                 key={category.id}
-                to={category.href}
+                to={categoryHref}
                 className="group relative block border border-white/10 transition-all duration-300 hover:scale-105 hover:z-10 hover:shadow-2xl"
               >
                 {/* Transparent background with teal tint */}

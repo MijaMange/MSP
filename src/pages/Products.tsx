@@ -155,29 +155,20 @@ const Products = () => {
                   : "Explore our comprehensive range of professional software solutions."}
               </p>
               {selectedCategory === "All" && (
-                <Card className="border-2 shadow-2xl bg-white dark:bg-card/95 animate-fade-in backdrop-blur-sm max-w-4xl mx-auto">
-                  <CardHeader className="pb-4">
-                    <CardTitle className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                      Professional Software <span className="font-extrabold">Solutions</span> for Modern Businesses
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="grid md:grid-cols-2 gap-6">
-                    <div className="space-y-4">
-                      <div className="prose dark:prose-invert max-w-none">
-                        <p className="text-base leading-relaxed text-muted-foreground">
-                          We offer a comprehensive range of industry-leading software solutions covering all aspects of modern business operations. From cloud infrastructure and security solutions to financial systems and HR platforms – our portfolio helps businesses digitalize and streamline their processes.
-                        </p>
-                      </div>
+                <div className="mb-8 p-8">
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <p className="text-base text-white leading-relaxed">
+                        Professional Software Solutions for Modern Businesses We offer a comprehensive range of industry-leading software solutions covering all aspects of modern business operations.
+                      </p>
                     </div>
-                    <div className="space-y-4">
-                      <div className="prose dark:prose-invert max-w-none">
-                        <p className="text-base leading-relaxed text-muted-foreground">
-                          Every product in our portfolio is carefully selected to meet high standards of functionality, security, and user-friendliness.
-                        </p>
-                      </div>
+                    <div>
+                      <p className="text-base text-white leading-relaxed">
+                        From cloud infrastructure and security solutions to financial systems and HR platforms – our portfolio helps businesses digitalize and streamline their processes. Every product in our portfolio is carefully selected to meet high standards of functionality, security, and user-friendliness.
+                      </p>
                     </div>
-                  </CardContent>
-                </Card>
+                  </div>
+                </div>
               )}
             </div>
           </div>

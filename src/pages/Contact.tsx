@@ -175,23 +175,22 @@ const Contact = () => {
       />
       
       <main className="flex-1">
-        {/* Hero Section with background */}
-        <section className="relative py-20 overflow-hidden">
-          <div className="absolute inset-0 opacity-20">
-            <img 
-              src="/hero-tech-animated.jpg" 
-              alt="Technology Background"
-              className="w-full h-full object-cover"
-            />
-          </div>
-          <div className="absolute inset-0 bg-gradient-to-br from-slate-800/70 via-teal-900/70 to-slate-900/70" />
+        {/* Hero Section with same design as homepage */}
+        <section className="relative py-24 overflow-hidden">
+          {/* Background layers */}
+          <div className="absolute inset-0 bg-gradient-to-br from-slate-800 via-teal-900 to-slate-900 opacity-70" />
+          <div className="absolute inset-0 bg-cover bg-center opacity-25" 
+               style={{ 
+                 backgroundImage: `url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=80')` 
+               }} 
+          />
           
           <div className="container relative z-10">
-            <div className="mx-auto max-w-3xl text-center">
-              <h1 className="mb-6 text-4xl font-bold tracking-tight md:text-5xl text-white">
-                Get In Touch
+            <div className="mx-auto max-w-4xl text-left">
+              <h1 className="text-5xl md:text-6xl lg:text-7xl font-light tracking-tight text-white leading-tight mb-8">
+                Get in <span className="font-bold">Touch</span>
               </h1>
-              <p className="text-xl text-white/90 leading-relaxed">
+              <p className="text-xl md:text-2xl text-white/90 leading-relaxed max-w-2xl">
                 Ready to secure your business? Contact us for a free consultation.
               </p>
             </div>

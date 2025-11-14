@@ -124,6 +124,10 @@ const ProductPage = () => {
                         className="w-64 h-auto object-contain"
                         loading="eager"
                         fetchPriority="high"
+                        onLoad={(e) => {
+                          e.currentTarget.style.opacity = '1';
+                        }}
+                        style={{ opacity: 0, transition: 'opacity 0.2s' }}
                       />
                     </a>
                   ) : (
@@ -133,6 +137,10 @@ const ProductPage = () => {
                       className="w-64 h-auto object-contain"
                       loading="eager"
                       fetchPriority="high"
+                      onLoad={(e) => {
+                        e.currentTarget.style.opacity = '1';
+                      }}
+                      style={{ opacity: 0, transition: 'opacity 0.2s' }}
                     />
                   )}
                 </div>
