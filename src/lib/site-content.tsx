@@ -11,6 +11,8 @@ interface SiteContentData {
     site: {
       brand_name?: string;
       logo_url?: string;
+      hero_title?: string;
+      hero_subtitle?: string;
     };
     header?: any;
     hero?: any;
@@ -128,13 +130,14 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
           return;
         }
 
-        const [settingsEntry, headerEntry, heroEntry, footerEntry, themeEntry, infoSectionEntry] = await Promise.all([
+        const [settingsEntry, headerEntry, heroEntry, footerEntry, themeEntry, infoSectionEntry, siteEntry] = await Promise.all([
           getEntry(site.id, 'settings', 'default'),
           getEntry(site.id, 'header', 'default'),
           getEntry(site.id, 'hero', 'home'),
           getEntry(site.id, 'footer', 'default'),
           getEntry(site.id, 'theme', 'default'),
           getEntry(site.id, 'info_section', 'home_about'),
+          getEntry(site.id, 'site', 'default'),
         ]);
 
         const settingsData = settingsEntry?.data && typeof settingsEntry.data === 'object'
@@ -175,12 +178,18 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
           if (logoUrl) localStorage.setItem('logoUrl', logoUrl);
         } catch {}
 
+        const siteData = siteEntry?.data && typeof siteEntry.data === 'object'
+          ? (siteEntry.data as Record<string, any>)
+          : {};
+
         setData({
           site,
           content: {
             site: {
               brand_name: brandName,
               logo_url: logoUrl,
+              hero_title: siteData.hero_title as string | undefined,
+              hero_subtitle: siteData.hero_subtitle as string | undefined,
             },
             header: headerEntry?.data,
             hero: heroEntry?.data,
