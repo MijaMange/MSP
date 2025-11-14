@@ -140,112 +140,203 @@ export const Header = ({
       </div>
       <nav className="container flex h-20 items-center justify-between animate-fade-in relative z-10">
         
-        <Link to="/" className="flex items-center gap-3 group animate-slide-in-right pl-6 pr-4 h-20" style={{ animationDelay: '0.1s' }}>
-          <img
-            key={logoImage}
-            src={logoImage}
-            alt={`${brandName || ''} logo`}
-            className="block h-12 w-auto max-w-[200px] object-contain transition-transform group-hover:scale-105"
-            loading="eager"
-            decoding="async"
-            onLoad={() => console.log('✅ Header logo loaded', { src: logoImage })}
-            onError={(e) => {
-              console.error('❌ Header logo failed to load', { src: logoImage });
-              (e.currentTarget as HTMLImageElement).style.display = 'block';
-            }}
-          />
-          {brandName && (
-            <span className="text-2xl font-bold tracking-tight text-foreground">{brandName}</span>
-          )}
-        </Link>
-
-        {/* 🔍 Search Bar */}
-        <div className="hidden md:flex items-center max-w-xs mx-6 relative animate-fade-in" style={{ animationDelay: '0.2s' }}>
-          <div className="relative w-full">
-            	<input
-              type="search"
-              placeholder="Search products..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-4 pr-10 py-2 text-sm bg-muted/50 dark:bg-muted/40 border border-border dark:border-foreground/30 rounded-full text-foreground placeholder-muted-foreground dark:ring-1 dark:ring-foreground/15 focus:outline-none focus:ring-2 focus:ring-ring focus:bg-background transition-all duration-200"
-              aria-label="Search products"
-              onFocus={() => setIsSearchFocused(true)}
-              onBlur={() => setTimeout(() => setIsSearchFocused(false), 200)}
+        {/* Logo + Brand Name + Nav Links */}
+        <div className="flex items-center gap-8">
+          <Link to="/" className="flex items-center gap-3 group animate-slide-in-right pl-6 pr-4 h-20" style={{ animationDelay: '0.1s' }}>
+            <img
+              key={logoImage}
+              src={logoImage}
+              alt={`${brandName || ''} logo`}
+              className="block h-5 w-auto max-w-[200px] object-contain transition-transform group-hover:scale-105"
+              loading="eager"
+              decoding="async"
+              onLoad={() => console.log('✅ Header logo loaded', { src: logoImage })}
+              onError={(e) => {
+                console.error('❌ Header logo failed to load', { src: logoImage });
+                (e.currentTarget as HTMLImageElement).style.display = 'block';
+              }}
             />
-            <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          </div>
-          
-          {/* Search Dropdown */}
-          {isSearchFocused && (
-            <div className="absolute top-full left-0 right-0 mt-2 bg-card border border-border rounded-2xl shadow-lg p-6 z-50 animate-fade-in max-h-96 overflow-y-auto">
-              {searchQuery.trim() ? (
-                filteredProducts.length > 0 ? (
-                  <div className="space-y-2">
-                    <h3 className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-3">Products</h3>
-                    {filteredProducts.map((product) => (
-                      <Link
-                        key={product.slug}
-                        to={`/product/${product.slug}`}
-                        className="flex items-start gap-3 p-3 rounded-lg hover:bg-muted/50 transition-colors group"
-                        onMouseDown={(e) => {
-                          e.preventDefault();
-                          navigate(`/product/${product.slug}`);
-                          setIsSearchFocused(false);
-                          setSearchQuery("");
-                        }}
-                      >
-                        <div className="flex-1">
-                          <div className="font-medium text-sm text-foreground group-hover:text-primary transition-colors">
-                            {product.name}
-                          </div>
-                          {product.category && (
-                            <div className="text-xs text-muted-foreground mt-1">
-                              {product.category}
+            {brandName && (
+              <span className="text-2xl font-bold tracking-tight text-foreground">{brandName}</span>
+            )}
+          </Link>
+
+          {/* 🌐 Desktop Navigation */}
+          <div className="hidden items-center md:flex gap-1 animate-slide-in-right" style={{ animationDelay: '0.3s' }}>
+            {/* Home Link */}
+            {navLinks.map((link) => link.to === "/" && (
+              <a
+                key={link.to}
+                href={link.to}
+                className={`text-sm font-medium transition-all duration-200 px-4 hover:-translate-y-0.5 relative group ${
+                  isActive(link.to) ? "text-foreground font-semibold" : "text-muted-foreground hover:text-foreground"
+                }`}
+                aria-current={isActive(link.to) ? "page" : undefined}
+              >
+                {link.label}
+                <span className="absolute top-[-1px] left-1/2 -translate-x-1/2 w-[60%] h-[1px] bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
+              </a>
+            ))}
+            
+            <span className="text-muted-foreground px-1">/</span>
+            
+            {/* Products Link + Dropdown */}
+            <NavigationMenu>
+              <NavigationMenuList>
+                <NavigationMenuItem>
+                  <NavigationMenuTrigger className="text-sm font-medium text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200 hover:-translate-y-0.5 relative group px-4 [&>svg]:hidden">
+                    <a 
+                      href="/products" 
+                      className="relative"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        window.location.href = '/products';
+                      }}
+                    >
+                      Products
+                      <span className="absolute top-[-1px] left-1/2 -translate-x-1/2 w-[60%] h-[1px] bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
+                    </a>
+                    <ChevronDown className="ml-1 h-3 w-3 inline-block transition-transform duration-200 group-data-[state=open]:rotate-180" />
+                  </NavigationMenuTrigger>
+                  <NavigationMenuContent>
+                    <div className="w-[600px] p-6">
+                      <div className="grid grid-cols-3 gap-6">
+                        {categories.map((category) => {
+                          const categoryProducts = allProducts.filter(p => p.category === category);
+                          const categorySlug = category.toLowerCase().replace(/\s+&\s+/g, '-').replace(/\s+/g, '-');
+                          return (
+                            <div key={category}>
+                              <Link
+                                to={`/products/${categorySlug}`}
+                                className="block mb-3 text-sm font-semibold text-foreground hover:text-primary transition-colors"
+                              >
+                                {category}
+                              </Link>
+                              <ul className="space-y-2">
+                                {categoryProducts.slice(0, 5).map((product) => (
+                                  <li key={product.slug}>
+                                    <Link
+                                      to={`/product/${product.slug}`}
+                                      className="block text-sm text-muted-foreground hover:text-foreground transition-colors"
+                                    >
+                                      {product.name}
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
                             </div>
-                          )}
-                        </div>
-                        <span className="text-muted-foreground group-hover:text-primary transition-colors">→</span>
-                      </Link>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="text-sm text-muted-foreground text-center py-4">
-                    No products found for "{searchQuery}"
-                  </div>
-                )
-              ) : (
-                <div className="space-y-4">
-                  <h3 className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Categories</h3>
-                  <ul className="space-y-3">
-                    {categories.map((category) => {
-                      const categorySlug = category.toLowerCase().replace(/\s+&\s+/g, '-').replace(/\s+/g, '-');
-                      return (
-                        <li key={category}>
-                          <Link 
-                            to={`/products/${categorySlug}`}
-                            className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors group"
-                            onMouseDown={(e) => {
-                              e.preventDefault();
-                              navigate(`/products/${categorySlug}`);
-                              setIsSearchFocused(false);
-                            }}
-                          >
-                            <span className="text-muted-foreground group-hover:text-foreground transition-colors">→</span>
-                            {category}
-                          </Link>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              )}
-            </div>
-          )}
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </NavigationMenuContent>
+                </NavigationMenuItem>
+              </NavigationMenuList>
+            </NavigationMenu>
+            
+            {navLinks.filter((link) => link.to !== "/").map((link) => (
+              <div key={link.to} className="flex items-center gap-1">
+                <span className="text-muted-foreground px-1">/</span>
+                <a
+                  href={link.to}
+                  className={`text-sm font-medium transition-all duration-200 px-4 hover:-translate-y-0.5 relative group ${
+                    isActive(link.to) ? "text-foreground font-semibold" : "text-muted-foreground hover:text-foreground"
+                  }`}
+                  aria-current={isActive(link.to) ? "page" : undefined}
+                >
+                  {link.label}
+                  <span className="absolute top-[-1px] left-1/2 -translate-x-1/2 w-[60%] h-[1px] bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
+                </a>
+              </div>
+            ))}
+          </div>
         </div>
 
-
-        {/* 🌐 Desktop Navigation */}
-        <div className="hidden items-center md:flex gap-1 animate-slide-in-right" style={{ animationDelay: '0.3s' }}>
+        {/* Right Side - Search + CTA */}
+        <div className="flex items-center gap-4">
+          {/* 🔍 Search Bar */}
+          <div className="hidden md:flex items-center max-w-xs relative animate-fade-in" style={{ animationDelay: '0.2s' }}>
+            <div className="relative w-full">
+              	<input
+                type="search"
+                placeholder="Search products..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-4 pr-10 py-2 text-sm bg-muted/50 dark:bg-muted/40 border border-border dark:border-foreground/30 rounded-full text-foreground placeholder-muted-foreground dark:ring-1 dark:ring-foreground/15 focus:outline-none focus:ring-2 focus:ring-ring focus:bg-background transition-all duration-200"
+                aria-label="Search products"
+                onFocus={() => setIsSearchFocused(true)}
+                onBlur={() => setTimeout(() => setIsSearchFocused(false), 200)}
+              />
+              <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            </div>
+            
+            {/* Search Dropdown */}
+            {isSearchFocused && (
+              <div className="absolute top-full left-0 right-0 mt-2 bg-card border border-border rounded-2xl shadow-lg p-6 z-50 animate-fade-in max-h-96 overflow-y-auto">
+                {searchQuery.trim() ? (
+                  filteredProducts.length > 0 ? (
+                    <div className="space-y-2">
+                      <h3 className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-3">Products</h3>
+                      {filteredProducts.map((product) => (
+                        <Link
+                          key={product.slug}
+                          to={`/product/${product.slug}`}
+                          className="flex items-start gap-3 p-3 rounded-lg hover:bg-muted/50 transition-colors group"
+                          onMouseDown={(e) => {
+                            e.preventDefault();
+                            navigate(`/product/${product.slug}`);
+                            setIsSearchFocused(false);
+                            setSearchQuery("");
+                          }}
+                        >
+                          <div className="flex-1">
+                            <div className="font-medium text-sm text-foreground group-hover:text-primary transition-colors">
+                              {product.name}
+                            </div>
+                            {product.category && (
+                              <div className="text-xs text-muted-foreground mt-1">
+                                {product.category}
+                              </div>
+                            )}
+                          </div>
+                          <span className="text-muted-foreground group-hover:text-primary transition-colors">→</span>
+                        </Link>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="text-sm text-muted-foreground text-center py-4">
+                      No products found for "{searchQuery}"
+                    </div>
+                  )
+                ) : (
+                  <div className="space-y-4">
+                    <h3 className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Categories</h3>
+                    <ul className="space-y-3">
+                      {categories.map((category) => {
+                        const categorySlug = category.toLowerCase().replace(/\s+&\s+/g, '-').replace(/\s+/g, '-');
+                        return (
+                          <li key={category}>
+                            <Link 
+                              to={`/products/${categorySlug}`}
+                              className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors group"
+                              onMouseDown={(e) => {
+                                e.preventDefault();
+                                navigate(`/products/${categorySlug}`);
+                                setIsSearchFocused(false);
+                              }}
+                            >
+                              <span className="text-muted-foreground group-hover:text-foreground transition-colors">→</span>
+                              {category}
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
           {/* Home Link */}
           {navLinks.map((link) => link.to === "/" && (
             <a
