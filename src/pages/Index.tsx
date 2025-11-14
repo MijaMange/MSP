@@ -290,10 +290,13 @@ const Index = () => {
             <div className="absolute inset-0 flex items-center px-4 md:px-12 lg:px-24">
               <div className="max-w-4xl">
                 <h1 className="text-6xl md:text-8xl lg:text-9xl text-white leading-tight">
-                  Technology made <span className="font-bold">simple</span>
+                  {siteData?.content?.site?.hero_title?.split(' ').slice(0, -1).join(' ')}{' '}
+                  <span className="font-bold">
+                    {siteData?.content?.site?.hero_title?.split(' ').slice(-1)[0] || 'simple'}
+                  </span>
                 </h1>
                 <p className="mt-6 text-xl md:text-2xl text-white/90">
-                  Your complete partner for cloud infrastructure and enterprise solutions
+                  {siteData?.content?.site?.hero_subtitle || 'Your complete partner for cloud infrastructure and enterprise solutions'}
                 </p>
               </div>
             </div>
