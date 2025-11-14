@@ -270,9 +270,36 @@ const Index = () => {
       </div>
 
       <main className="flex-1">
+        {/* Hero Title Above Image - Only for Denver Infra */}
+        {siteData?.site?.domain === 'denverinfra.com' && (
+          <section className="bg-background py-8">
+            <div className="container mx-auto px-4 md:px-12 lg:px-24">
+              <h1 
+                className="text-4xl md:text-6xl lg:text-7xl text-foreground leading-tight"
+                style={{
+                  animation: 'slideInLeft 1.2s cubic-bezier(0.16, 1, 0.3, 1)'
+                }}
+              >
+                {siteData?.content?.site?.hero_title ? (
+                  <>
+                    {siteData.content.site.hero_title.split(' ').slice(0, -1).join(' ')}{' '}
+                    <span className="font-bold">
+                      {siteData.content.site.hero_title.split(' ').slice(-1)[0]}
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    Technology made <span className="font-bold">simple</span>
+                  </>
+                )}
+              </h1>
+            </div>
+          </section>
+        )}
+
         {/* Animated Hero Banner - Only for Denver Infra */}
         {siteData?.site?.domain === 'denverinfra.com' && (
-          <section className="relative w-full h-[70vh] md:h-[80vh] overflow-hidden">
+          <section className="relative w-full h-[60vh] md:h-[65vh] overflow-hidden">
             <div className="absolute inset-0 animate-fade-in">
               <img 
                 src={heroTechAnimated} 
@@ -286,36 +313,30 @@ const Index = () => {
               <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/80" />
             </div>
             
-            {/* Hero Text Overlay */}
-            <div className="absolute inset-0 flex items-center px-4 md:px-12 lg:px-24">
+            {/* Subtitle and CTA at bottom */}
+            <div className="absolute inset-x-0 bottom-0 pb-12 px-4 md:px-12 lg:px-24">
               <div className="max-w-4xl group cursor-default">
-                <h1 
-                  className="text-5xl md:text-7xl lg:text-8xl text-white leading-tight transition-transform duration-500 group-hover:-translate-x-4"
-                  style={{
-                    animation: 'slideInLeft 1.2s cubic-bezier(0.16, 1, 0.3, 1)'
-                  }}
-                >
-                  {siteData?.content?.site?.hero_title ? (
-                    <>
-                      {siteData.content.site.hero_title.split(' ').slice(0, -1).join(' ')}{' '}
-                      <span className="font-bold">
-                        {siteData.content.site.hero_title.split(' ').slice(-1)[0]}
-                      </span>
-                    </>
-                  ) : (
-                    <>
-                      Technology made <span className="font-bold">simple</span>
-                    </>
-                  )}
-                </h1>
                 <p 
-                  className="mt-6 text-lg md:text-xl text-white/90 transition-transform duration-500 group-hover:translate-x-4"
+                  className="text-lg md:text-xl text-white/90 mb-6 transition-transform duration-500 group-hover:translate-x-2"
                   style={{
                     animation: 'slideInRight 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards'
                   }}
                 >
                   {siteData?.content?.site?.hero_subtitle || 'Your complete partner for cloud infrastructure and enterprise solutions'}
                 </p>
+                
+                <a 
+                  href="/products"
+                  className="inline-flex items-center gap-2 bg-foreground text-background px-8 py-4 rounded-lg font-medium hover:bg-foreground/90 transition-all hover:gap-3 group"
+                  style={{
+                    animation: 'slideInRight 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.5s backwards'
+                  }}
+                >
+                  Explore Our Solutions
+                  <svg className="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </a>
               </div>
             </div>
           </section>
