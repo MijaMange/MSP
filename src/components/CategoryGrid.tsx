@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Cloud, Shield, DollarSign, Laptop, Users, ShoppingCart, HeartHandshake, ArrowRight } from "lucide-react";
 import { Particles3D } from "./Particles3D";
+import heroTech from "@/assets/hero-tech-animated.jpg";
 
 const categories = [
   {
@@ -65,10 +66,10 @@ export const CategoryGrid = () => {
   return (
     <section className="py-10 md:py-14 relative overflow-hidden">
       {/* Hero-inspired background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 opacity-95" />
-      <div className="absolute inset-0 bg-cover bg-center opacity-20" style={{ backgroundImage: "url('/hero-tech-animated.jpg')" }} />
+      <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 opacity-60" />
+      <div className="absolute inset-0 bg-cover bg-center opacity-30" style={{ backgroundImage: `url(${heroTech})` }} />
       
-      <div className="container relative z-10 px-4 md:px-12 lg:px-24">
+      <div className="container relative z-10">
         {/* Section Title - vänsterställd som hero */}
         <div className="mb-8 md:mb-12">
           <h2 className="text-5xl md:text-6xl lg:text-7xl font-light tracking-tight text-white leading-tight">
