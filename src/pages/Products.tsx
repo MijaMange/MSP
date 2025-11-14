@@ -20,6 +20,8 @@ const Products = () => {
   const { data } = useSiteContent();
   const { products, loading } = useProducts({ siteId: data.site?.id });
   
+  const [showInfoSection, setShowInfoSection] = useState(true);
+  
   // Map slug to category name
   const slugToCategoryName = useMemo(() => {
     const map: Record<string, string> = {};
@@ -195,21 +197,33 @@ const Products = () => {
           <section className="py-4 bg-gradient-to-br from-primary/5 via-background to-background">
             <div className="container mx-auto px-4">
               <div className="max-w-5xl mx-auto">
-                <Card className="border-2 shadow-xl bg-gradient-to-br from-card via-card to-primary/5">
-                  <CardContent className="p-4">
-                    <div className="prose dark:prose-invert max-w-none">
-                      <div 
-                        className="text-foreground/90 leading-relaxed 
-                        [&>h2]:text-lg [&>h2]:font-bold [&>h2]:mb-2 [&>h2]:text-foreground
-                        [&>h3]:text-base [&>h3]:font-semibold [&>h3]:mt-3 [&>h3]:mb-1.5 [&>h3]:text-foreground/90
-                        [&>p]:mb-2 [&>p]:text-sm [&>p]:leading-relaxed [&>p]:text-muted-foreground
-                        [&>ul]:mb-3 [&>ul]:space-y-0.5
-                        [&>li]:text-xs [&>li]:leading-relaxed"
-                        dangerouslySetInnerHTML={{ __html: categoryContent.longDescription }} 
-                      />
-                    </div>
-                  </CardContent>
-                </Card>
+                <div className="flex justify-end mb-2">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setShowInfoSection(!showInfoSection)}
+                    className="text-xs text-muted-foreground hover:text-foreground"
+                  >
+                    {showInfoSection ? "Hide" : "Show"} Info
+                  </Button>
+                </div>
+                {showInfoSection && (
+                  <Card className="border-2 shadow-xl bg-gradient-to-br from-card via-card to-primary/5 animate-fade-in">
+                    <CardContent className="p-4">
+                      <div className="prose dark:prose-invert max-w-none">
+                        <div 
+                          className="text-foreground/90 leading-relaxed 
+                          [&>h2]:text-lg [&>h2]:font-bold [&>h2]:mb-2 [&>h2]:text-foreground
+                          [&>h3]:text-base [&>h3]:font-semibold [&>h3]:mt-3 [&>h3]:mb-1.5 [&>h3]:text-foreground/90
+                          [&>p]:mb-2 [&>p]:text-sm [&>p]:leading-relaxed [&>p]:text-muted-foreground
+                          [&>ul]:mb-3 [&>ul]:space-y-0.5
+                          [&>li]:text-xs [&>li]:leading-relaxed"
+                          dangerouslySetInnerHTML={{ __html: categoryContent.longDescription }} 
+                        />
+                      </div>
+                    </CardContent>
+                  </Card>
+                )}
               </div>
             </div>
           </section>
@@ -220,22 +234,34 @@ const Products = () => {
           <section className="py-4 bg-gradient-to-br from-primary/5 via-background to-background">
             <div className="container mx-auto px-4">
               <div className="max-w-5xl mx-auto">
-                <Card className="border-2 shadow-xl bg-gradient-to-br from-card via-card to-primary/5">
-                  <CardContent className="p-4">
-                    <h2 className="text-lg font-bold mb-2 text-foreground">
-                      Professional Software Solutions for Modern Businesses
-                    </h2>
-                    <p className="text-sm text-muted-foreground mb-2 leading-relaxed">
-                      We offer a comprehensive range of industry-leading software solutions covering all aspects 
-                      of modern business operations. From cloud infrastructure and security solutions to financial 
-                      systems and HR platforms – our portfolio helps businesses digitalize and streamline their processes.
-                    </p>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
-                      Every product in our portfolio is carefully selected to meet high standards of functionality, 
-                      security, and user-friendliness.
-                    </p>
-                  </CardContent>
-                </Card>
+                <div className="flex justify-end mb-2">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setShowInfoSection(!showInfoSection)}
+                    className="text-xs text-muted-foreground hover:text-foreground"
+                  >
+                    {showInfoSection ? "Hide" : "Show"} Info
+                  </Button>
+                </div>
+                {showInfoSection && (
+                  <Card className="border-2 shadow-xl bg-gradient-to-br from-card via-card to-primary/5 animate-fade-in">
+                    <CardContent className="p-4">
+                      <h2 className="text-lg font-bold mb-2 text-foreground">
+                        Professional Software Solutions for Modern Businesses
+                      </h2>
+                      <p className="text-sm text-muted-foreground mb-2 leading-relaxed">
+                        We offer a comprehensive range of industry-leading software solutions covering all aspects 
+                        of modern business operations. From cloud infrastructure and security solutions to financial 
+                        systems and HR platforms – our portfolio helps businesses digitalize and streamline their processes.
+                      </p>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        Every product in our portfolio is carefully selected to meet high standards of functionality, 
+                        security, and user-friendliness.
+                      </p>
+                    </CardContent>
+                  </Card>
+                )}
               </div>
             </div>
           </section>
