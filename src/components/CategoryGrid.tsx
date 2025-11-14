@@ -96,15 +96,15 @@ export const CategoryGrid = () => {
 
   return (
     <section className="py-10 md:py-14 relative overflow-hidden">
-      {/* Hero-inspired background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 opacity-60" />
-      <div className="absolute inset-0 bg-cover bg-center opacity-30" style={{ backgroundImage: `url(${heroTech})` }} />
+      {/* Hero-inspired background with teal tones */}
+      <div className="absolute inset-0 bg-gradient-to-br from-slate-800 via-teal-900 to-slate-900 opacity-70" />
+      <div className="absolute inset-0 bg-cover bg-center opacity-25" style={{ backgroundImage: `url(${heroTech})` }} />
       
       <div className="container relative z-10">
         {/* Section Title - vänsterställd som hero */}
         <div className="mb-8 md:mb-12">
           <h2 className="text-5xl md:text-6xl lg:text-7xl font-light tracking-tight text-white leading-tight">
-            Professional Solutions for Your Business
+            Professional <span className="font-bold">Solutions</span> for Your Business
           </h2>
         </div>
 
@@ -114,14 +114,14 @@ export const CategoryGrid = () => {
             const IconComponent = category.icon_name ? iconMap[category.icon_name.toLowerCase()] || ArrowRight : ArrowRight;
             
             const categoryColors: Record<string, string> = {
-              cloud: 'from-blue-500/20 to-cyan-500/20',
-              security: 'from-red-500/20 to-orange-500/20',
-              finance: 'from-green-500/20 to-emerald-500/20',
-              'it-productivity': 'from-purple-500/20 to-pink-500/20',
-              'crm-sales': 'from-yellow-500/20 to-amber-500/20',
-              ecommerce: 'from-indigo-500/20 to-blue-500/20',
-              'hr-people': 'from-teal-500/20 to-cyan-500/20',
-              'view-all': 'from-slate-500/20 to-gray-500/20',
+              cloud: 'from-cyan-600/25 to-teal-600/25',
+              security: 'from-slate-600/25 to-slate-500/25',
+              finance: 'from-teal-600/25 to-emerald-600/25',
+              'it-productivity': 'from-blue-600/25 to-cyan-600/25',
+              'crm-sales': 'from-cyan-700/25 to-teal-700/25',
+              ecommerce: 'from-teal-500/25 to-cyan-500/25',
+              'hr-people': 'from-slate-500/25 to-cyan-600/25',
+              'view-all': 'from-cyan-800/25 to-teal-800/25',
             };
             
             return (
@@ -130,8 +130,8 @@ export const CategoryGrid = () => {
                 to={category.href}
                 className="group relative block border border-white/10 transition-all duration-300 hover:scale-105 hover:z-10 hover:shadow-2xl"
               >
-                {/* Transparent background med tint */}
-                <div className={`absolute inset-0 bg-gradient-to-br ${categoryColors[category.id] || 'from-slate-500/20 to-gray-500/20'} backdrop-blur-sm transition-all duration-300 group-hover:opacity-80`} />
+                {/* Transparent background with teal tint */}
+                <div className={`absolute inset-0 bg-gradient-to-br ${categoryColors[category.id] || 'from-cyan-600/25 to-teal-600/25'} backdrop-blur-sm transition-all duration-300 group-hover:opacity-80`} />
                 
                 {/* Content */}
                 <div className="relative p-8 md:p-10 min-h-[200px] flex flex-col">
