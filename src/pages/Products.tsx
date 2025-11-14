@@ -155,14 +155,14 @@ const Products = () => {
                   : "Explore our comprehensive range of professional software solutions."}
               </p>
               {selectedCategory === "All" && (
-                <div className="mb-8 p-8">
+                <div className="mb-8 p-8 bg-white/5 backdrop-blur-sm border border-white/10 rounded-lg">
                   <div className="grid md:grid-cols-2 gap-6">
-                    <div>
+                    <div className="text-left">
                       <p className="text-base text-white leading-relaxed">
                         Professional Software Solutions for Modern Businesses We offer a comprehensive range of industry-leading software solutions covering all aspects of modern business operations.
                       </p>
                     </div>
-                    <div>
+                    <div className="text-left">
                       <p className="text-base text-white leading-relaxed">
                         From cloud infrastructure and security solutions to financial systems and HR platforms – our portfolio helps businesses digitalize and streamline their processes. Every product in our portfolio is carefully selected to meet high standards of functionality, security, and user-friendliness.
                       </p>

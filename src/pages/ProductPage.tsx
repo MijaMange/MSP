@@ -259,8 +259,9 @@ const ProductPage = () => {
             
             <div className="max-w-7xl mx-auto">
               <div className="columns-1 md:columns-2 gap-8">
-                {/* Product Highlights Card */}
-                {Array.isArray(product.product_highlights) && product.product_highlights.length > 0 && (
+                {/* Product Highlights Card - Only show if it's actually an array with items */}
+                {Array.isArray(product.product_highlights) && product.product_highlights.length > 0 && 
+                 typeof product.product_highlights[0] === 'object' && (
                   <Card className="mb-8 break-inside-avoid relative overflow-hidden border-2 border-teal-400/30 bg-gradient-to-br from-teal-400/5 via-background to-cyan-400/5 hover:shadow-xl hover:shadow-teal-400/10 transition-all duration-300 hover:-translate-y-1">
                     <CardHeader className="border-b border-teal-400/20 bg-gradient-to-r from-teal-400/10 to-cyan-400/10">
                       <div className="flex items-center gap-3 mb-2">
@@ -301,7 +302,7 @@ const ProductPage = () => {
                         <CardTitle className="text-2xl bg-gradient-to-r from-purple-500 to-pink-500 bg-clip-text text-transparent font-bold">Specifications</CardTitle>
                       </div>
                     </CardHeader>
-                    <CardContent>
+                    <CardContent className="pt-6">
                       <div className="space-y-3">
                         {product.product_specs.split(/[;\n]/).filter(Boolean).map((spec: string, index: number) => {
                           // Parse "Key: Value" format
@@ -361,7 +362,6 @@ const ProductPage = () => {
                       <div className="grid gap-6">
                         {product.product_reviews_1 && (
                           <div className="relative p-6 rounded-lg bg-gradient-to-br from-card to-card/50 border border-yellow-400/20 hover:border-yellow-400/40 transition-all">
-                            <div className="absolute top-4 right-4 text-6xl text-yellow-400/10">&ldquo;</div>
                             <div className="flex gap-1 mb-4">
                               {[...Array(5)].map((_, i) => (
                                 <Star key={i} className="h-5 w-5 fill-amber-400 text-amber-400" />
@@ -372,7 +372,6 @@ const ProductPage = () => {
                         )}
                         {product.product_reviews_2 && (
                           <div className="relative p-6 rounded-lg bg-gradient-to-br from-card to-card/50 border border-yellow-400/20 hover:border-yellow-400/40 transition-all">
-                            <div className="absolute top-4 right-4 text-6xl text-yellow-400/10">&ldquo;</div>
                             <div className="flex gap-1 mb-4">
                               {[...Array(5)].map((_, i) => (
                                 <Star key={i} className="h-5 w-5 fill-amber-400 text-amber-400" />
@@ -383,7 +382,6 @@ const ProductPage = () => {
                         )}
                         {product.product_reviews_3 && (
                           <div className="relative p-6 rounded-lg bg-gradient-to-br from-card to-card/50 border border-yellow-400/20 hover:border-yellow-400/40 transition-all">
-                            <div className="absolute top-4 right-4 text-6xl text-yellow-400/10">&ldquo;</div>
                             <div className="flex gap-1 mb-4">
                               {[...Array(5)].map((_, i) => (
                                 <Star key={i} className="h-5 w-5 fill-amber-400 text-amber-400" />
