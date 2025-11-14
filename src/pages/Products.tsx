@@ -197,19 +197,17 @@ const Products = () => {
           <section className="py-4 bg-gradient-to-br from-primary/5 via-background to-background">
             <div className="container mx-auto px-4">
               <div className="max-w-5xl mx-auto">
-                <div className="flex justify-end mb-2">
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => setShowInfoSection(!showInfoSection)}
-                    className="text-xs text-muted-foreground hover:text-foreground"
-                  >
-                    {showInfoSection ? "Hide" : "Show"} Info
-                  </Button>
-                </div>
-                {showInfoSection && (
-                  <Card className="border-2 shadow-xl bg-gradient-to-br from-card via-card to-primary/5 animate-fade-in">
-                    <CardContent className="p-4">
+                {showInfoSection ? (
+                  <Card className="border-2 shadow-xl bg-gradient-to-br from-card via-card to-primary/5 animate-fade-in relative">
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setShowInfoSection(false)}
+                      className="absolute top-2 right-2 text-xs text-muted-foreground hover:text-foreground z-10"
+                    >
+                      Hide
+                    </Button>
+                    <CardContent className="p-4 pt-8">
                       <div className="prose dark:prose-invert max-w-none">
                         <div 
                           className="text-foreground/90 leading-relaxed 
@@ -223,6 +221,17 @@ const Products = () => {
                       </div>
                     </CardContent>
                   </Card>
+                ) : (
+                  <div className="text-center">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setShowInfoSection(true)}
+                      className="text-xs"
+                    >
+                      Show Category Info
+                    </Button>
+                  </div>
                 )}
               </div>
             </div>
@@ -234,19 +243,17 @@ const Products = () => {
           <section className="py-4 bg-gradient-to-br from-primary/5 via-background to-background">
             <div className="container mx-auto px-4">
               <div className="max-w-5xl mx-auto">
-                <div className="flex justify-end mb-2">
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => setShowInfoSection(!showInfoSection)}
-                    className="text-xs text-muted-foreground hover:text-foreground"
-                  >
-                    {showInfoSection ? "Hide" : "Show"} Info
-                  </Button>
-                </div>
-                {showInfoSection && (
-                  <Card className="border-2 shadow-xl bg-gradient-to-br from-card via-card to-primary/5 animate-fade-in">
-                    <CardContent className="p-4">
+                {showInfoSection ? (
+                  <Card className="border-2 shadow-xl bg-gradient-to-br from-card via-card to-primary/5 animate-fade-in relative">
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setShowInfoSection(false)}
+                      className="absolute top-2 right-2 text-xs text-muted-foreground hover:text-foreground z-10"
+                    >
+                      Hide
+                    </Button>
+                    <CardContent className="p-4 pt-8">
                       <h2 className="text-lg font-bold mb-2 text-foreground">
                         Professional Software Solutions for Modern Businesses
                       </h2>
@@ -261,6 +268,17 @@ const Products = () => {
                       </p>
                     </CardContent>
                   </Card>
+                ) : (
+                  <div className="text-center">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setShowInfoSection(true)}
+                      className="text-xs"
+                    >
+                      Show Info
+                    </Button>
+                  </div>
                 )}
               </div>
             </div>
