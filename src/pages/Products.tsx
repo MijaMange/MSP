@@ -137,13 +137,6 @@ const Products = () => {
       <main className="flex-1">
         {/* Hero Section with background */}
         <section className="relative py-20 overflow-hidden">
-          <div className="absolute inset-0 opacity-20">
-            <img 
-              src="/hero-tech-animated.jpg" 
-              alt="Technology Background"
-              className="w-full h-full object-cover"
-            />
-          </div>
           <div className="absolute inset-0 bg-gradient-to-br from-slate-800/70 via-teal-900/70 to-slate-900/70" />
           
           <div className="container relative z-10">
@@ -156,30 +149,13 @@ const Products = () => {
                   ? categoryContent.title 
                   : "Our Products"}
               </h1>
-              <p className="text-xl text-white/90 leading-relaxed">
+              <p className="text-xl text-white/90 leading-relaxed mb-8">
                 {selectedCategory !== "All" && categoryContent?.intro 
                   ? categoryContent.intro 
                   : "Explore our comprehensive range of professional software solutions."}
               </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Category Long Description - Before Filter */}
-        {selectedCategory !== "All" && categoryContent?.longDescription && (
-          <section className="py-2 bg-gradient-to-br from-primary/5 via-background to-background">
-            <div className="container mx-auto px-4">
-              <div className="max-w-5xl mx-auto">
-                {showInfoSection ? (
-                <Card className="border-2 shadow-2xl bg-gradient-to-br from-card/95 via-card to-primary/5 animate-fade-in relative backdrop-blur-sm">
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => setShowInfoSection(false)}
-                    className="absolute top-4 right-4 text-sm text-muted-foreground hover:text-foreground z-10 font-medium"
-                  >
-                    Hide
-                  </Button>
+              {selectedCategory === "All" && (
+                <Card className="border-2 shadow-2xl bg-white dark:bg-card/95 animate-fade-in backdrop-blur-sm max-w-4xl mx-auto">
                   <CardHeader className="pb-4">
                     <CardTitle className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
                       Professional Software <span className="font-extrabold">Solutions</span> for Modern Businesses
@@ -200,71 +176,13 @@ const Products = () => {
                         </p>
                       </div>
                     </div>
-                    </CardContent>
-                  </Card>
-                ) : (
-                  <div className="text-center">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => setShowInfoSection(true)}
-                      className="text-xs"
-                    >
-                      Show Category Info
-                    </Button>
-                  </div>
-                )}
-              </div>
+                  </CardContent>
+                </Card>
+              )}
             </div>
-          </section>
-        )}
+          </div>
+        </section>
 
-        {/* Default SEO Section for "All Products" - Before Filter */}
-        {selectedCategory === "All" && (
-          <section className="py-4 bg-gradient-to-br from-primary/5 via-background to-background">
-            <div className="container mx-auto px-4">
-              <div className="max-w-5xl mx-auto">
-                {showInfoSection ? (
-                  <Card className="border-2 shadow-xl bg-gradient-to-br from-card via-card to-primary/5 animate-fade-in relative">
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => setShowInfoSection(false)}
-                      className="absolute top-2 right-2 text-xs text-muted-foreground hover:text-foreground z-10"
-                    >
-                      Hide
-                    </Button>
-                    <CardContent className="p-4 pt-8">
-                      <h2 className="text-lg font-bold mb-2 text-foreground">
-                        Professional Software Solutions for Modern Businesses
-                      </h2>
-                      <p className="text-sm text-muted-foreground mb-2 leading-relaxed">
-                        We offer a comprehensive range of industry-leading software solutions covering all aspects 
-                        of modern business operations. From cloud infrastructure and security solutions to financial 
-                        systems and HR platforms – our portfolio helps businesses digitalize and streamline their processes.
-                      </p>
-                      <p className="text-sm text-muted-foreground leading-relaxed">
-                        Every product in our portfolio is carefully selected to meet high standards of functionality, 
-                        security, and user-friendliness.
-                      </p>
-                    </CardContent>
-                  </Card>
-                ) : (
-                  <div className="text-center">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => setShowInfoSection(true)}
-                      className="text-xs"
-                    >
-                      Show Info
-                    </Button>
-                  </div>
-                )}
-              </div>
-            </div>
-          </section>
-        )}
 
         {/* Filter Section */}
         <section className="border-b bg-card py-8">
