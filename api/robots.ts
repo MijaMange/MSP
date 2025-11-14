@@ -1,4 +1,4 @@
-
+/// <reference types="node" />
 
 export default function handler(req: any, res: any) {
   const host = req.headers.host || 'denverinfra.com';
