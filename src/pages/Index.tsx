@@ -287,17 +287,14 @@ const Index = () => {
             </div>
             
             {/* Hero Text Overlay */}
-            <div className="absolute inset-0 flex items-center justify-center px-4">
-              <div className="text-center max-w-5xl">
-                <h1 
-                  className="text-6xl md:text-8xl lg:text-9xl text-white leading-tight"
-                  style={{
-                    textShadow: '0 0 1px rgba(0,0,0,0.9), 1px 1px 2px rgba(0,0,0,0.7)',
-                    WebkitTextStroke: '0.5px rgba(0,0,0,0.4)'
-                  }}
-                >
+            <div className="absolute inset-0 flex items-center px-4 md:px-12 lg:px-24">
+              <div className="max-w-4xl">
+                <h1 className="text-6xl md:text-8xl lg:text-9xl text-white leading-tight">
                   Technology made <span className="font-bold">simple</span>
                 </h1>
+                <p className="mt-6 text-xl md:text-2xl text-white/90">
+                  Your complete partner for cloud infrastructure and enterprise solutions
+                </p>
               </div>
             </div>
           </section>
