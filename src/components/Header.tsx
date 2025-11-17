@@ -159,33 +159,65 @@ export const Header = ({ nav, cta, logoUrl, tenantName }: HeaderProps) => {
       <nav className="container flex h-24 items-center justify-between animate-fade-in relative z-10">
         {/* Logo + Brand Name + Nav Links */}
         <div className="flex items-center gap-8">
-          <Link
-            to="/"
-            className="flex items-center gap-3 group animate-slide-in-right h-24"
-            style={{ animationDelay: "0.1s" }}
-          >
-            <img
-              key={logoImage}
-              src={logoImage}
-              alt={`${brandName || ""} logo`}
-              className="block h-5 w-auto max-w-[200px] object-contain transition-transform group-hover:scale-105"
-              loading="eager"
-              decoding="async"
-              onLoad={() => console.log("✅ Header logo loaded", { src: logoImage })}
-              onError={(e) => {
-                console.error("❌ Header logo failed to load", { src: logoImage });
-                (e.currentTarget as HTMLImageElement).style.display = "block";
-              }}
-            />
-            {displayBrandName && (
-              <span className="text-2xl font-bold tracking-tight text-foreground font-heading">
-                {displayBrandName}
-                {siteData?.site?.domain === "denverinfra.com" && (
-                  <sup className="ml-0.5 text-[8px] align-super text-muted-foreground">TM</sup>
-                )}
-              </span>
-            )}
-          </Link>
+          {logoImage?.includes('stronglink') ? (
+            <a
+              href="https://stronglink.ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 group animate-slide-in-right h-24"
+              style={{ animationDelay: "0.1s" }}
+            >
+              <img
+                key={logoImage}
+                src={logoImage}
+                alt={`${brandName || ""} logo`}
+                className="block h-5 w-auto max-w-[200px] object-contain transition-transform group-hover:scale-105"
+                loading="eager"
+                decoding="async"
+                onLoad={() => console.log("✅ Header logo loaded", { src: logoImage })}
+                onError={(e) => {
+                  console.error("❌ Header logo failed to load", { src: logoImage });
+                  (e.currentTarget as HTMLImageElement).style.display = "block";
+                }}
+              />
+              {displayBrandName && (
+                <span className="text-2xl font-bold tracking-tight text-foreground font-heading">
+                  {displayBrandName}
+                  {siteData?.site?.domain === "denverinfra.com" && (
+                    <sup className="ml-0.5 text-[8px] align-super text-muted-foreground">TM</sup>
+                  )}
+                </span>
+              )}
+            </a>
+          ) : (
+            <Link
+              to="/"
+              className="flex items-center gap-3 group animate-slide-in-right h-24"
+              style={{ animationDelay: "0.1s" }}
+            >
+              <img
+                key={logoImage}
+                src={logoImage}
+                alt={`${brandName || ""} logo`}
+                className="block h-5 w-auto max-w-[200px] object-contain transition-transform group-hover:scale-105"
+                loading="eager"
+                decoding="async"
+                onLoad={() => console.log("✅ Header logo loaded", { src: logoImage })}
+                onError={(e) => {
+                  console.error("❌ Header logo failed to load", { src: logoImage });
+                  (e.currentTarget as HTMLImageElement).style.display = "block";
+                }}
+              />
+              {displayBrandName && (
+                <span className="text-2xl font-bold tracking-tight text-foreground font-heading">
+                  {displayBrandName}
+                  {siteData?.site?.domain === "denverinfra.com" && (
+                    <sup className="ml-0.5 text-[8px] align-super text-muted-foreground">TM</sup>
+                  )}
+                </span>
+              )}
+            </Link>
+          )}
         </div>
 
         {/* Right Side - Search + CTA */}
