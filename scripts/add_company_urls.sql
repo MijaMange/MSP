@@ -1,7 +1,7 @@
 -- Add company_url to all products
 
 -- Security Solutions
-UPDATE products SET company_url = 'https://www.stronglink.com' WHERE slug = 'stronglink-email-security';
+UPDATE products SET company_url = 'https://stronglink.ai' WHERE slug = 'stronglink-email-security';
 UPDATE products SET company_url = 'https://www.crowdstrike.com' WHERE slug IN ('crowdstrike', 'crowdstrike-endpoint-protection');
 UPDATE products SET company_url = 'https://www.okta.com' WHERE slug = 'okta';
 UPDATE products SET company_url = 'https://duo.com' WHERE slug = 'duo-security';
