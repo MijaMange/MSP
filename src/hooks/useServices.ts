@@ -64,7 +64,7 @@ export function useServices(options: UseServicesOptions = {}): {
     async function fetchServices() {
       try {
         setLoading(true);
-        let query = supabase
+        let query = (supabase as any)
           .from('products')
           .select('*')
           .eq('site_id', options.siteId!)
@@ -82,7 +82,7 @@ export function useServices(options: UseServicesOptions = {}): {
 
         if (fetchError) throw fetchError;
 
-        setServices((data || []) as Service[]);
+        setServices(data || []);
         setError(null);
       } catch (err) {
         console.error('Error fetching services:', err);
@@ -118,16 +118,16 @@ export function useService(slug: string, siteId?: string): {
     async function fetchService() {
       try {
         setLoading(true);
-        const { data, error: fetchError } = await supabase
+        const { data, error: fetchError } = await (supabase as any)
           .from('products')
           .select('*')
           .eq('site_id', siteId)
           .eq('slug', slug)
-          .single();
+          .maybeSingle();
 
         if (fetchError) throw fetchError;
 
-        setService(data as Service);
+        setService(data);
         setError(null);
       } catch (err) {
         console.error('Error fetching service:', err);
