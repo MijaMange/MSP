@@ -14,6 +14,7 @@ import { useSiteContent } from "@/lib/site-content";
 import { useService, useServices } from "@/hooks/useServices";
 import { getProductLogo } from "@/lib/productLogos";
 import { useCTA } from "@/hooks/useCTA";
+import { useHeroCTA } from "@/hooks/useHeroCTA";
 
 function generateServiceSchema(service: { name: string; description: string; category: string }, brandName: string) {
   return {
@@ -38,6 +39,7 @@ const ServicePage = () => {
     category: service?.category 
   });
   const { cta } = useCTA(slug || '', data.site?.id);
+  const { heroCta } = useHeroCTA(slug || '', data.site?.id);
   
   const brandName = data.content?.site?.brand_name || data.content?.header?.brandName || 'Denver Infra';
   
@@ -110,35 +112,35 @@ const ServicePage = () => {
       
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="bg-gradient-to-b from-muted/30 via-muted/10 to-background py-20 md:py-28 border-b border-border/50">
+        <section className="bg-background py-20 md:py-32">
           <div className="container mx-auto px-4">
-            <div className="max-w-5xl mx-auto text-center">
+            <div className="max-w-4xl mx-auto text-center space-y-8">
               {logo && (
-                <div className="flex justify-center mb-8 animate-fade-in">
+                <div className="flex justify-center animate-fade-in">
                   <img 
                     src={logo} 
                     alt={`${service.name} logo`}
-                    className="max-h-20 max-w-[240px] object-contain"
+                    className="max-h-16 max-w-[200px] object-contain opacity-90"
                   />
                 </div>
               )}
               
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-foreground leading-tight">
+              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-foreground tracking-tight">
                 {service.product_h1 || service.name}
               </h1>
               
               {service.product_subheading && (
-                <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-4xl mx-auto leading-relaxed">
+                <p className="text-xl md:text-2xl text-muted-foreground font-light max-w-3xl mx-auto">
                   {service.product_subheading}
                 </p>
               )}
               
-              <div className="flex flex-wrap gap-4 justify-center">
-                <Button size="lg" className="text-base px-8 shadow-lg hover:shadow-xl transition-shadow" asChild>
-                  <Link to="/contact">{cta?.button_text || 'Get Protected Today'}</Link>
+              <div className="flex flex-wrap gap-4 justify-center pt-4">
+                <Button size="lg" className="text-base px-10 h-12 rounded-md font-medium" asChild>
+                  <Link to="/contact">{heroCta?.button_text || 'Get Started'}</Link>
                 </Button>
                 {service.company_url && (
-                  <Button size="lg" variant="outline" className="text-base px-8" asChild>
+                  <Button size="lg" variant="outline" className="text-base px-10 h-12 rounded-md font-medium" asChild>
                     <a href={service.company_url} target="_blank" rel="noopener noreferrer">
                       Visit {service.brand || service.name}
                       <ExternalLink className="ml-2 h-4 w-4" />
@@ -384,30 +386,31 @@ const ServicePage = () => {
             )}
 
             {/* CTA */}
-            <section className="bg-gradient-to-br from-primary/5 via-background to-accent/5 rounded-2xl p-12 md:p-16 text-center border border-primary/10 shadow-lg">
-              <div className="max-w-3xl mx-auto space-y-6">
-                <Badge variant="secondary" className="mb-4">Ready to Get Started?</Badge>
-                <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight">
-                  {cta?.title || `Transform Your Business with ${service.brand || service.name}`}
-                </h2>
-                <p className="text-lg text-muted-foreground leading-relaxed">
-                  {cta?.description || `Join thousands of businesses leveraging ${service.brand || service.name} to streamline operations and drive growth. Get enterprise-grade solutions tailored to your needs.`}
-                </p>
-                <div className="flex flex-wrap gap-4 justify-center pt-6">
-                  <Button size="lg" asChild className="min-w-[200px] text-base px-8 shadow-lg hover:shadow-xl transition-shadow">
-                    <Link to="/contact">{cta?.button_text || 'Get Started Today'}</Link>
-                  </Button>
-                  {service.company_url && (
-                    <Button size="lg" variant="outline" asChild className="min-w-[200px] text-base px-8">
-                      <a href={service.company_url} target="_blank" rel="noopener noreferrer">
-                        Learn More
-                        <ExternalLink className="ml-2 h-4 w-4" />
-                      </a>
+            {cta && (
+              <section className="bg-muted/50 rounded-lg p-12 md:p-16 text-center border border-border">
+                <div className="max-w-3xl mx-auto space-y-6">
+                  <h2 className="text-3xl md:text-4xl font-bold text-foreground">
+                    {cta.title}
+                  </h2>
+                  <p className="text-lg text-muted-foreground">
+                    {cta.description}
+                  </p>
+                  <div className="flex flex-wrap gap-4 justify-center pt-4">
+                    <Button size="lg" asChild className="min-w-[200px] text-base px-8 h-12 rounded-md">
+                      <Link to="/contact">{cta.button_text}</Link>
                     </Button>
-                  )}
+                    {service.company_url && (
+                      <Button size="lg" variant="outline" asChild className="min-w-[200px] text-base px-8 h-12 rounded-md">
+                        <a href={service.company_url} target="_blank" rel="noopener noreferrer">
+                          Learn More
+                          <ExternalLink className="ml-2 h-4 w-4" />
+                        </a>
+                      </Button>
+                    )}
+                  </div>
                 </div>
-              </div>
-            </section>
+              </section>
+            )}
 
             </div>
           </div>
