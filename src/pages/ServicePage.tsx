@@ -14,7 +14,6 @@ import { useSiteContent } from "@/lib/site-content";
 import { useService, useServices } from "@/hooks/useServices";
 import { getProductLogo } from "@/lib/productLogos";
 import { useCTA } from "@/hooks/useCTA";
-import { useHeroCTA } from "@/hooks/useHeroCTA";
 
 function generateServiceSchema(service: { name: string; description: string; category: string }, brandName: string) {
   return {
@@ -39,7 +38,6 @@ const ServicePage = () => {
     category: service?.category 
   });
   const { cta } = useCTA(slug || '', data.site?.id);
-  const { heroCta } = useHeroCTA(slug || '', data.site?.id);
   
   const brandName = data.content?.site?.brand_name || data.content?.header?.brandName || 'Denver Infra';
   
@@ -137,7 +135,7 @@ const ServicePage = () => {
               
               <div className="flex flex-wrap gap-3 justify-center pt-2">
                 <Button size="lg" asChild>
-                  <Link to="/contact">{heroCta?.button_text || 'Get Started'}</Link>
+                  <Link to="/contact">{cta?.button_text || 'Get Started'}</Link>
                 </Button>
                 {service.company_url && (
                   <Button size="lg" variant="outline" asChild>
