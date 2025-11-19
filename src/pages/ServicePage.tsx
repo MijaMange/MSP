@@ -162,16 +162,22 @@ const ServicePage = () => {
               <section className="space-y-6">
                 <h2 className="text-3xl font-bold">Key Benefits</h2>
                 <div className="grid md:grid-cols-2 gap-4">
-                  {service.product_highlights.map((highlight, index) => (
-                    <Card key={index} className="border-border/50">
-                      <CardContent className="pt-6">
-                        <div className="flex gap-3">
-                          <CheckCircle2 className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                          <p className="text-muted-foreground">{highlight}</p>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  ))}
+                  {service.product_highlights.map((highlight, index) => {
+                    const highlightObj = typeof highlight === 'string' ? { title: '', description: highlight } : highlight;
+                    return (
+                      <Card key={index} className="border-border/50">
+                        <CardContent className="pt-6">
+                          <div className="flex gap-3">
+                            <CheckCircle2 className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
+                            <div>
+                              {highlightObj.title && <p className="font-semibold mb-1">{highlightObj.title}</p>}
+                              <p className="text-muted-foreground">{highlightObj.description || (typeof highlight === 'string' ? highlight : '')}</p>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    );
+                  })}
                 </div>
               </section>
             )}
