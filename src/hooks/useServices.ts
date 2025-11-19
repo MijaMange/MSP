@@ -17,6 +17,7 @@ export interface Service {
   // Extended fields from CSV structure
   product_h1?: string;
   product_subheading?: string;
+  product_subheading_2?: string;
   product_setup?: string;
   product_logo?: string;
   product_icons?: string;

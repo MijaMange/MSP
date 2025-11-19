@@ -199,10 +199,14 @@ const ServicePage = () => {
             {service.product_highlights && service.product_highlights.length > 0 && (
               <section className="space-y-8">
                 <div className="text-center">
-                  <h2 className="text-2xl md:text-3xl font-bold mb-3">Why Your Business Needs {service.brand || service.name}</h2>
-                  <p className="text-sm md:text-base text-muted-foreground max-w-2xl mx-auto">
-                    Email attacks are getting smarter. Traditional filters aren't enough anymore.
-                  </p>
+                  <h2 className="text-2xl md:text-3xl font-bold mb-3">
+                    {service.product_h1 || `Why Your Business Needs ${service.brand || service.name}`}
+                  </h2>
+                  {service.product_subheading && (
+                    <p className="text-sm md:text-base text-muted-foreground max-w-2xl mx-auto">
+                      {service.product_subheading}
+                    </p>
+                  )}
                 </div>
                 <div className="grid md:grid-cols-2 gap-4 max-w-5xl mx-auto">
                   {service.product_highlights.slice(0, 4).map((highlight, index) => {
@@ -241,9 +245,11 @@ const ServicePage = () => {
               <section className="bg-gradient-to-br from-muted/30 to-background -mx-4 px-4 md:-mx-8 md:px-8 lg:-mx-12 lg:px-12 py-16 md:py-20 rounded-2xl">
                 <div className="max-w-7xl mx-auto space-y-12">
                   <div className="text-center">
-                    <h2 className="text-3xl md:text-4xl font-bold text-foreground tracking-tight mb-4">Advanced AI Protection That Actually Works</h2>
+                    <h2 className="text-3xl md:text-4xl font-bold text-foreground tracking-tight mb-4">
+                      {service.product_subheading_2 || `Advanced Protection for ${service.brand || service.name}`}
+                    </h2>
                     <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-                      {service.brand || service.name.split(' ')[0]} goes far beyond traditional filters with deep behavioral analysis
+                      {service.product_setup || `${service.brand || service.name.split(' ')[0]} provides enterprise-grade protection for your business`}
                     </p>
                   </div>
                   <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
