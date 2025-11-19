@@ -4,6 +4,7 @@ import { getActiveDomain } from './domain';
 import { fetchCurrentSite, getEntry, type Site, type Entry } from './site';
 import { loadContent } from './content';
 import { isStoragePath, toPublicUrl } from './storage';
+import { applyTheme } from './applyTheme';
 
 interface SiteContentData {
   site: Site | null;
@@ -95,9 +96,8 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
 
         if (themeEntry?.data && typeof themeEntry.data === 'object' && 'colors' in themeEntry.data) {
           const colors = themeEntry.data.colors as Record<string, string>;
-          Object.entries(colors).forEach(([key, value]) => {
-            document.documentElement.style.setProperty(`--${key}`, value);
-          });
+          console.log('🎨 Applying theme from Supabase:', colors);
+          applyTheme(colors);
         }
 
         try {
