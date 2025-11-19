@@ -52,7 +52,7 @@ VALUES (
   (SELECT id FROM public.sites WHERE domain = 'denverinfra.com' LIMIT 1),
   'cta',
   'google-cloud',
-  '{"title": "Innovate Faster with Google Cloud", "description": "Leverage Google's infrastructure and AI capabilities. Build, deploy, and scale applications on the same platform that powers Google Search and YouTube.", "button_text": "Get Started with GCP"}'::jsonb,
+  '{"title": "Innovate Faster with Google Cloud", "description": "Leverage Google''s infrastructure and AI capabilities. Build, deploy, and scale applications on the same platform that powers Google Search and YouTube.", "button_text": "Get Started with GCP"}'::jsonb,
   NOW(),
   NOW()
 )
