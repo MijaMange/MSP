@@ -94,14 +94,15 @@ export default function Index() {
     return null;
   })();
 
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem("themeOverride");
-      if (raw) { applyTheme({ ...JSON.parse(raw), radius: "16px" }); return; }
-    } catch {}
-    if (themeFromDb) applyTheme({ ...themeFromDb, radius: "16px" });
-    else applyTheme(MICROSOFT_PRESET);
-  }, [themeFromDb]);
+  // Theme is now purely CSS-based - no dynamic theme loading
+  // useEffect(() => {
+  //   try {
+  //     const raw = localStorage.getItem("themeOverride");
+  //     if (raw) { applyTheme({ ...JSON.parse(raw), radius: "16px" }); return; }
+  //   } catch {}
+  //   if (themeFromDb) applyTheme({ ...themeFromDb, radius: "16px" });
+  //   else applyTheme(MICROSOFT_PRESET);
+  // }, [themeFromDb]);
 
   if (!siteData?.loading && !siteData?.site) {
     const activeDomain = getActiveDomain();
