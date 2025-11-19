@@ -49,7 +49,14 @@ const Services = () => {
     : pageDescription;
   
   const categories = useMemo(() => {
-    return Array.from(new Set(services.map(s => s.category).filter(Boolean))).sort();
+    const cats = Array.from(new Set(services.map(s => s.category).filter(Boolean))).sort();
+    // Move Security Solutions to the top
+    const securityIndex = cats.findIndex(cat => cat.toLowerCase().includes('security'));
+    if (securityIndex > 0) {
+      const [security] = cats.splice(securityIndex, 1);
+      cats.unshift(security);
+    }
+    return cats;
   }, [services]);
   
   const categoryToSlug = (category: string) => {
