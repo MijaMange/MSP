@@ -9,40 +9,29 @@ interface ServiceCardProps {
 }
 
 export const ServiceCard = ({ service }: ServiceCardProps) => {
-  const logo = getProductLogo(service.slug);
-  
   return (
-    <Card className="group h-full flex flex-col transition-all duration-300 hover:shadow-lg border-border/50">
-      <CardHeader className="space-y-4">
-        {logo && (
-          <div className="flex items-center justify-center h-16">
-            <img 
-              src={logo} 
-              alt={`${service.name} logo`}
-              className="max-h-12 max-w-[180px] object-contain"
-            />
-          </div>
-        )}
+    <Card className="group h-full flex flex-col transition-all duration-300 hover:shadow-xl hover:scale-[1.02] border-border/50 bg-card/50 backdrop-blur-sm">
+      <CardHeader className="space-y-3">
         <div className="space-y-2">
-          <CardTitle className="text-xl leading-tight group-hover:text-primary transition-colors">
+          <CardTitle className="text-2xl font-bold leading-tight group-hover:text-primary transition-colors">
             {service.name}
           </CardTitle>
-          <CardDescription className="text-xs font-medium uppercase tracking-wider">
+          <CardDescription className="text-xs font-semibold uppercase tracking-widest text-primary/70">
             {service.category}
           </CardDescription>
         </div>
       </CardHeader>
-      <CardContent className="flex-1 flex flex-col justify-between space-y-4">
-        <p className="text-muted-foreground text-sm leading-relaxed">
+      <CardContent className="flex-1 flex flex-col justify-between space-y-6">
+        <p className="text-muted-foreground text-sm leading-relaxed line-clamp-3">
           {service.description}
         </p>
         <Button 
           asChild 
-          variant="ghost" 
-          className="w-full group-hover:bg-primary/5 group-hover:text-primary transition-all justify-between px-4"
+          variant="default"
+          className="w-full group font-semibold"
         >
-          <a href={`/service/${service.slug}`}>
-            View Details
+          <a href={`/service/${service.slug}`} className="flex items-center justify-center gap-2">
+            Learn More
             <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
           </a>
         </Button>
