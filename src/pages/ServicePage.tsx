@@ -304,6 +304,7 @@ const ServicePage = () => {
               </div>
             </section>
 
+            </div>
           </div>
         </div>
       </main>
