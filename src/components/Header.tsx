@@ -10,7 +10,7 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
-import { useProducts } from "@/hooks/useProducts";
+import { useServices } from "@/hooks/useServices";
 import { useSiteContent } from "@/lib/site-content";
 import { isStoragePath, toPublicUrl } from "@/lib/storage";
 
@@ -34,8 +34,8 @@ export const Header = ({ nav, cta, logoUrl, tenantName }: HeaderProps) => {
   const panelId = useId();
 
   const { data: siteData } = useSiteContent();
-  // Get ALL products for dropdown (not just featured)
-  const { products: allProducts, loading: productsLoading } = useProducts({
+  // Get ALL services for dropdown (not just featured)
+  const { services: allServices, loading: servicesLoading } = useServices({
     siteId: siteData?.site?.id,
   });
 
@@ -69,21 +69,21 @@ export const Header = ({ nav, cta, logoUrl, tenantName }: HeaderProps) => {
     if (s.startsWith("http")) return s;
     return s.startsWith("/") ? s : `/${s}`;
   };
-  // Extract ALL unique categories from products
-  const categories = Array.from(new Set(allProducts.map((p) => p.category).filter(Boolean))).sort(); // Sort alphabetically
+  // Extract ALL unique categories from services
+  const categories = Array.from(new Set(allServices.map((s) => s.category).filter(Boolean))).sort();
 
-  // Filter products based on search query
-  const filteredProducts = searchQuery.trim()
-    ? allProducts
-        .filter((product) => {
+  // Filter services based on search query
+  const filteredServices = searchQuery.trim()
+    ? allServices
+        .filter((service) => {
           const query = searchQuery.toLowerCase();
           return (
-            product.name.toLowerCase().includes(query) ||
-            product.category?.toLowerCase().includes(query) ||
-            product.product_subheading?.toLowerCase().includes(query)
+            service.name.toLowerCase().includes(query) ||
+            service.category?.toLowerCase().includes(query) ||
+            service.product_subheading?.toLowerCase().includes(query)
           );
         })
-        .slice(0, 5) // Limit to 5 results
+        .slice(0, 5)
     : [];
 
   // Use content from Supabase
@@ -125,7 +125,7 @@ export const Header = ({ nav, cta, logoUrl, tenantName }: HeaderProps) => {
     return path !== "/" && !/^\/products?\b/.test(path) && label !== "products";
   });
 
-  const primaryCta: Cta = cta ?? { href: "/products", label: "Explore our solutions" };
+  const primaryCta: Cta = cta ?? { href: "/services", label: "Explore our solutions" };
 
   const isActive = (path: string) => location.pathname === path;
 
