@@ -1,6 +1,6 @@
 // src/hooks/useUniqueCopy.ts
 import { useMemo } from 'react';
-import type { Service } from './useServices';
+import type { Product } from './useProducts';
 
 interface SiteInfo {
   domain: string;
@@ -19,7 +19,7 @@ interface UniqueCopy {
  * Används som fallback när site.content saknas.
  */
 export function useUniqueCopy(
-  product: Service | null,
+  product: Product | null,
   site: SiteInfo | null
 ): UniqueCopy {
   return useMemo(() => {
@@ -88,7 +88,7 @@ function generateHeadline(
 }
 
 function generateIntro(
-  product: Service,
+  product: Product,
   features: string[],
   region: string
 ): string {

@@ -1,13 +1,13 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import type { Service } from "@/hooks/useServices";
+import type { Product } from "@/hooks/useProducts";
 
 type CTAProps = {
   title?: string;
   text?: string;
   buttonText?: string;
   buttonHref?: string;
-  service?: Service;
+  product?: Product;
 };
 
 export const CTASection = ({
@@ -15,13 +15,13 @@ export const CTASection = ({
   text,
   buttonText,
   buttonHref,
-  service,
+  product,
 }: CTAProps) => {
-  // Use service description if provided
+  // Use product description if provided
   const _title = title ?? "Ready to strengthen your security?";
   const _text =
     text ??
-    service?.description ??
+    product?.description ??
     "Get a free assessment and discover how we can reduce risk and improve uptime.";
   const _btnText = buttonText ?? "Explore our solutions";
   const _btnHref = buttonHref ?? "/contact";

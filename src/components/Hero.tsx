@@ -5,9 +5,9 @@ import { config } from "@/config";
 import { ArrowRight, Shield } from "lucide-react";
 import { useImageLuma } from "@/hooks/useImageLuma";
 import { useEffect } from "react";
-import { useServiceBanners } from "@/hooks/useServiceBanners";
+import { useProductBanners } from "@/hooks/useProductBanners";
 import { useSiteContent } from "@/lib/site-content";
-import type { Service } from "@/hooks/useServices";
+import type { Product } from "@/hooks/useProducts";
 
 type Cta = { label: string; href: string };
 
@@ -19,7 +19,7 @@ type HeroProps = {
   secondaryCta?: Cta;
   showWatermark?: boolean;
   dark?: boolean;
-  product?: Service | null;
+  product?: Product | null;
 };
 
 export const Hero = ({
@@ -35,7 +35,7 @@ export const Hero = ({
   const WATERMARK_DEBUG = false;
   const { data: siteData } = useSiteContent();
 
-  const banners = useServiceBanners(product || null, siteData?.site?.domain);
+  const banners = useProductBanners(product || null, siteData?.site?.domain);
   const heroImage = image || (product && banners[0]) || undefined;
 
   const heroData = siteData?.content?.hero;
