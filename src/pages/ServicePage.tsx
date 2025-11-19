@@ -124,20 +124,32 @@ const ServicePage = () => {
               )}
               
               <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold">
-                <span className="text-foreground">{service.product_h1?.split(' for ')[0] || service.name}</span>
-                {service.product_h1?.includes(' for ') && (
+                {cta?.title ? (
                   <>
-                    {' for '}
-                    <span className="text-primary">{service.product_h1.split(' for ')[1]}</span>
+                    <span className="text-foreground">{cta.title.split(' for ')[0]}</span>
+                    {cta.title.includes(' for ') && (
+                      <>
+                        {' for '}
+                        <span className="text-primary">{cta.title.split(' for ')[1]}</span>
+                      </>
+                    )}
+                  </>
+                ) : (
+                  <>
+                    <span className="text-foreground">{service.product_h1?.split(' for ')[0] || service.name}</span>
+                    {service.product_h1?.includes(' for ') && (
+                      <>
+                        {' for '}
+                        <span className="text-primary">{service.product_h1.split(' for ')[1]}</span>
+                      </>
+                    )}
                   </>
                 )}
               </h1>
               
-              {service.product_subheading && (
-                <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-                  {service.product_subheading}
-                </p>
-              )}
+              <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+                {cta?.description || service.product_subheading}
+              </p>
               
               <div className="flex flex-wrap gap-3 justify-center pt-4">
                 <Button size="lg" className="bg-[hsl(var(--primary))] hover:bg-[hsl(var(--primary))]/90" asChild>
