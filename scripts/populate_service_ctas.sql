@@ -67,7 +67,7 @@ VALUES (
   (SELECT id FROM public.sites WHERE domain = 'denverinfra.com' LIMIT 1),
   'cta',
   'salesforce',
-  '{"title": "Transform Your Sales with Salesforce", "description": "Join 150,000+ companies using Salesforce to close more deals and build lasting customer relationships. Get the world's #1 CRM platform.", "button_text": "Boost Your Sales Today"}'::jsonb,
+  '{"title": "Transform Your Sales with Salesforce", "description": "Join 150,000+ companies using Salesforce to close more deals and build lasting customer relationships. Get the world''s #1 CRM platform.", "button_text": "Boost Your Sales Today"}'::jsonb,
   NOW(),
   NOW()
 )
