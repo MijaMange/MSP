@@ -1,5 +1,5 @@
 // src/lib/contentGenerator.ts
-import type { Product } from '@/hooks/useProducts';
+import type { Service } from '@/hooks/useServices';
 
 interface Site {
   domain: string;
@@ -11,7 +11,7 @@ interface Site {
  * Genererar unikt innehåll för en produkt baserat på site och region.
  * Används för SEO-variation mellan olika domäner.
  */
-export function generateUniqueCopy(product: Product, site: Site): {
+export function generateUniqueCopy(product: Service, site: Site): {
   headline: string;
   description: string;
   metaDescription: string;
@@ -83,7 +83,7 @@ export function extractRegionFromDomain(domain: string): string {
 /**
  * Genererar JSON-LD Product schema för SEO.
  */
-export function generateProductSchema(product: Product, site: Site) {
+export function generateProductSchema(product: Service, site: Site) {
   const region = extractRegionFromDomain(site.domain);
   
   return {
