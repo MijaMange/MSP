@@ -111,20 +111,25 @@ const ServicePage = () => {
       
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="relative py-16 md:py-24 bg-gradient-to-br from-[hsl(var(--hero-bg-start))] to-[hsl(var(--hero-bg-end))]">
+        <section className="relative bg-gradient-to-br from-primary/5 via-background to-accent/5 py-16 md:py-24 overflow-hidden">
+          <div className="absolute inset-0 -z-10">
+            <div className="absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/5 blur-3xl" />
+            <div className="absolute right-0 bottom-0 h-[300px] w-[300px] rounded-full bg-accent/5 blur-3xl" />
+          </div>
+          
           <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto text-center space-y-6">
+            <div className="max-w-5xl mx-auto text-center">
               {logo && (
-                <div className="flex justify-center mb-2">
+                <div className="flex justify-center mb-8 animate-fade-in">
                   <img 
                     src={logo} 
-                    alt={`${service.name} logo`}
-                    className="max-h-12 max-w-[160px] object-contain opacity-90"
+                    alt={`${service.name} logo`} 
+                    className="h-20 w-auto object-contain"
+                    loading="eager"
                   />
                 </div>
               )}
-              
-              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold">
+              <h1 className="mb-6 text-4xl md:text-6xl font-bold text-foreground tracking-tight animate-fade-in">
                 {cta?.title ? (
                   <>
                     <span className="text-foreground">{cta.title.split(' for ')[0]}</span>
@@ -147,20 +152,24 @@ const ServicePage = () => {
                   </>
                 )}
               </h1>
-              
-              <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+              <p className="mb-10 text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed animate-fade-in">
                 {cta?.description || service.product_subheading}
               </p>
-              
-              <div className="flex flex-wrap gap-3 justify-center pt-4">
-                <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground" asChild>
-                  <Link to="/contact">{cta?.button_text || 'Get Started'}</Link>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center animate-fade-in">
+                <Button asChild size="lg" className="px-8 shadow-lg hover:shadow-xl transition-all duration-300 text-base">
+                  <Link to="/contact">
+                    {cta?.button_text || "Get Protected Today"}
+                  </Link>
                 </Button>
                 {service.company_url && (
-                  <Button size="lg" variant="outline" className="border-2 bg-background/80 backdrop-blur-sm hover:bg-background" asChild>
-                    <a href={service.company_url} target="_blank" rel="noopener noreferrer">
-                      Visit {service.brand || service.name}
-                      <ExternalLink className="ml-2 h-4 w-4" />
+                  <Button asChild size="lg" variant="outline" className="px-8 text-base">
+                    <a 
+                      href={service.company_url} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2"
+                    >
+                      Visit {service.brand || service.name.split(' ')[0]} <ExternalLink className="h-4 w-4" />
                     </a>
                   </Button>
                 )}
@@ -171,13 +180,16 @@ const ServicePage = () => {
 
         {/* Main Content */}
         <div className="bg-background">
-          <div className="container mx-auto px-4 py-12 md:py-16">
-            <div className="max-w-6xl mx-auto space-y-12 md:space-y-16">
+          <div className="container mx-auto px-4 py-16 md:py-20">
+            <div className="max-w-6xl mx-auto space-y-16 md:space-y-20">
             
             {/* Long Description - Overview */}
             {service.product_long_description && (
-              <section className="max-w-4xl mx-auto">
-                <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+              <section className="max-w-4xl mx-auto text-center">
+                <h2 className="mb-8 text-3xl md:text-4xl font-bold text-foreground tracking-tight">
+                  {service.slug === 'stronglink-email-security' ? `Why Your Business Needs ${service.brand || service.name.split(' ')[0]}` : 'Overview'}
+                </h2>
+                <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
                   {service.product_long_description}
                 </p>
               </section>
@@ -226,39 +238,41 @@ const ServicePage = () => {
 
             {/* Advanced Protection Section - using remaining highlights */}
             {service.product_highlights && service.product_highlights.length > 4 && (
-              <section className="bg-muted/20 -mx-4 px-4 md:-mx-8 md:px-8 lg:-mx-12 lg:px-12 py-12 rounded-xl">
-                <div className="max-w-6xl mx-auto space-y-8">
+              <section className="bg-gradient-to-br from-muted/30 to-background -mx-4 px-4 md:-mx-8 md:px-8 lg:-mx-12 lg:px-12 py-16 md:py-20 rounded-2xl">
+                <div className="max-w-7xl mx-auto space-y-12">
                   <div className="text-center">
-                    <h2 className="text-2xl md:text-3xl font-bold mb-3">Advanced AI Protection That Actually Works</h2>
-                    <p className="text-sm md:text-base text-muted-foreground max-w-3xl mx-auto">
-                      {service.brand || service.name} goes far beyond traditional filters with deep behavioral analysis
+                    <h2 className="text-3xl md:text-4xl font-bold text-foreground tracking-tight mb-4">Advanced AI Protection That Actually Works</h2>
+                    <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+                      {service.brand || service.name.split(' ')[0]} goes far beyond traditional filters with deep behavioral analysis
                     </p>
                   </div>
-                  <div className="grid md:grid-cols-2 gap-4">
+                  <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {service.product_highlights.slice(4).map((highlight, index) => {
                       const highlightObj = typeof highlight === 'string' ? { title: '', description: highlight } : highlight;
                       const icons = [Brain, ShieldCheck, Lock, Zap];
                       const Icon = icons[index] || Shield;
                       
                       return (
-                        <Card key={index} className="bg-background p-5 hover:shadow-md transition-shadow border">
-                          <div className="flex gap-3">
-                            <div className="flex-shrink-0">
-                              <div className="w-10 h-10 rounded-lg bg-primary/5 flex items-center justify-center">
-                                <Icon className="h-5 w-5 text-primary" />
+                        <Card key={index} className="border-l-4 border-l-primary shadow-sm hover:shadow-lg transition-all duration-300 bg-card">
+                          <CardContent className="p-6">
+                            <div className="flex gap-4">
+                              <div className="flex-shrink-0">
+                                <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+                                  <Icon className="h-5 w-5 text-primary" />
+                                </div>
+                              </div>
+                              <div>
+                                <h3 className="font-semibold text-foreground mb-2 text-xl">
+                                  {highlightObj.description?.split('.')[0] || highlightObj.description}
+                                </h3>
+                                {highlightObj.description?.includes('.') && (
+                                  <p className="text-muted-foreground leading-relaxed">
+                                    {highlightObj.description.split('.').slice(1).join('.').trim()}
+                                  </p>
+                                )}
                               </div>
                             </div>
-                            <div>
-                              <p className="font-semibold text-foreground mb-1.5 text-base">
-                                {highlightObj.description?.split('.')[0] || highlightObj.description}
-                              </p>
-                              {highlightObj.description?.includes('.') && (
-                                <p className="text-sm text-muted-foreground leading-relaxed">
-                                  {highlightObj.description.split('.').slice(1).join('.').trim()}
-                                </p>
-                              )}
-                            </div>
-                          </div>
+                          </CardContent>
                         </Card>
                       );
                     })}
@@ -283,22 +297,24 @@ const ServicePage = () => {
               if (steps) {
                 // Structured step-by-step layout (for Stronglink and similar)
                 return (
-                  <section className="space-y-8">
+                  <section className="bg-background space-y-12">
                     <div className="text-center">
-                      <h2 className="text-2xl md:text-3xl font-bold">How {service.brand || service.name} Works</h2>
-                      <p className="text-sm md:text-base text-muted-foreground mt-2">Enterprise security without enterprise complexity</p>
+                      <h2 className="text-3xl md:text-4xl font-bold text-foreground tracking-tight mb-4">
+                        How {service.brand || service.name.split(' ')[0]} Works
+                      </h2>
+                      <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+                        Enterprise security without enterprise complexity
+                      </p>
                     </div>
-                    <div className="grid gap-6 max-w-3xl mx-auto">
+                    <div className="space-y-6 max-w-5xl mx-auto">
                       {steps.map((step: any) => (
-                        <div key={step.step} className="flex gap-4">
-                          <div className="flex-shrink-0">
-                            <div className="w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-semibold text-sm">
-                              {step.step}
-                            </div>
+                        <div key={step.step} className="flex gap-6 p-6 rounded-xl bg-card border border-border/50 hover:border-primary/20 hover:shadow-lg transition-all duration-300">
+                          <div className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground font-bold text-xl shadow-lg">
+                            {step.step}
                           </div>
                           <div className="flex-1">
-                            <h3 className="text-base font-semibold text-foreground mb-1.5">{step.title}</h3>
-                            <p className="text-sm text-muted-foreground leading-relaxed">{step.description}</p>
+                            <h3 className="text-xl md:text-2xl font-semibold text-foreground mb-3">{step.title}</h3>
+                            <p className="text-muted-foreground leading-relaxed text-base md:text-lg">{step.description}</p>
                           </div>
                         </div>
                       ))}
@@ -308,14 +324,18 @@ const ServicePage = () => {
               } else {
                 // Fallback: Plain text layout (for other services)
                 return (
-                  <section className="space-y-8">
+                  <section className="bg-background space-y-12">
                     <div className="text-center">
-                      <h2 className="text-2xl md:text-3xl font-bold">How {service.brand || service.name} Works</h2>
-                      <p className="text-sm md:text-base text-muted-foreground mt-2">Enterprise security without enterprise complexity</p>
+                      <h2 className="text-3xl md:text-4xl font-bold text-foreground tracking-tight mb-4">
+                        How {service.brand || service.name.split(' ')[0]} Works
+                      </h2>
+                      <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+                        Enterprise security without enterprise complexity
+                      </p>
                     </div>
-                    <div className="p-5 bg-muted/30 rounded-lg">
+                    <div className="p-8 bg-muted/20 rounded-xl max-w-4xl mx-auto">
                       <div 
-                        className="text-sm text-muted-foreground leading-relaxed [&>p]:mb-3 [&>ul]:mb-3 [&>ul]:list-none [&>ul]:space-y-2 [&_strong]:text-foreground [&_strong]:font-semibold [&_strong]:block [&_strong]:mb-1.5 [&_strong]:text-base"
+                        className="text-base md:text-lg text-muted-foreground leading-relaxed [&>p]:mb-4 [&>ul]:mb-4 [&>ul]:list-none [&>ul]:space-y-2 [&_strong]:text-foreground [&_strong]:font-semibold [&_strong]:block [&_strong]:mb-2 [&_strong]:text-lg"
                         dangerouslySetInnerHTML={{ __html: service.product_specs.replace(/\n/g, '<br/>') }} 
                       />
                     </div>
@@ -326,26 +346,32 @@ const ServicePage = () => {
 
             {/* Target Organizations - Only for Stronglink */}
             {slug === 'stronglink-email-security' && (
-              <TargetOrganizations />
+              <section className="bg-muted/20 -mx-4 px-4 md:-mx-8 md:px-8 lg:-mx-12 lg:px-12 py-16 md:py-20 rounded-2xl">
+                <TargetOrganizations />
+              </section>
             )}
 
             {/* FAQ */}
             {service.product_faq && service.product_faq.length > 0 && (
-              <section className="space-y-6">
+              <section className="bg-background space-y-12">
                 <div className="text-center">
-                  <h2 className="text-2xl md:text-3xl font-bold">Frequently Asked Questions</h2>
+                  <h2 className="text-3xl md:text-4xl font-bold text-foreground tracking-tight">Frequently Asked Questions</h2>
                 </div>
-                <Accordion type="single" collapsible className="w-full max-w-3xl mx-auto">
+                <Accordion type="single" collapsible className="w-full max-w-4xl mx-auto space-y-4">
                   {service.product_faq.map((faq, index) => {
                     try {
                       const faqObj = typeof faq === 'string' ? JSON.parse(faq) : faq;
                       return (
-                        <AccordionItem key={index} value={`faq-${index}`} className="border-border/50">
-                          <AccordionTrigger className="text-left font-semibold hover:text-primary">
-                            {faqObj.question}
+                        <AccordionItem 
+                          key={index} 
+                          value={`faq-${index}`} 
+                          className="border border-border/50 rounded-xl px-6 bg-card hover:border-primary/20 transition-colors"
+                        >
+                          <AccordionTrigger className="text-left hover:no-underline py-5">
+                            <span className="font-semibold text-lg text-foreground pr-4">{faqObj.question}</span>
                           </AccordionTrigger>
-                          <AccordionContent className="text-muted-foreground">
-                            <p className="leading-relaxed pt-2">{faqObj.answer}</p>
+                          <AccordionContent className="text-muted-foreground pb-5 leading-relaxed">
+                            <p className="leading-relaxed">{faqObj.answer}</p>
                           </AccordionContent>
                         </AccordionItem>
                       );
@@ -359,38 +385,39 @@ const ServicePage = () => {
 
             {/* Related Services */}
             {related.length > 0 && (
-              <section className="space-y-12 pt-8 border-t border-border/30">
+              <section className="bg-muted/20 -mx-4 px-4 md:-mx-8 md:px-8 lg:-mx-12 lg:px-12 py-16 md:py-20 rounded-2xl space-y-12">
                 <div className="text-center">
-                  <h2 className="text-3xl md:text-4xl font-bold">Related Services</h2>
-                  <p className="text-muted-foreground mt-2">Explore more solutions for your business</p>
+                  <h2 className="text-3xl md:text-4xl font-bold text-foreground tracking-tight mb-4">Related Services</h2>
+                  <p className="text-lg text-muted-foreground">Explore more solutions for your business</p>
                 </div>
-                <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto">
                   {related.map((relatedService) => {
                     const relatedLogo = getProductLogo(relatedService.slug);
                     return (
-                      <Card key={relatedService.id} className="group hover:shadow-lg transition-all duration-300 border-border/50 hover:border-primary/50">
-                        <CardHeader>
+                      <Card key={relatedService.id} className="flex flex-col border border-border/50 hover:border-primary/20 hover:shadow-xl transition-all duration-300 bg-card">
+                        <CardHeader className="pb-4">
                           {relatedLogo && (
-                            <div className="h-12 flex items-center justify-center mb-2">
+                            <div className="mb-4">
                               <img 
                                 src={relatedLogo} 
                                 alt={`${relatedService.name} logo`}
-                                className="max-h-10 max-w-[140px] object-contain"
+                                className="h-14 w-auto object-contain"
+                                loading="lazy"
                               />
                             </div>
                           )}
-                          <CardTitle className="text-lg group-hover:text-primary transition-colors">
+                          <CardTitle className="text-xl font-semibold text-foreground">
                             {relatedService.name}
                           </CardTitle>
                         </CardHeader>
-                        <CardContent>
-                          <p className="text-sm text-muted-foreground mb-4 line-clamp-3">
+                        <CardContent className="flex-1 flex flex-col">
+                          <p className="text-muted-foreground mb-6 line-clamp-3 leading-relaxed flex-1">
                             {relatedService.description}
                           </p>
-                          <Button variant="ghost" size="sm" asChild className="w-full justify-between group-hover:bg-primary/10 group-hover:text-primary">
-                            <Link to={`/service/${relatedService.slug}`}>
+                          <Button variant="outline" size="default" asChild className="w-full">
+                            <Link to={`/service/${relatedService.slug}`} className="inline-flex items-center gap-2">
                               Learn More
-                              <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                              <ArrowRight className="h-4 w-4" />
                             </Link>
                           </Button>
                         </CardContent>
