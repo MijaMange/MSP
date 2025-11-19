@@ -125,7 +125,7 @@ const ServicePage = () => {
                   />
                 </div>
               )}
-              <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold text-foreground tracking-tight leading-[1.15] animate-in fade-in slide-in-from-bottom-4 duration-700 delay-100">
+              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground tracking-tight leading-[1.15] animate-in fade-in slide-in-from-bottom-4 duration-700 delay-100">
                 {cta?.title ? (
                   <>
                     <span className="text-foreground">{cta.title.split(' for ')[0]}</span>
@@ -152,13 +152,13 @@ const ServicePage = () => {
                 {cta?.description || service.product_subheading}
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-300">
-                <Button asChild size="lg" className="px-8 shadow-lg hover:shadow-xl transition-all duration-300">
+                <Button asChild size="lg" className="px-8 shadow-lg hover:shadow-xl transition-all duration-300 rounded-sm">
                   <Link to="/contact">
                     {cta?.button_text || "Get Protected Today"}
                   </Link>
                 </Button>
                 {service.company_url && (
-                  <Button asChild size="lg" variant="outline" className="px-8">
+                  <Button asChild size="lg" variant="outline" className="px-8 rounded-sm">
                     <a 
                       href={service.company_url} 
                       target="_blank" 
