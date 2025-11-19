@@ -129,25 +129,19 @@ const Services = () => {
       
       <main className="flex-1">
         {/* Hero Section with tint overlay */}
-        <section className="relative py-16 md:py-20 overflow-hidden">
-          <div 
-            className="absolute inset-0 z-0"
-            style={{
-              background: 'linear-gradient(135deg, hsl(var(--primary) / 0.03) 0%, hsl(var(--accent) / 0.06) 100%)',
-            }}
-          />
+        <section className="relative py-16 md:py-20 overflow-hidden bg-gradient-to-br from-[hsl(var(--primary)_/_0.08)] via-[hsl(var(--section-bg-light))] to-[hsl(var(--section-bg-subtle))]">
           
           <div className="container max-w-5xl mx-auto px-4 relative z-10">
             <Breadcrumbs items={breadcrumbItems} />
             
             <div className="max-w-3xl mx-auto text-center mt-8">
-              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6">
+              <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-5">
                 {categoryContent?.title || (selectedCategory === "All" 
                   ? <>Complete SaaS <span className="text-primary">Solutions</span> Catalog</>
                   : `${selectedCategory} Solutions`
                 )}
               </h1>
-              <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+              <p className="text-sm md:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed">
                 {categoryContent?.intro || (selectedCategory === "All"
                   ? `We specialize in Stronglink email security while helping you discover the best SaaS solutions for your ${brandName.includes('Texas') ? 'Texas' : 'business'}. Transparent guidance with direct vendor links.`
                   : `Explore our ${selectedCategory.toLowerCase()} solutions and services.`

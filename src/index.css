@@ -14,7 +14,7 @@ All colors MUST be HSL.
     --card-foreground: 222 47% 11%;
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11%;
-    --primary: 174 62% 47%;
+    --primary: 192 35% 42%;
     --primary-foreground: 0 0% 100%;
     --secondary: 210 40% 96%;
     --secondary-foreground: 222 47% 11%;
@@ -26,16 +26,20 @@ All colors MUST be HSL.
     --destructive-foreground: 0 0% 98%;
     --border: 214 32% 91%;
     --input: 214 32% 91%;
-    --ring: 174 62% 47%;
+    --ring: 192 35% 42%;
     --radius: 0.5rem;
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 222 47% 11%;
-    --sidebar-primary: 174 62% 47%;
+    --sidebar-primary: 192 35% 42%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 210 40% 96%;
     --sidebar-accent-foreground: 222 47% 11%;
     --sidebar-border: 214 32% 91%;
-    --sidebar-ring: 174 62% 47%;
+    --sidebar-ring: 192 35% 42%;
+    
+    /* Section backgrounds for structure */
+    --section-bg-light: 210 20% 98%;
+    --section-bg-subtle: 210 15% 96%;
     
     /* Hero gradient */
     --hero-bg-start: 220 70% 97%;
@@ -49,7 +53,7 @@ All colors MUST be HSL.
     --card-foreground: 210 40% 98%;
     --popover: 222 47% 11%;
     --popover-foreground: 210 40% 98%;
-    --primary: 174 62% 47%;
+    --primary: 192 35% 42%;
     --primary-foreground: 0 0% 100%;
     --secondary: 217 33% 17%;
     --secondary-foreground: 210 40% 98%;
@@ -61,15 +65,19 @@ All colors MUST be HSL.
     --destructive-foreground: 0 0% 98%;
     --border: 217 33% 17%;
     --input: 217 33% 17%;
-    --ring: 174 62% 47%;
+    --ring: 192 35% 42%;
     --sidebar-background: 222 47% 11%;
     --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 174 62% 47%;
+    --sidebar-primary: 192 35% 42%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 217 33% 17%;
     --sidebar-accent-foreground: 210 40% 98%;
     --sidebar-border: 217 33% 17%;
-    --sidebar-ring: 174 62% 47%;
+    --sidebar-ring: 192 35% 42%;
+    
+    /* Section backgrounds for dark mode */
+    --section-bg-light: 222 47% 13%;
+    --section-bg-subtle: 222 47% 15%;
     
     /* Hero gradient for dark mode */
     --hero-bg-start: 222 47% 15%;
