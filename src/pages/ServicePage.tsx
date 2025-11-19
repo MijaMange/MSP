@@ -104,35 +104,35 @@ const ServicePage = () => {
       
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="bg-gradient-to-b from-muted/30 to-background py-16 border-b">
+        <section className="bg-background py-16 md:py-20 border-b border-border/50">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto text-center">
               {logo && (
-                <div className="flex justify-center mb-6">
+                <div className="flex justify-center mb-8">
                   <img 
                     src={logo} 
                     alt={`${service.name} logo`}
-                    className="max-h-16 max-w-[200px] object-contain"
+                    className="max-h-20 max-w-[240px] object-contain"
                   />
                 </div>
               )}
               
-              <h1 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-foreground">
                 {service.product_h1 || service.name}
               </h1>
               
               {service.product_subheading && (
-                <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
+                <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-3xl mx-auto leading-relaxed">
                   {service.product_subheading}
                 </p>
               )}
               
               <div className="flex flex-wrap gap-4 justify-center">
-                <Button size="lg" asChild>
+                <Button size="lg" className="text-base px-8" asChild>
                   <Link to="/contact">Get Started Today</Link>
                 </Button>
                 {service.company_url && (
-                  <Button size="lg" variant="outline" asChild>
+                  <Button size="lg" variant="outline" className="text-base px-8" asChild>
                     <a href={service.company_url} target="_blank" rel="noopener noreferrer">
                       Visit {service.brand || service.name}
                       <ExternalLink className="ml-2 h-4 w-4" />
@@ -145,26 +145,25 @@ const ServicePage = () => {
         </section>
 
         {/* Main Content */}
-        <div className="container mx-auto px-4 py-16">
-          <div className="max-w-6xl mx-auto space-y-20">
+        <div className="bg-background">
+          <div className="container mx-auto px-4 py-20">
+            <div className="max-w-6xl mx-auto space-y-24">
             
             {/* Long Description - Overview */}
             {service.product_long_description && (
-              <section className="space-y-6">
-                <div className="max-w-4xl mx-auto">
-                  <p className="text-lg text-muted-foreground/90 leading-relaxed">
-                    {service.product_long_description}
-                  </p>
-                </div>
+              <section className="max-w-4xl mx-auto">
+                <p className="text-lg text-muted-foreground leading-relaxed">
+                  {service.product_long_description}
+                </p>
               </section>
             )}
 
             {/* Highlights - Key Benefits */}
             {service.product_highlights && service.product_highlights.length > 0 && (
-              <section className="space-y-8">
-                <div className="text-center mb-12">
+              <section className="space-y-12">
+                <div className="text-center">
                   <h2 className="text-3xl md:text-4xl font-bold mb-4">Why Your Business Needs This</h2>
-                  <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+                  <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
                     Comprehensive protection and features designed for modern businesses
                   </p>
                 </div>
@@ -193,8 +192,8 @@ const ServicePage = () => {
 
             {/* Features/Specs */}
             {service.product_specs && (
-              <section className="space-y-8">
-                <div className="text-center mb-8">
+              <section className="space-y-12">
+                <div className="text-center">
                   <h2 className="text-3xl md:text-4xl font-bold">Technical Specifications</h2>
                 </div>
                 <Card className="border-border/50 bg-muted/30">
@@ -212,8 +211,8 @@ const ServicePage = () => {
 
             {/* FAQ */}
             {service.product_faq && service.product_faq.length > 0 && (
-              <section className="space-y-8">
-                <div className="text-center mb-8">
+              <section className="space-y-12">
+                <div className="text-center">
                   <h2 className="text-3xl md:text-4xl font-bold">Frequently Asked Questions</h2>
                 </div>
                 <Accordion type="single" collapsible className="w-full max-w-4xl mx-auto">
@@ -240,7 +239,7 @@ const ServicePage = () => {
 
             {/* Related Services */}
             {related.length > 0 && (
-              <section className="space-y-8 pt-12 border-t border-border/50">
+              <section className="space-y-12 pt-8 border-t border-border/30">
                 <div className="text-center">
                   <h2 className="text-3xl md:text-4xl font-bold">Related Services</h2>
                   <p className="text-muted-foreground mt-2">Explore more solutions for your business</p>
@@ -283,18 +282,18 @@ const ServicePage = () => {
             )}
 
             {/* CTA */}
-            <section className="bg-gradient-to-br from-primary/10 via-primary/5 to-background rounded-xl p-8 md:p-12 text-center border border-border/50">
+            <section className="bg-gradient-to-br from-primary/5 via-background to-primary/5 rounded-2xl p-12 md:p-16 text-center border border-primary/10">
               <div className="max-w-2xl mx-auto space-y-6">
                 <h2 className="text-3xl md:text-4xl font-bold">Ready to Secure Your Business?</h2>
-                <p className="text-lg text-muted-foreground">
+                <p className="text-lg text-muted-foreground leading-relaxed">
                   Contact us today to learn how {service.name} can protect your organization from modern cyber threats.
                 </p>
                 <div className="flex flex-wrap gap-4 justify-center pt-4">
-                  <Button size="lg" asChild className="min-w-[200px]">
+                  <Button size="lg" asChild className="min-w-[200px] text-base px-8">
                     <Link to="/contact">Get Started Today</Link>
                   </Button>
                   {service.company_url && (
-                    <Button size="lg" variant="outline" asChild className="min-w-[200px]">
+                    <Button size="lg" variant="outline" asChild className="min-w-[200px] text-base px-8">
                       <a href={service.company_url} target="_blank" rel="noopener noreferrer">
                         Visit {service.brand || service.name}
                         <ExternalLink className="ml-2 h-4 w-4" />
