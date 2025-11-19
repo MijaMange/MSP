@@ -246,25 +246,68 @@ const ServicePage = () => {
               </section>
             )}
 
-            {/* Features/Specs */}
-            {service.product_specs && (
-              <section className="space-y-12">
-                <div className="text-center">
-                  <h2 className="text-3xl md:text-4xl font-bold">How {service.brand || service.name} Works</h2>
-                  <p className="text-lg text-muted-foreground mt-2">Enterprise security without enterprise complexity</p>
-                </div>
-                <Card className="border-border/50 bg-muted/30">
-                  <CardContent className="pt-8 pb-8">
-                    <div className="prose prose-base max-w-none">
-                      <div 
-                        className="text-muted-foreground leading-relaxed [&>p]:mb-4 [&>ul]:mb-4 [&>ul]:list-none [&>ul]:space-y-2 [&_strong]:text-foreground [&_strong]:font-semibold [&_strong]:block [&_strong]:mb-2 [&_strong]:text-lg"
-                        dangerouslySetInnerHTML={{ __html: service.product_specs.replace(/\n/g, '<br/>') }} 
-                      />
+            {/* How It Works - Structured Steps */}
+            {service.product_specs && (() => {
+              // Try to parse as JSON array (structured steps)
+              let steps = null;
+              try {
+                const parsed = JSON.parse(service.product_specs);
+                if (Array.isArray(parsed) && parsed.length > 0 && parsed[0].step) {
+                  steps = parsed;
+                }
+              } catch (e) {
+                // Not JSON, will render as plain text
+              }
+
+              if (steps) {
+                // Structured step-by-step layout (for Stronglink and similar)
+                return (
+                  <section className="space-y-12">
+                    <div className="text-center">
+                      <h2 className="text-3xl md:text-4xl font-bold">How {service.brand || service.name} Works</h2>
+                      <p className="text-lg text-muted-foreground mt-2">Enterprise security without enterprise complexity</p>
                     </div>
-                  </CardContent>
-                </Card>
-              </section>
-            )}
+                    <div className="grid gap-8 max-w-4xl mx-auto">
+                      {steps.map((step: any) => (
+                        <Card key={step.step} className="border-border/50 bg-background shadow-sm hover:shadow-md transition-shadow">
+                          <CardContent className="pt-8 pb-8">
+                            <div className="flex gap-6 items-start">
+                              <div className="flex-shrink-0 w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center border-2 border-primary/20">
+                                <span className="text-2xl font-bold text-primary">{step.step}</span>
+                              </div>
+                              <div className="flex-1 space-y-2">
+                                <h3 className="text-xl font-semibold text-foreground">{step.title}</h3>
+                                <p className="text-muted-foreground leading-relaxed">{step.description}</p>
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      ))}
+                    </div>
+                  </section>
+                );
+              } else {
+                // Fallback: Plain text layout (for other services)
+                return (
+                  <section className="space-y-12">
+                    <div className="text-center">
+                      <h2 className="text-3xl md:text-4xl font-bold">How {service.brand || service.name} Works</h2>
+                      <p className="text-lg text-muted-foreground mt-2">Enterprise security without enterprise complexity</p>
+                    </div>
+                    <Card className="border-border/50 bg-muted/30">
+                      <CardContent className="pt-8 pb-8">
+                        <div className="prose prose-base max-w-none">
+                          <div 
+                            className="text-muted-foreground leading-relaxed [&>p]:mb-4 [&>ul]:mb-4 [&>ul]:list-none [&>ul]:space-y-2 [&_strong]:text-foreground [&_strong]:font-semibold [&_strong]:block [&_strong]:mb-2 [&_strong]:text-lg"
+                            dangerouslySetInnerHTML={{ __html: service.product_specs.replace(/\n/g, '<br/>') }} 
+                          />
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </section>
+                );
+              }
+            })()}
 
             {/* FAQ */}
             {service.product_faq && service.product_faq.length > 0 && (
