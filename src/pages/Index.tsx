@@ -137,7 +137,7 @@ export default function Index() {
           <section className="bg-background pt-8 pb-8">
             <div className="container">
               <div className="group cursor-default">
-                <h1 className="text-5xl md:text-7xl lg:text-8xl text-foreground leading-[0.95] font-heading tracking-tight transition-transform duration-500" style={{ animation: 'slideInLeft 1.2s cubic-bezier(0.16, 1, 0.3, 1)' }}>
+                <h1 className="text-4xl md:text-6xl lg:text-7xl text-foreground leading-[0.95] font-heading tracking-tight transition-transform duration-500" style={{ animation: 'slideInLeft 1.2s cubic-bezier(0.16, 1, 0.3, 1)' }}>
                   {siteData?.content?.site?.hero_title ? (
                     <>
                       <span className="block font-normal text-foreground/90">{siteData.content.site.hero_title.split(' ').slice(0, -1).join(' ')}</span>

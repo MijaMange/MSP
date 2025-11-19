@@ -350,20 +350,9 @@ const ServicePage = () => {
                 </div>
                 <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto">
                   {related.map((relatedService) => {
-                    const relatedLogo = getProductLogo(relatedService.slug);
                     return (
                       <Card key={relatedService.id} className="flex flex-col border border-border/50 hover:border-primary/20 hover:shadow-xl transition-all duration-300 bg-card">
                         <CardHeader className="pb-4">
-                          {relatedLogo && (
-                            <div className="mb-4">
-                              <img 
-                                src={relatedLogo} 
-                                alt={`${relatedService.name} logo`}
-                                className="h-14 w-auto object-contain"
-                                loading="lazy"
-                              />
-                            </div>
-                          )}
                           <CardTitle className="text-lg font-semibold text-foreground">
                             {relatedService.name}
                           </CardTitle>
