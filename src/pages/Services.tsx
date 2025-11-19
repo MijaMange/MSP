@@ -1,10 +1,11 @@
-import { useState, useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { Helmet } from "react-helmet";
 import { useParams } from "react-router-dom";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ServiceCard } from "@/components/ServiceCard";
+import { CategorySection } from "@/components/CategorySection";
 import { Badge } from "@/components/ui/badge";
 import { useSiteContent } from "@/lib/site-content";
 import { useServices } from "@/hooks/useServices";
@@ -27,7 +28,6 @@ const Services = () => {
   }, [services]);
   
   const selectedCategory = categorySlug ? (slugToCategoryName[categorySlug] || "All") : "All";
-  const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
 
   const brandName = data.content?.site?.brand_name || 'Denver Infra';
   const { content: categoryContent } = useCategoryContent(
@@ -60,16 +60,21 @@ const Services = () => {
     ? services 
     : services.filter(s => s.category === selectedCategory);
 
-  const sortedServices = [...filteredServices].sort((a, b) => {
-    return sortOrder === "asc" 
-      ? a.name.localeCompare(b.name)
-      : b.name.localeCompare(a.name);
-  });
+  // Group services by category for the new layout
+  const servicesByCategory = useMemo(() => {
+    const grouped: Record<string, typeof services> = {};
+    services.forEach(service => {
+      const cat = service.category || 'Other';
+      if (!grouped[cat]) grouped[cat] = [];
+      grouped[cat].push(service);
+    });
+    return grouped;
+  }, [services]);
   
   const schemaMarkup = useMemo(() => {
     if (selectedCategory === "All" || !categoryContent) return null;
     
-    const itemListElement = sortedServices.map((service, index) => ({
+    const itemListElement = filteredServices.map((service, index) => ({
       "@type": "ListItem",
       "position": index + 1,
       "item": {
@@ -84,10 +89,10 @@ const Services = () => {
       "@type": "ItemList",
       "name": categoryContent.title || selectedCategory,
       "description": categoryContent.intro,
-      "numberOfItems": sortedServices.length,
+      "numberOfItems": filteredServices.length,
       "itemListElement": itemListElement
     };
-  }, [selectedCategory, categoryContent, sortedServices]);
+  }, [selectedCategory, categoryContent, filteredServices]);
 
   const breadcrumbItems = [
     { label: 'Home', href: '/' },
@@ -117,75 +122,104 @@ const Services = () => {
       
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="bg-gradient-to-b from-muted/30 to-background py-16 border-b">
+        <section className="bg-gradient-to-b from-muted/30 to-background py-16 md:py-20 border-b">
           <div className="container mx-auto px-4">
             <Breadcrumbs items={breadcrumbItems} />
             
-            <div className="max-w-3xl mt-8">
-              <h1 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
+            <div className="max-w-4xl mx-auto text-center mt-8">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-foreground">
                 {selectedCategory === 'All' 
-                  ? 'Our Services'
+                  ? (
+                      <>
+                        Complete <span className="text-primary">SaaS Solutions</span> Catalog
+                      </>
+                    )
                   : categoryContent?.title || selectedCategory
                 }
               </h1>
-              {(selectedCategory === 'All' || categoryContent?.intro) && (
-                <p className="text-lg text-muted-foreground">
-                  {selectedCategory === 'All'
-                    ? 'Explore our comprehensive range of enterprise software solutions and cloud services.'
-                    : categoryContent?.intro
-                  }
-                </p>
-              )}
+              <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
+                {selectedCategory === 'All'
+                  ? `We specialize in ${brandName} while helping you discover the best SaaS solutions for your business. Transparent guidance with direct vendor links.`
+                  : categoryContent?.intro || `Explore our ${selectedCategory.toLowerCase()} solutions.`
+                }
+              </p>
             </div>
           </div>
         </section>
 
-        {/* Filter Section */}
-        <section className="border-b bg-background/50 sticky top-0 z-10 backdrop-blur-sm">
-          <div className="container mx-auto px-4 py-4">
-            <div className="flex flex-wrap gap-2">
-              <a href="/services">
-                <Badge 
-                  variant={selectedCategory === "All" ? "default" : "outline"}
-                  className="cursor-pointer hover:bg-primary/10 transition-colors"
-                >
-                  All Services
-                </Badge>
-              </a>
-              {categories.map((category) => (
-                <a key={category} href={`/services/${categoryToSlug(category)}`}>
+        {/* Category Filter (only show when viewing specific category) */}
+        {selectedCategory !== "All" && (
+          <section className="border-b bg-background/50 sticky top-0 z-10 backdrop-blur-sm">
+            <div className="container mx-auto px-4 py-4">
+              <div className="flex flex-wrap gap-2">
+                <a href="/services">
                   <Badge 
-                    variant={selectedCategory === category ? "default" : "outline"}
+                    variant="outline"
                     className="cursor-pointer hover:bg-primary/10 transition-colors"
                   >
-                    {category}
+                    All Services
                   </Badge>
                 </a>
-              ))}
+                {categories.map((category) => (
+                  <a key={category} href={`/services/${categoryToSlug(category)}`}>
+                    <Badge 
+                      variant={selectedCategory === category ? "default" : "outline"}
+                      className="cursor-pointer hover:bg-primary/10 transition-colors"
+                    >
+                      {category}
+                    </Badge>
+                  </a>
+                ))}
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        )}
 
-        {/* Services Grid */}
-        <section className="py-16">
-          <div className="container mx-auto px-4">
-            {loading ? (
+        {/* Content: Either grouped by categories (All) or filtered list (specific category) */}
+        {loading ? (
+          <section className="py-16">
+            <div className="container mx-auto px-4">
               <div className="text-center py-12">
                 <p className="text-muted-foreground">Loading services...</p>
               </div>
-            ) : sortedServices.length === 0 ? (
-              <div className="text-center py-12">
-                <p className="text-muted-foreground">No services found in this category.</p>
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {sortedServices.map((service) => (
-                  <ServiceCard key={service.id} service={service} />
-                ))}
-              </div>
-            )}
+            </div>
+          </section>
+        ) : selectedCategory === "All" ? (
+          // Show all services grouped by category
+          <div>
+            {categories.map((category) => {
+              const categoryServices = servicesByCategory[category] || [];
+              if (categoryServices.length === 0) return null;
+              
+              return (
+                <CategorySection
+                  key={category}
+                  category={category}
+                  description={`${category} tools and services`}
+                  services={categoryServices}
+                  categorySlug={categoryToSlug(category)}
+                />
+              );
+            })}
           </div>
-        </section>
+        ) : (
+          // Show filtered services for specific category
+          <section className="py-16">
+            <div className="container mx-auto px-4">
+              {filteredServices.length === 0 ? (
+                <div className="text-center py-12">
+                  <p className="text-muted-foreground">No services found in this category.</p>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {filteredServices.map((service) => (
+                    <ServiceCard key={service.id} service={service} />
+                  ))}
+                </div>
+              )}
+            </div>
+          </section>
+        )}
       </main>
       
       <Footer />

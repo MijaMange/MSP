@@ -118,11 +118,11 @@ export const Header = ({ nav, cta, logoUrl, tenantName }: HeaderProps) => {
     { to: "/contact", label: "Contact" },
   ];
 
-  // Avoid duplicates: remove home and products from the generic list (we render them separately)
+  // Avoid duplicates: remove home and services from the generic list (we render them separately)
   const navFiltered: NavItem[] = (navLinks || []).filter((l) => {
     const path = (l.to || "").toLowerCase();
     const label = (l.label || "").toLowerCase();
-    return path !== "/" && !/^\/products?\b/.test(path) && label !== "products";
+    return path !== "/" && !/^\/services?\b/.test(path) && label !== "services";
   });
 
   const primaryCta: Cta = cta ?? { href: "/services", label: "Explore our solutions" };
@@ -230,11 +230,11 @@ export const Header = ({ nav, cta, logoUrl, tenantName }: HeaderProps) => {
             <div className="relative w-full">
               <input
                 type="search"
-                placeholder="Search products..."
+                placeholder="Search services..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-4 pr-10 py-2 text-sm bg-muted/50 dark:bg-muted/40 border border-border dark:border-foreground/30 rounded-full text-foreground placeholder-muted-foreground dark:ring-1 dark:ring-foreground/15 focus:outline-none focus:ring-2 focus:ring-ring focus:bg-background transition-all duration-200"
-                aria-label="Search products"
+                aria-label="Search services"
                 onFocus={() => setIsSearchFocused(true)}
                 onBlur={() => setTimeout(() => setIsSearchFocused(false), 200)}
               />
@@ -291,11 +291,11 @@ export const Header = ({ nav, cta, logoUrl, tenantName }: HeaderProps) => {
                         return (
                           <li key={category}>
                             <Link
-                              to={`/products/${categorySlug}`}
+                              to={`/services/${categorySlug}`}
                               className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors group"
                               onMouseDown={(e) => {
                                 e.preventDefault();
-                                navigate(`/products/${categorySlug}`);
+                                navigate(`/services/${categorySlug}`);
                                 setIsSearchFocused(false);
                               }}
                             >
@@ -335,20 +335,20 @@ export const Header = ({ nav, cta, logoUrl, tenantName }: HeaderProps) => {
 
             <span className="text-muted-foreground px-1">|</span>
 
-            {/* Products Link + Dropdown */}
+            {/* Services Link + Dropdown */}
             <NavigationMenu>
               <NavigationMenuList>
                 <NavigationMenuItem>
                   <NavigationMenuTrigger className="text-sm font-heading font-normal text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200 hover:-translate-y-0.5 relative group px-4 [&>svg]:hidden">
                     <a
-                      href="/products"
+                      href="/services"
                       className="relative"
                       onClick={(e) => {
                         e.stopPropagation();
-                        window.location.href = "/products";
+                        window.location.href = "/services";
                       }}
                     >
-                      Products
+                      Services
                       <span className="absolute top-[-1px] left-1/2 -translate-x-1/2 w-[60%] h-[1px] bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
                     </a>
                   </NavigationMenuTrigger>
@@ -489,9 +489,9 @@ export const Header = ({ nav, cta, logoUrl, tenantName }: HeaderProps) => {
               Home
             </Link>
 
-            {/* Mobile Products Section */}
+            {/* Mobile Services Section */}
             <div className="space-y-2">
-              <div className="text-sm font-medium text-foreground">Products</div>
+              <div className="text-sm font-medium text-foreground">Services</div>
               <div className="pl-4 space-y-2">
                 {categories.map((category) => {
                   const categorySlug = category
@@ -501,7 +501,7 @@ export const Header = ({ nav, cta, logoUrl, tenantName }: HeaderProps) => {
                   return (
                     <Link
                       key={category}
-                      to={`/products/${categorySlug}`}
+                      to={`/services/${categorySlug}`}
                       onClick={() => setIsMobileMenuOpen(false)}
                       className="block text-sm font-normal text-muted-foreground hover:text-foreground transition-colors"
                     >
@@ -510,11 +510,11 @@ export const Header = ({ nav, cta, logoUrl, tenantName }: HeaderProps) => {
                   );
                 })}
                 <Link
-                  to="/products"
+                  to="/services"
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="block text-sm font-normal text-primary hover:text-primary/80 transition-colors"
                 >
-                  View All Products →
+                  View All Services →
                 </Link>
               </div>
             </div>
