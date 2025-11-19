@@ -111,7 +111,7 @@ const ServicePage = () => {
       
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="relative py-16 md:py-20 overflow-hidden bg-gradient-to-br from-[hsl(var(--primary)_/_0.08)] via-[hsl(var(--section-bg-light))] to-[hsl(var(--section-bg-subtle))]">
+        <section className="relative py-16 md:py-20 overflow-hidden bg-gradient-to-br from-[hsl(var(--primary)_/_0.18)] via-[hsl(var(--primary)_/_0.12)] to-[hsl(var(--section-bg-light))]">
           
           <div className="container max-w-5xl mx-auto px-4 relative z-10">
             <div className="max-w-3xl mx-auto text-center space-y-6">
@@ -205,10 +205,10 @@ const ServicePage = () => {
                   )}
                 </div>
                 <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-                  {service.product_highlights.slice(0, 4).map((highlight, index) => {
+                  {service.product_highlights.map((highlight, index) => {
                     const highlightObj = typeof highlight === 'string' ? { title: '', description: highlight } : highlight;
-                    const icons = [Shield, Brain, Lock, ShieldCheck];
-                    const Icon = icons[index] || Shield;
+                    const icons = [Shield, Brain, Lock, ShieldCheck, Zap, Users];
+                    const Icon = icons[index % icons.length] || Shield;
                     
                     return (
                       <Card key={index} className="group border-2 border-border/50 shadow-md hover:shadow-2xl hover:border-primary/30 transition-all duration-300 bg-gradient-to-br from-card to-card/50 backdrop-blur-sm hover:scale-[1.02]">
@@ -238,42 +238,6 @@ const ServicePage = () => {
               </section>
             )}
 
-            {/* Advanced Protection Section - Only for Stronglink */}
-            {service.slug === 'stronglink-email-security' && service.product_highlights && service.product_highlights.length > 4 && (
-              <section className="bg-gradient-to-br from-primary/5 via-muted/30 to-background -mx-4 px-4 md:-mx-8 md:px-8 lg:-mx-12 lg:px-12 py-20 md:py-24 rounded-2xl">
-                <div className="max-w-7xl mx-auto space-y-12">
-                  <div className="text-center space-y-6">
-                    <h2 className="text-xl md:text-2xl font-bold text-foreground tracking-tight">
-                      Advanced Protection for Stronglink
-                    </h2>
-                    <p className="text-lg md:text-xl text-muted-foreground max-w-4xl mx-auto leading-relaxed">
-                      Stronglink deployment typically takes 1-2 business days. Our team handles the complete setup including MX record configuration, policy customization, and user onboarding. Training sessions are included to ensure your team understands threat alerts and reporting tools.
-                    </p>
-                  </div>
-                  <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-                    {service.product_highlights.slice(4).map((highlight, index) => {
-                      const highlightObj = typeof highlight === 'string' ? { title: '', description: highlight } : highlight;
-                      
-                      return (
-                        <Card key={index} className="border-2 border-border/50 shadow-lg hover:shadow-2xl hover:border-primary/30 transition-all duration-300 bg-card/80 backdrop-blur-sm hover:scale-[1.02]">
-                          <CardContent className="p-8">
-                            <h3 className="text-xl font-bold text-foreground flex items-start gap-4 leading-relaxed">
-                              <div className="flex-shrink-0 w-2 h-8 bg-gradient-to-b from-primary to-primary/50 rounded-full mt-1" />
-                              <span>{highlightObj.description?.split('.')[0] || highlightObj.description}</span>
-                            </h3>
-                            {highlightObj.description?.includes('.') && (
-                              <p className="text-muted-foreground leading-relaxed mt-4 ml-6">
-                                {highlightObj.description.split('.').slice(1).join('.').trim()}
-                              </p>
-                            )}
-                          </CardContent>
-                        </Card>
-                      );
-                    })}
-                  </div>
-                </div>
-              </section>
-            )}
 
             {/* How It Works - Structured Steps */}
             {service.product_specs && (() => {
@@ -351,7 +315,7 @@ const ServicePage = () => {
                 <div className="text-center">
                   <h2 className="text-xl md:text-2xl font-bold text-foreground tracking-tight">Frequently Asked Questions</h2>
                 </div>
-                <Accordion type="single" collapsible className="w-full max-w-4xl mx-auto space-y-5">
+                <Accordion type="single" collapsible className="w-full max-w-3xl mx-auto space-y-5">
                   {service.product_faq.map((faq, index) => {
                     try {
                       const faqObj = typeof faq === 'string' ? JSON.parse(faq) : faq;
