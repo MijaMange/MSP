@@ -13,6 +13,7 @@ import {
 import { useSiteContent } from "@/lib/site-content";
 import { useService, useServices } from "@/hooks/useServices";
 import { getProductLogo } from "@/lib/productLogos";
+import { useCTA } from "@/hooks/useCTA";
 
 function generateServiceSchema(service: { name: string; description: string; category: string }, brandName: string) {
   return {
@@ -36,6 +37,7 @@ const ServicePage = () => {
     siteId: data.site?.id,
     category: service?.category 
   });
+  const { cta } = useCTA(slug || '', data.site?.id);
   
   const brandName = data.content?.site?.brand_name || data.content?.header?.brandName || 'Denver Infra';
   
@@ -386,15 +388,14 @@ const ServicePage = () => {
               <div className="max-w-3xl mx-auto space-y-6">
                 <Badge variant="secondary" className="mb-4">Ready to Get Started?</Badge>
                 <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight">
-                  Stop Email Threats Before They Reach Your Team
+                  {cta?.title || `Transform Your Business with ${service.brand || service.name}`}
                 </h2>
                 <p className="text-lg text-muted-foreground leading-relaxed">
-                  Join thousands of businesses protecting their communications with {service.brand || service.name}. 
-                  Get enterprise-grade security without the complexity.
+                  {cta?.description || `Join thousands of businesses leveraging ${service.brand || service.name} to streamline operations and drive growth. Get enterprise-grade solutions tailored to your needs.`}
                 </p>
                 <div className="flex flex-wrap gap-4 justify-center pt-6">
                   <Button size="lg" asChild className="min-w-[200px] text-base px-8 shadow-lg hover:shadow-xl transition-shadow">
-                    <Link to="/contact">Get Protected Today</Link>
+                    <Link to="/contact">{cta?.button_text || 'Get Started Today'}</Link>
                   </Button>
                   {service.company_url && (
                     <Button size="lg" variant="outline" asChild className="min-w-[200px] text-base px-8">
