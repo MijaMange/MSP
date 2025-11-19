@@ -111,13 +111,7 @@ const ServicePage = () => {
       
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="relative py-16 md:py-20 overflow-hidden">
-          <div 
-            className="absolute inset-0 z-0"
-            style={{
-              background: 'linear-gradient(135deg, hsl(var(--primary) / 0.03) 0%, hsl(var(--accent) / 0.06) 100%)',
-            }}
-          />
+        <section className="relative py-16 md:py-20 overflow-hidden bg-gradient-to-br from-[hsl(var(--primary)_/_0.08)] via-[hsl(var(--section-bg-light))] to-[hsl(var(--section-bg-subtle))]">
           
           <div className="container max-w-5xl mx-auto px-4 relative z-10">
             <div className="max-w-3xl mx-auto text-center space-y-6">
@@ -131,7 +125,7 @@ const ServicePage = () => {
                   />
                 </div>
               )}
-              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground tracking-tight leading-[1.1] animate-in fade-in slide-in-from-bottom-4 duration-700 delay-100">
+              <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold text-foreground tracking-tight leading-[1.15] animate-in fade-in slide-in-from-bottom-4 duration-700 delay-100">
                 {cta?.title ? (
                   <>
                     <span className="text-foreground">{cta.title.split(' for ')[0]}</span>
@@ -154,7 +148,7 @@ const ServicePage = () => {
                   </>
                 )}
               </h1>
-              <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed animate-in fade-in slide-in-from-bottom-4 duration-700 delay-200">
+              <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed animate-in fade-in slide-in-from-bottom-4 duration-700 delay-200">
                 {cta?.description || service.product_subheading}
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-300">
@@ -188,10 +182,10 @@ const ServicePage = () => {
             {/* Long Description - Overview */}
             {service.product_long_description && (
               <section className="max-w-4xl mx-auto text-center space-y-8 py-8">
-                <h2 className="text-3xl md:text-5xl font-bold text-foreground tracking-tight">
+                <h2 className="text-xl md:text-2xl font-bold text-foreground tracking-tight">
                   {service.slug === 'stronglink-email-security' ? `Why Your Business Needs ${service.brand || service.name.split(' ')[0]}` : 'Overview'}
                 </h2>
-                <p className="text-lg md:text-2xl text-muted-foreground leading-relaxed">
+                <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
                   {service.product_long_description}
                 </p>
               </section>
@@ -199,13 +193,13 @@ const ServicePage = () => {
 
             {/* Highlights - Key Benefits */}
             {service.product_highlights && service.product_highlights.length > 0 && (
-              <section className="space-y-12 py-8">
+              <section className="space-y-10 py-8 bg-[hsl(var(--section-bg-subtle))] rounded-2xl px-6">
                 <div className="text-center space-y-5">
-                  <h2 className="text-3xl md:text-5xl font-bold text-foreground tracking-tight">
+                  <h2 className="text-xl md:text-2xl font-bold text-foreground tracking-tight">
                     {service.product_h1 || `Why Your Business Needs ${service.brand || service.name}`}
                   </h2>
                   {service.product_subheading && (
-                    <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+                    <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
                       {service.product_subheading}
                     </p>
                   )}
@@ -226,11 +220,11 @@ const ServicePage = () => {
                               </div>
                             </div>
                             <div>
-                              <p className="font-bold text-foreground mb-2 text-lg leading-snug">
+                              <p className="font-semibold text-foreground mb-2 text-base leading-snug">
                                 {highlightObj.description?.split('.')[0] || highlightObj.description}
                               </p>
                               {highlightObj.description?.includes('.') && (
-                                <p className="text-base text-muted-foreground leading-relaxed">
+                                <p className="text-sm text-muted-foreground leading-relaxed">
                                   {highlightObj.description.split('.').slice(1).join('.').trim()}
                                 </p>
                               )}
@@ -249,7 +243,7 @@ const ServicePage = () => {
               <section className="bg-gradient-to-br from-primary/5 via-muted/30 to-background -mx-4 px-4 md:-mx-8 md:px-8 lg:-mx-12 lg:px-12 py-20 md:py-24 rounded-2xl">
                 <div className="max-w-7xl mx-auto space-y-12">
                   <div className="text-center space-y-6">
-                    <h2 className="text-3xl md:text-5xl font-bold text-foreground tracking-tight">
+                    <h2 className="text-xl md:text-2xl font-bold text-foreground tracking-tight">
                       Advanced Protection for Stronglink
                     </h2>
                     <p className="text-lg md:text-xl text-muted-foreground max-w-4xl mx-auto leading-relaxed">
@@ -299,7 +293,7 @@ const ServicePage = () => {
                 return (
                   <section className="bg-background space-y-16 py-8">
                     <div className="text-center space-y-6">
-                      <h2 className="text-3xl md:text-5xl font-bold text-foreground tracking-tight">
+                      <h2 className="text-xl md:text-2xl font-bold text-foreground tracking-tight">
                         How {service.brand || service.name.split(' ')[0]} Works
                       </h2>
                       <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
@@ -309,12 +303,12 @@ const ServicePage = () => {
                     <div className="space-y-6 max-w-5xl mx-auto">
                       {steps.map((step: any) => (
                         <div key={step.step} className="group flex gap-8 p-8 rounded-2xl bg-card border-2 border-border/50 hover:border-primary/30 hover:shadow-2xl transition-all duration-300 hover:scale-[1.01]">
-                          <div className="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-primary/70 text-primary-foreground font-bold text-2xl shadow-xl group-hover:shadow-2xl transition-all">
+                          <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-primary/70 text-primary-foreground font-bold text-lg shadow-lg group-hover:shadow-xl transition-all">
                             {step.step}
                           </div>
                           <div className="flex-1">
-                            <h3 className="text-xl md:text-2xl font-bold text-foreground mb-4">{step.title}</h3>
-                            <p className="text-muted-foreground leading-relaxed text-base md:text-lg">{step.description}</p>
+                            <h3 className="text-lg md:text-xl font-bold text-foreground mb-3">{step.title}</h3>
+                            <p className="text-muted-foreground leading-relaxed text-sm md:text-base">{step.description}</p>
                           </div>
                         </div>
                       ))}
@@ -326,7 +320,7 @@ const ServicePage = () => {
                 return (
                   <section className="bg-background space-y-12">
                     <div className="text-center">
-                      <h2 className="text-3xl md:text-4xl font-bold text-foreground tracking-tight mb-4">
+                      <h2 className="text-xl md:text-2xl font-bold text-foreground tracking-tight mb-4">
                         How {service.brand || service.name.split(' ')[0]} Works
                       </h2>
                       <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
@@ -353,9 +347,9 @@ const ServicePage = () => {
 
             {/* FAQ */}
             {service.product_faq && service.product_faq.length > 0 && (
-              <section className="bg-background space-y-16 py-8">
+              <section className="bg-[hsl(var(--section-bg-light))] space-y-12 py-12 px-6 rounded-2xl">
                 <div className="text-center">
-                  <h2 className="text-3xl md:text-5xl font-bold text-foreground tracking-tight">Frequently Asked Questions</h2>
+                  <h2 className="text-xl md:text-2xl font-bold text-foreground tracking-tight">Frequently Asked Questions</h2>
                 </div>
                 <Accordion type="single" collapsible className="w-full max-w-4xl mx-auto space-y-5">
                   {service.product_faq.map((faq, index) => {
@@ -367,10 +361,10 @@ const ServicePage = () => {
                           value={`faq-${index}`} 
                           className="border-2 border-border/50 rounded-xl px-8 bg-card/80 backdrop-blur-sm shadow-md hover:shadow-xl hover:border-primary/30 transition-all"
                         >
-                          <AccordionTrigger className="text-left hover:no-underline py-6 [&[data-state=open]]:text-primary transition-colors">
-                            <span className="font-bold text-lg text-foreground pr-4">{faqObj.question}</span>
+                          <AccordionTrigger className="text-left hover:no-underline py-5 [&[data-state=open]]:text-primary transition-colors">
+                            <span className="font-semibold text-base text-foreground pr-4">{faqObj.question}</span>
                           </AccordionTrigger>
-                          <AccordionContent className="text-muted-foreground pb-6 pt-2 leading-relaxed text-base">
+                          <AccordionContent className="text-muted-foreground pb-5 pt-2 leading-relaxed text-sm">
                             <p className="leading-relaxed">{faqObj.answer}</p>
                           </AccordionContent>
                         </AccordionItem>
@@ -387,8 +381,8 @@ const ServicePage = () => {
             {related.length > 0 && (
               <section className="bg-gradient-to-br from-muted/30 via-muted/20 to-background -mx-4 px-4 md:-mx-8 md:px-8 lg:-mx-12 lg:px-12 py-20 md:py-24 rounded-2xl space-y-16">
                 <div className="text-center space-y-5">
-                  <h2 className="text-3xl md:text-5xl font-bold text-foreground tracking-tight">Related Services</h2>
-                  <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">Explore more solutions for your business</p>
+                  <h2 className="text-xl md:text-2xl font-bold text-foreground tracking-tight">Related Services</h2>
+                  <p className="text-sm md:text-base text-muted-foreground max-w-2xl mx-auto">Explore more solutions for your business</p>
                 </div>
                 <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto">
                   {related.map((relatedService) => {
@@ -406,12 +400,12 @@ const ServicePage = () => {
                               />
                             </div>
                           )}
-                          <CardTitle className="text-xl font-semibold text-foreground">
+                          <CardTitle className="text-lg font-semibold text-foreground">
                             {relatedService.name}
                           </CardTitle>
                         </CardHeader>
                         <CardContent className="flex-1 flex flex-col">
-                          <p className="text-muted-foreground mb-6 line-clamp-3 leading-relaxed flex-1">
+                          <p className="text-muted-foreground mb-5 line-clamp-3 leading-relaxed flex-1 text-sm">
                             {relatedService.description}
                           </p>
                           <Button variant="outline" size="default" asChild className="w-full">
@@ -432,7 +426,7 @@ const ServicePage = () => {
             {cta && (
               <section className="bg-muted/50 rounded-lg p-12 md:p-16 text-center border border-border">
                 <div className="max-w-3xl mx-auto space-y-6">
-                  <h2 className="text-3xl md:text-4xl font-bold text-foreground">
+                  <h2 className="text-xl md:text-2xl font-bold text-foreground">
                     {cta.title}
                   </h2>
                   <p className="text-lg text-muted-foreground">

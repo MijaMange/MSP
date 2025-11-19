@@ -33,8 +33,8 @@ export const CTASection = ({
       </div>
       
       <div className="container text-center">
-        <h2 className="mb-6 text-3xl md:text-4xl font-bold text-foreground tracking-tight">{_title}</h2>
-        <p className="mb-10 text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">{_text}</p>
+        <h2 className="mb-6 text-xl md:text-2xl font-bold text-foreground tracking-tight">{_title}</h2>
+        <p className="mb-10 text-sm md:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed">{_text}</p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
           <Button asChild size="lg" className="px-8 shadow-lg hover:shadow-xl transition-all duration-300">
             <Link to={_btnHref}>{_btnText}</Link>
