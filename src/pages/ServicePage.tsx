@@ -5,7 +5,11 @@ import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { CheckCircle2, ExternalLink, ArrowRight } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { 
+  CheckCircle2, ExternalLink, ArrowRight, Shield, Brain, Lock, 
+  Zap, Users, Building2, TrendingUp, Clock, ShieldCheck 
+} from "lucide-react";
 import { useSiteContent } from "@/lib/site-content";
 import { useService, useServices } from "@/hooks/useServices";
 import { getProductLogo } from "@/lib/productLogos";
@@ -104,11 +108,11 @@ const ServicePage = () => {
       
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="bg-background py-16 md:py-20 border-b border-border/50">
+        <section className="bg-gradient-to-b from-muted/30 via-muted/10 to-background py-20 md:py-28 border-b border-border/50">
           <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto text-center">
+            <div className="max-w-5xl mx-auto text-center">
               {logo && (
-                <div className="flex justify-center mb-8">
+                <div className="flex justify-center mb-8 animate-fade-in">
                   <img 
                     src={logo} 
                     alt={`${service.name} logo`}
@@ -117,19 +121,19 @@ const ServicePage = () => {
                 </div>
               )}
               
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-foreground">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-foreground leading-tight">
                 {service.product_h1 || service.name}
               </h1>
               
               {service.product_subheading && (
-                <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-3xl mx-auto leading-relaxed">
+                <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-4xl mx-auto leading-relaxed">
                   {service.product_subheading}
                 </p>
               )}
               
               <div className="flex flex-wrap gap-4 justify-center">
-                <Button size="lg" className="text-base px-8" asChild>
-                  <Link to="/contact">Get Started Today</Link>
+                <Button size="lg" className="text-base px-8 shadow-lg hover:shadow-xl transition-shadow" asChild>
+                  <Link to="/contact">Get Protected Today</Link>
                 </Button>
                 {service.company_url && (
                   <Button size="lg" variant="outline" className="text-base px-8" asChild>
@@ -162,24 +166,33 @@ const ServicePage = () => {
             {service.product_highlights && service.product_highlights.length > 0 && (
               <section className="space-y-12">
                 <div className="text-center">
-                  <h2 className="text-3xl md:text-4xl font-bold mb-4">Why Your Business Needs This</h2>
+                  <h2 className="text-3xl md:text-4xl font-bold mb-4">Why Your Business Needs {service.brand || service.name}</h2>
                   <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                    Comprehensive protection and features designed for modern businesses
+                    Email attacks are getting smarter. Traditional filters aren't enough anymore.
                   </p>
                 </div>
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {service.product_highlights.map((highlight, index) => {
+                <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+                  {service.product_highlights.slice(0, 4).map((highlight, index) => {
                     const highlightObj = typeof highlight === 'string' ? { title: '', description: highlight } : highlight;
+                    const icons = [Shield, Brain, Lock, ShieldCheck];
+                    const Icon = icons[index] || Shield;
+                    
                     return (
-                      <Card key={index} className="border-border/50 hover:border-primary/50 transition-colors">
+                      <Card key={index} className="border-border/50 hover:border-primary/30 hover:shadow-lg transition-all duration-300 bg-card">
                         <CardContent className="pt-6">
-                          <div className="flex gap-3">
-                            <CheckCircle2 className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
+                          <div className="flex gap-4">
+                            <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
+                              <Icon className="h-6 w-6 text-primary" />
+                            </div>
                             <div>
-                              {highlightObj.title && <p className="font-semibold mb-1">{highlightObj.title}</p>}
-                              <p className="text-sm text-muted-foreground leading-relaxed">
-                                {highlightObj.description || (typeof highlight === 'string' ? highlight : '')}
+                              <p className="font-semibold text-foreground mb-2 text-base">
+                                {highlightObj.description?.split('.')[0] || highlightObj.description}
                               </p>
+                              {highlightObj.description?.includes('.') && (
+                                <p className="text-sm text-muted-foreground leading-relaxed">
+                                  {highlightObj.description.split('.').slice(1).join('.').trim()}
+                                </p>
+                              )}
                             </div>
                           </div>
                         </CardContent>
@@ -190,11 +203,55 @@ const ServicePage = () => {
               </section>
             )}
 
+            {/* Advanced Protection Section - using remaining highlights */}
+            {service.product_highlights && service.product_highlights.length > 4 && (
+              <section className="bg-muted/20 -mx-4 px-4 md:-mx-8 md:px-8 lg:-mx-12 lg:px-12 py-16 rounded-2xl">
+                <div className="max-w-6xl mx-auto space-y-12">
+                  <div className="text-center">
+                    <h2 className="text-3xl md:text-4xl font-bold mb-4">Advanced AI Protection That Actually Works</h2>
+                    <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+                      {service.brand || service.name} goes far beyond traditional filters with deep behavioral analysis
+                    </p>
+                  </div>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    {service.product_highlights.slice(4).map((highlight, index) => {
+                      const highlightObj = typeof highlight === 'string' ? { title: '', description: highlight } : highlight;
+                      const icons = [Brain, ShieldCheck, Lock, Zap];
+                      const Icon = icons[index] || Shield;
+                      
+                      return (
+                        <Card key={index} className="bg-background border-border/50 hover:shadow-md transition-shadow">
+                          <CardContent className="pt-6">
+                            <div className="flex gap-4">
+                              <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center">
+                                <Icon className="h-6 w-6 text-accent" />
+                              </div>
+                              <div>
+                                <p className="font-semibold text-foreground mb-2">
+                                  {highlightObj.description?.split('.')[0] || highlightObj.description}
+                                </p>
+                                {highlightObj.description?.includes('.') && (
+                                  <p className="text-sm text-muted-foreground leading-relaxed">
+                                    {highlightObj.description.split('.').slice(1).join('.').trim()}
+                                  </p>
+                                )}
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      );
+                    })}
+                  </div>
+                </div>
+              </section>
+            )}
+
             {/* Features/Specs */}
             {service.product_specs && (
               <section className="space-y-12">
                 <div className="text-center">
-                  <h2 className="text-3xl md:text-4xl font-bold">Technical Specifications</h2>
+                  <h2 className="text-3xl md:text-4xl font-bold">How {service.brand || service.name} Works</h2>
+                  <p className="text-lg text-muted-foreground mt-2">Enterprise security without enterprise complexity</p>
                 </div>
                 <Card className="border-border/50 bg-muted/30">
                   <CardContent className="pt-8 pb-8">
@@ -282,20 +339,24 @@ const ServicePage = () => {
             )}
 
             {/* CTA */}
-            <section className="bg-gradient-to-br from-primary/5 via-background to-primary/5 rounded-2xl p-12 md:p-16 text-center border border-primary/10">
-              <div className="max-w-2xl mx-auto space-y-6">
-                <h2 className="text-3xl md:text-4xl font-bold">Ready to Secure Your Business?</h2>
+            <section className="bg-gradient-to-br from-primary/5 via-background to-accent/5 rounded-2xl p-12 md:p-16 text-center border border-primary/10 shadow-lg">
+              <div className="max-w-3xl mx-auto space-y-6">
+                <Badge variant="secondary" className="mb-4">Ready to Get Started?</Badge>
+                <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight">
+                  Stop Email Threats Before They Reach Your Team
+                </h2>
                 <p className="text-lg text-muted-foreground leading-relaxed">
-                  Contact us today to learn how {service.name} can protect your organization from modern cyber threats.
+                  Join thousands of businesses protecting their communications with {service.brand || service.name}. 
+                  Get enterprise-grade security without the complexity.
                 </p>
-                <div className="flex flex-wrap gap-4 justify-center pt-4">
-                  <Button size="lg" asChild className="min-w-[200px] text-base px-8">
-                    <Link to="/contact">Get Started Today</Link>
+                <div className="flex flex-wrap gap-4 justify-center pt-6">
+                  <Button size="lg" asChild className="min-w-[200px] text-base px-8 shadow-lg hover:shadow-xl transition-shadow">
+                    <Link to="/contact">Get Protected Today</Link>
                   </Button>
                   {service.company_url && (
                     <Button size="lg" variant="outline" asChild className="min-w-[200px] text-base px-8">
                       <a href={service.company_url} target="_blank" rel="noopener noreferrer">
-                        Visit {service.brand || service.name}
+                        Learn More
                         <ExternalLink className="ml-2 h-4 w-4" />
                       </a>
                     </Button>
