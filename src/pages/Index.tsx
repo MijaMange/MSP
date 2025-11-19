@@ -11,7 +11,7 @@ import { loadPromos, type PromoRow } from "@/integrations/supabase/promos";
 import CornerDock from "@/components/CornerDock";
 import { CategoryGrid } from "@/components/CategoryGrid";
 import { useSiteContent } from "@/lib/site-content";
-import { useProducts } from "@/hooks/useProducts";
+import { useServices } from "@/hooks/useServices";
 import { getActiveDomain } from "@/lib/domain";
 
 // NOTE: This page now relies on siteData (Supabase) as the primary source.
@@ -40,7 +40,7 @@ export default function Index() {
   const [showDebug, setShowDebug] = useState(false);
 
   const { data: siteData } = useSiteContent();
-  const { products: featuredProducts } = useProducts({ siteId: siteData?.site?.id, featured: true });
+  const { services: featuredServices } = useServices({ siteId: siteData?.site?.id, featured: true });
 
   const DOMAIN = useMemo(() => {
     if (siteData?.site?.domain) return siteData.site.domain;
@@ -124,7 +124,7 @@ export default function Index() {
               <span><strong>Domain:</strong> {DOMAIN}</span>
               <span><strong>Site ID:</strong> {siteData?.site?.id || 'N/A'}</span>
               <span><strong>Promos:</strong> {promos.length}</span>
-              <span><strong>Products:</strong> {featuredProducts.length}</span>
+              <span><strong>Services:</strong> {featuredServices.length}</span>
               {promosError && <span className="text-red-700">Promos error: {promosError}</span>}
             </div>
           </div>
