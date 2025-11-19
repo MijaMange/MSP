@@ -24,56 +24,56 @@ const fallbackCategories = [
     title: "Cloud & Infrastructure",
     description: "Scale your operations with resilient cloud solutions",
     icon_name: "cloud",
-    href: "/products?category=cloud",
+    href: "/services?category=cloud",
   },
   {
     id: "security",
     title: "Security Solutions",
     description: "Protect your business with enterprise-grade security",
     icon_name: "shield",
-    href: "/products?category=security",
+    href: "/services?category=security",
   },
   {
     id: "finance",
     title: "Finance & Accounting",
     description: "Streamline financial operations and compliance",
     icon_name: "dollarsign",
-    href: "/products?category=finance",
+    href: "/services?category=finance",
   },
   {
     id: "it-productivity",
     title: "IT & Productivity",
     description: "Empower teams with modern collaboration tools",
     icon_name: "laptop",
-    href: "/products?category=it",
+    href: "/services?category=it",
   },
   {
     id: "crm-sales",
     title: "CRM & Sales",
     description: "Drive revenue with intelligent customer management",
     icon_name: "users",
-    href: "/products?category=crm",
+    href: "/services?category=crm",
   },
   {
     id: "ecommerce",
     title: "E-commerce & Marketing",
     description: "Grow your digital presence and conversions",
     icon_name: "shoppingcart",
-    href: "/products?category=ecommerce",
+    href: "/services?category=ecommerce",
   },
   {
     id: "hr-people",
     title: "HR & People",
     description: "Build and nurture high-performing teams",
     icon_name: "hearthandshake",
-    href: "/products?category=hr",
+    href: "/services?category=hr",
   },
   {
     id: "view-all",
     title: "View All",
     description: "Explore our complete range of solutions",
     icon_name: "arrowright",
-    href: "/products",
+    href: "/services",
   },
 ];
 
@@ -116,8 +116,8 @@ export const CategoryGrid = ({ siteId }: { siteId?: string }) => {
             
             // Create the proper href with category slug
             const categoryHref = category.id === "view-all" 
-              ? "/products" 
-              : `/products/${category.id}`;
+              ? "/services" 
+              : `/services/${category.id}`;
             
             const categoryColors: Record<string, string> = {
               cloud: 'from-cyan-600/25 to-teal-600/25',

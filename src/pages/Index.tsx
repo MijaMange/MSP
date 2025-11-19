@@ -11,7 +11,7 @@ import { loadPromos, type PromoRow } from "@/integrations/supabase/promos";
 import CornerDock from "@/components/CornerDock";
 import { CategoryGrid } from "@/components/CategoryGrid";
 import { useSiteContent } from "@/lib/site-content";
-import { useProducts } from "@/hooks/useProducts";
+import { useServices } from "@/hooks/useServices";
 import { getActiveDomain } from "@/lib/domain";
 
 // NOTE: This page now relies on siteData (Supabase) as the primary source.
@@ -40,7 +40,7 @@ export default function Index() {
   const [showDebug, setShowDebug] = useState(false);
 
   const { data: siteData } = useSiteContent();
-  const { products: featuredProducts } = useProducts({ siteId: siteData?.site?.id, featured: true });
+  const { services: featuredServices } = useServices({ siteId: siteData?.site?.id, featured: true });
 
   const DOMAIN = useMemo(() => {
     if (siteData?.site?.domain) return siteData.site.domain;
@@ -124,7 +124,7 @@ export default function Index() {
               <span><strong>Domain:</strong> {DOMAIN}</span>
               <span><strong>Site ID:</strong> {siteData?.site?.id || 'N/A'}</span>
               <span><strong>Promos:</strong> {promos.length}</span>
-              <span><strong>Products:</strong> {featuredProducts.length}</span>
+              <span><strong>Services:</strong> {featuredServices.length}</span>
               {promosError && <span className="text-red-700">Promos error: {promosError}</span>}
             </div>
           </div>
@@ -161,7 +161,7 @@ export default function Index() {
                 <img src={heroTechAnimated} alt="Enterprise Technology Infrastructure" className="w-full h-full object-cover animate-pulse" style={{ animationDuration: '8s', animationTimingFunction: 'ease-in-out' }} />
                 <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/80" />
                 <div className="absolute inset-x-0 bottom-0 pb-12 px-6 md:px-12 lg:px-16" style={{ transform: 'translateY(-80px)' }}>
-                  <Link to="/products" className="inline-flex items-center gap-2 bg-black text-white px-8 py-4 rounded-lg font-medium hover:bg-black/90 transition-all hover:gap-3 group">
+                  <Link to="/services" className="inline-flex items-center gap-2 bg-black text-white px-8 py-4 rounded-lg font-medium hover:bg-black/90 transition-all hover:gap-3 group">
                     Go Explore
                     <svg className="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
                   </Link>

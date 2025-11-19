@@ -9,8 +9,8 @@ import Index from "./pages/Index";
 import Contact from "./pages/Contact";
 import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
-import Products from "./pages/Products";
-import ProductPage from "./pages/ProductPage";
+import Services from "./pages/Services";
+import ServicePage from "./pages/ServicePage";
 import NotFound from "./pages/NotFound";
 import { SiteContentProvider } from "@/lib/site-content";
 
@@ -26,9 +26,9 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             
-            <Route path="/products" element={<Products />} />
-            <Route path="/products/:categorySlug" element={<Products />} />
-            <Route path="/product/:slug" element={<ProductPage />} />
+            <Route path="/services" element={<Services />} />
+            <Route path="/services/:categorySlug" element={<Services />} />
+            <Route path="/service/:slug" element={<ServicePage />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />

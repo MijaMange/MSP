@@ -7,7 +7,7 @@ import { useImageLuma } from "@/hooks/useImageLuma";
 import { useEffect } from "react";
 import { useProductBanners } from "@/hooks/useProductBanners";
 import { useSiteContent } from "@/lib/site-content";
-import type { Product } from "@/hooks/useProducts";
+import type { Service } from "@/hooks/useServices";
 
 type Cta = { label: string; href: string };
 
@@ -19,7 +19,7 @@ type HeroProps = {
   secondaryCta?: Cta;
   showWatermark?: boolean;
   dark?: boolean;
-  product?: Product | null;
+  service?: Service | null;
 };
 
 export const Hero = ({

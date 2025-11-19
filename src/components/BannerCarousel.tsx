@@ -160,7 +160,7 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
               mappedSlug = BANNER_TO_SLUG[baseName];
             }
           }
-          href = mappedSlug ? `/product/${mappedSlug}` : (data?.href || '');
+          href = mappedSlug ? `/service/${mappedSlug}` : (data?.href || '');
 
           // Force kända banners att använda våra lokala varianter (-small/-medium/-large)
           const imageForKnown = mappedSlug && SLUG_TO_BASE[mappedSlug]
@@ -171,16 +171,15 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
         });
 
         // Fetch product slugs and match against normalized hrefs
-        const { data: products, error: prodErr } = await supabase
+        const { data: services, error: servErr } = await supabase
           .from('products' as any)
           .select('slug')
           .eq('site_id', siteId);
-        if (prodErr) {
-          console.warn('⚠️ Failed to load products for banner filtering:', prodErr.message);
+        if (servErr) {
+          console.warn('⚠️ Failed to load services for banner filtering:', servErr.message);
         }
-        const productSlugs = new Set((products || []).map((p: any) => String(p.slug)));
+        const serviceSlugs = new Set((services || []).map((s: any) => String(s.slug)));
         
-        // Alias mapping för att matcha korta slugs mot riktiga produkt-slugs
         const aliasMap: Record<string, string> = {
           'aws': 'aws-cloud-solutions',
           'azure': 'microsoft-azure-security', 
@@ -190,13 +189,12 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
 
         const filtered = mapped.filter((s) => {
           if (!s.href) return false;
-          const m = s.href.match(/^\/?product\/(.+)$/i);
+          const m = s.href.match(/^\/?service\/(.+)$/i);
           let slug = m ? m[1] : '';
-          // Normalisera via alias om den finns
           if (slug && aliasMap[slug]) {
             slug = aliasMap[slug];
           }
-          return slug && productSlugs.has(slug);
+          return slug && serviceSlugs.has(slug);
         });
 
         // Debug log only in preview
@@ -205,8 +203,8 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
         if (isPreview) {
           console.log('🎞️ Promo entries fetched:', entries.length);
           console.table(mapped.map(m => ({ slug: m.slug, image: m.image, weight: m.weight, href: m.href })));
-          console.log('✅ Allowed product slugs:', [...productSlugs]);
-          console.log('✅ Slides after product-filter:', filtered.length);
+          console.log('✅ Allowed service slugs:', [...serviceSlugs]);
+          console.log('✅ Slides after service-filter:', filtered.length);
         }
 
         setSlides(filtered);
@@ -234,7 +232,7 @@ export function BannerCarousel({ siteId }: BannerCarouselProps) {
   const fallbackSlide: PromoSlide = {
     slug: 'fallback-stronglink',
     image: '/stronglink-banner-medium.png',
-    href: '/product/stronglink-email-security',
+    href: '/service/stronglink-email-security',
     weight: 0,
   };
 
