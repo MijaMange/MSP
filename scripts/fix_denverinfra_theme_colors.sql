@@ -18,14 +18,13 @@ SET data = jsonb_set(
     "card": "#ffffff",
     "popover": "#ffffff"
   }'::jsonb
-),
-updated_at = NOW()
+)
 WHERE 
   site_id = (SELECT id FROM public.sites WHERE domain = 'denverinfra.com' LIMIT 1)
   AND kind = 'theme';
 
 -- If no theme entry exists, create one
-INSERT INTO public.entries (site_id, kind, slug, data, created_at, updated_at)
+INSERT INTO public.entries (site_id, kind, slug, data)
 SELECT 
   id as site_id,
   'theme' as kind,
@@ -44,9 +43,7 @@ SELECT
       "card": "#ffffff",
       "popover": "#ffffff"
     }
-  }'::jsonb as data,
-  NOW() as created_at,
-  NOW() as updated_at
+  }'::jsonb as data
 FROM public.sites 
 WHERE domain = 'denverinfra.com'
   AND NOT EXISTS (

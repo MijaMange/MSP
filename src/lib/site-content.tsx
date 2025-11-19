@@ -94,11 +94,12 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
         console.log('🧪 Logo resolve (DB)', { domain, rawLogoUrl, logoUrl, defaultStoragePath });
 
 
-        if (themeEntry?.data && typeof themeEntry.data === 'object' && 'colors' in themeEntry.data) {
-          const colors = themeEntry.data.colors as Record<string, string>;
-          console.log('🎨 Applying theme from Supabase:', colors);
-          applyTheme(colors);
-        }
+        // Theme is now handled purely via index.css - no database override
+        // if (themeEntry?.data && typeof themeEntry.data === 'object' && 'colors' in themeEntry.data) {
+        //   const colors = themeEntry.data.colors as Record<string, string>;
+        //   console.log('🎨 Applying theme from Supabase:', colors);
+        //   applyTheme(colors);
+        // }
 
         try {
           if (brandName) localStorage.setItem('tenantName', brandName);
