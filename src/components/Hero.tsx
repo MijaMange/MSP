@@ -20,6 +20,7 @@ type HeroProps = {
   showWatermark?: boolean;
   dark?: boolean;
   service?: Service | null;
+  product?: any;
 };
 
 export const Hero = ({
