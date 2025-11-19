@@ -146,32 +146,41 @@ const ServicePage = () => {
 
         {/* Main Content */}
         <div className="container mx-auto px-4 py-16">
-          <div className="max-w-5xl mx-auto space-y-16">
+          <div className="max-w-6xl mx-auto space-y-20">
             
-            {/* Introduction */}
-            {service.description && (
-              <section>
-                <p className="text-lg text-muted-foreground leading-relaxed">
-                  {service.description}
-                </p>
+            {/* Long Description - Overview */}
+            {service.product_long_description && (
+              <section className="space-y-6">
+                <div className="max-w-4xl mx-auto">
+                  <p className="text-lg text-muted-foreground/90 leading-relaxed">
+                    {service.product_long_description}
+                  </p>
+                </div>
               </section>
             )}
 
-            {/* Highlights */}
+            {/* Highlights - Key Benefits */}
             {service.product_highlights && service.product_highlights.length > 0 && (
-              <section className="space-y-6">
-                <h2 className="text-3xl font-bold">Key Benefits</h2>
-                <div className="grid md:grid-cols-2 gap-4">
+              <section className="space-y-8">
+                <div className="text-center mb-12">
+                  <h2 className="text-3xl md:text-4xl font-bold mb-4">Why Your Business Needs This</h2>
+                  <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+                    Comprehensive protection and features designed for modern businesses
+                  </p>
+                </div>
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {service.product_highlights.map((highlight, index) => {
                     const highlightObj = typeof highlight === 'string' ? { title: '', description: highlight } : highlight;
                     return (
-                      <Card key={index} className="border-border/50">
+                      <Card key={index} className="border-border/50 hover:border-primary/50 transition-colors">
                         <CardContent className="pt-6">
                           <div className="flex gap-3">
                             <CheckCircle2 className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
                             <div>
                               {highlightObj.title && <p className="font-semibold mb-1">{highlightObj.title}</p>}
-                              <p className="text-muted-foreground">{highlightObj.description || (typeof highlight === 'string' ? highlight : '')}</p>
+                              <p className="text-sm text-muted-foreground leading-relaxed">
+                                {highlightObj.description || (typeof highlight === 'string' ? highlight : '')}
+                              </p>
                             </div>
                           </div>
                         </CardContent>
@@ -182,24 +191,19 @@ const ServicePage = () => {
               </section>
             )}
 
-            {/* Long Description */}
-            {service.product_long_description && (
-              <section className="space-y-6">
-                <h2 className="text-3xl font-bold">About This Service</h2>
-                <div className="prose prose-lg max-w-none text-muted-foreground">
-                  <p className="leading-relaxed">{service.product_long_description}</p>
-                </div>
-              </section>
-            )}
-
             {/* Features/Specs */}
             {service.product_specs && (
-              <section className="space-y-6">
-                <h2 className="text-3xl font-bold">Features & Specifications</h2>
-                <Card className="border-border/50">
-                  <CardContent className="pt-6">
-                    <div className="prose max-w-none text-muted-foreground">
-                      <p className="whitespace-pre-line">{service.product_specs}</p>
+              <section className="space-y-8">
+                <div className="text-center mb-8">
+                  <h2 className="text-3xl md:text-4xl font-bold">Technical Specifications</h2>
+                </div>
+                <Card className="border-border/50 bg-muted/30">
+                  <CardContent className="pt-8 pb-8">
+                    <div className="prose prose-base max-w-none">
+                      <div 
+                        className="text-muted-foreground leading-relaxed [&>p]:mb-4 [&>ul]:mb-4 [&>ul]:list-none [&>ul]:space-y-2 [&_strong]:text-foreground [&_strong]:font-semibold [&_strong]:block [&_strong]:mb-2 [&_strong]:text-lg"
+                        dangerouslySetInnerHTML={{ __html: service.product_specs.replace(/\n/g, '<br/>') }} 
+                      />
                     </div>
                   </CardContent>
                 </Card>
@@ -208,19 +212,21 @@ const ServicePage = () => {
 
             {/* FAQ */}
             {service.product_faq && service.product_faq.length > 0 && (
-              <section className="space-y-6">
-                <h2 className="text-3xl font-bold">Frequently Asked Questions</h2>
-                <Accordion type="single" collapsible className="w-full">
+              <section className="space-y-8">
+                <div className="text-center mb-8">
+                  <h2 className="text-3xl md:text-4xl font-bold">Frequently Asked Questions</h2>
+                </div>
+                <Accordion type="single" collapsible className="w-full max-w-4xl mx-auto">
                   {service.product_faq.map((faq, index) => {
                     try {
                       const faqObj = typeof faq === 'string' ? JSON.parse(faq) : faq;
                       return (
-                        <AccordionItem key={index} value={`faq-${index}`}>
-                          <AccordionTrigger className="text-left">
+                        <AccordionItem key={index} value={`faq-${index}`} className="border-border/50">
+                          <AccordionTrigger className="text-left font-semibold hover:text-primary">
                             {faqObj.question}
                           </AccordionTrigger>
                           <AccordionContent className="text-muted-foreground">
-                            {faqObj.answer}
+                            <p className="leading-relaxed pt-2">{faqObj.answer}</p>
                           </AccordionContent>
                         </AccordionItem>
                       );
@@ -234,13 +240,16 @@ const ServicePage = () => {
 
             {/* Related Services */}
             {related.length > 0 && (
-              <section className="space-y-6 pt-8 border-t">
-                <h2 className="text-3xl font-bold">Related Services</h2>
-                <div className="grid md:grid-cols-3 gap-6">
+              <section className="space-y-8 pt-12 border-t border-border/50">
+                <div className="text-center">
+                  <h2 className="text-3xl md:text-4xl font-bold">Related Services</h2>
+                  <p className="text-muted-foreground mt-2">Explore more solutions for your business</p>
+                </div>
+                <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
                   {related.map((relatedService) => {
                     const relatedLogo = getProductLogo(relatedService.slug);
                     return (
-                      <Card key={relatedService.id} className="group hover:shadow-lg transition-shadow border-border/50">
+                      <Card key={relatedService.id} className="group hover:shadow-lg transition-all duration-300 border-border/50 hover:border-primary/50">
                         <CardHeader>
                           {relatedLogo && (
                             <div className="h-12 flex items-center justify-center mb-2">
@@ -256,10 +265,10 @@ const ServicePage = () => {
                           </CardTitle>
                         </CardHeader>
                         <CardContent>
-                          <p className="text-sm text-muted-foreground mb-4 line-clamp-2">
+                          <p className="text-sm text-muted-foreground mb-4 line-clamp-3">
                             {relatedService.description}
                           </p>
-                          <Button variant="ghost" size="sm" asChild className="w-full justify-between group-hover:bg-primary/5 group-hover:text-primary">
+                          <Button variant="ghost" size="sm" asChild className="w-full justify-between group-hover:bg-primary/10 group-hover:text-primary">
                             <Link to={`/service/${relatedService.slug}`}>
                               Learn More
                               <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
@@ -274,14 +283,26 @@ const ServicePage = () => {
             )}
 
             {/* CTA */}
-            <section className="bg-muted/30 rounded-lg p-8 md:p-12 text-center">
-              <h2 className="text-3xl font-bold mb-4">Ready to Get Started?</h2>
-              <p className="text-lg text-muted-foreground mb-6 max-w-2xl mx-auto">
-                Contact us today to learn how {service.name} can benefit your organization.
-              </p>
-              <Button size="lg" asChild>
-                <Link to="/contact">Contact Us</Link>
-              </Button>
+            <section className="bg-gradient-to-br from-primary/10 via-primary/5 to-background rounded-xl p-8 md:p-12 text-center border border-border/50">
+              <div className="max-w-2xl mx-auto space-y-6">
+                <h2 className="text-3xl md:text-4xl font-bold">Ready to Secure Your Business?</h2>
+                <p className="text-lg text-muted-foreground">
+                  Contact us today to learn how {service.name} can protect your organization from modern cyber threats.
+                </p>
+                <div className="flex flex-wrap gap-4 justify-center pt-4">
+                  <Button size="lg" asChild className="min-w-[200px]">
+                    <Link to="/contact">Get Started Today</Link>
+                  </Button>
+                  {service.company_url && (
+                    <Button size="lg" variant="outline" asChild className="min-w-[200px]">
+                      <a href={service.company_url} target="_blank" rel="noopener noreferrer">
+                        Visit {service.brand || service.name}
+                        <ExternalLink className="ml-2 h-4 w-4" />
+                      </a>
+                    </Button>
+                  )}
+                </div>
+              </div>
             </section>
 
           </div>
