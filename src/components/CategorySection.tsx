@@ -41,19 +41,19 @@ export const CategorySection = ({
   const displayedServices = services.slice(0, 3);
   
   return (
-    <section className="py-12 border-b last:border-b-0">
+    <section className="py-16 border-b last:border-b-0 bg-background">
       <div className="container mx-auto px-4">
         {/* Category Header */}
-        <div className="flex items-start gap-4 mb-8">
-          <div className="flex-shrink-0 w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center">
-            <Icon className="h-7 w-7 text-primary" />
+        <div className="flex items-start gap-4 mb-12">
+          <div className="flex-shrink-0 w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center">
+            <Icon className="h-8 w-8 text-primary" />
           </div>
           <div className="flex-1">
-            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-3">
               {category}
             </h2>
             {description && (
-              <p className="text-muted-foreground">
+              <p className="text-lg text-muted-foreground">
                 {description}
               </p>
             )}
@@ -61,7 +61,7 @@ export const CategorySection = ({
         </div>
 
         {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
           {displayedServices.map((service) => (
             <ServiceCard key={service.id} service={service} />
           ))}
@@ -69,10 +69,10 @@ export const CategorySection = ({
 
         {/* View All Link */}
         {services.length > 3 && (
-          <div className="text-center">
+          <div className="text-center pt-4">
             <Link 
               to={`/services/${categorySlug}`}
-              className="inline-flex items-center gap-2 text-primary hover:text-primary/80 font-medium transition-colors"
+              className="inline-flex items-center gap-2 text-primary hover:text-primary/80 font-semibold text-lg transition-colors"
             >
               View All {category} →
             </Link>

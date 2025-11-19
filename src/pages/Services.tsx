@@ -122,99 +122,56 @@ const Services = () => {
       
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="bg-gradient-to-b from-muted/30 to-background py-16 md:py-20 border-b">
+        <section className="relative py-20 overflow-hidden bg-gradient-to-br from-background via-background to-primary/5">
           <div className="container mx-auto px-4">
-            <Breadcrumbs items={breadcrumbItems} />
-            
-            <div className="max-w-4xl mx-auto text-center mt-8">
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-foreground">
-                {selectedCategory === 'All' 
-                  ? (
-                      <>
-                        Complete <span className="text-primary">SaaS Solutions</span> Catalog
-                      </>
-                    )
-                  : categoryContent?.title || selectedCategory
-                }
+            <div className="max-w-4xl mx-auto text-center">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+                {categoryContent?.title || (selectedCategory === "All" 
+                  ? <>Complete SaaS <span className="text-primary">Solutions</span> Catalog</>
+                  : `${selectedCategory} Solutions`
+                )}
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
-                {selectedCategory === 'All'
-                  ? `We specialize in ${brandName} while helping you discover the best SaaS solutions for your business. Transparent guidance with direct vendor links.`
-                  : categoryContent?.intro || `Explore our ${selectedCategory.toLowerCase()} solutions.`
-                }
+                {categoryContent?.intro || (selectedCategory === "All"
+                  ? `We specialize in Stronglink email security while helping you discover the best SaaS solutions for your ${brandName.includes('Texas') ? 'Texas' : 'business'}. Transparent guidance with direct vendor links.`
+                  : `Explore our ${selectedCategory.toLowerCase()} solutions and services.`
+                )}
               </p>
             </div>
           </div>
         </section>
 
-        {/* Category Filter (only show when viewing specific category) */}
-        {selectedCategory !== "All" && (
-          <section className="border-b bg-background/50 sticky top-0 z-10 backdrop-blur-sm">
-            <div className="container mx-auto px-4 py-4">
-              <div className="flex flex-wrap gap-2">
-                <a href="/services">
-                  <Badge 
-                    variant="outline"
-                    className="cursor-pointer hover:bg-primary/10 transition-colors"
-                  >
-                    All Services
-                  </Badge>
-                </a>
-                {categories.map((category) => (
-                  <a key={category} href={`/services/${categoryToSlug(category)}`}>
-                    <Badge 
-                      variant={selectedCategory === category ? "default" : "outline"}
-                      className="cursor-pointer hover:bg-primary/10 transition-colors"
-                    >
-                      {category}
-                    </Badge>
-                  </a>
-                ))}
-              </div>
-            </div>
-          </section>
-        )}
-
-        {/* Content: Either grouped by categories (All) or filtered list (specific category) */}
-        {loading ? (
-          <section className="py-16">
-            <div className="container mx-auto px-4">
-              <div className="text-center py-12">
-                <p className="text-muted-foreground">Loading services...</p>
-              </div>
-            </div>
-          </section>
-        ) : selectedCategory === "All" ? (
-          // Show all services grouped by category
-          <div>
-            {categories.map((category) => {
-              const categoryServices = servicesByCategory[category] || [];
-              if (categoryServices.length === 0) return null;
+        {/* Services by Category or Filtered List */}
+        {selectedCategory === "All" ? (
+          /* Show all categories with their services */
+          <div className="bg-background">
+            {categories.map(category => {
+              const catSlug = categoryToSlug(category);
+              const catServices = servicesByCategory[category] || [];
               
               return (
                 <CategorySection
                   key={category}
                   category={category}
-                  description={`${category} tools and services`}
-                  services={categoryServices}
-                  categorySlug={categoryToSlug(category)}
+                  description={`Comprehensive ${category.toLowerCase()} tools and services`}
+                  services={catServices}
+                  categorySlug={catSlug}
                 />
               );
             })}
           </div>
         ) : (
-          // Show filtered services for specific category
-          <section className="py-16">
+          /* Show filtered services for selected category */
+          <section className="py-16 bg-background">
             <div className="container mx-auto px-4">
-              {filteredServices.length === 0 ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {filteredServices.map((service) => (
+                  <ServiceCard key={service.id} service={service} />
+                ))}
+              </div>
+              {filteredServices.length === 0 && (
                 <div className="text-center py-12">
                   <p className="text-muted-foreground">No services found in this category.</p>
-                </div>
-              ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {filteredServices.map((service) => (
-                    <ServiceCard key={service.id} service={service} />
-                  ))}
                 </div>
               )}
             </div>
