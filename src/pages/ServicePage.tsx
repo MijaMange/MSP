@@ -111,16 +111,16 @@ const ServicePage = () => {
       
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="relative py-24 md:py-32 overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-secondary/5" />
-          <div className="absolute inset-0 bg-grid-white/[0.02] bg-[size:60px_60px]" />
-          <div className="absolute inset-0 -z-10">
-            <div className="absolute left-1/2 top-1/2 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-primary/10 to-transparent blur-3xl" />
-            <div className="absolute right-0 bottom-0 h-[400px] w-[400px] rounded-full bg-accent/10 blur-3xl" />
-          </div>
+        <section className="relative py-16 md:py-20 overflow-hidden">
+          <div 
+            className="absolute inset-0 z-0"
+            style={{
+              background: 'linear-gradient(135deg, hsl(var(--primary) / 0.03) 0%, hsl(var(--accent) / 0.06) 100%)',
+            }}
+          />
           
-          <div className="container mx-auto px-4 relative z-10">
-            <div className="max-w-5xl mx-auto text-center space-y-10">
+          <div className="container max-w-5xl mx-auto px-4 relative z-10">
+            <div className="max-w-3xl mx-auto text-center space-y-6">
               {logo && (
                 <div className="flex justify-center animate-in fade-in slide-in-from-bottom-4 duration-700">
                   <img 
@@ -131,7 +131,7 @@ const ServicePage = () => {
                   />
                 </div>
               )}
-              <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-foreground tracking-tight leading-[1.1] animate-in fade-in slide-in-from-bottom-4 duration-700 delay-100">
+              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground tracking-tight leading-[1.1] animate-in fade-in slide-in-from-bottom-4 duration-700 delay-100">
                 {cta?.title ? (
                   <>
                     <span className="text-foreground">{cta.title.split(' for ')[0]}</span>
@@ -154,17 +154,17 @@ const ServicePage = () => {
                   </>
                 )}
               </h1>
-              <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed animate-in fade-in slide-in-from-bottom-4 duration-700 delay-200">
+              <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed animate-in fade-in slide-in-from-bottom-4 duration-700 delay-200">
                 {cta?.description || service.product_subheading}
               </p>
-              <div className="flex flex-col sm:flex-row gap-5 justify-center items-center pt-4 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-300">
-                <Button asChild size="lg" className="px-10 py-7 text-lg shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105 font-semibold">
+              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-300">
+                <Button asChild size="lg" className="px-8 shadow-lg hover:shadow-xl transition-all duration-300">
                   <Link to="/contact">
                     {cta?.button_text || "Get Protected Today"}
                   </Link>
                 </Button>
                 {service.company_url && (
-                  <Button asChild size="lg" variant="outline" className="px-10 py-7 text-lg border-2 hover:bg-accent/50 font-semibold">
+                  <Button asChild size="lg" variant="outline" className="px-8">
                     <a 
                       href={service.company_url} 
                       target="_blank" 
