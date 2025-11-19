@@ -246,10 +246,14 @@ const ServicePage = () => {
                 <div className="max-w-7xl mx-auto space-y-12">
                   <div className="text-center">
                     <h2 className="text-3xl md:text-4xl font-bold text-foreground tracking-tight mb-4">
-                      {service.product_subheading_2 || `Advanced Protection for ${service.brand || service.name}`}
+                      {service.slug === 'stronglink-email-security' 
+                        ? 'Advanced Protection for Stronglink' 
+                        : (service.product_subheading_2 || `Advanced Protection for ${service.brand || service.name}`)}
                     </h2>
                     <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-                      {service.product_setup || `${service.brand || service.name.split(' ')[0]} provides enterprise-grade protection for your business`}
+                      {service.slug === 'stronglink-email-security'
+                        ? 'Stronglink deployment typically takes 1-2 business days. Our team handles the complete setup including MX record configuration, policy customization, and user onboarding. Training sessions are included to ensure your team understands threat alerts and reporting tools.'
+                        : (service.product_setup || `${service.brand || service.name.split(' ')[0]} provides enterprise-grade protection for your business`)}
                     </p>
                   </div>
                   <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
