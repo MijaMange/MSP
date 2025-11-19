@@ -14,6 +14,7 @@ import { useSiteContent } from "@/lib/site-content";
 import { useService, useServices } from "@/hooks/useServices";
 import { getProductLogo } from "@/lib/productLogos";
 import { useCTA } from "@/hooks/useCTA";
+import { TargetOrganizations } from "@/components/TargetOrganizations";
 
 function generateServiceSchema(service: { name: string; description: string; category: string }, brandName: string) {
   return {
@@ -152,7 +153,7 @@ const ServicePage = () => {
               </p>
               
               <div className="flex flex-wrap gap-3 justify-center pt-4">
-                <Button size="lg" className="bg-[hsl(var(--primary))] hover:bg-[hsl(var(--primary))]/90" asChild>
+                <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground" asChild>
                   <Link to="/contact">{cta?.button_text || 'Get Started'}</Link>
                 </Button>
                 {service.company_url && (
@@ -322,6 +323,11 @@ const ServicePage = () => {
                 );
               }
             })()}
+
+            {/* Target Organizations - Only for Stronglink */}
+            {slug === 'stronglink-email-security' && (
+              <TargetOrganizations />
+            )}
 
             {/* FAQ */}
             {service.product_faq && service.product_faq.length > 0 && (
