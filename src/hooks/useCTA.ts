@@ -17,8 +17,8 @@ export function useCTA(slug: string, siteId?: string) {
         setLoading(true);
         let query = supabase
           .from('entries' as any)
-          .select('content')
-          .eq('entry_kind', 'cta')
+          .select('data')
+          .eq('kind', 'cta')
           .eq('slug', slug);
 
         if (siteId) {
@@ -29,8 +29,8 @@ export function useCTA(slug: string, siteId?: string) {
 
         if (fetchError) throw fetchError;
 
-        if (data && 'content' in data && data.content) {
-          setCTA(data.content as CTAContent);
+        if (data && 'data' in data && data.data) {
+          setCTA(data.data as CTAContent);
         } else {
           setCTA(null);
         }
