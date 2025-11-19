@@ -135,7 +135,7 @@ const ServicePage = () => {
               
               <div className="flex flex-wrap gap-4 justify-center">
                 <Button size="lg" className="text-base px-8 shadow-lg hover:shadow-xl transition-shadow" asChild>
-                  <Link to="/contact">Get Protected Today</Link>
+                  <Link to="/contact">{cta?.button_text || 'Get Protected Today'}</Link>
                 </Button>
                 {service.company_url && (
                   <Button size="lg" variant="outline" className="text-base px-8" asChild>
