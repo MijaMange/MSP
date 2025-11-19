@@ -129,7 +129,7 @@ const Services = () => {
       
       <main className="flex-1">
         {/* Hero Section with tint overlay */}
-        <section className="relative py-20 md:py-28 overflow-hidden">
+        <section className="relative py-16 md:py-20 overflow-hidden">
           <div 
             className="absolute inset-0 z-0"
             style={{
@@ -137,17 +137,17 @@ const Services = () => {
             }}
           />
           
-          <div className="container mx-auto px-4 relative z-10">
+          <div className="container max-w-5xl mx-auto px-4 relative z-10">
             <Breadcrumbs items={breadcrumbItems} />
             
-            <div className="max-w-4xl mx-auto text-center mt-8">
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+            <div className="max-w-3xl mx-auto text-center mt-8">
+              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6">
                 {categoryContent?.title || (selectedCategory === "All" 
                   ? <>Complete SaaS <span className="text-primary">Solutions</span> Catalog</>
                   : `${selectedCategory} Solutions`
                 )}
               </h1>
-              <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+              <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
                 {categoryContent?.intro || (selectedCategory === "All"
                   ? `We specialize in Stronglink email security while helping you discover the best SaaS solutions for your ${brandName.includes('Texas') ? 'Texas' : 'business'}. Transparent guidance with direct vendor links.`
                   : `Explore our ${selectedCategory.toLowerCase()} solutions and services.`
