@@ -112,35 +112,35 @@ const ServicePage = () => {
       
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="bg-background py-20 md:py-32">
+        <section className="bg-muted/30 py-16 md:py-20">
           <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto text-center space-y-8">
+            <div className="max-w-4xl mx-auto text-center space-y-6">
               {logo && (
-                <div className="flex justify-center animate-fade-in">
+                <div className="flex justify-center">
                   <img 
                     src={logo} 
                     alt={`${service.name} logo`}
-                    className="max-h-16 max-w-[200px] object-contain opacity-90"
+                    className="max-h-12 max-w-[160px] object-contain opacity-90"
                   />
                 </div>
               )}
               
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-foreground tracking-tight">
+              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground">
                 {service.product_h1 || service.name}
               </h1>
               
               {service.product_subheading && (
-                <p className="text-xl md:text-2xl text-muted-foreground font-light max-w-3xl mx-auto">
+                <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
                   {service.product_subheading}
                 </p>
               )}
               
-              <div className="flex flex-wrap gap-4 justify-center pt-4">
-                <Button size="lg" className="text-base px-10 h-12 rounded-md font-medium" asChild>
+              <div className="flex flex-wrap gap-3 justify-center pt-2">
+                <Button size="lg" asChild>
                   <Link to="/contact">{heroCta?.button_text || 'Get Started'}</Link>
                 </Button>
                 {service.company_url && (
-                  <Button size="lg" variant="outline" className="text-base px-10 h-12 rounded-md font-medium" asChild>
+                  <Button size="lg" variant="outline" asChild>
                     <a href={service.company_url} target="_blank" rel="noopener noreferrer">
                       Visit {service.brand || service.name}
                       <ExternalLink className="ml-2 h-4 w-4" />
@@ -154,13 +154,13 @@ const ServicePage = () => {
 
         {/* Main Content */}
         <div className="bg-background">
-          <div className="container mx-auto px-4 py-20">
-            <div className="max-w-6xl mx-auto space-y-24">
+          <div className="container mx-auto px-4 py-12 md:py-16">
+            <div className="max-w-6xl mx-auto space-y-12 md:space-y-16">
             
             {/* Long Description - Overview */}
             {service.product_long_description && (
               <section className="max-w-4xl mx-auto">
-                <p className="text-lg text-muted-foreground leading-relaxed">
+                <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
                   {service.product_long_description}
                 </p>
               </section>
@@ -168,38 +168,38 @@ const ServicePage = () => {
 
             {/* Highlights - Key Benefits */}
             {service.product_highlights && service.product_highlights.length > 0 && (
-              <section className="space-y-12">
+              <section className="space-y-8">
                 <div className="text-center">
-                  <h2 className="text-3xl md:text-4xl font-bold mb-4">Why Your Business Needs {service.brand || service.name}</h2>
-                  <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+                  <h2 className="text-2xl md:text-3xl font-bold mb-3">Why Your Business Needs {service.brand || service.name}</h2>
+                  <p className="text-sm md:text-base text-muted-foreground max-w-2xl mx-auto">
                     Email attacks are getting smarter. Traditional filters aren't enough anymore.
                   </p>
                 </div>
-                <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+                <div className="grid md:grid-cols-2 gap-4 max-w-5xl mx-auto">
                   {service.product_highlights.slice(0, 4).map((highlight, index) => {
                     const highlightObj = typeof highlight === 'string' ? { title: '', description: highlight } : highlight;
                     const icons = [Shield, Brain, Lock, ShieldCheck];
                     const Icon = icons[index] || Shield;
                     
                     return (
-                      <Card key={index} className="border-border/50 hover:border-primary/30 hover:shadow-lg transition-all duration-300 bg-card">
-                        <CardContent className="pt-6">
-                          <div className="flex gap-4">
-                            <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
-                              <Icon className="h-6 w-6 text-primary" />
-                            </div>
-                            <div>
-                              <p className="font-semibold text-foreground mb-2 text-base">
-                                {highlightObj.description?.split('.')[0] || highlightObj.description}
-                              </p>
-                              {highlightObj.description?.includes('.') && (
-                                <p className="text-sm text-muted-foreground leading-relaxed">
-                                  {highlightObj.description.split('.').slice(1).join('.').trim()}
-                                </p>
-                              )}
+                      <Card key={index} className="p-5 hover:shadow-md transition-shadow duration-200 border">
+                        <div className="flex gap-3">
+                          <div className="flex-shrink-0">
+                            <div className="w-10 h-10 rounded-lg bg-primary/5 flex items-center justify-center">
+                              <Icon className="h-5 w-5 text-primary" />
                             </div>
                           </div>
-                        </CardContent>
+                          <div>
+                            <p className="font-semibold text-foreground mb-1.5 text-base">
+                              {highlightObj.description?.split('.')[0] || highlightObj.description}
+                            </p>
+                            {highlightObj.description?.includes('.') && (
+                              <p className="text-sm text-muted-foreground leading-relaxed">
+                                {highlightObj.description.split('.').slice(1).join('.').trim()}
+                              </p>
+                            )}
+                          </div>
+                        </div>
                       </Card>
                     );
                   })}
@@ -209,39 +209,39 @@ const ServicePage = () => {
 
             {/* Advanced Protection Section - using remaining highlights */}
             {service.product_highlights && service.product_highlights.length > 4 && (
-              <section className="bg-muted/20 -mx-4 px-4 md:-mx-8 md:px-8 lg:-mx-12 lg:px-12 py-16 rounded-2xl">
-                <div className="max-w-6xl mx-auto space-y-12">
+              <section className="bg-muted/20 -mx-4 px-4 md:-mx-8 md:px-8 lg:-mx-12 lg:px-12 py-12 rounded-xl">
+                <div className="max-w-6xl mx-auto space-y-8">
                   <div className="text-center">
-                    <h2 className="text-3xl md:text-4xl font-bold mb-4">Advanced AI Protection That Actually Works</h2>
-                    <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+                    <h2 className="text-2xl md:text-3xl font-bold mb-3">Advanced AI Protection That Actually Works</h2>
+                    <p className="text-sm md:text-base text-muted-foreground max-w-3xl mx-auto">
                       {service.brand || service.name} goes far beyond traditional filters with deep behavioral analysis
                     </p>
                   </div>
-                  <div className="grid md:grid-cols-2 gap-6">
+                  <div className="grid md:grid-cols-2 gap-4">
                     {service.product_highlights.slice(4).map((highlight, index) => {
                       const highlightObj = typeof highlight === 'string' ? { title: '', description: highlight } : highlight;
                       const icons = [Brain, ShieldCheck, Lock, Zap];
                       const Icon = icons[index] || Shield;
                       
                       return (
-                        <Card key={index} className="bg-background border-border/50 hover:shadow-md transition-shadow">
-                          <CardContent className="pt-6">
-                            <div className="flex gap-4">
-                              <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center">
-                                <Icon className="h-6 w-6 text-accent" />
-                              </div>
-                              <div>
-                                <p className="font-semibold text-foreground mb-2">
-                                  {highlightObj.description?.split('.')[0] || highlightObj.description}
-                                </p>
-                                {highlightObj.description?.includes('.') && (
-                                  <p className="text-sm text-muted-foreground leading-relaxed">
-                                    {highlightObj.description.split('.').slice(1).join('.').trim()}
-                                  </p>
-                                )}
+                        <Card key={index} className="bg-background p-5 hover:shadow-md transition-shadow border">
+                          <div className="flex gap-3">
+                            <div className="flex-shrink-0">
+                              <div className="w-10 h-10 rounded-lg bg-primary/5 flex items-center justify-center">
+                                <Icon className="h-5 w-5 text-primary" />
                               </div>
                             </div>
-                          </CardContent>
+                            <div>
+                              <p className="font-semibold text-foreground mb-1.5 text-base">
+                                {highlightObj.description?.split('.')[0] || highlightObj.description}
+                              </p>
+                              {highlightObj.description?.includes('.') && (
+                                <p className="text-sm text-muted-foreground leading-relaxed">
+                                  {highlightObj.description.split('.').slice(1).join('.').trim()}
+                                </p>
+                              )}
+                            </div>
+                          </div>
                         </Card>
                       );
                     })}
@@ -266,26 +266,24 @@ const ServicePage = () => {
               if (steps) {
                 // Structured step-by-step layout (for Stronglink and similar)
                 return (
-                  <section className="space-y-12">
+                  <section className="space-y-8">
                     <div className="text-center">
-                      <h2 className="text-3xl md:text-4xl font-bold">How {service.brand || service.name} Works</h2>
-                      <p className="text-lg text-muted-foreground mt-2">Enterprise security without enterprise complexity</p>
+                      <h2 className="text-2xl md:text-3xl font-bold">How {service.brand || service.name} Works</h2>
+                      <p className="text-sm md:text-base text-muted-foreground mt-2">Enterprise security without enterprise complexity</p>
                     </div>
-                    <div className="grid gap-8 max-w-4xl mx-auto">
+                    <div className="grid gap-6 max-w-3xl mx-auto">
                       {steps.map((step: any) => (
-                        <Card key={step.step} className="border-border/50 bg-background shadow-sm hover:shadow-md transition-shadow">
-                          <CardContent className="pt-8 pb-8">
-                            <div className="flex gap-6 items-start">
-                              <div className="flex-shrink-0 w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center border-2 border-primary/20">
-                                <span className="text-2xl font-bold text-primary">{step.step}</span>
-                              </div>
-                              <div className="flex-1 space-y-2">
-                                <h3 className="text-xl font-semibold text-foreground">{step.title}</h3>
-                                <p className="text-muted-foreground leading-relaxed">{step.description}</p>
-                              </div>
+                        <div key={step.step} className="flex gap-4">
+                          <div className="flex-shrink-0">
+                            <div className="w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-semibold text-sm">
+                              {step.step}
                             </div>
-                          </CardContent>
-                        </Card>
+                          </div>
+                          <div className="flex-1">
+                            <h3 className="text-base font-semibold text-foreground mb-1.5">{step.title}</h3>
+                            <p className="text-sm text-muted-foreground leading-relaxed">{step.description}</p>
+                          </div>
+                        </div>
                       ))}
                     </div>
                   </section>
@@ -293,21 +291,17 @@ const ServicePage = () => {
               } else {
                 // Fallback: Plain text layout (for other services)
                 return (
-                  <section className="space-y-12">
+                  <section className="space-y-8">
                     <div className="text-center">
-                      <h2 className="text-3xl md:text-4xl font-bold">How {service.brand || service.name} Works</h2>
-                      <p className="text-lg text-muted-foreground mt-2">Enterprise security without enterprise complexity</p>
+                      <h2 className="text-2xl md:text-3xl font-bold">How {service.brand || service.name} Works</h2>
+                      <p className="text-sm md:text-base text-muted-foreground mt-2">Enterprise security without enterprise complexity</p>
                     </div>
-                    <Card className="border-border/50 bg-muted/30">
-                      <CardContent className="pt-8 pb-8">
-                        <div className="prose prose-base max-w-none">
-                          <div 
-                            className="text-muted-foreground leading-relaxed [&>p]:mb-4 [&>ul]:mb-4 [&>ul]:list-none [&>ul]:space-y-2 [&_strong]:text-foreground [&_strong]:font-semibold [&_strong]:block [&_strong]:mb-2 [&_strong]:text-lg"
-                            dangerouslySetInnerHTML={{ __html: service.product_specs.replace(/\n/g, '<br/>') }} 
-                          />
-                        </div>
-                      </CardContent>
-                    </Card>
+                    <div className="p-5 bg-muted/30 rounded-lg">
+                      <div 
+                        className="text-sm text-muted-foreground leading-relaxed [&>p]:mb-3 [&>ul]:mb-3 [&>ul]:list-none [&>ul]:space-y-2 [&_strong]:text-foreground [&_strong]:font-semibold [&_strong]:block [&_strong]:mb-1.5 [&_strong]:text-base"
+                        dangerouslySetInnerHTML={{ __html: service.product_specs.replace(/\n/g, '<br/>') }} 
+                      />
+                    </div>
                   </section>
                 );
               }
@@ -315,11 +309,11 @@ const ServicePage = () => {
 
             {/* FAQ */}
             {service.product_faq && service.product_faq.length > 0 && (
-              <section className="space-y-12">
+              <section className="space-y-6">
                 <div className="text-center">
-                  <h2 className="text-3xl md:text-4xl font-bold">Frequently Asked Questions</h2>
+                  <h2 className="text-2xl md:text-3xl font-bold">Frequently Asked Questions</h2>
                 </div>
-                <Accordion type="single" collapsible className="w-full max-w-4xl mx-auto">
+                <Accordion type="single" collapsible className="w-full max-w-3xl mx-auto">
                   {service.product_faq.map((faq, index) => {
                     try {
                       const faqObj = typeof faq === 'string' ? JSON.parse(faq) : faq;
