@@ -96,16 +96,15 @@ export const CategoryGrid = ({ siteId }: { siteId?: string }) => {
   }
 
   return (
-    <section className="py-10 md:py-14 relative overflow-hidden bg-white">
-      {/* Hero-inspired background with teal tones */}
-      <div className="absolute inset-0 bg-gradient-to-br from-slate-800 via-teal-900 to-slate-900 opacity-70" />
-      <div className="absolute inset-0 bg-cover bg-center opacity-25" style={{ backgroundImage: `url(${heroTech})` }} />
+    <section className="py-10 md:py-14 relative overflow-hidden bg-gradient-to-br from-sky-50 via-cyan-50 to-teal-50">
+      {/* Subtle overlay */}
+      <div className="absolute inset-0 bg-white/40 backdrop-blur-sm" />
       
       <div className="container relative z-10">
         {/* Section Title - vänsterställd som hero */}
         <div className="mb-8 md:mb-12">
-          <h2 className="text-5xl md:text-6xl lg:text-7xl font-light tracking-tight text-white leading-tight">
-            Professional <span className="font-bold">Solutions</span> for Your Business
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-light tracking-tight leading-tight">
+            <span className="text-foreground/70">Professional</span> <span className="font-bold text-primary">Solutions</span> <span className="text-foreground/70">for Your Business</span>
           </h2>
         </div>
 
@@ -119,40 +118,40 @@ export const CategoryGrid = ({ siteId }: { siteId?: string }) => {
               ? "/services" 
               : `/services/${category.id}`;
             
-            const categoryColors: Record<string, string> = {
-              cloud: 'from-cyan-600/25 to-teal-600/25',
-              security: 'from-slate-600/25 to-slate-500/25',
-              finance: 'from-teal-600/25 to-emerald-600/25',
-              'it-productivity': 'from-blue-600/25 to-cyan-600/25',
-              'crm-sales': 'from-cyan-700/25 to-teal-700/25',
-              ecommerce: 'from-teal-500/25 to-cyan-500/25',
-              'hr-people': 'from-slate-500/25 to-cyan-600/25',
-              'view-all': 'from-cyan-800/25 to-teal-800/25',
+            const cardColors: Record<string, string> = {
+              cloud: 'bg-gradient-to-br from-white to-cyan-50/50',
+              security: 'bg-gradient-to-br from-white to-slate-50/50',
+              finance: 'bg-gradient-to-br from-white to-teal-50/50',
+              'it-productivity': 'bg-gradient-to-br from-white to-blue-50/50',
+              'crm-sales': 'bg-gradient-to-br from-white to-cyan-50/50',
+              ecommerce: 'bg-gradient-to-br from-white to-teal-50/50',
+              'hr-people': 'bg-gradient-to-br from-white to-slate-50/50',
+              'view-all': 'bg-gradient-to-br from-white to-primary/5',
             };
             
             return (
               <Link
                 key={category.id}
                 to={categoryHref}
-                className="group relative block border border-white/10 transition-all duration-300 hover:scale-105 hover:z-10 hover:shadow-2xl"
+                className="group relative block border border-border/20 transition-all duration-300 hover:scale-105 hover:z-10 hover:shadow-2xl hover:border-primary/30 rounded-lg overflow-hidden"
               >
-                {/* Transparent background with teal tint */}
-                <div className={`absolute inset-0 bg-gradient-to-br ${categoryColors[category.id] || 'from-cyan-600/25 to-teal-600/25'} backdrop-blur-sm transition-all duration-300 group-hover:opacity-80`} />
+                {/* Clean white/light background */}
+                <div className={`absolute inset-0 ${cardColors[category.id] || 'bg-white'} transition-all duration-300`} />
                 
                 {/* Content */}
                 <div className="relative p-8 md:p-10 min-h-[200px] flex flex-col">
                   {/* Badge */}
                   <div className="mb-4">
-                    <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-xs font-medium text-white">
+                    <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 backdrop-blur-sm border border-primary/20 text-xs font-medium text-primary">
                       <IconComponent className="w-3 h-3" />
                       {category.id === 'view-all' ? 'All Solutions' : category.id.replace('-', ' & ').toUpperCase()}
                     </span>
                   </div>
                   
-                  <h3 className="text-2xl md:text-3xl font-bold mb-3 text-white transition-all duration-300 group-hover:translate-x-1">
+                  <h3 className="text-2xl md:text-3xl font-bold mb-3 text-foreground transition-all duration-300 group-hover:translate-x-1 group-hover:text-primary">
                     {category.title}
                   </h3>
-                  <p className="text-base text-white/80 transition-all duration-300 group-hover:text-white">
+                  <p className="text-base text-muted-foreground transition-all duration-300 group-hover:text-foreground">
                     {category.description}
                   </p>
                 </div>
