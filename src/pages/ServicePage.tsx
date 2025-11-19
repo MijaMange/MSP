@@ -110,11 +110,11 @@ const ServicePage = () => {
       
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="bg-muted/30 py-16 md:py-20">
+        <section className="relative py-16 md:py-24 bg-gradient-to-br from-[hsl(var(--hero-bg-start))] to-[hsl(var(--hero-bg-end))]">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto text-center space-y-6">
               {logo && (
-                <div className="flex justify-center">
+                <div className="flex justify-center mb-2">
                   <img 
                     src={logo} 
                     alt={`${service.name} logo`}
@@ -123,8 +123,14 @@ const ServicePage = () => {
                 </div>
               )}
               
-              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground">
-                {service.product_h1 || service.name}
+              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold">
+                <span className="text-foreground">{service.product_h1?.split(' for ')[0] || service.name}</span>
+                {service.product_h1?.includes(' for ') && (
+                  <>
+                    {' for '}
+                    <span className="text-primary">{service.product_h1.split(' for ')[1]}</span>
+                  </>
+                )}
               </h1>
               
               {service.product_subheading && (
@@ -133,12 +139,12 @@ const ServicePage = () => {
                 </p>
               )}
               
-              <div className="flex flex-wrap gap-3 justify-center pt-2">
-                <Button size="lg" asChild>
+              <div className="flex flex-wrap gap-3 justify-center pt-4">
+                <Button size="lg" className="bg-[hsl(var(--primary))] hover:bg-[hsl(var(--primary))]/90" asChild>
                   <Link to="/contact">{cta?.button_text || 'Get Started'}</Link>
                 </Button>
                 {service.company_url && (
-                  <Button size="lg" variant="outline" asChild>
+                  <Button size="lg" variant="outline" className="border-2 bg-background/80 backdrop-blur-sm hover:bg-background" asChild>
                     <a href={service.company_url} target="_blank" rel="noopener noreferrer">
                       Visit {service.brand || service.name}
                       <ExternalLink className="ml-2 h-4 w-4" />
