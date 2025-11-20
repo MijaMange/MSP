@@ -57,7 +57,9 @@ export default function Index() {
 
   useEffect(() => {
     if (queryDomain) {
-      try { localStorage.setItem("selectedDomain", queryDomain); } catch {}
+      try {
+        localStorage.setItem("selectedDomain", queryDomain);
+      } catch {}
     }
   }, [queryDomain]);
 
@@ -82,7 +84,9 @@ export default function Index() {
         if (active) setPromosLoading(false);
       }
     })();
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, [PROMO_DOMAIN]);
 
   // Theme from siteData
@@ -113,19 +117,36 @@ export default function Index() {
     <div className="flex min-h-screen flex-col bg-background text-foreground transition-colors duration-500">
       <Header
         nav={siteData?.content?.header?.nav?.map?.((n: any) => ({ to: n.href, label: n.label }))}
-        cta={siteData?.content?.header?.cta ? { href: siteData.content.header.cta.href, label: siteData.content.header.cta.label } : undefined}
+        cta={
+          siteData?.content?.header?.cta
+            ? { href: siteData.content.header.cta.href, label: siteData.content.header.cta.label }
+            : undefined
+        }
       />
 
       {/* Debug */}
       <div className="relative">
-        <button onClick={() => setShowDebug(!showDebug)} className="absolute top-0 right-4 z-10 px-2 py-0.5 text-[10px] bg-muted/30 hover:bg-muted/50 text-muted-foreground/50 hover:text-muted-foreground rounded-b transition-all opacity-30 hover:opacity-100">{showDebug ? "Hide" : "Debug"}</button>
+        <button
+          onClick={() => setShowDebug(!showDebug)}
+          className="absolute top-0 right-4 z-10 px-2 py-0.5 text-[10px] bg-muted/30 hover:bg-muted/50 text-muted-foreground/50 hover:text-muted-foreground rounded-b transition-all opacity-30 hover:opacity-100"
+        >
+          {showDebug ? "Hide" : "Debug"}
+        </button>
         {showDebug && (
           <div className="border-b py-2 bg-emerald-50 text-emerald-900 border-emerald-200 animate-fade-in">
             <div className="container text-sm flex flex-wrap gap-4 items-center">
-              <span><strong>Domain:</strong> {DOMAIN}</span>
-              <span><strong>Site ID:</strong> {siteData?.site?.id || 'N/A'}</span>
-              <span><strong>Promos:</strong> {promos.length}</span>
-              <span><strong>Services:</strong> {featuredServices.length}</span>
+              <span>
+                <strong>Domain:</strong> {DOMAIN}
+              </span>
+              <span>
+                <strong>Site ID:</strong> {siteData?.site?.id || "N/A"}
+              </span>
+              <span>
+                <strong>Promos:</strong> {promos.length}
+              </span>
+              <span>
+                <strong>Services:</strong> {featuredServices.length}
+              </span>
               {promosError && <span className="text-red-700">Promos error: {promosError}</span>}
             </div>
           </div>
@@ -133,15 +154,22 @@ export default function Index() {
       </div>
 
       <main className="flex-1">
-        {siteData?.site?.domain === 'denverinfra.com' && (
+        {siteData?.site?.domain === "denverinfra.com" && (
           <section className="bg-background pt-8 pb-8">
             <div className="container">
               <div className="group cursor-default">
-                <h1 className="text-4xl md:text-6xl lg:text-7xl text-foreground leading-[0.95] font-heading tracking-tight transition-transform duration-500" style={{ animation: 'slideInLeft 1.2s cubic-bezier(0.16, 1, 0.3, 1)' }}>
+                <h1
+                  className="text-4xl md:text-6xl lg:text-7xl text-foreground leading-[0.95] font-heading tracking-tight transition-transform duration-500"
+                  style={{ animation: "slideInLeft 1.2s cubic-bezier(0.16, 1, 0.3, 1)" }}
+                >
                   {siteData?.content?.site?.hero_title ? (
                     <>
-                      <span className="block font-normal text-foreground/90">{siteData.content.site.hero_title.split(' ').slice(0, -1).join(' ')}</span>
-                      <span className="block font-bold text-foreground">{siteData.content.site.hero_title.split(' ').slice(-1)[0]}</span>
+                      <span className="block font-normal text-foreground/90">
+                        {siteData.content.site.hero_title.split(" ").slice(0, -1).join(" ")}
+                      </span>
+                      <span className="block font-bold text-foreground">
+                        {siteData.content.site.hero_title.split(" ").slice(-1)[0]}
+                      </span>
                     </>
                   ) : (
                     <>
@@ -155,16 +183,34 @@ export default function Index() {
           </section>
         )}
 
-        {siteData?.site?.domain === 'denverinfra.com' && (
+        {siteData?.site?.domain === "denverinfra.com" && (
           <section className="relative w-full overflow-hidden bg-white py-5">
             <div className="container">
               <div className="relative h-[60vh] md:h-[65vh] overflow-hidden animate-fade-in">
-                <img src={heroTechAnimated} alt="Enterprise Technology Infrastructure" className="w-full h-full object-cover animate-pulse" style={{ animationDuration: '8s', animationTimingFunction: 'ease-in-out' }} />
+                <img
+                  src={heroTechAnimated}
+                  alt="Enterprise Technology Infrastructure"
+                  className="w-full h-full object-cover animate-pulse"
+                  style={{ animationDuration: "8s", animationTimingFunction: "ease-in-out" }}
+                />
                 <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/80" />
-                <div className="absolute inset-x-0 bottom-0 pb-12 px-6 md:px-12 lg:px-16" style={{ transform: 'translateY(-80px)' }}>
-                  <Link to="/services" className="inline-flex items-center gap-2 bg-black text-white px-8 py-4 rounded-lg font-medium hover:bg-black/90 transition-all hover:gap-3 group">
+                <div
+                  className="absolute inset-x-0 bottom-0 pb-12 px-6 md:px-12 lg:px-16"
+                  style={{ transform: "translateY(-80px)" }}
+                >
+                  <Link
+                    to="/services"
+                    className="inline-flex items-center gap-2 bg-black text-white px-8 py-4 rounded-lg font-medium hover:bg-black/90 transition-all hover:gap-3 group"
+                  >
                     Go Explore
-                    <svg className="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+                    <svg
+                      className="w-5 h-5 transition-transform group-hover:translate-x-1"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
                   </Link>
                 </div>
               </div>
