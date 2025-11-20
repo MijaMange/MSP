@@ -36,6 +36,7 @@ export const CategorySection = ({
   categorySlug 
 }: CategorySectionProps) => {
   const Icon = iconMap[category] || Briefcase;
+  const isSecurityCategory = category.toLowerCase().includes('security');
   
   // Show max 3 services in the grid, rest can be viewed via "View All" link
   const displayedServices = services.slice(0, 3);
@@ -45,8 +46,13 @@ export const CategorySection = ({
       <div className="container mx-auto px-4">
         {/* Category Header */}
         <div className="flex items-start gap-4 mb-12">
-          <div className="flex-shrink-0 w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center">
+          <div className="flex-shrink-0 w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center relative">
             <Icon className="h-8 w-8 text-primary" />
+            {isSecurityCategory && (
+              <span className="absolute -top-2 -right-2 inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300 whitespace-nowrap shadow-sm">
+                Our speciality
+              </span>
+            )}
           </div>
           <div className="flex-1">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-3">

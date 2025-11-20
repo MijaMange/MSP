@@ -391,16 +391,24 @@ export const Header = ({ nav, cta, logoUrl, tenantName }: HeaderProps) => {
                                   {allServices
                                     .filter((p) => p.category === category)
                                     .slice(0, 4)
-                                    .map((service) => (
-                                      <li key={service.id}>
-                                        <Link
-                                          to={`/service/${service.slug}`}
-                                          className="block text-sm text-muted-foreground hover:text-foreground transition-colors hover:translate-x-1 transform duration-200"
-                                        >
-                                          {service.name}
-                                        </Link>
-                                      </li>
-                                    ))}
+                                    .map((service) => {
+                                      const isSecurityService = category.toLowerCase().includes('security');
+                                      return (
+                                        <li key={service.id}>
+                                          <Link
+                                            to={`/service/${service.slug}`}
+                                            className="block text-sm text-muted-foreground hover:text-foreground transition-colors hover:translate-x-1 transform duration-200 flex items-center gap-2"
+                                          >
+                                            {service.name}
+                                            {isSecurityService && (
+                                              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300 whitespace-nowrap">
+                                                Our speciality
+                                              </span>
+                                            )}
+                                          </Link>
+                                        </li>
+                                      );
+                                    })}
                                 </ul>
                               </div>
                             );
@@ -412,6 +420,20 @@ export const Header = ({ nav, cta, logoUrl, tenantName }: HeaderProps) => {
                 </NavigationMenuItem>
               </NavigationMenuList>
             </NavigationMenu>
+
+            <span className="text-muted-foreground px-1">|</span>
+
+            {/* About Link */}
+            <a
+              href="/about"
+              className={`text-sm font-heading font-normal transition-all duration-200 px-4 hover:-translate-y-0.5 relative group ${
+                isActive("/about") ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+              }`}
+              aria-current={isActive("/about") ? "page" : undefined}
+            >
+              About
+              <span className="absolute top-[-1px] left-1/2 -translate-x-1/2 w-[60%] h-[1px] bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
+            </a>
 
             <span className="text-muted-foreground px-1">|</span>
 
