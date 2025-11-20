@@ -79,9 +79,9 @@ const Contact = () => {
       <Header />
       
       <main className="flex-1 relative">
-        {/* Full Page Background */}
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-teal-900 to-slate-800 opacity-95" />
-        <div className="absolute inset-0 bg-cover bg-center opacity-15" 
+        {/* Full Page Background - Light */}
+        <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-teal-50 to-cyan-50 dark:from-slate-900 dark:via-teal-900 dark:to-slate-800" />
+        <div className="absolute inset-0 bg-cover bg-center opacity-5 dark:opacity-15" 
              style={{ backgroundImage: `url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=80')` }} 
         />
 
@@ -89,10 +89,10 @@ const Contact = () => {
         <section className="relative pt-32 pb-16 overflow-hidden">
           <div className="container relative z-10">
             <div className="mx-auto max-w-4xl text-left">
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-light tracking-tight text-white leading-tight mb-8">
+              <h1 className="text-5xl md:text-6xl lg:text-7xl font-light tracking-tight text-foreground leading-tight mb-8">
                 Get in <span className="font-bold">Touch</span>
               </h1>
-              <p className="text-xl md:text-2xl text-white/90 leading-relaxed max-w-2xl">
+              <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed max-w-2xl">
                 Ready to transform your business? Contact us for a free consultation.
               </p>
             </div>
@@ -104,9 +104,9 @@ const Contact = () => {
           <div className="container">
             <div className="grid gap-8 lg:grid-cols-2 max-w-6xl mx-auto">
               {/* Contact Form */}
-              <Card className="border border-white/20 bg-background/5 backdrop-blur-md shadow-2xl transition-all duration-300 hover:translate-y-[-8px] hover:shadow-[0_20px_60px_rgba(0,0,0,0.4)]">
+              <Card className="border-border bg-card shadow-lg">
                 <CardHeader>
-                  <CardTitle className="text-2xl text-white">Send us a message</CardTitle>
+                  <CardTitle className="text-3xl font-bold text-foreground">Send us a message</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <Form {...form}>
@@ -116,12 +116,12 @@ const Contact = () => {
                         name="full_name"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="text-white/90">Full Name</FormLabel>
+                            <FormLabel className="text-foreground">Full Name</FormLabel>
                             <FormControl>
                               <Input 
                                 placeholder="John Doe" 
                                 {...field} 
-                                className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
+                                className="bg-background border-border"
                               />
                             </FormControl>
                             <FormMessage />
@@ -134,13 +134,13 @@ const Contact = () => {
                         name="email"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="text-white/90">Email</FormLabel>
+                            <FormLabel className="text-foreground">Email</FormLabel>
                             <FormControl>
                               <Input 
                                 type="email" 
                                 placeholder="john@example.com" 
                                 {...field} 
-                                className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
+                                className="bg-background border-border"
                               />
                             </FormControl>
                             <FormMessage />
@@ -153,13 +153,13 @@ const Contact = () => {
                         name="phone"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="text-white/90">Phone</FormLabel>
+                            <FormLabel className="text-foreground">Phone</FormLabel>
                             <FormControl>
                               <Input 
                                 type="tel" 
                                 placeholder="+1 (555) 123-4567" 
                                 {...field} 
-                                className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
+                                className="bg-background border-border"
                               />
                             </FormControl>
                             <FormMessage />
@@ -172,11 +172,11 @@ const Contact = () => {
                         name="message"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="text-white/90">Message</FormLabel>
+                            <FormLabel className="text-foreground">Message</FormLabel>
                             <FormControl>
                               <Textarea 
                                 placeholder="Tell us about your needs..." 
-                                className="min-h-[120px] bg-white/10 border-white/20 text-white placeholder:text-white/50" 
+                                className="min-h-[120px] bg-background border-border resize-none" 
                                 {...field} 
                               />
                             </FormControl>
@@ -200,15 +200,15 @@ const Contact = () => {
               {/* Contact Info */}
               <div className="space-y-4">
                 {contactInfo.phone && (
-                  <Card className="border border-white/20 bg-background/5 backdrop-blur-md shadow-2xl transition-all duration-300 hover:translate-y-[-8px] hover:shadow-[0_20px_60px_rgba(0,0,0,0.4)]">
+                  <Card className="border-border bg-card shadow-lg">
                     <CardContent className="p-6">
                       <div className="flex items-start gap-4">
-                        <div className="p-3 rounded-lg bg-primary/20 backdrop-blur-sm">
-                          <Phone className="h-6 w-6 text-white" />
+                        <div className="p-3 rounded-lg bg-primary/10">
+                          <Phone className="h-6 w-6 text-primary" />
                         </div>
                         <div className="flex-1">
-                          <p className="font-semibold text-lg mb-1 text-white">Phone</p>
-                          <a href={`tel:${contactInfo.phone}`} className="text-white/80 hover:text-white transition-colors">
+                          <p className="font-semibold text-lg mb-1 text-foreground">Phone</p>
+                          <a href={`tel:${contactInfo.phone}`} className="text-muted-foreground hover:text-primary transition-colors">
                             {contactInfo.phone}
                           </a>
                         </div>
@@ -218,15 +218,15 @@ const Contact = () => {
                 )}
 
                 {contactInfo.email && (
-                  <Card className="border border-white/20 bg-background/5 backdrop-blur-md shadow-2xl transition-all duration-300 hover:translate-y-[-8px] hover:shadow-[0_20px_60px_rgba(0,0,0,0.4)]">
+                  <Card className="border-border bg-card shadow-lg">
                     <CardContent className="p-6">
                       <div className="flex items-start gap-4">
-                        <div className="p-3 rounded-lg bg-primary/20 backdrop-blur-sm">
-                          <Mail className="h-6 w-6 text-white" />
+                        <div className="p-3 rounded-lg bg-primary/10">
+                          <Mail className="h-6 w-6 text-primary" />
                         </div>
                         <div className="flex-1">
-                          <p className="font-semibold text-lg mb-1 text-white">Email</p>
-                          <a href={`mailto:${contactInfo.email}`} className="text-white/80 hover:text-white transition-colors break-all">
+                          <p className="font-semibold text-lg mb-1 text-foreground">Email</p>
+                          <a href={`mailto:${contactInfo.email}`} className="text-muted-foreground hover:text-primary transition-colors break-all">
                             {contactInfo.email}
                           </a>
                         </div>
@@ -236,24 +236,24 @@ const Contact = () => {
                 )}
 
                 {contactInfo.address && (
-                  <Card className="border border-white/20 bg-background/5 backdrop-blur-md shadow-2xl transition-all duration-300 hover:translate-y-[-8px] hover:shadow-[0_20px_60px_rgba(0,0,0,0.4)]">
+                  <Card className="border-border bg-card shadow-lg">
                     <CardContent className="p-6">
                       <div className="flex items-start gap-4">
-                        <div className="p-3 rounded-lg bg-primary/20 backdrop-blur-sm">
-                          <MapPin className="h-6 w-6 text-white" />
+                        <div className="p-3 rounded-lg bg-primary/10">
+                          <MapPin className="h-6 w-6 text-primary" />
                         </div>
                         <div className="flex-1">
-                          <p className="font-semibold text-lg mb-1 text-white">Address</p>
-                          <p className="text-white/80">{contactInfo.address}</p>
+                          <p className="font-semibold text-lg mb-1 text-foreground">Address</p>
+                          <p className="text-muted-foreground">{contactInfo.address}</p>
                         </div>
                       </div>
                     </CardContent>
                   </Card>
                 )}
 
-                <Card className="border border-white/20 bg-background/5 backdrop-blur-md shadow-2xl transition-all duration-300 hover:translate-y-[-8px] hover:shadow-[0_20px_60px_rgba(0,0,0,0.4)]">
+                <Card className="border-border bg-card shadow-lg">
                   <CardHeader>
-                    <CardTitle className="flex items-center gap-2 text-white">
+                    <CardTitle className="flex items-center gap-2 text-foreground">
                       <Clock className="h-5 w-5" />
                       Business Hours
                     </CardTitle>
@@ -261,16 +261,16 @@ const Contact = () => {
                   <CardContent>
                     <div className="space-y-2 text-sm">
                       <div className="flex justify-between">
-                        <span className="text-white/70">Monday - Friday</span>
-                        <span className="font-medium text-white">9:00 AM - 6:00 PM</span>
+                        <span className="text-muted-foreground">Monday - Friday</span>
+                        <span className="font-medium text-foreground">9:00 AM - 6:00 PM</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-white/70">Saturday</span>
-                        <span className="font-medium text-white">10:00 AM - 4:00 PM</span>
+                        <span className="text-muted-foreground">Saturday</span>
+                        <span className="font-medium text-foreground">10:00 AM - 4:00 PM</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-white/70">Sunday</span>
-                        <span className="font-medium text-white">Closed</span>
+                        <span className="text-muted-foreground">Sunday</span>
+                        <span className="font-medium text-foreground">Closed</span>
                       </div>
                     </div>
                   </CardContent>
