@@ -101,11 +101,14 @@ export const CategoryGrid = ({ siteId }: { siteId?: string }) => {
       <div className="absolute inset-0 bg-white/40 backdrop-blur-sm" />
       
       <div className="container relative z-10">
-        {/* Section Title - vänsterställd som hero */}
-        <div className="mb-8 md:mb-12">
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-light tracking-tight leading-tight">
-            <span className="text-foreground/70">Professional</span> <span className="font-bold text-primary">Solutions</span> <span className="text-foreground/70">for Your Business</span>
+        {/* Section Title */}
+        <div className="mb-8 md:mb-12 text-center max-w-4xl mx-auto">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-tight mb-4 text-foreground">
+            Enterprise SaaS & IT Solutions Designed for Growing Businesses
           </h2>
+          <p className="text-base md:text-lg text-muted-foreground">
+            Explore secure, scalable and modern tools that help mid-sized companies thrive.
+          </p>
         </div>
 
         {/* Category Cards - centered content, not title */}
@@ -141,11 +144,16 @@ export const CategoryGrid = ({ siteId }: { siteId?: string }) => {
                 {/* Content */}
                 <div className="relative p-8 md:p-10 min-h-[200px] flex flex-col">
                   {/* Badge */}
-                  <div className="mb-4">
+                  <div className="mb-4 flex flex-wrap gap-2">
                     <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 backdrop-blur-sm border border-primary/20 text-xs font-medium text-primary">
                       <IconComponent className="w-3 h-3" />
                       {category.id === 'view-all' ? 'All Solutions' : category.id.replace('-', ' & ').toUpperCase()}
                     </span>
+                    {category.id === 'security' && (
+                      <span className="inline-flex items-center px-3 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-xs font-medium text-emerald-700">
+                        Our specialty
+                      </span>
+                    )}
                   </div>
                   
                   <h3 className="text-2xl md:text-3xl font-bold mb-3 text-foreground transition-all duration-300 group-hover:translate-x-1 group-hover:text-primary">
