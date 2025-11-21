@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
-export const config = { runtime: 'nodejs20.x' };
+export const config = { runtime: 'nodejs' };
 
 export default function handler(req: VercelRequest, res: VercelResponse) {
   const host = req.headers.host || 'denverinfra.com';
@@ -21,8 +21,7 @@ export default function handler(req: VercelRequest, res: VercelResponse) {
   const robotsTxt = `User-agent: *
 Allow: /
 
-Sitemap: ${protocol}://${host}/api/sitemap
-Host: ${protocol}://${host}
+Sitemap: ${protocol}://${host}/sitemap.xml
 `;
 
   res.setHeader('Content-Type', 'text/plain');
