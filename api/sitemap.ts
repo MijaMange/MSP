@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { createClient } from '@supabase/supabase-js';
 
-export const config = { runtime: 'nodejs20.x' };
+export const config = { runtime: 'nodejs' };
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   try {
@@ -24,11 +24,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           .maybeSingle();
 
         if (site?.id) {
-          const { data: products } = await supabase
+          const { data: services } = await supabase
             .from('products')
             .select('slug')
-            .eq('site_id', site.id);
-          productSlugs = products || [];
+            .eq('site_id', site.id)
+            .eq('active', true);
+          productSlugs = services || [];
         }
       } catch (e) {
         // Ignore errors and proceed with static routes only
@@ -43,7 +44,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       { loc: `${baseUrl}/products`, priority: '0.9' },
       { loc: `${baseUrl}/contact`, priority: '0.8' },
       ...productSlugs.map(p => ({
-        loc: `${baseUrl}/product/${p.slug}`,
+        loc: `${baseUrl}/service/${p.slug}`,
         priority: '0.7',
       })),
     ];
