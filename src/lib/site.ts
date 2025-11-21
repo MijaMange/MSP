@@ -26,7 +26,8 @@ export async function fetchCurrentSite(domain: string): Promise<Site | null> {
     return null;
   }
 
-  const normalizedDomain = domain.trim().toLowerCase();
+  // Strip www. prefix to normalize domain lookup
+  const normalizedDomain = domain.trim().toLowerCase().replace(/^www\./, '');
 
   try {
     const { data, error } = await supabase
