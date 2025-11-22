@@ -1,6 +1,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import type { Service } from '@/hooks/useServices';
 import { getProductLogo } from '@/lib/productLogos';
 
@@ -27,10 +28,10 @@ export const ServiceCard = ({ service }: ServiceCardProps) => {
           variant="default"
           className="w-full group font-medium text-sm rounded-sm"
         >
-          <a href={`/service/${service.slug}`} className="flex items-center justify-center gap-2">
+          <Link to={`/service/${service.slug}`} className="flex items-center justify-center gap-2">
             Learn More
             <ArrowRight className="h-3 w-3 group-hover:translate-x-1 transition-transform" />
-          </a>
+          </Link>
         </Button>
       </CardContent>
     </Card>
