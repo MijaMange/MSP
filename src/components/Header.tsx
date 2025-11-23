@@ -319,9 +319,9 @@ export const Header = ({ nav, cta, logoUrl, tenantName }: HeaderProps) => {
             {navLinks.map(
               (link) =>
                 link.to === "/" && (
-                  <a
+                  <Link
                     key={link.to}
-                    href={link.to}
+                    to={link.to}
                     className={`text-sm font-heading font-normal transition-all duration-200 px-4 hover:-translate-y-0.5 relative group ${
                       isActive(link.to) ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                     }`}
@@ -329,7 +329,7 @@ export const Header = ({ nav, cta, logoUrl, tenantName }: HeaderProps) => {
                   >
                     {link.label}
                     <span className="absolute top-[-1px] left-1/2 -translate-x-1/2 w-[60%] h-[1px] bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
-                  </a>
+                  </Link>
                 ),
             )}
 
@@ -340,17 +340,16 @@ export const Header = ({ nav, cta, logoUrl, tenantName }: HeaderProps) => {
               <NavigationMenuList>
                 <NavigationMenuItem>
                   <NavigationMenuTrigger className="text-sm font-heading font-normal text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200 hover:-translate-y-0.5 relative group px-4 [&>svg]:hidden">
-                    <a
-                      href="/services"
+                    <Link
+                      to="/services"
                       className="relative"
                       onClick={(e) => {
                         e.stopPropagation();
-                        window.location.href = "/services";
                       }}
                     >
                       Services
                       <span className="absolute top-[-1px] left-1/2 -translate-x-1/2 w-[60%] h-[1px] bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
-                    </a>
+                    </Link>
                   </NavigationMenuTrigger>
                   <NavigationMenuContent className="w-full border border-border bg-background shadow-lg z-[80]">
                     <div
@@ -422,8 +421,8 @@ export const Header = ({ nav, cta, logoUrl, tenantName }: HeaderProps) => {
             <span className="text-muted-foreground px-1">|</span>
 
             {/* About Link */}
-            <a
-              href="/about"
+            <Link
+              to="/about"
               className={`text-sm font-heading font-normal transition-all duration-200 px-4 hover:-translate-y-0.5 relative group ${
                 isActive("/about") ? "text-foreground" : "text-muted-foreground hover:text-foreground"
               }`}
@@ -431,7 +430,7 @@ export const Header = ({ nav, cta, logoUrl, tenantName }: HeaderProps) => {
             >
               About
               <span className="absolute top-[-1px] left-1/2 -translate-x-1/2 w-[60%] h-[1px] bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
-            </a>
+            </Link>
 
             <span className="text-muted-foreground px-1">|</span>
 
@@ -439,17 +438,16 @@ export const Header = ({ nav, cta, logoUrl, tenantName }: HeaderProps) => {
               <NavigationMenuList>
                 <NavigationMenuItem>
                   <NavigationMenuTrigger className="text-sm font-heading font-normal text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent data-[state=open]:bg-transparent transition-all duration-200 hover:-translate-y-0.5 relative group px-4 [&>svg]:hidden">
-                    <a
-                      href="/contact"
+                    <Link
+                      to="/contact"
                       className="relative"
                       onClick={(e) => {
                         e.stopPropagation();
-                        window.location.href = "/contact";
                       }}
                     >
                       Contact
                       <span className="absolute top-[-1px] left-1/2 -translate-x-1/2 w-[60%] h-[1px] bg-gradient-to-r from-teal-400 via-cyan-400 to-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
-                    </a>
+                    </Link>
                   </NavigationMenuTrigger>
                   <NavigationMenuContent className="absolute left-1/2 -translate-x-1/2 mt-2 w-auto border border-border bg-background shadow-lg z-[80]">
                     <div className="py-6 px-6">
