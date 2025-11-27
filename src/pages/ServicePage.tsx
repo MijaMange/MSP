@@ -14,6 +14,7 @@ import { useSiteContent } from "@/lib/site-content";
 import { useService, useServices } from "@/hooks/useServices";
 import { getProductLogo } from "@/lib/productLogos";
 import { useCTA } from "@/hooks/useCTA";
+import { useSeoMetadata } from "@/hooks/useSeoMetadata";
 import { TargetOrganizations } from "@/components/TargetOrganizations";
 
 function generateServiceSchema(service: { name: string; description: string; category: string }, brandName: string) {
@@ -39,21 +40,27 @@ const ServicePage = () => {
     category: service?.category 
   });
   const { cta } = useCTA(slug || '', data.site?.id);
+  const { seo, loading: seoLoading } = useSeoMetadata(`/service/${slug || ''}`);
   
   const brandName = data.content?.site?.brand_name || data.content?.header?.brandName || 'Denver Infra';
   
-  const metaTitle = service?.meta_title || (service ? `${service.name} | ${brandName}` : brandName);
-  const metaDescription = service?.meta_description || service?.description?.slice(0, 160) || '';
-  const ogTitle = service?.og_title || metaTitle;
-  const ogDescription = service?.og_description || metaDescription;
+  // Prioritize SEO metadata from database, fallback to service data
+  const metaTitle = seo?.title || service?.meta_title || (service ? `${service.name} | ${brandName}` : brandName);
+  const metaDescription = seo?.description || service?.meta_description || service?.description?.slice(0, 160) || '';
+  const ogTitle = seo?.og_title || service?.og_title || metaTitle;
+  const ogDescription = seo?.og_description || service?.og_description || metaDescription;
+  const ogImage = seo?.og_image_url || seo?.twitter_image || service?.product_logo || '/preview.jpg';
+  const twitterTitle = seo?.twitter_title || ogTitle;
+  const twitterDescription = seo?.twitter_description || ogDescription;
+  const twitterImage = seo?.twitter_image || seo?.og_image_url || service?.product_logo || '/preview.jpg';
+  const canonicalUrl = seo?.canonical_url || `${window.location.origin}/service/${slug}`;
   
-  const serviceSchema = service ? generateServiceSchema(service, brandName) : null;
-  const canonicalUrl = `${window.location.origin}/service/${slug}`;
+  const serviceSchema = seo?.structured_data || (service ? generateServiceSchema(service, brandName) : null);
 
   const logo = service ? getProductLogo(service.slug) : null;
   const related = relatedServices.filter(s => s.slug !== slug).slice(0, 3);
 
-  if (loading) {
+  if (loading || seoLoading) {
     return (
       <div className="min-h-screen flex flex-col">
         <Header />
@@ -97,9 +104,11 @@ const ServicePage = () => {
         <meta property="og:description" content={ogDescription} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={canonicalUrl} />
-        <meta name="twitter:card" content="summary" />
-        <meta name="twitter:title" content={ogTitle} />
-        <meta name="twitter:description" content={ogDescription} />
+        <meta property="og:image" content={ogImage} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={twitterTitle} />
+        <meta name="twitter:description" content={twitterDescription} />
+        <meta name="twitter:image" content={twitterImage} />
         {serviceSchema && (
           <script type="application/ld+json">
             {JSON.stringify(serviceSchema)}
