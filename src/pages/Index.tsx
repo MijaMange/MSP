@@ -154,8 +154,8 @@ export default function Index() {
       </div>
 
       <main className="flex-1">
-        {/* Hero Title Section - Show for all domains */}
-        <section className="bg-background pt-8 pb-8">
+        {siteData?.site?.domain === "denverinfra.com" && (
+          <section className="bg-background pt-8 pb-8">
             <div className="container">
               <div className="group cursor-default">
                 <h1
@@ -181,13 +181,14 @@ export default function Index() {
               </div>
             </div>
           </section>
+        )}
 
-        {/* Hero Image Section - Show for all domains */}
-        <section className="relative w-full overflow-hidden bg-white py-5">
+        {siteData?.site?.domain === "denverinfra.com" && (
+          <section className="relative w-full overflow-hidden bg-white py-5">
             <div className="container">
               <div className="relative h-[60vh] md:h-[65vh] overflow-hidden animate-fade-in">
                 <img
-                  src={siteData?.content?.hero?.image || heroTechAnimated}
+                  src={heroTechAnimated}
                   alt="Enterprise Technology Infrastructure"
                   className="w-full h-full object-cover animate-pulse"
                   style={{ animationDuration: "8s", animationTimingFunction: "ease-in-out" }}
@@ -215,6 +216,7 @@ export default function Index() {
               </div>
             </div>
           </section>
+        )}
 
         {siteData?.site && <BannerCarousel siteId={siteData.site.id} />}
 
